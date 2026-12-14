@@ -1,0 +1,33 @@
+
+name: Build FrontlineMain
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build mod
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v6
+        with:
+          name: FrontlineMain
+          path: build/libs/*.jar
+          if-no-files-found: error
