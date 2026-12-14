@@ -1,0 +1,110 @@
+package fr.frontlinemain.client;
+
+import com.codmatchmaking.client.ClientGameDataCache;
+import com.codmatchmaking.client.gui.LoadoutSelectionScreen;
+import com.codmatchmaking.client.gui.MapVoteScreen;
+import fr.frontlinemain.FlMode;
+import fr.frontlinemain.net.C2SRequestStats;
+import fr.frontlinemain.net.FlNetwork;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+/**
+ * Ajouts cote client, sans modifier codmatchmaking :
+ *  - deux boutons RANKED et STATS ARMES dans le menu principal (LoadoutSelectionScreen, vue lobby) ;
+ *  - titre "VOTE : MODE DE JEU" sur l'ecran de vote quand on vote pour un mode.
+ * Le menu de codmatchmaking dessine ses boutons a la main : on fait pareil (dessin + clic par evenement).
+ */
+@OnlyIn(Dist.CLIENT)
+public final class ClientHooks {
+    private ClientHooks() {
+    }
+
+    public static void init() {
+        MinecraftForge.EVENT_BUS.register(ClientHooks.class);
+    }
+
+    /** {x, y, w, h} du bouton RANKED puis du bouton STATS ARMES. */
+    private static int[][] buttons(Screen s) {
+        int w = s.width;
+        int h = s.height;
+        int cx = w / 2;
+        int playY = h / 2 - 72;
+        int weaponsY = playY + 76;
+        int space = w - (cx + 108) - 4;
+        if (space >= 90) {
+            int bw = Math.min(140, space);
+            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}};
+        }
+        // Ecran etroit : dans la barre du haut, de part et d'autre du titre.
+        return new int[][]{{4, 3, 80, 16}, {w - 84, 3, 80, 16}};
+    }
+
+    private static boolean inside(int[] r, double mx, double my) {
+        return mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
+    }
+
+    private static boolean isLobbyMenu(Screen s) {
+        return s instanceof LoadoutSelectionScreen && !ClientGameDataCache.getInstance().isInGame();
+    }
+
+    @SubscribeEvent
+    public static void onRender(ScreenEvent.Render.Post event) {
+        Screen s = event.getScreen();
+        GuiGraphics g = event.getGuiGraphics();
+        Font font = Minecraft.getInstance().font;
+        if (isLobbyMenu(s)) {
+            int[][] b = buttons(s);
+            drawButton(g, font, b[0], "RANKED", 0xFFFFAA00, inside(b[0], event.getMouseX(), event.getMouseY()));
+            drawButton(g, font, b[1], "STATS ARMES", 0xFF55FFFF, inside(b[1], event.getMouseX(), event.getMouseY()));
+        } else if (s instanceof MapVoteScreen) {
+            List<String> names = ClientGameDataCache.getInstance().getVoteMapNames();
+            if (!names.isEmpty() && names.get(0).startsWith(FlMode.VOTE_PREFIX)) {
+                g.fill(0, 0, s.width, 14, 0xFF161616);
+                g.drawCenteredString(font, "VOTE : MODE DE JEU", s.width / 2, 4, 0xFFFFAA00);
+            }
+        }
+    }
+
+    public static void drawButton(GuiGraphics g, Font font, int[] r, String label, int accent, boolean hover) {
+        int x = r[0];
+        int y = r[1];
+        int w = r[2];
+        int h = r[3];
+        g.fill(x, y, x + w, y + h, hover ? 0xE0303030 : 0xE0181818);
+        int border = hover ? accent : (accent & 0x00FFFFFF) | 0x80000000;
+        g.fill(x, y, x + w, y + 1, border);
+        g.fill(x, y + h - 1, x + w, y + h, border);
+        g.fill(x, y, x + 1, y + h, border);
+        g.fill(x + w - 1, y, x + w, y + h, border);
+        g.drawCenteredString(font, label, x + w / 2, y + (h - 8) / 2, hover ? 0xFFFFFFFF : accent);
+    }
+
+    @SubscribeEvent
+    public static void onClick(ScreenEvent.MouseButtonPressed.Pre event) {
+        Screen s = event.getScreen();
+        if (event.getButton() != 0 || !isLobbyMenu(s)) {
+            return;
+        }
+        int[][] b = buttons(s);
+        int tab = -1;
+        if (inside(b[0], event.getMouseX(), event.getMouseY())) {
+            tab = StatsScreen.TAB_RANKED;
+        } else if (inside(b[1], event.getMouseX(), event.getMouseY())) {
+            tab = StatsScreen.TAB_WEAPONS;
+        }
+        if (tab >= 0) {
+            event.setCanceled(true);
+            FlNetwork.sendToServer(new C2SRequestStats());
+            Minecraft.getInstance().setScreen(new StatsScreen(tab));
+        }
+    }
+}
