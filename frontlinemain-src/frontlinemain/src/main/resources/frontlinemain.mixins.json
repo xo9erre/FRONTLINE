@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.frontlinemain.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "GameSessionAccessor",
+    "GameSessionMixin",
+    "GameManagerMixin",
+    "SaveLoadoutPacketAccessor",
+    "SaveLoadoutPacketMixin",
+    "LoadoutBuilderMixin",
+    "WeaponDefinitionMixin",
+    "AttachmentDefinitionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "client.WeaponSelectScreenMixin",
+    "client.AttachmentSelectScreenMixin",
+    "client.WeaponCatalogScreenMixin",
+    "client.TaczItemCacheMixin"
+  ]
+}
