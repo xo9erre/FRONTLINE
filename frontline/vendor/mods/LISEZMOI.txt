@@ -1,6 +1,0 @@
-Deposer ici les jars a heberger sur GitHub :
-- les mods CurseForge dont l'auteur interdit le telechargement par des outils
-  tiers (la liste exacte est dans pack-report.md apres chaque construction) ;
-- les mods perso absents de CurseForge (ex. codlrfix).
-Copier les fichiers depuis le dossier "mods" de l'instance CurseForge, sans
-les renommer. Un jar retire d'ici disparait du pack a la construction suivante.
