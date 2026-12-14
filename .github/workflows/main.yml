@@ -1,32 +1,107 @@
+name: Construire le pack et le launcher
 
-name: Build FrontlineMain
-
+# Se declenche a chaque modification poussee (nouvel export, jar dans vendor/,
+# config.env, menus...). Le dossier pack/ et pack-report.md sont ecrits par
+# cette action : ne pas les modifier a la main.
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
+    paths-ignore:
+      - "pack/**"
+      - "pack-report.md"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
 
 jobs:
-  build:
+  pack:
+    name: Pack de mods
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+      - name: Installer packwiz
+        run: go install github.com/packwiz/packwiz@latest && echo "$HOME/go/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy
+
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: "17"
 
-      - name: Build mod
+      - name: Construire le pack depuis l'export CurseForge
+        run: bash scripts/build_pack.sh
+
+      - name: Tester l'installation comme un joueur
+        id: check
+        run: bash scripts/check_pack.sh
+        continue-on-error: true
+
+      - name: Rapport
+        run: cat pack-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier le pack
         run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ steps.check.outcome }}" = "success" ]; then
+            git add -A pack pack-report.md
+            MSG="Pack mis a jour"
+          else
+            # Pack incomplet : on ne le publie pas, seul le rapport est mis a jour.
+            git checkout -- pack 2>/dev/null || true
+            git clean -fdq pack 2>/dev/null || true
+            git add pack-report.md
+            MSG="Rapport : mods a fournir"
+          fi
+          git diff --cached --quiet || git commit -m "$MSG"
+          git pull --rebase
+          git push
 
-      - name: Upload mod
-        uses: actions/upload-artifact@v4
+      - name: Echec si des mods manquent
+        if: steps.check.outcome != 'success'
+        run: |
+          echo "Des mods doivent etre deposes dans vendor/mods : voir pack-report.md"
+          exit 1
+
+  launcher:
+    name: Installateur Windows
+    needs: pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
         with:
-          name: FrontlineMain-1.4.0
-          path: build/libs/*.jar
+          ref: main
+      - run: git pull --ff-only
+      - run: sudo apt-get update -q && sudo apt-get install -y -q nsis
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy
+
+      - name: Construire l'installateur
+        run: bash scripts/build_installer.sh
+
+      - name: Publier dans la release "launcher"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete launcher --cleanup-tag -y 2>/dev/null || true
+          gh release create launcher dist/*-Setup.exe dist/*.sha256 \
+            --title "Launcher" \
+            --notes "Installateur Windows (installation pour l'utilisateur, sans droits administrateur). Telecharger le fichier .exe puis l'executer. Avertissement SmartScreen : cliquer sur Informations complementaires puis Executer quand meme." \
+            --latest
+          echo "Lien a partager : https://github.com/${GITHUB_REPOSITORY}/releases/download/launcher/$(basename dist/*-Setup.exe)" >> "$GITHUB_STEP_SUMMARY"
