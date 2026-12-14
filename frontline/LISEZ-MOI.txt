@@ -1,0 +1,85 @@
+﻿================================================================
+  FRONTLINE : KIT DU LAUNCHER (à lire en premier)
+================================================================
+
+À QUOI SERT CE DOSSIER ?
+------------------------
+C'est la "boîte" que GitHub utilise pour fabriquer et distribuer
+ton modpack. Tu le mets une fois sur GitHub, puis :
+
+  toi            -> tu déposes ton export CurseForge, et c'est tout
+  GitHub (auto)  -> fabrique le pack, le teste, puis crée FRONTLINE-Setup.exe
+  les joueurs    -> installent le .exe une fois ; les mods se mettent
+                    à jour tout seuls à chaque lancement (seulement
+                    ce qui a changé, pas de retéléchargement complet)
+
+
+LES 4 CHOSES QUI TE CONCERNENT
+------------------------------
+  PREPARER-EXPORT.bat  glisse ton export CurseForge dessus
+  config.env           le nom et l'IP du serveur (Bloc-notes)
+  export\              reçoit modpack.zip (fait par le .bat)
+  vendor\mods\         jars à héberger toi-même (voir étape 5)
+
+Le reste (scripts, installer, extra, docs, .github) : ne pas toucher.
+
+
+MISE EN PLACE (UNE SEULE FOIS)
+------------------------------
+1. Installe GitHub Desktop : https://desktop.github.com
+   (le site web de GitHub refuse les fichiers de plus de 25 Mo ;
+   GitHub Desktop accepte jusqu'à 100 Mo et envoie tous les dossiers)
+
+2. Ouvre config.env avec le Bloc-notes et remplace
+   CHANGE_MOI.example.net par l'IP de ton serveur. Enregistre.
+
+3. Dans CurseForge : profil du modpack > ⋮ > Export profile.
+   Coche config, mods et options.txt. Peu importe le poids obtenu
+   (même 75 Mo).
+   Glisse le zip obtenu sur PREPARER-EXPORT.bat : il garde
+   l'essentiel et écrit export\modpack.zip (moins de 1 Mo en général).
+
+4. GitHub Desktop : File > Add local repository > ce dossier
+   > "create a repository" > Publish repository.
+   DÉCOCHE "Keep this code private" (le dépôt doit être public
+   pour que les joueurs téléchargent le pack sans compte).
+   Puis sur github.com, dans ton dépôt : Settings > Actions > General
+   > Workflow permissions > "Read and write permissions" > Save.
+   Ensuite, onglet Actions : "Construire le pack et le launcher"
+   > Run workflow.
+
+5. Attends quelques minutes, puis regarde l'onglet Actions :
+   - VERT  : c'est fini. L'installateur est dans l'onglet
+             "Releases" > launcher > FRONTLINE-Setup.exe.
+             Donne ce lien à tes joueurs.
+   - ROUGE : ouvre pack-report.md dans le dépôt. Il donne les
+             noms exacts de jars à copier depuis le dossier "mods"
+             de ton instance CurseForge vers vendor\mods\ (ce sont
+             des mods que leur auteur interdit de télécharger par
+             des outils tiers). Puis GitHub Desktop : Commit > Push.
+
+
+METTRE À JOUR LE MODPACK (À CHAQUE FOIS)
+----------------------------------------
+  Export CurseForge -> glisser sur PREPARER-EXPORT.bat
+  -> GitHub Desktop : Commit > Push. C'est tout.
+Les joueurs reçoivent la mise à jour à leur prochain lancement.
+
+
+POUR AVOIR LES MENUS "STYLE MILITAIRE" EN JEU
+---------------------------------------------
+Ajoute ces 3 mods à ton profil CurseForge (Forge 1.20.1), puis
+fais une mise à jour du modpack comme ci-dessus :
+  FancyMenu, Konkrete, Melody
+En jeu, Ctrl+Alt+C affiche l'éditeur FancyMenu (caché aux joueurs).
+
+
+CÔTÉ JOUEUR
+-----------
+- Lancer FRONTLINE-Setup.exe. Aucun mot de passe admin demandé.
+- Si Windows dit "Windows a protégé votre ordinateur" :
+  "Informations complémentaires" > "Exécuter quand même"
+  (le fichier n'est pas signé numériquement, c'est tout).
+- Premier lancement : "Ajouter un compte Microsoft", puis "Lancer".
+
+Détails, options et dépannage : docs\GUIDE-COMPLET.md

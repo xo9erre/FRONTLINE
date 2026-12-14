@@ -1,0 +1,14 @@
+{
+    "components": [
+        {
+            "important": true,
+            "uid": "net.minecraft",
+            "version": "@MC_VERSION@"
+        },
+        {
+            "uid": "net.minecraftforge",
+            "version": "@FORGE_VERSION@"
+        }
+    ],
+    "formatVersion": 1
+}

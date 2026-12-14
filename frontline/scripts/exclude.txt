@@ -1,0 +1,37 @@
+# Fichiers de l'export CurseForge a NE PAS distribuer aux joueurs.
+# Un motif par ligne, chemins relatifs au dossier overrides/ (glob, ** autorise).
+# Toute ligne commencant par # est ignoree.
+
+# Donnees personnelles / d'administration (UUID, horodatages de connexion,
+# empreinte d'IP, sel, sauvegardes d'inventaire). Restent sur le serveur.
+config/arcadia/arcadiaadminpanel/logins.json
+config/arcadia/arcadiaadminpanel/fingerprint.salt
+config/arcadia/arcadiaadminpanel/freezes.json
+config/arcadia/arcadiaadminpanel/invbackups/**
+
+# Caches de skins de joueurs (UUID) et dossiers vides
+ragdollified/skins/**
+skin_atelier/**
+
+# options.txt est conserve, mais filtre par scripts/filter_options.py (touches retirees).
+# Liste de serveurs de l'admin : remplacee par celle generee depuis config.env
+servers.dat
+servers.dat_old
+
+# Caches regeneres automatiquement par les mods au demarrage
+.zarith/**
+config/QuantifiedAPI/cache/**
+# Packs d'armes TaCZ : extraits automatiquement des jars des mods au demarrage
+# (voir tacz/.export-state.json). Les distribuer doublerait 300 Mo inutilement.
+tacz/**
+!tacz/tacz-pre.toml
+
+# Mod Fabric (Litematica) : ne fonctionne pas sous Forge
+mods/litematica-fabric-*.jar
+
+# Configs d'un mod absent de la liste (ZeroContact)
+config/zerocontact/**
+config/zerocontact-*.toml
+
+# Sauvegardes de configs
+**/*.bak
