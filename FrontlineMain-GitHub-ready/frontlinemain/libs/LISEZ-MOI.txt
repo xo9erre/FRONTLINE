@@ -1,2 +1,0 @@
-codmatchmaking-1.1.7.jar : "[TACZ] CallOfDuty Matchmaking" (CODMatchmakingDev, licence MIT).
-Present uniquement pour COMPILER frontlinemain. Il n'est pas inclus dans le jar produit.
