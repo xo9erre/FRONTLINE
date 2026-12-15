@@ -42,6 +42,16 @@ public class BrConfig {
     /** L'ecran de vote affiche 6 lignes au plus sur un petit ecran. */
     public int maxVoteOptions = 6;
 
+    // ---------------------------------------------------------------- infecte
+    /** Arme des infectes : objet, ou id de couteau / grenade LR (MeleeWeaponId, ThrowableId). */
+    public String infectedWeapon = "minecraft:iron_sword";
+    /** 1 infecte de depart pour ce nombre de joueurs (6 = 1 infecte pour 6, au moins 1). */
+    public int infectedRatio = 6;
+    /** Niveau de vitesse des infectes (0 = Vitesse I, 1 = Vitesse II, -1 = aucune). */
+    public int infectedSpeed = 1;
+    /** XP codmatchmaking donnee a chaque survivant en fin de partie. */
+    public int infectedSurviveXp = 200;
+
     // ---------------------------------------------------------------- ranked
     public int rankedKillPoints = 10;
     /** Ajoute a chaque mort (negatif = perte). */
@@ -69,6 +79,15 @@ public class BrConfig {
      * 0 = aucune protection.
      */
     public double rankProtection = 0.25;
+    // ---------------------------------------------------------------- saisons
+    /** Saisons ranked (fin et reset UNIQUEMENT a la main : /fl saison fin). false = pas de saisons. */
+    public boolean seasons = true;
+    /**
+     * Commandes de fin de saison selon le meilleur RANG atteint (nom de rankNames), {player} et
+     * {rank} remplaces. Ex. "Or": ["tdmweapon give {player} knife_skins:karambit_or"].
+     */
+    public java.util.Map<String, List<String>> seasonRewards = new java.util.LinkedHashMap<>();
+
     /** Armes tenues par le top 1, 2 et 3 sur le podium du classement (pack TaCZ de base). */
     public List<String> podiumWeapons = new ArrayList<>(List.of("tacz:rpg7", "tacz:ai_awp", "tacz:m249"));
 
@@ -187,6 +206,9 @@ public class BrConfig {
         }
         if (c.podiumWeapons == null) {
             c.podiumWeapons = new ArrayList<>();
+        }
+        if (c.seasonRewards == null) {
+            c.seasonRewards = new java.util.LinkedHashMap<>();
         }
         if (c.rankNames == null || c.rankNames.isEmpty()) {
             c.rankNames = new ArrayList<>(List.of("Bronze", "Argent", "Or", "Platine", "Diamant", "Elite"));

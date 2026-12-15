@@ -50,7 +50,10 @@ public final class FlCommand {
             .executes(FlCommand::rankedJoin)
             .then(Commands.literal("top").executes(FlCommand::rankedTop))
             .then(Commands.literal("me").executes(FlCommand::rankedMe))
-            .then(Commands.literal("paliers").executes(FlCommand::rankedTiers)));
+            .then(Commands.literal("paliers").executes(FlCommand::rankedTiers))
+            .then(Commands.literal("saison").executes(FlCommand::seasonInfo)));
+
+        d.register(Commands.literal("defis").executes(FlCommand::challenges));
 
         d.register(Commands.literal("fl").requires(s -> s.hasPermission(2))
             .then(Commands.literal("modes").then(Commands.argument("map", StringArgumentType.word()).suggests(MAPS)
@@ -62,6 +65,13 @@ public final class FlCommand {
                 .then(Commands.literal("set").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
                     .executes(FlCommand::modesSet)))))
             .then(Commands.literal("ranked").then(Commands.literal("reset").executes(FlCommand::rankedReset)))
+            .then(Commands.literal("saison")
+                .then(Commands.literal("info").executes(FlCommand::seasonInfo))
+                .then(Commands.literal("fin").then(Commands.literal("confirmer").executes(FlCommand::seasonEnd)))
+                .then(Commands.literal("date")
+                    .then(Commands.literal("aucune").executes(c -> seasonDate(c, null)))
+                    .then(Commands.argument("date", StringArgumentType.word())
+                        .executes(c -> seasonDate(c, StringArgumentType.getString(c, "date"))))))
             .then(Commands.literal("reward")
                 .then(Commands.literal("list").executes(FlCommand::rewardList))
                 .then(Commands.literal("hand")
@@ -115,6 +125,13 @@ public final class FlCommand {
         line(c, p.points + " RP (" + Ranks.name(p) + ")  |  " + p.rankedMatches + " parties  |  "
                 + p.rankedKills + " kills / " + p.rankedDeaths + " morts  |  K/D " + String.format(Locale.ROOT, "%.2f", kd),
                 ChatFormatting.GOLD);
+        if (Seasons.enabled()) {
+            line(c, Seasons.label() + (p.seasonBest != null ? "  |  meilleur rang : " + BrConfig.get().rankName(p.seasonBest) : ""),
+                    ChatFormatting.YELLOW);
+        }
+        if (p.badges != null && !p.badges.isEmpty()) {
+            line(c, "Badges : " + String.join(", ", p.badges), ChatFormatting.LIGHT_PURPLE);
+        }
         return 1;
     }
 
@@ -135,6 +152,51 @@ public final class FlCommand {
             }
         }
         return t.length;
+    }
+
+    // ------------------------------------------------------------------ defis et saisons
+
+    private static int challenges(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var player = c.getSource().getPlayerOrException();
+        List<Challenges.Row> rows = Challenges.rows(player.getUUID());
+        boolean weekly = false;
+        line(c, "== DEFIS DU JOUR (renouvellement dans " + Challenges.timeLeft(false) + ") ==", ChatFormatting.GOLD);
+        for (Challenges.Row r : rows) {
+            if (r.weekly() && !weekly) {
+                weekly = true;
+                line(c, "== DEFIS DE LA SEMAINE (renouvellement dans " + Challenges.timeLeft(true) + ") ==", ChatFormatting.GOLD);
+            }
+            boolean done = r.progress() >= r.target();
+            line(c, (done ? "[OK] " : "[  ] ") + r.text() + "  " + r.progress() + "/" + r.target() + "  (+" + r.xp() + " XP)",
+                    done ? ChatFormatting.GREEN : ChatFormatting.WHITE);
+        }
+        return rows.size();
+    }
+
+    private static int seasonInfo(CommandContext<CommandSourceStack> c) {
+        if (!Seasons.enabled()) {
+            return fail(c, "Pas de saisons (\"seasons\": false dans config.json).");
+        }
+        line(c, Seasons.label() + ". En fin de saison : badge du meilleur rang atteint, puis tout le monde repart Bronze I.",
+                ChatFormatting.GOLD);
+        return 1;
+    }
+
+    private static int seasonDate(CommandContext<CommandSourceStack> c, String date) {
+        try {
+            Seasons.setPlannedEnd(date == null ? null : java.time.LocalDate.parse(date));
+        } catch (java.time.format.DateTimeParseException e) {
+            return fail(c, "Date invalide, format AAAA-MM-JJ (ex. 2027-02-01).");
+        }
+        line(c, (date == null ? "Date de fin retiree. " : "Fin annoncee : " + date + ". ")
+                + "Le reset reste manuel : /fl saison fin confirmer.", ChatFormatting.GREEN);
+        return 1;
+    }
+
+    private static int seasonEnd(CommandContext<CommandSourceStack> c) {
+        Seasons.end(c.getSource().getServer());
+        line(c, "Saison terminee de force.", ChatFormatting.GREEN);
+        return 1;
     }
 
     // ------------------------------------------------------------------ recompenses ranked

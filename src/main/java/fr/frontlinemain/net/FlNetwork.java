@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
 public final class FlNetwork {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(FrontlineMain.MOD_ID, "main"),
             () -> VERSION,

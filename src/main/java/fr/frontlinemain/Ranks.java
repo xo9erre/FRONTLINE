@@ -43,6 +43,9 @@ public final class Ranks {
         p.points = newPoints;
         int after = held(p);
         p.rankHeld = after;
+        if (p.seasonBest == null || after > p.seasonBest) {
+            p.seasonBest = after;
+        }
         return new int[]{before, after};
     }
 

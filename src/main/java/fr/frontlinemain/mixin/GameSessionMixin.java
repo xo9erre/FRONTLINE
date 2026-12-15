@@ -2,6 +2,8 @@ package fr.frontlinemain.mixin;
 
 import com.codmatchmaking.game.GameSession;
 import fr.frontlinemain.BrManager;
+import fr.frontlinemain.Challenges;
+import fr.frontlinemain.InfectedManager;
 import fr.frontlinemain.VoteManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,6 +33,12 @@ public abstract class GameSessionMixin {
     @Inject(method = "startMatch", at = @At("RETURN"))
     private void frontline$startMatchReturn(CallbackInfo ci) {
         BrManager.onStartMatchReturn(frontline$self());
+        InfectedManager.onStartMatchReturn(frontline$self());
+    }
+
+    @Inject(method = "respawnWithLoadout", at = @At("RETURN"))
+    private void frontline$respawnReturn(ServerPlayer player, MinecraftServer server, CallbackInfo ci) {
+        InfectedManager.afterRespawn(frontline$self(), player);
     }
 
     @Inject(method = "respawnWithLoadout", at = @At("HEAD"), cancellable = true)
@@ -44,7 +52,8 @@ public abstract class GameSessionMixin {
     private void frontline$recordKill(ServerPlayer killer, LivingEntity victim, CallbackInfo ci) {
         // En BR les kills sont comptes par BrManager (mort du joueur) : on coupe la logique FFA
         // (fin de partie a la limite de kills, soin du tueur, series de kills).
-        if (BrManager.isBrSession(frontline$self())) {
+        // Infecte : kills comptes par InfectedManager (pas de limite de kills FFA ni de soin).
+        if (BrManager.isBrSession(frontline$self()) || InfectedManager.isActive(frontline$self())) {
             ci.cancel();
         }
     }
@@ -52,10 +61,14 @@ public abstract class GameSessionMixin {
     @Inject(method = "tick", at = @At("RETURN"))
     private void frontline$tick(MinecraftServer server, CallbackInfo ci) {
         BrManager.onSessionTick(frontline$self(), server);
+        InfectedManager.onTick(frontline$self());
     }
 
     @Inject(method = "endMatch", at = @At("HEAD"), cancellable = true)
     private void frontline$endMatch(CallbackInfo ci) {
+        // Defis "parties jouees / victoires" (une seule fois : endMatch peut etre rappele hors PLAYING).
+        Challenges.onMatchEnd(frontline$self());
+        InfectedManager.onEndMatchHead(frontline$self());
         if (BrManager.onEndMatch(frontline$self())) {
             ci.cancel();
         }

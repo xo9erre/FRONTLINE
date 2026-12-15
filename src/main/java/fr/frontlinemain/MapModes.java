@@ -48,6 +48,7 @@ public final class MapModes {
             case DOMINATION -> !codlrfixLoaded() ? "codlrfix absent"
                     : !teams ? "pas de spawns rouges ET bleus"
                     : (dominationPoints(def.getName()) > 0 ? null : "aucun point de domination (/tdmdom add)");
+            case INFECTED -> solo ? null : "pas de spawns solo";
             case BR -> !solo ? "pas de spawns solo"
                     : (data != null && !data.chests.isEmpty() ? null : "aucun coffre (/br chest ... scan)");
         };
@@ -71,6 +72,9 @@ public final class MapModes {
     public static FlMode current(MapDefinition def) {
         if (def.getGameMode() == GameMode.FFA && BrMaps.isEnabled(def.getName())) {
             return FlMode.BR;
+        }
+        if (def.getGameMode() == GameMode.FFA && BrMaps.isInfected(def.getName())) {
+            return FlMode.INFECTED;
         }
         if (def.getGameMode() == GameMode.TDM && codlrfixLoaded()) {
             try {
@@ -129,9 +133,12 @@ public final class MapModes {
             server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), cmd);
         }
         boolean br = mode == FlMode.BR;
+        boolean inf = mode == FlMode.INFECTED;
         BrMaps.MapData data = BrMaps.get(def.getName());
-        if (br || (data != null && data.enabled)) {
-            BrMaps.getOrCreate(def.getName()).enabled = br;
+        if (br || inf || (data != null && (data.enabled || data.infected))) {
+            BrMaps.MapData d = BrMaps.getOrCreate(def.getName());
+            d.enabled = br;
+            d.infected = inf;
             BrMaps.save();
         }
         FlMode now = current(def);

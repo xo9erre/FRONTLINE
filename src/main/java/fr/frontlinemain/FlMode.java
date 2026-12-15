@@ -10,7 +10,8 @@ public enum FlMode {
     GUNGAME_TEAM("gungame_team", "gun game equipe", "Gun Game (equipe)"),
     ELIMINATION("elimination", "elimination", "Elimination"),
     DOMINATION("domination", "domination", "Domination"),
-    BR("ffa", "battle royale", "Battle Royale");
+    BR("ffa", "battle royale", "Battle Royale"),
+    INFECTED("ffa", "infecte", "Infecte");
 
     /** Mot-cle de /tdm setmode (codlrfix intercepte elimination/domination). */
     public final String setmodeKeyword;
@@ -55,6 +56,7 @@ public enum FlMode {
         }
         return switch (k) {
             case "br", "battle_royale", "battleroyale" -> BR;
+            case "infecte", "infect", "inf", "infection" -> INFECTED;
             case "elim" -> ELIMINATION;
             case "dom" -> DOMINATION;
             case "gg", "gungame" -> GUNGAME_FFA;

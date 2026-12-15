@@ -52,8 +52,12 @@ public final class StatsEvents {
                     w.name = Component.Serializer.toJson(direct.getType().getDescription());
                 }
             } else {
-                record(ks, killer.getMainHandItem(), true);
+                String key = record(ks, killer.getMainHandItem(), true);
+                if (key != null) {
+                    Camos.onKill(killer, ks, key, ks.weapons.get(key).kills);
+                }
             }
+            Challenges.onKill(killer, victim, session, event.getSource(), direct);
         }
         StatsStore.PlayerStats vs = StatsStore.get(victim.getUUID(), victim.getName().getString());
         record(vs, victim.getMainHandItem(), false);
@@ -69,9 +73,9 @@ public final class StatsEvents {
         return id != null && "tacz".equals(id.getNamespace());
     }
 
-    private static void record(StatsStore.PlayerStats ps, ItemStack held, boolean kill) {
+    private static String record(StatsStore.PlayerStats ps, ItemStack held, boolean kill) {
         if (held.isEmpty() || BrKit.isTagged(held)) {
-            return;
+            return null;
         }
         String key = weaponKey(held);
         StatsStore.WeaponStat w = ps.weapons.computeIfAbsent(key, k -> new StatsStore.WeaponStat());
@@ -86,6 +90,7 @@ public final class StatsEvents {
             w.icon = icon.save(new CompoundTag()).toString();
             w.name = Component.Serializer.toJson(held.getHoverName());
         }
+        return key;
     }
 
     /** Cle stable d'une arme : id TaCZ / LR si present, sinon id de l'objet. */
@@ -121,11 +126,14 @@ public final class StatsEvents {
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         StatsStore.load(event.getServer());
+        Challenges.loadProgress(event.getServer());
+        Seasons.load(event.getServer());
     }
 
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
         StatsStore.save();
+        Challenges.saveIfDirty();
     }
 
     @SubscribeEvent
@@ -133,6 +141,7 @@ public final class StatsEvents {
         net.minecraft.server.MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
         if (event.phase == TickEvent.Phase.END && server != null && server.getTickCount() % 1200 == 0) {
             StatsStore.saveIfDirty();
+            Challenges.saveIfDirty();
         }
     }
 }
