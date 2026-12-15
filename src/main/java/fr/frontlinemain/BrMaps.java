@@ -19,6 +19,8 @@ public final class BrMaps {
 
     public static class MapData {
         public boolean enabled = false;
+        /** Carte en mode Infecte (FFA + regles Infecte). */
+        public boolean infected = false;
         /** null = zone automatique (calculee depuis les spawns solo). */
         public Double zoneCenterX;
         public Double zoneCenterZ;
@@ -93,5 +95,10 @@ public final class BrMaps {
     public static boolean isEnabled(String mapName) {
         MapData d = get(mapName);
         return d != null && d.enabled;
+    }
+
+    public static boolean isInfected(String mapName) {
+        MapData d = get(mapName);
+        return d != null && d.infected;
     }
 }

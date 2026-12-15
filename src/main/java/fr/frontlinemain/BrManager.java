@@ -168,6 +168,9 @@ public final class BrManager {
             return;
         }
         m.ticks++;
+        if (m.ticks % 20 == 0) {
+            BrRarity.markChests(server, BrMaps.get(m.mapName));
+        }
 
         // Joueurs sortis de la session (/leave, deconnexion) = elimines.
         Set<UUID> inSession = new HashSet<>(s.getPlayerUUIDs());
@@ -243,6 +246,9 @@ public final class BrManager {
             }
         }
         if (winner != null) {
+            ServerPlayer wp = online(winner);
+            Challenges.progress(wp, Challenges.Type.BR_WINS, 1);
+            Challenges.progress(wp, Challenges.Type.WINS, 1);
             a.frontline$broadcastMessage(Component.literal("TOP 1 ! ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                     .append(Component.literal(name(winner)).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD))
                     .append(Component.literal(" remporte le Battle Royale (" + m.kills.getOrDefault(winner, 0) + " kills)")

@@ -17,6 +17,7 @@ public class FrontlineMain {
     public FrontlineMain() {
         MinecraftForge.EVENT_BUS.register(BrManager.class);
         MinecraftForge.EVENT_BUS.register(StatsEvents.class);
+        MinecraftForge.EVENT_BUS.register(InfectedManager.class);
         fr.frontlinemain.net.FlNetwork.register();
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> fr.frontlinemain.client.ClientHooks::init);
         MinecraftForge.EVENT_BUS.addListener(FrontlineMain::onRegisterCommands);
@@ -27,6 +28,8 @@ public class FrontlineMain {
         BrConfig.load();
         BrMaps.load();
         BrLoot.load();
+        Camos.load();
+        Challenges.load();
     }
 
     private static void onServerStarting(ServerStartingEvent event) {

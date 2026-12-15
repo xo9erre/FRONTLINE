@@ -19,6 +19,8 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public class StatsScreen extends Screen {
     public static final int TAB_WEAPONS = 0;
     public static final int TAB_RANKED = 1;
+    public static final int TAB_CHALLENGES = 2;
+    private static final int TABS = 3;
     private static final int ROW_H = 20;
     private static final int ACCENT = 0xFFFFAA00;
 
@@ -37,7 +39,7 @@ public class StatsScreen extends Screen {
 
     private int[] tabRect(int i) {
         int cx = width / 2;
-        return new int[]{cx - 122 + i * 124, 4, 120, 18};
+        return new int[]{cx - 152 + i * 104, 4, 100, 18};
     }
 
     private int[] rankedButton() {
@@ -60,8 +62,8 @@ public class StatsScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
         g.fill(0, 0, width, 26, 0xDD000000);
-        String[] names = {"ARMES", "RANKED"};
-        for (int i = 0; i < 2; i++) {
+        String[] names = {"ARMES", "RANKED", "DEFIS"};
+        for (int i = 0; i < TABS; i++) {
             int[] r = tabRect(i);
             boolean hover = mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3];
             ClientHooks.drawButton(g, font, r, names[i], i == tab ? ACCENT : 0xFF888888, hover || i == tab);
@@ -71,6 +73,8 @@ public class StatsScreen extends Screen {
             g.drawCenteredString(font, "Chargement...", width / 2, height / 2, 0xFFAAAAAA);
         } else if (tab == TAB_WEAPONS) {
             renderWeapons(g, d);
+        } else if (tab == TAB_CHALLENGES) {
+            renderChallenges(g, d);
         } else {
             renderRanked(g, d, mouseX, mouseY);
         }
@@ -110,8 +114,16 @@ public class StatsScreen extends Screen {
             if (!r.icon().isEmpty()) {
                 g.renderItem(r.icon(), x + 2, ry + 1);
             }
-            String name = font.plainSubstrByWidth(r.name().getString(), cKills - 30 - (x + 24));
-            g.drawString(font, name, x + 24, ry + 5, 0xFFFFFFFF, false);
+            String camo = r.camo().isEmpty() ? "" : r.camo().toUpperCase(Locale.ROOT);
+            int camoW = camo.isEmpty() ? 0 : font.width(camo) + 8;
+            String name = font.plainSubstrByWidth(r.name().getString(), cKills - 30 - (x + 24) - camoW);
+            int nameColor = r.camoRgb() != 0 ? 0xFF000000 | r.camoRgb() : 0xFFFFFFFF;
+            g.drawString(font, name, x + 24, ry + 5, nameColor, false);
+            if (!camo.isEmpty()) {
+                int bx = x + 24 + font.width(name) + 5;
+                g.fill(bx - 2, ry + 3, bx + font.width(camo) + 2, ry + 15, 0x40000000 | (r.camoRgb() & 0xFFFFFF));
+                g.drawString(font, camo, bx, ry + 5, 0xFF000000 | r.camoRgb(), false);
+            }
             g.drawCenteredString(font, String.valueOf(r.kills()), cKills, ry + 5, 0xFF55FF55);
             g.drawCenteredString(font, String.valueOf(r.deaths()), cDeaths, ry + 5, 0xFFFF5555);
             g.drawCenteredString(font, kd(r.kills(), r.deaths()), cKd, ry + 5, 0xFFFFFF55);
@@ -125,6 +137,46 @@ public class StatsScreen extends Screen {
         if (d.weapons.size() > visible) {
             g.drawString(font, "(" + (scroll + 1) + "-" + Math.min(d.weapons.size(), scroll + visible) + " / " + d.weapons.size() + ")",
                     x + 24 + font.width("ARME "), 32, 0xFF666666, false);
+        }
+    }
+
+    private void renderChallenges(GuiGraphics g, S2CStats d) {
+        int tw = tableWidth();
+        int x = (width - tw) / 2;
+        int y = 32;
+        if (d.challenges.isEmpty()) {
+            g.drawCenteredString(font, "Aucun defi actif.", width / 2, height / 2, 0xFFAAAAAA);
+            return;
+        }
+        boolean[] kinds = {false, true};
+        for (boolean weekly : kinds) {
+            String head = weekly ? "HEBDOMADAIRES" : "QUOTIDIENS";
+            String left = weekly ? d.weeklyLeft : d.dailyLeft;
+            g.drawString(font, head, x, y, ACCENT, false);
+            if (!left.isEmpty()) {
+                g.drawString(font, "reste " + left, x + tw - font.width("reste " + left), y, 0xFF888888, false);
+            }
+            y += 12;
+            for (S2CStats.ChallengeRow c : d.challenges) {
+                if (c.weekly() != weekly) {
+                    continue;
+                }
+                boolean done = c.progress() >= c.target();
+                g.fill(x, y, x + tw, y + 26, 0xA0181818);
+                g.fill(x, y, x + 2, y + 26, done ? 0xFF55E05A : ACCENT);
+                String xp = "+" + c.xp() + " XP";
+                g.drawString(font, font.plainSubstrByWidth(c.text(), tw - 16 - font.width(xp)), x + 6, y + 3,
+                        done ? 0xFF55E05A : 0xFFFFFFFF, false);
+                g.drawString(font, xp, x + tw - 4 - font.width(xp), y + 3, 0xFFFFFF55, false);
+                int bw = tw - 70;
+                float p = c.target() <= 0 ? 1F : Math.min(1F, (float) c.progress() / c.target());
+                g.fill(x + 6, y + 16, x + 6 + bw, y + 20, 0xFF333333);
+                g.fill(x + 6, y + 16, x + 6 + (int) (bw * p), y + 20, done ? 0xFF55E05A : ACCENT);
+                String prog = done ? "FAIT" : Math.min(c.progress(), c.target()) + " / " + c.target();
+                g.drawString(font, prog, x + tw - 4 - font.width(prog), y + 14, done ? 0xFF55E05A : 0xFFAAAAAA, false);
+                y += 29;
+            }
+            y += 6;
         }
     }
 
@@ -177,6 +229,14 @@ public class StatsScreen extends Screen {
             g.fill(cx - mw / 2 - 3, 41, cx - mw / 2 - 3 + (int) ((mw + 6) * prog), 42, myColor);
         }
         drawRankIcon(g, d.tierIndex, d.division, cx - mw / 2, 29, 12);
+        if (!d.season.isEmpty() || !d.badges.isEmpty()) {
+            StringBuilder sb = new StringBuilder(d.season);
+            int from = Math.max(0, d.badges.size() - 3);
+            for (int i = d.badges.size() - 1; i >= from; i--) {
+                sb.append(sb.length() > 0 ? "  |  " : "").append("[").append(d.badges.get(i)).append("]");
+            }
+            g.drawCenteredString(font, font.plainSubstrByWidth(sb.toString(), width - 16), cx, height - 23, 0xFFBBBBBB);
+        }
         g.drawString(font, mine, cx - mw / 2 + 14, 31, myColor, false);
 
         for (S2CStats.TopRow t : d.top) {
@@ -292,7 +352,7 @@ public class StatsScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i < TABS; i++) {
                 int[] r = tabRect(i);
                 if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
                     tab = i;

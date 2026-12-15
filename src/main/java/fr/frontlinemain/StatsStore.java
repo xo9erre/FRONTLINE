@@ -40,6 +40,10 @@ public final class StatsStore {
         public int rankedMatches;
         /** Palier tenu (protection anti-retrogradation, voir Ranks). null = calcule depuis les points. */
         public Integer rankHeld;
+        /** Meilleur palier tenu pendant la saison en cours. */
+        public Integer seasonBest;
+        /** Badges permanents de fin de saison, ex. "S1 Or III". */
+        public List<String> badges = new ArrayList<>();
         /** Propriete "textures" du profil Mojang (skin), relevee a la connexion. */
         public String skinValue;
         public String skinSignature;
@@ -73,6 +77,9 @@ public final class StatsStore {
         for (PlayerStats p : data.players.values()) {
             if (p.weapons == null) {
                 p.weapons = new LinkedHashMap<>();
+            }
+            if (p.badges == null) {
+                p.badges = new ArrayList<>();
             }
         }
     }
@@ -111,6 +118,10 @@ public final class StatsStore {
         return p;
     }
 
+    public static Map<String, PlayerStats> all() {
+        return data.players;
+    }
+
     public static PlayerStats peek(UUID uuid) {
         return data.players.get(uuid.toString());
     }
@@ -140,6 +151,7 @@ public final class StatsStore {
             p.rankedDeaths = 0;
             p.rankedMatches = 0;
             p.rankHeld = null;
+            p.seasonBest = null;
         }
         dirty = true;
     }

@@ -43,6 +43,8 @@ public final class BrLoot {
         public String nbt;
         public String stack;
         public int weight = 1;
+        /** commun, rare, epique, legendaire ; absent = deduit du poids (voir BrRarity). */
+        public String rarity;
         /** Texte libre, ignore par le mod. */
         public String note;
 
@@ -64,7 +66,7 @@ public final class BrLoot {
                 case "lr_random_consumable" -> "consommable LR au hasard";
                 default -> id + (count > 1 ? " x" + count : "") + (nbt != null ? " " + nbt : "");
             };
-            return "[" + type + "] " + what + " (poids " + weight + ")";
+            return "[" + type + "] " + what + " (poids " + weight + ", " + BrRarity.of(this).label + ")";
         }
     }
 
@@ -128,7 +130,9 @@ public final class BrLoot {
         for (Entry e : table.entries) {
             r -= Math.max(0, e.weight);
             if (r < 0) {
-                return build(e, random);
+                ItemStack stack = build(e, random);
+                BrRarity.of(e).apply(stack);
+                return stack;
             }
         }
         return ItemStack.EMPTY;

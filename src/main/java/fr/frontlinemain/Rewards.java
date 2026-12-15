@@ -1,7 +1,6 @@
 package fr.frontlinemain;
 
 import com.codmatchmaking.loadout.CustomLoadout;
-import com.codmatchmaking.loadout.TaczLoadoutBuilder;
 import com.codmatchmaking.network.client.C2SSaveCustomLoadoutPacket;
 import com.codmatchmaking.weapon.AttachmentDefinition;
 import com.codmatchmaking.weapon.WeaponCategory;
@@ -352,6 +351,16 @@ public final class Rewards {
         return isReward(level) && !meets(level, held, top);
     }
 
+    /** Arme donnee a ce joueur par codlrfix (/tdmweapon give) : prioritaire sur la condition de rang. */
+    private static boolean codlrfixOwned(java.util.UUID uuid, String id) {
+        try {
+            Class<?> c = Class.forName("fr.codlrfix.unlock.UnlockManager", true, Rewards.class.getClassLoader());
+            return Boolean.TRUE.equals(c.getMethod("has", java.util.UUID.class, String.class).invoke(null, uuid, id));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** Objets de la classe que le joueur n'a pas le droit d'equiper : "nom (Or III)". */
     public static List<String> lockedIn(CustomLoadout l, ServerPlayer player) {
         int held = Ranks.held(player.getUUID());
@@ -370,7 +379,7 @@ public final class Rewards {
         }
         for (String id : weapons) {
             int lv = weaponLevel(id);
-            if (locked(lv, held, top)) {
+            if (locked(lv, held, top) && !codlrfixOwned(player.getUUID(), id)) {
                 out.add(displayName(id, false) + " (" + label(lv) + ")");
             }
         }
@@ -398,31 +407,31 @@ public final class Rewards {
         int held = Ranks.held(player.getUUID());
         int top = Ranks.topPosition(player.getUUID());
         CustomLoadout c = CustomLoadout.fromJson(l.toJson());
-        if (locked(weaponLevel(c.getPrimaryWeaponId()), held, top)) {
+        if ((locked(weaponLevel(c.getPrimaryWeaponId()), held, top) && !codlrfixOwned(player.getUUID(), c.getPrimaryWeaponId()))) {
             c.setPrimaryWeaponId(null);
             c.setPrimaryAttachments(new LinkedHashMap<>());
         }
-        if (locked(weaponLevel(c.getSecondaryWeaponId()), held, top)) {
+        if ((locked(weaponLevel(c.getSecondaryWeaponId()), held, top) && !codlrfixOwned(player.getUUID(), c.getSecondaryWeaponId()))) {
             c.setSecondaryWeaponId(null);
             c.setSecondaryAttachments(new LinkedHashMap<>());
         }
-        if (locked(weaponLevel(c.getGrenadeId()), held, top)) {
+        if ((locked(weaponLevel(c.getGrenadeId()), held, top) && !codlrfixOwned(player.getUUID(), c.getGrenadeId()))) {
             c.setGrenadeId(null);
         }
-        if (locked(weaponLevel(c.getHeadArmorId()), held, top)) {
+        if ((locked(weaponLevel(c.getHeadArmorId()), held, top) && !codlrfixOwned(player.getUUID(), c.getHeadArmorId()))) {
             c.setHeadArmorId(null);
         }
-        if (locked(weaponLevel(c.getChestArmorId()), held, top)) {
+        if ((locked(weaponLevel(c.getChestArmorId()), held, top) && !codlrfixOwned(player.getUUID(), c.getChestArmorId()))) {
             c.setChestArmorId(null);
         }
-        if (locked(weaponLevel(c.getLegsArmorId()), held, top)) {
+        if ((locked(weaponLevel(c.getLegsArmorId()), held, top) && !codlrfixOwned(player.getUUID(), c.getLegsArmorId()))) {
             c.setLegsArmorId(null);
         }
-        if (locked(weaponLevel(c.getFeetArmorId()), held, top)) {
+        if ((locked(weaponLevel(c.getFeetArmorId()), held, top) && !codlrfixOwned(player.getUUID(), c.getFeetArmorId()))) {
             c.setFeetArmorId(null);
         }
         for (int i = 0; i < CustomLoadout.MAX_ITEMS; i++) {
-            if (locked(weaponLevel(c.getItemId(i)), held, top)) {
+            if ((locked(weaponLevel(c.getItemId(i)), held, top) && !codlrfixOwned(player.getUUID(), c.getItemId(i)))) {
                 c.setItemId(i, null);
             }
         }
@@ -443,22 +452,15 @@ public final class Rewards {
         return out;
     }
 
-    /** Spawn : applique la classe filtree et previent le joueur de ce qui a ete retire. */
-    public static boolean applyFiltered(ServerPlayer player, CustomLoadout loadout) {
+    /** Spawn : classe filtree + message au joueur de ce qui a ete retire. */
+    public static CustomLoadout filterAndWarn(ServerPlayer player, CustomLoadout loadout) {
         List<String> locked = lockedIn(loadout, player);
         if (locked.isEmpty()) {
-            return false;
-        }
-        CustomLoadout f = filter(loadout, player);
-        bypassApply = true;
-        try {
-            TaczLoadoutBuilder.applyToPlayer(player, f);
-        } finally {
-            bypassApply = false;
+            return loadout;
         }
         player.displayClientMessage(Component.literal("Rang insuffisant, retire : " + String.join(", ", locked))
                 .withStyle(ChatFormatting.RED), true);
-        return true;
+        return filter(loadout, player);
     }
 
     /** Sauvegarde d'une classe : refus si elle contient une recompense non meritee. */

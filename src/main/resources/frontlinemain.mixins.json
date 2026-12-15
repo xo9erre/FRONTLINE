@@ -11,7 +11,8 @@
     "SaveLoadoutPacketMixin",
     "LoadoutBuilderMixin",
     "WeaponDefinitionMixin",
-    "AttachmentDefinitionMixin"
+    "AttachmentDefinitionMixin",
+    "MapInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -20,6 +21,7 @@
     "client.WeaponSelectScreenMixin",
     "client.AttachmentSelectScreenMixin",
     "client.WeaponCatalogScreenMixin",
-    "client.TaczItemCacheMixin"
+    "client.TaczItemCacheMixin",
+    "client.MapBrowserScreenMixin"
   ]
 }

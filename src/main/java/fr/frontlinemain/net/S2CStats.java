@@ -20,7 +20,7 @@ import net.minecraftforge.network.NetworkEvent;
 
 /** Stats du joueur (par arme) + son classement + le top du classement. */
 public class S2CStats {
-    public record WeaponRow(ItemStack icon, Component name, int kills, int deaths) {
+    public record WeaponRow(ItemStack icon, Component name, int kills, int deaths, String camo, int camoRgb) {
     }
 
     /** skinValue/skinSignature : propriete "textures" du profil (peuvent etre vides). */
@@ -48,6 +48,17 @@ public class S2CStats {
     /** Armes du podium : top 1, 2, 3. */
     public final List<ItemStack> podium;
 
+    /** Defis du jour / de la semaine. */
+    public record ChallengeRow(String text, int progress, int target, boolean weekly, int xp) {
+    }
+
+    public List<ChallengeRow> challenges = new ArrayList<>();
+    public String dailyLeft = "";
+    public String weeklyLeft = "";
+    public String season = "";
+    public int seasonBest = -1;
+    public List<String> badges = new ArrayList<>();
+
     public S2CStats(List<WeaponRow> weapons, int points, String tier, int rank, int rankedKills, int rankedDeaths,
                     int rankedMatches, List<TopRow> top, int tierIndex, int division, int curAt, int nextAt, List<ItemStack> podium) {
         this.curAt = curAt;
@@ -70,7 +81,8 @@ public class S2CStats {
         StatsStore.PlayerStats me = StatsStore.peek(player.getUUID());
         List<WeaponRow> rows = new ArrayList<>();
         if (me != null) {
-            for (StatsStore.WeaponStat w : me.weapons.values()) {
+            for (Map.Entry<String, StatsStore.WeaponStat> we : me.weapons.entrySet()) {
+                StatsStore.WeaponStat w = we.getValue();
                 ItemStack icon = ItemStack.EMPTY;
                 if (w.icon != null) {
                     try {
@@ -87,7 +99,8 @@ public class S2CStats {
                 if (name == null) {
                     name = icon.isEmpty() ? Component.literal("?") : icon.getHoverName();
                 }
-                rows.add(new WeaponRow(icon, name, w.kills, w.deaths));
+                rows.add(new WeaponRow(icon, name, w.kills, w.deaths, fr.frontlinemain.Camos.tierName(we.getKey(), w.kills),
+                        fr.frontlinemain.Camos.tierRgb(we.getKey(), w.kills)));
             }
         }
         rows.sort(Comparator.comparingInt(WeaponRow::kills).reversed().thenComparing(Comparator.comparingInt(WeaponRow::deaths)));
@@ -114,9 +127,23 @@ public class S2CStats {
             podium.add(id == null || id.isEmpty() ? ItemStack.EMPTY : TaczLoadoutBuilder.buildGunStack(id, null));
         }
         int ri = fr.frontlinemain.Ranks.held(me);
-        return new S2CStats(rows, points, cfg.rankName(ri), rank,
+        S2CStats out = new S2CStats(rows, points, cfg.rankName(ri), rank,
                 me == null ? 0 : me.rankedKills, me == null ? 0 : me.rankedDeaths, me == null ? 0 : me.rankedMatches, top,
                 cfg.rankTier(ri), cfg.rankDivision(ri), cfg.rankThresholds()[ri], ri + 1 < cfg.rankThresholds().length ? cfg.rankThresholds()[ri + 1] : -1, podium);
+        for (fr.frontlinemain.Challenges.Row r : fr.frontlinemain.Challenges.rows(player.getUUID())) {
+            out.challenges.add(new ChallengeRow(r.text(), r.progress(), r.target(), r.weekly(), r.xp()));
+        }
+        out.dailyLeft = fr.frontlinemain.Challenges.timeLeft(false);
+        out.weeklyLeft = fr.frontlinemain.Challenges.timeLeft(true);
+        out.season = fr.frontlinemain.Seasons.enabled() ? fr.frontlinemain.Seasons.label() : "";
+        if (me != null) {
+            out.seasonBest = me.seasonBest == null ? -1 : me.seasonBest;
+            out.badges.addAll(me.badges);
+            if (!out.season.isEmpty() && out.seasonBest >= 0 && out.seasonBest < cfg.rankThresholds().length) {
+                out.season += "  |  Meilleur : " + cfg.rankName(out.seasonBest);
+            }
+        }
+        return out;
     }
 
     public void encode(FriendlyByteBuf buf) {
@@ -126,6 +153,8 @@ public class S2CStats {
             buf.writeComponent(r.name());
             buf.writeVarInt(r.kills());
             buf.writeVarInt(r.deaths());
+            buf.writeUtf(r.camo());
+            buf.writeInt(r.camoRgb());
         }
         buf.writeVarInt(points);
         buf.writeUtf(tier);
@@ -152,13 +181,29 @@ public class S2CStats {
         for (ItemStack it : podium) {
             buf.writeItem(it);
         }
+        buf.writeVarInt(challenges.size());
+        for (ChallengeRow c : challenges) {
+            buf.writeUtf(c.text());
+            buf.writeVarInt(c.progress());
+            buf.writeVarInt(c.target());
+            buf.writeBoolean(c.weekly());
+            buf.writeVarInt(c.xp());
+        }
+        buf.writeUtf(dailyLeft);
+        buf.writeUtf(weeklyLeft);
+        buf.writeUtf(season);
+        buf.writeVarInt(seasonBest + 1);
+        buf.writeVarInt(badges.size());
+        for (String b : badges) {
+            buf.writeUtf(b);
+        }
     }
 
     public static S2CStats decode(FriendlyByteBuf buf) {
         int n = buf.readVarInt();
         List<WeaponRow> weapons = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            weapons.add(new WeaponRow(buf.readItem(), buf.readComponent(), buf.readVarInt(), buf.readVarInt()));
+            weapons.add(new WeaponRow(buf.readItem(), buf.readComponent(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(), buf.readInt()));
         }
         int points = buf.readVarInt();
         String tier = buf.readUtf();
@@ -181,7 +226,20 @@ public class S2CStats {
         for (int i = 0; i < pn; i++) {
             podium.add(buf.readItem());
         }
-        return new S2CStats(weapons, points, tier, rank, rk, rd, rm, top, tierIndex, division, curAt, nextAt, podium);
+        S2CStats out = new S2CStats(weapons, points, tier, rank, rk, rd, rm, top, tierIndex, division, curAt, nextAt, podium);
+        int cn = buf.readVarInt();
+        for (int i = 0; i < cn; i++) {
+            out.challenges.add(new ChallengeRow(buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt()));
+        }
+        out.dailyLeft = buf.readUtf();
+        out.weeklyLeft = buf.readUtf();
+        out.season = buf.readUtf();
+        out.seasonBest = buf.readVarInt() - 1;
+        int bn = buf.readVarInt();
+        for (int i = 0; i < bn; i++) {
+            out.badges.add(buf.readUtf());
+        }
+        return out;
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
