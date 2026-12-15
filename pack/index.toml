@@ -94,11 +94,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "90538b89715385521ed9ca1a7c0e1156e51fb857e2550246eaba84f31ebdc401"
+hash = "accfc1f79a7a554cc32f003ec5baa23f0158aa5167a2f3ce142fffb99e4c87ce"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "9cdf09cc661987432d02e61565afc207eb9cbd519479f1a7b0ea01822ae1bf8a"
+hash = "ea6d4ca9e542477953a6d078bb15e3d03c45f75804d18ea90e342f00801590b5"
 
 [[files]]
 file = "config/fancymenu/options.txt"
