@@ -1,0 +1,950 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/QuantifiedAPI/quantified_config.json"
+hash = "31241e29da47ae2d283d8c08b525c69f9146eb924518fd232595f62359a04196"
+
+[[files]]
+file = "config/acc_anime-client.toml"
+hash = "aaa3ee7b43b3febc93066aa17d8c518fc9ae5dff3d3ac22f9554b3bedd1fb80a"
+
+[[files]]
+file = "config/arcadia/ArcadiaGuard/arcadiaguard-common.toml"
+hash = "4ea3e14b710066a8f77e6d4a39ceeeb4eba9171f325cc5627200a248fddf801a"
+
+[[files]]
+file = "config/arcadia/arcadiaadminpanel/config.json"
+hash = "080d86d0797d4900ebbf90ca34105b6053482af2729f509df9806930732b441c"
+
+[[files]]
+file = "config/arcadia/arcadiaadminpanel/templates.json"
+hash = "469db68d0c399ae37fe68c1b233716ba8440e2eca1720fcb7e496a2d33affdb3"
+
+[[files]]
+file = "config/arcadia/lib/client.toml"
+hash = "9e219402a45354f81c9246789d7ec13489bcfafbb036704cdf80ff26bef839ce"
+
+[[files]]
+file = "config/codhealthbar-client.toml"
+hash = "44d85db7eb7a60d745ea6eaa4c5ad3587def7eea25dbf64e85a086277e714686"
+
+[[files]]
+file = "config/codhealthbar-common.toml"
+hash = "69967b8ed8bf474325a9ce4b49502e0792847fb876c15249afa332a31ee0746e"
+
+[[files]]
+file = "config/codlrfix-daily.properties"
+hash = "feea04d32f507c9f3b1ceadcd4e572c90537973892646b511dc422d063dbc949"
+
+[[files]]
+file = "config/codlrfix-xp.properties"
+hash = "8b35a961d0cc22cb8a004b1440adb40625426ef27eaa6f2dfe7da26436c83356"
+
+[[files]]
+file = "config/codlrfix.properties"
+hash = "abc661ba267ff914770b528408556257971a9377d75ea730039c7929059f1318"
+
+[[files]]
+file = "config/codmatchmaking-common.toml"
+hash = "2ecfed69a00d93dcbce7dd5dedb3ff62035fd4bca3d0b054955bf85d07422726"
+
+[[files]]
+file = "config/curios-client.toml"
+hash = "ebc96c813d601e9c61b6929a8490e71fa990dc64918c19e1f9937bb275510abc"
+
+[[files]]
+file = "config/curios-common.toml"
+hash = "5fe808869d46a4b80e1191fbe40f40a4d63987beda0eaeb2d89b909a990ea2ea"
+
+[[files]]
+file = "config/fancymenu/assets/button_hover.png"
+hash = "63d8b07eb0703ba4c6587d7917f480f71d31e8092b37a9a9aa7bc75dc658ecc9"
+
+[[files]]
+file = "config/fancymenu/assets/button_inactive.png"
+hash = "d13dc7bc568b977475d4afe8d91f0ff0809d6b81740091990029e0eb196dbb19"
+
+[[files]]
+file = "config/fancymenu/assets/button_normal.png"
+hash = "41e1813cf065b1582a1d5608cdb9cb5efce372ec6be8878aff30fcc0bb2dda31"
+
+[[files]]
+file = "config/fancymenu/assets/emblem.png"
+hash = "71870e1c11d1c30d8ca8cfe36dfc4e24af3a33257161495acb2920ffe639c9ba"
+
+[[files]]
+file = "config/fancymenu/assets/logo.png"
+hash = "c527de09f369b8534fb0f63357df099d594b7343cf71298ad1a2d6c11f3afaf3"
+
+[[files]]
+file = "config/fancymenu/assets/pause_panel.png"
+hash = "bc5c96a8b7aa6dc24c121d9848250c801e6f4e38c13084f20853d6afc6942af3"
+
+[[files]]
+file = "config/fancymenu/assets/title_background.jpg"
+hash = "ad9b0e4c4b99f1179645eb4adeb7101592886d172a7386d5fe02fde3bcb0a863"
+
+[[files]]
+file = "config/fancymenu/assets/title_background_anim.gif"
+hash = "1b66afc58d259b0f6a59b222d0c830e5ad2d7d52c98625bd16c12bb59e8d3eee"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
+
+[[files]]
+file = "config/fancymenu/customization/frontline_pause.txt"
+hash = "fdb32bdf39642764964223ca6513caea4d97f658a290bcd170253dd8cd0def03"
+
+[[files]]
+file = "config/fancymenu/customization/frontline_title.txt"
+hash = "130550e69ccb8b79eb6b727d2129013e1fc71a87b9d64e74f4db2f7ab672e4a6"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "1d15adbaa92d52dcbf8b51029ed0b9a5ee3f3958d68ac3f714531365c18b11b3"
+preserve = true
+
+[[files]]
+file = "config/fml.toml"
+hash = "506f0c4c714bf1528d45ab8202f303bde6ba5f9e53778c92a679efbc185afb12"
+
+[[files]]
+file = "config/forge-client.toml"
+hash = "0b1b3c45343435184c9dde3149b38afcdb97953e287686ecda54385f53ebcddc"
+
+[[files]]
+file = "config/immersive_ballistic/ammo_rules.json"
+hash = "242789d37f8d735c3f006b374d9967f8e762fc9c37f05282002923232e06f873"
+
+[[files]]
+file = "config/immersive_ballistic/block_tagger_rules.json"
+hash = "a2f97afe555e92a7066768e11a09783b0049bfcad5bf8a5c142a5b61775391af"
+
+[[files]]
+file = "config/immersive_ballistic/immersive_ballistic-common.toml"
+hash = "4e767e185d39e6f7c4530941295aaa023822aac1aa12e91021d8f04a18f98b2e"
+
+[[files]]
+file = "config/lrarmor-common.toml"
+hash = "bdec3b93960e7eb668779b201c0d483f569c9fc10c140d86900e0f9e2539017b"
+
+[[files]]
+file = "config/lrtactical-client.toml"
+hash = "4e6a04bad1226d0691f13d43adca9ba261c9237305f1f6757f08040a678b448e"
+
+[[files]]
+file = "config/lrtactical-common.toml"
+hash = "bbc36c3d894b632e919513f30373a90a9ea1db9ee4f7651d69393f863726b779"
+
+[[files]]
+file = "config/modernhud-bossbar.toml"
+hash = "3faac47b258c76a83ed6b226e4fdc2e704eb373de39fe18ace253574c593e711"
+
+[[files]]
+file = "config/modernhud-common.toml"
+hash = "36ae2c97b7f33f5816c72847cb8104e8a7737de918c46aae98c4ae5ca1ff1552"
+
+[[files]]
+file = "config/modernhud-compass.toml"
+hash = "5408a656f80ec6c4391cd09f7fb6011435bf76094fc416aa61f85d6e2e11fd94"
+
+[[files]]
+file = "config/modernhud-hitindication.toml"
+hash = "6c6a2ec7c67e53e40cea5cfbb4da769ad5c2b2aed3f810634fec2aa1a10943fd"
+
+[[files]]
+file = "config/modernhud-hud.toml"
+hash = "b5f7bc9278ffe75c085c4b87499707ff1e97b4b4c0f7346cfb7b6e8ea7a611b9"
+
+[[files]]
+file = "config/modernhud-killstreak.toml"
+hash = "d56e1bb90db4cc32fd07c812d48bb17204fbb2340d6fe438ebc1f0ebc7123a77"
+
+[[files]]
+file = "config/modernhud-sounds.toml"
+hash = "982b914e9c44f5929145d6bbcf7ebf14396f663feb2ca731833022c671a10f79"
+
+[[files]]
+file = "config/modernhud-weapon.toml"
+hash = "6eae24eb33510c5f670954bb8503bd5aa5b4868e9644f74db4e6adbdcd2a4bcd"
+
+[[files]]
+file = "config/ragdollified/ragdollified-client.toml"
+hash = "64178aada5d4647c3dd3368a50b25e81e4727ab541ffe9d3e0b28c2ba372f281"
+
+[[files]]
+file = "config/ragdollified/ragdollified-common.toml"
+hash = "3e06d958b34147a35671284e63eeb8cb28f40007c3bc33c19ce6b877a47bc1e3"
+
+[[files]]
+file = "config/ragdollified/ragdollifiedreactions-client.toml"
+hash = "66b38174453ea8d87e5b6ce3299b446b911350846b79a86f5410b5dc58795216"
+
+[[files]]
+file = "config/ragdollified/ragdollifiedreactions-common.toml"
+hash = "261137fa6005456963af3f7bc712fbebb298d57e7ed83538f41c488684640852"
+
+[[files]]
+file = "config/schematicprinter.toml"
+hash = "ee10ab594854f3641212b26ce11e1441f9c629ae489a05b7112351e9ecd45014"
+
+[[files]]
+file = "config/simplebedrockmodel-client.toml"
+hash = "b37982e0286a75e47ba11061f60d5cd721494e82603d5c1eb89714e1f77f180c"
+
+[[files]]
+file = "config/tacz-client.toml"
+hash = "993bf525248750c529629f609a031dfa2eaee424e960f5f45fc6fc41a656ec8e"
+
+[[files]]
+file = "config/tacz-common.toml"
+hash = "1fecd7a30826575080e6a9270e7aedf6db991837922b6fbfce46a75a586c7ebf"
+
+[[files]]
+file = "config/tacz_kill_feed_plus-client.toml"
+hash = "18b4e2146b28948a0e4c7c58975d2282e66798435a7d0f0d84aedc9f4cc4a9b8"
+
+[[files]]
+file = "config/tacz_kill_feed_plus-common.toml"
+hash = "0ec3a74f4fa5e8484b57dcb108499e6954aaa419622c27244d7247bf79f8fadc"
+
+[[files]]
+file = "config/tacz_presence-client.toml"
+hash = "da2dd4520c3de9f54d390129674fcba2edf89da52e304db0550709d7f69dc754"
+
+[[files]]
+file = "config/tacz_ragdoll_thermal-client.toml"
+hash = "2648df076c8d0bb73b3d5b27b466e9a13d2ded227458ea4b173c423e0b3281df"
+
+[[files]]
+file = "config/tacz_tactical_breaching-common.toml"
+hash = "d48f28331049e903635493c225949ad06edc63643aa3a1c3d15649a561678d03"
+
+[[files]]
+file = "config/tacz_tactical_hud-client.toml"
+hash = "a3364e0aa232d2fe35f22ff738210f12ce27e53d1b215449c4480b46b4aecd15"
+
+[[files]]
+file = "config/taczadditions-client.toml"
+hash = "debb811270dbaaaf564aae14d85214fa914f81238dba4a06526ccd3dfaa07e17"
+
+[[files]]
+file = "config/taczadditions-common.toml"
+hash = "f5db583fccc72a11453c0f076cb6f9619e017f28e7fb4615be3276c83a3306c3"
+
+[[files]]
+file = "config/taczquestcreator-common.toml"
+hash = "07316110a97b6662883496528fae5fe54f477be99b05653a3efae44d07b6169b"
+
+[[files]]
+file = "config/tacztweaks.json"
+hash = "0e60034bee321020be0430658666d533310969f33f8ba160e450f1f63bd47ebb"
+
+[[files]]
+file = "config/weaponswap-client.toml"
+hash = "4933e15f88287e6ee26745606b4ad543259e412275dfbf9fd9f1c05c77a6a1dd"
+
+[[files]]
+file = "config/weaponswap-common.toml"
+hash = "43292899d7e113f1d8567e7b73339ae129def3e1f71790c465f3809cd6b8b90b"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/.unpack_finished"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/af/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ar/strings.json"
+hash = "29f9066cad68d934ba7b9740b12fa39b1cfb7bd0de12daee71b3edd6bd3a52be"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ast/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/az/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ba/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/be/strings.json"
+hash = "f02d23b0625268b27cad869b781b7cc3a1ecb127ac2f05e6f10dede979f4e281"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/bg/strings.json"
+hash = "a781882ebd1e9cd970516ccf41504f7b524aced8bb930ac3dc48ec2e08b144c1"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/br-FR/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/brb/strings.json"
+hash = "23660bb35fb3cc7fef1b2036a1ee72df71d7da429a3ea38c7d397dba7a618eec"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/bs/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ca/strings.json"
+hash = "6864f83a4a35f39b5d8b4559fc911236815f6eadf80aefae58e8ac626e171129"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/cs/strings.json"
+hash = "7ffd4ea9112d6036b45b3414702c8efffd9089760c99690d8a4cb3160e25c456"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/cy/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/da/strings.json"
+hash = "21d10422b111110bc53ad6d1c25db1855b5c5cb555f6fb0aeefe6d85e8bd0082"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/de-AT/strings.json"
+hash = "96d13db817f0473a15ddccb96bb4a9c4f53d925ec75434516796801fe0704147"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/de-CH/strings.json"
+hash = "a5a87388a0c615ec598abde35e0b2baee3d8ba2f1d9ac9096e221021cf00e625"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/de/strings.json"
+hash = "96d13db817f0473a15ddccb96bb4a9c4f53d925ec75434516796801fe0704147"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/el/strings.json"
+hash = "2fb424866a5e5fb34b3bf78d764ab8a728facc745fac0a423e9ea1c22886e550"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/en-AU/strings.json"
+hash = "3171f7b41372ca9d2a8e7f6ac5a79e8418e8994b3364de54b76133b1c46da8c6"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/en-CA/strings.json"
+hash = "53010fa94d238a2ec02167e845e7cda679dc7454841e1abc26fda9717fd77eff"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/en-NZ/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/en-PT/strings.json"
+hash = "817dda2b6e3f67ef18f2a5b7cbcbe55765dc3dc29d2b75489315af51386dda2b"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/en-UD/strings.json"
+hash = "26a269a21ece7060685b112fdb7076c613e967621c16234abc22ecf763983983"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/enp/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/eo/strings.json"
+hash = "5386905f26b174368e7c4bde89dc3deeb74e88e9428d071e3536fe5debce8367"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-AR/strings.json"
+hash = "70734f2b539e6a28ff355369944d8461247a256e67f0eae0953b0dcb6c7b6671"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-CL/strings.json"
+hash = "a75c51c490cd730c01973fb97bdb9e67c3339cdc646a4f1b5eb34f7cd6efac91"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-ES/strings.json"
+hash = "1415be2784a14c5f3e61efb81d4807d662fbce8a60f917ea617656fcdd89005d"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-MX/strings.json"
+hash = "1415be2784a14c5f3e61efb81d4807d662fbce8a60f917ea617656fcdd89005d"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-UY/strings.json"
+hash = "1415be2784a14c5f3e61efb81d4807d662fbce8a60f917ea617656fcdd89005d"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/es-VE/strings.json"
+hash = "5131074a39dcbec28ff026254790a46b5894b5f1322ad0f018cf7a2b0e9e9dec"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/et/strings.json"
+hash = "07ceb78ba56ca557e0c42d8540096049018b9653f793362eb17c24b27e57863c"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/eu/strings.json"
+hash = "371ea302982cbdd74dcb758f1c946c05108e5e5817dd064d625794012c73caa2"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fa/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fi/strings.json"
+hash = "048c25c056481c5d019ce0a5477f4a347d8fa7f4caaf3581ccbcd9d11928466b"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fil/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fo/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fr-CA/strings.json"
+hash = "82841e2040ea1ca049ccb27edca063d4faf7c676fd27e96eaaaefa8eb1987753"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fr/strings.json"
+hash = "fbece73db414fd97f1df9b8e0e48e420622ea474f3da2ba6fdf9e3d4b297fa20"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fra-DE/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/fy-NL/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ga-IE/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/gd/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/gl/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/got/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/gv/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/haw/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/he/strings.json"
+hash = "52ab4a3612c7d4249323514744af8182ec5db7939c0cd12c7d2734c8ddf40c01"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/hi/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/hr/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/hu/strings.json"
+hash = "6edfb7c4be39c6f9528f0bc1b970c349423057db773449baa233ab1bb3f41159"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/hy-AM/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/id/strings.json"
+hash = "d449f0bce53d87479d23cd4dfd4e4454e49234317482af9a7ff7a95cb86ab351"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ido/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ig/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/is/strings.json"
+hash = "57cfc41f9f82b595a9a4cf77369a6503d3c354f0bfe8cb58e66382fa9836c6a2"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/it/strings.json"
+hash = "5def16a9312a805f805c2692910ede804e40f5a245afe022af01563f5f513eeb"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ja/strings.json"
+hash = "4960e8a638acfec61a0ff54cb689b3e291b4d79d744b3a869472516df6d91652"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/jbo/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ka/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/kab/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/kk/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/kn/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ko/strings.json"
+hash = "fba8c67f50effd7f50a5250289f1be9b72432d8ce3f9bd28d1dd5066bad518cb"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ksh/strings.json"
+hash = "96d13db817f0473a15ddccb96bb4a9c4f53d925ec75434516796801fe0704147"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/kw/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/la-LA/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/lb/strings.json"
+hash = "c13f2e57ec52d87e65580202e32abd12b7880650c38585c0ec2cd484d3767a8a"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/li/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/lol/strings.json"
+hash = "38b038c0cb9f04ae458595d8abe90688582efe916c22c7de0f5bd1c9d13af7f3"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/lt/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/lv/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/mi/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/mk/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/mn/strings.json"
+hash = "7fecfa7b0c24f535bbb0ef2d25edd1cbf3e0eef6c69bb08d75da5e9385095bda"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/moh/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ms/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/mt/strings.json"
+hash = "f05eb388f7590866da08167a119fd11ed7cbda9449ab6f33ad14adf2f80476dc"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/nds/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/nl-BE/strings.json"
+hash = "3ffec478bc43c14a786500089235e44d1c8fefa87daa6f0ee02259933aa44f4c"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/nl/strings.json"
+hash = "23660bb35fb3cc7fef1b2036a1ee72df71d7da429a3ea38c7d397dba7a618eec"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/nn-NO/strings.json"
+hash = "a652452058287975074726fda3d8a48b80a91af61462b0e471b55071daf6f713"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/no/strings.json"
+hash = "a652452058287975074726fda3d8a48b80a91af61462b0e471b55071daf6f713"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/nuk/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/oc/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/oj/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/pl/strings.json"
+hash = "11b6418c7f4e028290d02916ac286adeba48454a18ba75241c99cbffad5c26c7"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/pt-BR/strings.json"
+hash = "63fa35777aec7ab3f29aba48243f4977461cf2617f464e7b5690dd656ef35243"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/pt-PT/strings.json"
+hash = "e7faa0729f568e6540ec75c048d5ccae8e23e0ffaf789f9b389b4e7acaf481fd"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/qya-AA/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ro/strings.json"
+hash = "8e7861e62065963842c0ce22dd1e4baf036c548e6ae4aad540d720412fdc1910"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ru/strings.json"
+hash = "b761321f1e073cba6b8f537e9d424f21daf1791b8e2d381a04429b7411bdcfd3"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/se/strings.json"
+hash = "ccbfc481e804dfb61768a8ea30f4c857124b1c6fbfc32e254266e9ffa1d9a6cc"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/sk/strings.json"
+hash = "ee3aa9555be39acd6ae8742d190edd0653e2fa64110a8ac4718898d02921fae3"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/sl/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/so/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/sq/strings.json"
+hash = "488edc59356647858f3134355efed66b4568bb3f68cbe55c8fdccc6e62493476"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/sr/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/strings.json"
+hash = "b10a00d79983716724bd47de317497b4b974fa30d6106724fd328af77e9e91df"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/sv-SE/strings.json"
+hash = "1c61ee310348579241c38eb8f602cbc99ffe6f9911f140635ef422d480a722c9"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/swg/strings.json"
+hash = "96d13db817f0473a15ddccb96bb4a9c4f53d925ec75434516796801fe0704147"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/szl/strings.json"
+hash = "11b6418c7f4e028290d02916ac286adeba48454a18ba75241c99cbffad5c26c7"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/ta/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/th/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/tlh-AA/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/tr/strings.json"
+hash = "83874100b44da4685f75697b7b47f92e64359b9c8cd7d1402508288eaeeb944f"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/tt-RU/strings.json"
+hash = "cbe2ff6a09104fa0b971554df4324fa84ba3b677a861a7f47e1161930ba333a9"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/tzl/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/uk/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/val-ES/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/vec/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/vi/strings.json"
+hash = "e79961e59fe757f55a93a3366967d8b9d56815cad56301907e248d06640d97fd"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/yi/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/yo/strings.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/zh-CN/strings.json"
+hash = "5b2b35909a360c83b6aec9424aee0bc2e05063737dc755f2fd674dbc5a08a897"
+
+[[files]]
+file = "config/worldedit/.archive-unpack/2e1dd752/zh-TW/strings.json"
+hash = "a19d088435d6334295d34fcf23fd2bd181a071a637ceb37cfd0dfdfb32312c56"
+
+[[files]]
+file = "config/worldedit/schematics/court.schem"
+hash = "e02fed7099052199a2eefa2a9a9c4e7373317356e7057342cdbdb45b6fa7b5a9"
+
+[[files]]
+file = "config/worldedit/schematics/cross.schem"
+hash = "9ea8e6977b6e1ecddac9cf9b6665deae1cccdcb9f00d88651e91cde6c5057717"
+
+[[files]]
+file = "config/worldedit/schematics/desser.schem"
+hash = "c94e2b826f30e3490b56336b7d07f298e74cf92a6dbe9263dcdc523df62d73fa"
+
+[[files]]
+file = "config/worldedit/schematics/killhouse.schem"
+hash = "bea1807d68cb1b6f0f74a4644e1ce55540d3f1cd4e071e97c240bdf8ef5cc3cc"
+
+[[files]]
+file = "config/worldedit/worldedit.properties"
+hash = "5d5af6f669ab9d008dc8f3201b26140b932876dfcb3363a7f13b388f2bf0faa9"
+
+[[files]]
+file = "config/yacl.json5"
+hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
+
+[[files]]
+file = "mods/arcadia-admin-pannel.pw.toml"
+hash = "f128dff275db1f7972dd606562546f03aa76083f76b89bc93a2185a7cb06a0d5"
+metafile = true
+
+[[files]]
+file = "mods/arcadia-lib-forge-1.20.1-2.1.1.jar"
+hash = "d522bf7b52ae9202affa1a53d0310861e973ef18d5732a01f4f9db0783a36047"
+
+[[files]]
+file = "mods/arcadiaguard.pw.toml"
+hash = "bec745e3571ee4b0bb0dd02a9c5c65f636d7a3037304e2b7eeb8d52e6fba5c1d"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
+metafile = true
+
+[[files]]
+file = "mods/codlrfix-1.12.1.jar"
+hash = "9f35140e918200195276eff248c521815227a73a4a306aa99cdce2273b879109"
+
+[[files]]
+file = "mods/codmatchmaking-1.1.7.jar"
+hash = "3138f081674234424723e6433d7ab902fd0cad4810747b6720810d979da9f428"
+
+[[files]]
+file = "mods/deltaforce-melee-pack.pw.toml"
+hash = "dd18e285b2b51a861e8ea7196cbd001d5aa8da65a9f7b1cf497cb099305107d4"
+metafile = true
+
+[[files]]
+file = "mods/expressive-advanced.pw.toml"
+hash = "3226fcaeb136de73c4218e9c7182711e406dec988a71180f000f88714180430a"
+metafile = true
+
+[[files]]
+file = "mods/fancymenu.pw.toml"
+hash = "1c0692e461dc65a0f44e979b400dcead25e4b283f8ce504fab95a146fce341cd"
+metafile = true
+
+[[files]]
+file = "mods/frontlinemain-1.5.0.jar"
+hash = "644feaf84ed4f50847fd79d964cbf138fb9a5b36aed230338b7472c4df93d51f"
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "b855f143da40d3975a390e76987a55c2ad307b5014208238bded1385bef3268c"
+metafile = true
+
+[[files]]
+file = "mods/guns-and-targets.pw.toml"
+hash = "c7de3d661dd5a4ac87cdd9d067ce5d51f7bdbf3dc42008e6109c05cb20f4ed42"
+metafile = true
+
+[[files]]
+file = "mods/immersive_ballistic-1.3.jar"
+hash = "b1d037714bb106e02476b97976e5d8245b321b5541a97cc4c06f2d24b542539e"
+
+[[files]]
+file = "mods/killstreaksystemv1.0.0.jar"
+hash = "bd8338c1323cde57df43be8175142986f3904259923094b7d66f053774442646"
+
+[[files]]
+file = "mods/konkrete.pw.toml"
+hash = "143102be700d30cf68d0988bc9f1b523545e37b7074ee786faac56a388e6f0e9"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "9f9711d67d906fd15153085849669ea6f4ccac382eaece652a8a5f12cbcb1c6c"
+metafile = true
+
+[[files]]
+file = "mods/lesraisins-armor.pw.toml"
+hash = "742c1968468eadf99efa73b0d2f3b74390c5d7b15d33ed5c962cb33d6d415e37"
+metafile = true
+
+[[files]]
+file = "mods/melody.pw.toml"
+hash = "0b9cc190139b0eb2d5f0153f05717ed53edd499ad2a3eeee99ea75d22fd0ef1c"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "b52622122c19a3894e62fc5506d7c3332d202504fd406d6718be646f979feb40"
+metafile = true
+
+[[files]]
+file = "mods/quantified-api.pw.toml"
+hash = "ceb833b23cd930d7ec0ee2bca4312722f408bdd4d238e5d5b5dd835c8a95eff7"
+metafile = true
+
+[[files]]
+file = "mods/ragdollified-player-corpses.pw.toml"
+hash = "89102a554f1fdfdbbaeaa315ba4613c3ba7db33909dfebf4a671fae289b77ca2"
+metafile = true
+
+[[files]]
+file = "mods/ragdollified-reactions.pw.toml"
+hash = "73711cbf85ba1fac00025a47fe697ffaf4c8b7271d9af7737bd839d513f52f54"
+metafile = true
+
+[[files]]
+file = "mods/ragdollified.pw.toml"
+hash = "68f634be5cbc44e77ab99b9fa782b5d29dbf4bade0a9f9208491e838d90a0407"
+metafile = true
+
+[[files]]
+file = "mods/superb-warfare.pw.toml"
+hash = "d9fc50bccceb0e032ffdba37c8d558d1ab210aed70438ee481725068b9a2104a"
+metafile = true
+
+[[files]]
+file = "mods/tacz-additions.pw.toml"
+hash = "1950b1fc8cc15d7904b56ec13449f4c5e393046982c9813228ef72417c2e82db"
+metafile = true
+
+[[files]]
+file = "mods/tacz-addons-daffas-arsenal.pw.toml"
+hash = "0eafce48578cd30e0f5ac1d6bd43e40a94ea58aa6c1dc9aecdb77d5b1cc7b32e"
+metafile = true
+
+[[files]]
+file = "mods/tacz-gucci-vuitton-attachments.pw.toml"
+hash = "a15342a63bf18e434f474e8a420af783aceb24b70ca261d0513857668b8eca84"
+metafile = true
+
+[[files]]
+file = "mods/tacz-kill-feed-plus.pw.toml"
+hash = "c4fa1a5596fae7d8b2f1f7783d44867a2d03d2a24faae89ac92f94999832d008"
+metafile = true
+
+[[files]]
+file = "mods/tacz-lesraisins-tactical-equipements.pw.toml"
+hash = "443141778964b38ccf6e03beecc91775d1c62fdb2e09be82fdd5b1452717d2f3"
+metafile = true
+
+[[files]]
+file = "mods/tacz-modern-hud.pw.toml"
+hash = "7ead13eeb8c3b471a3e1f1907349dfca44c45d0d6ef2861bcec4359ec50a44cf"
+metafile = true
+
+[[files]]
+file = "mods/tacz-presence.pw.toml"
+hash = "2efee7b4e5ffe1b14c48a453c3f4dde15cac7614b41c1a371284a6acfae39ec5"
+metafile = true
+
+[[files]]
+file = "mods/tacz-ragdollified-thermal-scope-compatibility.pw.toml"
+hash = "1fdf7ce07ebacba62eed526321c86817bb7beeb419a776e18bebcb57e564b810"
+metafile = true
+
+[[files]]
+file = "mods/tacz-tweaks.pw.toml"
+hash = "af2030ed5cd361ea06e4aa24aafe12ccb297d7933d4b3e149de24207d4656593"
+metafile = true
+
+[[files]]
+file = "mods/tacz-x-lr-arena-breakout-infinite-melee-pack.pw.toml"
+hash = "64017152ae1676b6f1d6193ac46f47ad967fcc88d32e8a1300f502942bc9888d"
+metafile = true
+
+[[files]]
+file = "mods/tacza.pw.toml"
+hash = "20d573cbb6fcac681a1a2478ee4d871af2ffa65175aebee8e347b5ca024e8ba9"
+metafile = true
+
+[[files]]
+file = "mods/taczquestcreator-1.0.2.jar"
+hash = "e9a3259eb6ce2cd4582c461b80b9e6015e157e504342db9c39e719a254de8b72"
+
+[[files]]
+file = "mods/timeless-and-classics-guns-lesraisins-append-pack.pw.toml"
+hash = "5b3f49039b2a6a3ae952e611b5f10c0fea6793aa5d0abc730811f33a56a7eb2e"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "0232e47f947fea9f55b01af5df7c3e3334bd95e6f37455ece4048c19ea8014f0"
+metafile = true
+
+[[files]]
+file = "mods/worldedit.pw.toml"
+hash = "bd1dc13316e2aa9b56c89e7e974057f8da8d6bbfe707ba4210109fc612b782e3"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap-fair-play-edition.pw.toml"
+hash = "5484f52f5055b1bc42a21508214caf4a3a2c89353a49765b4be6cd24f7d5514e"
+metafile = true
+
+[[files]]
+file = "mods/yacl.pw.toml"
+hash = "c08817fe8025a9d62c8f7abd5f56a54b90673e5ab60f39ae8fa1d70d5ace529b"
+metafile = true
+
+[[files]]
+file = "mods/zarith.pw.toml"
+hash = "f32f84b0fd5042c81afe81fd0feaa1f042855606c7552216e9ea93a47d214a8c"
+metafile = true
+
+[[files]]
+file = "servers.dat"
+hash = "a27d6156d81dd1d769ad219d9007f741609ffb8363a2d18519379b8b32f6e4b5"
+preserve = true

@@ -1,0 +1,112 @@
+
+[meta]
+	# Internal: version of the default preset already applied. Do not edit.
+	# Interno: versión del preset por defecto ya aplicado. No editar.
+	#Range: 0 ~ 100000
+	preset_version = 1
+
+[general]
+	# en: Mod language: EN or ES (key names apply after a restart).
+	# es: Idioma del mod: EN o ES (los nombres de teclas se aplican al reiniciar).
+	#Allowed Values: EN, ES
+	language = "EN"
+
+[hitmarkers]
+	# en: Server tells players when their grenades/tacticals hit someone (needed for hit markers).
+	# es: El servidor avisa cuando las granadas/tácticos de un jugador dañan a alguien (necesario para los marcadores).
+	hitmarkers_enabled = true
+	# en: Molotov fire damage also shows hit markers (one per tick).
+	# es: El daño por fuego de la molotov también muestra marcadores (uno por tic).
+	hitmarkers_molotov_fire = true
+
+[slot_filters]
+	# en: Returns items that are no longer allowed by the slot lists to the inventory.
+	# es: Devuelve al inventario los items que ya no permiten las listas del slot.
+	filter_existing_items = true
+
+	[slot_filters.grenade]
+		# en: Grenade slot: only whitelisted items allowed.
+		# es: Slot de Granada: solo items de la lista blanca.
+		whitelist_enabled = false
+		# en: Grenade whitelist ("modid:item", "#modid:tag", "modid:*").
+		# es: Lista blanca del slot de Granada ("modid:item", "#modid:tag", "modid:*").
+		whitelist = []
+		# en: Grenade slot: blacklisted items not allowed.
+		# es: Slot de Granada: items de la lista negra no permitidos.
+		blacklist_enabled = false
+		# en: Grenade blacklist (same format; it wins over the whitelist).
+		# es: Lista negra del slot de Granada (mismo formato; gana sobre la blanca).
+		blacklist = []
+
+	[slot_filters.tactical]
+		# en: Tactical slot: only whitelisted items allowed.
+		# es: Slot de Táctico: solo items de la lista blanca.
+		whitelist_enabled = false
+		# en: Tactical whitelist ("modid:item", "#modid:tag", "modid:*").
+		# es: Lista blanca del slot de Táctico ("modid:item", "#modid:tag", "modid:*").
+		whitelist = []
+		# en: Tactical slot: blacklisted items not allowed.
+		# es: Slot de Táctico: items de la lista negra no permitidos.
+		blacklist_enabled = false
+		# en: Tactical blacklist (same format; it wins over the whitelist).
+		# es: Lista negra del slot de Táctico (mismo formato; gana sobre la blanca).
+		blacklist = []
+
+[throwing]
+	# en: Minimum ticks (20 = 1 s) before a throw is allowed; the pin-pull animation is sped up to fit. 0 = instant.
+	# es: Ticks mínimos (20 = 1 s) antes de poder lanzar; la animación de quitar el seguro se acelera para ajustarse. 0 = instantáneo.
+	#Range: 0 ~ 200
+	throw_delay_ticks = 15
+	# en: TACZ compat: when a TACZ gun is in your hand, wait for its holster (put_away) animation before the throw animation starts. The throw time stays the same (throw_delay_ticks from the key press) and the pin-pull animation is sped up to fit what is left.
+	# es: Compatibilidad con TACZ: si tenés un arma de TACZ en la mano, se espera a que termine su animación de guardarla (put_away) antes de empezar la animación de lanzar. El tiempo de lanzado se respeta (throw_delay_ticks desde que apretás la tecla) y la animación de quitar el seguro se acelera para entrar en lo que queda.
+	wait_gun_putaway = true
+	# en: Extra ticks added to the TACZ holster time (safety margin).
+	# es: Ticks extra que se suman al tiempo de guardar del arma de TACZ (margen de seguridad).
+	#Range: 0 ~ 20
+	wait_gun_putaway_extra_ticks = 1
+	# en: Minimum ticks the throw animation gets after the holster animation, even if that pushes the throw later than throw_delay_ticks (the animation can only be sped up so much).
+	# es: Ticks mínimos que tiene la animación de lanzar después de la de guardar el arma, aunque eso atrase el lanzamiento respecto a throw_delay_ticks (la animación solo se puede acelerar hasta cierto punto).
+	#Range: 1 ~ 40
+	throw_min_anim_ticks = 5
+	# en: lrtactical throwables have no cooldown after being thrown.
+	# es: Los arrojables de lrtactical no quedan en cooldown tras lanzarse.
+	remove_lrtactical_cooldown = true
+	# en: Items that act as if you HOLD the key until they are used (one tap is enough). "modid:item", "#modid:tag", "modid:*".
+	# es: Items que se usan como si MANTUVIERAS la tecla hasta terminar (basta un toque). "modid:item", "#modid:tag", "modid:*".
+	hold_until_used = []
+	# en: Also treat lrtactical consumables as hold-until-used automatically.
+	# es: Tratar también los consumibles de lrtactical como mantener-hasta-usar, automáticamente.
+	auto_detect_consumables = true
+
+[proximity_ignore]
+	# en: Throwable ids that never show the proximity warning ("modid:id" or "modid:*"). Edit with /weaponswap proximityignore.
+	# es: Ids de arrojables que nunca muestran el aviso de proximidad ("modid:id" o "modid:*"). Se edita con /weaponswap proximityignore.
+	ignored_throwables = ["lrtactical:c4", "codequipment:interceptor", "codequipment:shockcharge", "codequipment:tomahawk", "codequipment:c4", "codequipment:tripmine"]
+
+[grenade_regrab]
+	# en: Lets players grab a live cookable grenade (frag...) near them and throw it back with the same fuse.
+	# es: Permite agarrar una granada cocinable activa (frag...) cerca tuyo y relanzarla con la misma mecha.
+	regrab_enabled = true
+	# en: Max distance (blocks) from the player's body to the grenade to be able to grab it.
+	# es: Distancia máxima (bloques) del cuerpo del jugador a la granada para poder agarrarla.
+	#Range: 0.5 ~ 4.0
+	regrab_range = 1.5
+	# en: Minimum fuse left (ticks, 20 = 1 s) for the grenade to be grabbable. 0 = grabbable until the very last tick.
+	# es: Mecha mínima restante (ticks, 20 = 1 s) para poder agarrar la granada. 0 = se puede agarrar hasta el último tick.
+	#Range: 0 ~ 200
+	regrab_min_fuse_ticks = 0
+	# en: Also allow grabbing grenades you threw yourself.
+	# es: Permitir también agarrar granadas que lanzaste vos.
+	regrab_own_grenades = true
+	# en: Minimum ticks (20 = 1 s) between grabbing and the throw, so the hand animation is visible even if you release at once.
+	# es: Ticks mínimos (20 = 1 s) entre agarrar y lanzar, para que se vea la animación de la mano aunque sueltes enseguida.
+	#Range: 0 ~ 100
+	regrab_min_hold_ticks = 12
+	# en: Ticks between releasing the key and the grenade actually leaving your hand. The arm throw animation (1st and 3rd person) lasts exactly this long, so a higher value = a slower, more visible throw.
+	# es: Ticks entre soltar la tecla y que la granada salga de la mano. La animación del brazo (1ra y 3ra persona) dura exactamente esto: un valor más alto = lanzamiento más lento y visible.
+	#Range: 0 ~ 40
+	regrab_throw_delay_ticks = 8
+	# en: Non-cookable throwables that can ALSO be grabbed and thrown back ("modid:id" or "modid:*"). Edit with /weaponswap regrabthrowables.
+	# es: Arrojables NO cocinables que TAMBIÉN se pueden agarrar y devolver ("modid:id" o "modid:*"). Se edita con /weaponswap regrabthrowables.
+	regrab_extra_throwables = ["nmw2:frag_grenade"]
+

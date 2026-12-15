@@ -1,0 +1,13 @@
+name = "Arcadia Admin Pannel"
+filename = "arcadia-admin-panel-forge-1.20.1-2.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "143caf974e13cf0f994445af55d7f292f9aa6ca9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10070632
+project-id = 1427236

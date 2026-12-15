@@ -1,0 +1,13 @@
+name = "ArcadiaGuard"
+filename = "ArcadiaGuard-Forge-1.20.1-1.6.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "36e518302352ef12fa47a13c25a42c122c6018cf"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9572701
+project-id = 1519400

@@ -1,0 +1,9 @@
+# Arcadia Lib, client settings. Only the game client reads this file.
+#
+# theme: the look of the Arcadia hub, its panels and every menu drawn by the library.
+# The library's own: arcadia_dark (the default), arcadia_light (light panels),
+# clear_glass (frosted glass, the world shows through) and bedrock (flat greys, raised buttons, green).
+# Themes installed when this file was written: arcadia_dark, arcadia_light, clear_glass, bedrock
+# Mods can add more. An id no mod registers draws with "arcadia_dark", and the log then lists the installed ones.
+# Change it, save, then reopen the hub: no restart needed.
+theme = "arcadia_dark"

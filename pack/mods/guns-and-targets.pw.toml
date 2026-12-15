@@ -1,0 +1,13 @@
+name = "[Tacz]Guns and Targets"
+filename = "gunsandtargets-1.0.6.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4ec0468a7303d16455a69fac203d327493da3532"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9515109
+project-id = 1661116

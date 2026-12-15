@@ -1,0 +1,63 @@
+
+[layout]
+	#Enable the Valorant-style TaCZ Kill Feed+ HUD.
+	enabled = true
+	#Screen corner anchor for the kill feed.
+	#Allowed Values: TOP_RIGHT, TOP_LEFT, BOTTOM_RIGHT, BOTTOM_LEFT
+	anchor = "TOP_RIGHT"
+	#Horizontal margin from screen edge (pixels).
+	#Range: 0 ~ 1000
+	offsetX = 0
+	#Vertical margin from screen edge (pixels).
+	#Range: 0 ~ 1000
+	offsetY = 4
+	#HUD scale multiplier.
+	#Range: 0.4 ~ 2.5
+	scale = 0.78
+	#Maximum simultaneous kill cards visible.
+	#Range: 1 ~ 12
+	maxEntries = 5
+	#Total lifetime of each kill card in milliseconds.
+	#Range: 1000 ~ 30000
+	entryDurationMs = 5500
+	#Fade-out duration at the end of a card's lifetime (ms).
+	#Range: 100 ~ 5000
+	fadeDurationMs = 500
+	#Slide-in animation duration (ms).
+	#Range: 0 ~ 2000
+	slideInMs = 180
+
+[elements]
+	#Render TaCZ gun HUD silhouette icon inside kill cards.
+	showGunIcon = true
+	#Show gun name text if no HUD icon is available.
+	showGunNameWhenNoIcon = true
+	#Show Valorant-style headshot crosshair/skull badge.
+	showHeadshotBadge = true
+	#Show wallbang penetration badge.
+	showWallbangBadge = true
+	#Show First Blood badge.
+	showFirstBloodBadge = true
+	#Show ACE badge when TaCZ Kill Banners reports an Ace.
+	showAceBadge = true
+	#Show elimination distance in meters (blocks).
+	showDistance = false
+	#Merge repeated kills of the same entity type by the same killer into an upgrading card instead of spamming.
+	mergeSameEntityKills = true
+	#Render the killer's player head (with a sniper crosshair overlay on headshots).
+	showKillerHead = true
+	#Upgrade card visuals through Steel -> Bronze -> Silver -> Gold -> Radiant tiers on multi-kills.
+	enableMetallicTiers = true
+
+[colors]
+	#Use TaCZ Kill Banners' active theme accent color for your own kills.
+	syncAccentWithBannerMod = true
+	#Hex color (#RRGGBB) for your own kills when not synced with Kill Banners.
+	selfKillAccentHex = "#1FE0B0"
+	#Hex color (#RRGGBB) when you are the victim.
+	selfDeathAccentHex = "#FF4655"
+	#Hex color (#RRGGBB) for neutral kill card background.
+	neutralCardBgHex = "#111823"
+	#Hex color (#RRGGBB) for headshot icon & indicator.
+	headshotTintHex = "#FF4655"
+

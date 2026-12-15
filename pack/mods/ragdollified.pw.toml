@@ -1,0 +1,13 @@
+name = "Ragdollified"
+filename = "ragdollified-forge-1.20.1-1.2.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "55801075412bbe120fcb664d6c790e276db40879"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9437444
+project-id = 1417732

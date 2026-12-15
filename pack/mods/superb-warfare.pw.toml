@@ -1,0 +1,13 @@
+name = "[SBW] Superb Warfare"
+filename = "superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9e77ea098c2eb752894cd945f37cc7c57bafe766"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9019882
+project-id = 1218165

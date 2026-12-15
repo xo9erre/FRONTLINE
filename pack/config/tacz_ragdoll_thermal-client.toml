@@ -1,0 +1,15 @@
+#Enable thermal radiation from ragdolls and detached limbs.
+enabled = true
+#Heat of a newly spawned corpse (0.0 = background, 1.0 = full heat).
+#Range: 0.0 ~ 1.0
+initialHeat = 1.0
+#Time, in seconds, to cool from initialHeat to finalHeat.
+#Set to 0 to disable cooling (stay at initialHeat).
+#This is independent of Ragdollified's corpse despawn lifetime.
+#Range: 0 ~ 86400
+coolingDurationSeconds = 120
+#Heat left after cooling has finished. 0.0 = no thermal contrast.
+#Clamped to initialHeat at runtime if configured higher.
+#Range: 0.0 ~ 1.0
+finalHeat = 0.0
+

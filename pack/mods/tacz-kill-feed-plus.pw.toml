@@ -1,0 +1,13 @@
+name = "TaCZ Kill Feed+ | Tactical Kill Feed"
+filename = "tacz_kill_feed_plus-1.20.1-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cb0d374ba581952cfaca0a1d6f567d2d884b3bc4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10049220
+project-id = 1848158

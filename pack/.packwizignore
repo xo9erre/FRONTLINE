@@ -1,0 +1,5 @@
+# Fichiers du dossier pack/ qui ne doivent pas etre envoyes aux joueurs.
+.git/**
+.gitattributes
+.gitignore
+*.zip

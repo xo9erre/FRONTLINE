@@ -1,0 +1,13 @@
+name = "Ragdollified Player Corpses"
+filename = "ragdollifiedpc-forge-1.20.1-0.2.3-BETA.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d44224fe5644240b7e2f5ed0770acd42e4330267"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9603713
+project-id = 1663157

@@ -1,0 +1,246 @@
+
+#Distance and aiming.
+#ES: Distancia y apuntado.
+[distance]
+	#Maximum distance (in blocks) to show the bar when you have a direct line of sight.
+	#ES: Distancia maxima (en bloques) para mostrar la barra cuando SI tenes linea de vista directa.
+	#Range: 1.0 ~ 256.0
+	maxDistance = 40.0
+	#If enabled, the bar ONLY appears when you directly see the entity: if there is a solid block between your crosshair and it, the bar is not shown. Once you have seen it, the bar stays visible through walls for lingerSeconds. If disabled, the old behavior is used (the bar is shown even with walls in between, up to maxDistanceWithoutLineOfSight).
+	#ES: Si esta activado, la barra SOLO aparece cuando ves a la entidad directamente: si hay un bloque solido entre tu mira y ella, no se muestra. Una vez que la viste, la barra sigue visible a traves de paredes durante lingerSeconds. Si lo apagas, vuelve el comportamiento viejo (se muestra aunque haya paredes en el medio, hasta maxDistanceWithoutLineOfSight).
+	requireLineOfSight = true
+	#Only used if requireLineOfSight is disabled: maximum distance (in blocks) when you do NOT have a direct line of sight.
+	#ES: Solo se usa si requireLineOfSight esta desactivado: distancia maxima (en bloques) cuando NO tenes linea de vista directa.
+	#Range: 0.0 ~ 256.0
+	maxDistanceWithoutLineOfSight = 15.0
+	#Seconds the bar stays visible after you stop aiming at the entity (CoD style).
+	#ES: Segundos que la barra se queda visible despues de dejar de apuntar a la entidad (estilo CoD).
+	#Range: 0.0 ~ 30.0
+	lingerSeconds = 1.5
+
+#Which entities get a health bar.
+#ES: En que entidades se muestra la barra de vida.
+[visibility]
+	#Show the bar on other players.
+	#ES: Mostrar la barra sobre otros jugadores.
+	showOnPlayers = true
+	#Show the bar on mobs.
+	#ES: Mostrar la barra sobre mobs.
+	showOnMobs = true
+	#List of entity IDs (e.g. 'minecraft:armor_stand') that are always ignored.
+	#ES: Lista de IDs de entidad (ej: 'minecraft:armor_stand') a ignorar siempre.
+	blacklist = ["minecraft:armor_stand"]
+
+#Fade animations of the bar.
+#ES: Animaciones de desvanecimiento de la barra.
+[fade]
+	#Seconds the bar takes to appear (opacity fade-in) when you start aiming at it.
+	#ES: Segundos que tarda la barra en aparecer (fade-in de opacidad) al empezar a apuntar.
+	#Range: 0.0 ~ 5.0
+	fadeInSeconds = 0.1
+	#Seconds it takes to fade out during the linger, after you stop aiming.
+	#ES: Segundos que tarda en desvanecerse (fade-out) durante el linger, al dejar de apuntar.
+	#Range: 0.0 ~ 5.0
+	fadeOutSeconds = 0.4
+
+#Size and position of the bar above entities.
+#ES: Tamano y posicion de la barra sobre las entidades.
+[geometry]
+	#Width of the bar above entities.
+	#ES: Ancho de la barra sobre las entidades.
+	#Range: 1.0 ~ 100.0
+	barWidth = 40.0
+	#Height of the bar above entities.
+	#ES: Alto de la barra sobre las entidades.
+	#Range: 0.5 ~ 20.0
+	barHeight = 2.2
+	#Extra offset above the head, so the bar does not clash with the nametag.
+	#ES: Offset extra sobre la cabeza, para no chocar con el nametag.
+	#Range: 0.0 ~ 3.0
+	heightAboveEntity = 0.3
+
+#Bar color by team (RGB, 0-255).
+#ES: Color de la barra segun equipo (RGB, 0-255).
+[teamColor]
+	#If enabled, colors the bar by team instead of by health.
+	#ES: Si esta activado, colorea la barra segun equipo (team) en vez de por vida.
+	colorByTeam = true
+	#Ally (same team) color, red channel.
+	#ES: Color de aliados (mismo equipo), canal rojo.
+	#Range: 0 ~ 255
+	allyColorR = 0
+	#Ally color, green channel.
+	#ES: Color de aliados, canal verde.
+	#Range: 0 ~ 255
+	allyColorG = 200
+	#Ally color, blue channel.
+	#ES: Color de aliados, canal azul.
+	#Range: 0 ~ 255
+	allyColorB = 255
+	#Enemy (other team) color, red channel.
+	#ES: Color de enemigos (otro equipo), canal rojo.
+	#Range: 0 ~ 255
+	enemyColorR = 255
+	#Enemy color, green channel.
+	#ES: Color de enemigos, canal verde.
+	#Range: 0 ~ 255
+	enemyColorG = 30
+	#Enemy color, blue channel.
+	#ES: Color de enemigos, canal azul.
+	#Range: 0 ~ 255
+	enemyColorB = 30
+	#Color used when the entity has no team (fallback), red channel.
+	#ES: Color usado cuando la entidad no tiene equipo (fallback), canal rojo.
+	#Range: 0 ~ 255
+	neutralColorR = 100
+	#Neutral color, green channel.
+	#ES: Color neutral, canal verde.
+	#Range: 0 ~ 255
+	neutralColorG = 200
+	#Neutral color, blue channel.
+	#ES: Color neutral, canal azul.
+	#Range: 0 ~ 255
+	neutralColorB = 0
+
+#Damage ghost bar (CoD style).
+#ES: Barra fantasma de dano (estilo CoD).
+[ghostBar]
+	#CoD effect: when damaged, the colored bar drops immediately and a white background remains, draining afterwards.
+	#ES: Efecto CoD: al recibir dano, el color baja de inmediato y queda un fondo blanco que drena despues.
+	damageFlashEnabled = true
+	#Seconds the white part stays still before it starts draining. If more hits arrive within this time (a burst), the timer restarts by itself, so the white does not start dropping until the whole burst is over (burst cooldown).
+	#ES: Segundos que el blanco se queda quieto antes de empezar a drenar. Si siguen llegando golpes dentro de este tiempo (rafaga), el temporizador se reinicia solo, asi el blanco no arranca a bajar hasta que termina la rafaga completa (cooldown de rafaga).
+	#Range: 0.0 ~ 10.0
+	damageFlashDelaySeconds = 0.35
+	#Drain speed of the white part, as a fraction of max health per second.
+	#ES: Velocidad de drenaje del blanco, en fraccion de vida maxima por segundo.
+	#Range: 0.01 ~ 5.0
+	damageFlashDrainSpeed = 0.4
+	#Ghost bar color, red channel.
+	#ES: Color de la barra fantasma, canal rojo.
+	#Range: 0 ~ 255
+	ghostColorR = 255
+	#Ghost bar color, green channel.
+	#ES: Color de la barra fantasma, canal verde.
+	#Range: 0 ~ 255
+	ghostColorG = 255
+	#Ghost bar color, blue channel.
+	#ES: Color de la barra fantasma, canal azul.
+	#Range: 0 ~ 255
+	ghostColorB = 255
+
+#Low health flicker.
+#ES: Parpadeo con vida baja.
+[flicker]
+	#Flicker the bar when health is very low ('one more shot' warning).
+	#ES: Parpadea la barra cuando la vida esta muy baja (aviso de 'un tiro mas').
+	lowHealthFlicker = true
+	#Fraction of max health below which the flicker starts.
+	#ES: Fraccion de vida maxima por debajo de la cual empieza el parpadeo.
+	#Range: 0.01 ~ 1.0
+	lowHealthThreshold = 0.2
+	#Flicker speed, in cycles per second.
+	#ES: Velocidad del parpadeo, en ciclos por segundo.
+	#Range: 0.5 ~ 30.0
+	lowHealthFlickerSpeed = 2.0
+
+#Your own health bar on the HUD.
+#ES: Tu propia barra de vida en el HUD.
+[hud]
+	#Show your own health bar on the HUD (in addition to the bars above other entities).
+	#ES: Mostrar tu propia barra de vida en el HUD (ademas de las barras sobre otras entidades).
+	hudEnabled = true
+	#Show the HUD bar only in survival (or hardcore) mode. It is hidden in creative/adventure/spectator.
+	#ES: Mostrar la barra de HUD solo en modo supervivencia (o hardcore). Se oculta en creativo/aventura/espectador.
+	hudOnlySurvival = true
+	#Corner/reference point used to position the bar. Values: TOP_LEFT, TOP_CENTER, TOP_RIGHT, CENTER, BOTTOM_LEFT, BOTTOM_CENTER, BOTTOM_RIGHT.
+	#ES: Esquina/punto de referencia para posicionar la barra. Valores: TOP_LEFT, TOP_CENTER, TOP_RIGHT, CENTER, BOTTOM_LEFT, BOTTOM_CENTER, BOTTOM_RIGHT.
+	#Allowed Values: TOP_LEFT, TOP_CENTER, TOP_RIGHT, CENTER, BOTTOM_LEFT, BOTTOM_CENTER, BOTTOM_RIGHT
+	hudAnchor = "BOTTOM_LEFT"
+	#Horizontal offset in pixels from the anchor. With LEFT/CENTER it adds to the right; with RIGHT it subtracts inwards from the right edge.
+	#ES: Offset horizontal en pixeles desde el anchor. En LEFT/CENTER suma hacia la derecha; en RIGHT resta hacia adentro desde el borde derecho.
+	#Range: -4096 ~ 4096
+	hudOffsetX = 12
+	#Vertical offset in pixels from the anchor. With TOP/CENTER it adds downwards; with BOTTOM it subtracts inwards from the bottom edge.
+	#ES: Offset vertical en pixeles desde el anchor. En TOP/CENTER suma hacia abajo; en BOTTOM resta hacia adentro desde el borde inferior.
+	#Range: -4096 ~ 4096
+	hudOffsetY = 10
+	#HUD bar width in pixels.
+	#ES: Ancho de la barra del HUD en pixeles.
+	#Range: 10 ~ 2000
+	hudWidth = 120
+	#HUD bar height in pixels.
+	#ES: Alto de la barra del HUD en pixeles.
+	#Range: 2 ~ 200
+	hudHeight = 2
+	#HUD health bar color, red channel.
+	#ES: Color de la barra de vida del HUD, canal rojo.
+	#Range: 0 ~ 255
+	hudBarColorR = 255
+	#HUD health bar color, green channel.
+	#ES: Color de la barra de vida del HUD, canal verde.
+	#Range: 0 ~ 255
+	hudBarColorG = 255
+	#HUD health bar color, blue channel.
+	#ES: Color de la barra de vida del HUD, canal azul.
+	#Range: 0 ~ 255
+	hudBarColorB = 255
+	#Color of the white background that shows recent damage before draining, red channel.
+	#ES: Color del fondo blanco que muestra el dano reciente antes de drenar, canal rojo.
+	#Range: 0 ~ 255
+	hudGhostColorR = 180
+	#HUD ghost color, green channel.
+	#ES: Color fantasma del HUD, canal verde.
+	#Range: 0 ~ 255
+	hudGhostColorG = 180
+	#HUD ghost color, blue channel.
+	#ES: Color fantasma del HUD, canal azul.
+	#Range: 0 ~ 255
+	hudGhostColorB = 180
+	#HUD bar background color, red channel.
+	#ES: Color de fondo de la barra del HUD, canal rojo.
+	#Range: 0 ~ 255
+	hudBackgroundColorR = 0
+	#HUD bar background color, green channel.
+	#ES: Color de fondo de la barra del HUD, canal verde.
+	#Range: 0 ~ 255
+	hudBackgroundColorG = 0
+	#HUD bar background color, blue channel.
+	#ES: Color de fondo de la barra del HUD, canal azul.
+	#Range: 0 ~ 255
+	hudBackgroundColorB = 0
+	#HUD bar background opacity (0 = transparent, 255 = opaque).
+	#ES: Opacidad del fondo de la barra del HUD (0 = transparente, 255 = opaco).
+	#Range: 0 ~ 255
+	hudBackgroundAlpha = 140
+	#Draw a border around the HUD bar.
+	#ES: Dibujar un borde alrededor de la barra del HUD.
+	hudBorderEnabled = false
+	#HUD border color, red channel.
+	#ES: Color del borde del HUD, canal rojo.
+	#Range: 0 ~ 255
+	hudBorderColorR = 211
+	#HUD border color, green channel.
+	#ES: Color del borde del HUD, canal verde.
+	#Range: 0 ~ 255
+	hudBorderColorG = 211
+	#HUD border color, blue channel.
+	#ES: Color del borde del HUD, canal azul.
+	#Range: 0 ~ 255
+	hudBorderColorB = 211
+	#HUD border opacity (0 = transparent, 255 = opaque).
+	#ES: Opacidad del borde del HUD (0 = transparente, 255 = opaco).
+	#Range: 0 ~ 255
+	hudBorderAlpha = 10
+	#Same logic as the ghost bar of the 3D bars, but for your own health on the HUD (delay before draining, in seconds).
+	#ES: Igual logica que el ghost-bar de las barras 3D, pero para tu propia vida en el HUD (espera antes de drenar, en segundos).
+	#Range: 0.0 ~ 10.0
+	hudDamageFlashDelaySeconds = 0.6
+	#HUD ghost drain speed, as a fraction of max health per second.
+	#ES: Velocidad de drenaje del fantasma del HUD, en fraccion de vida maxima por segundo.
+	#Range: 0.01 ~ 5.0
+	hudDamageFlashDrainSpeed = 0.5
+	#Hides the native Minecraft bars (health, hunger, armor, air, experience) so only this mod's HUD bar is visible. It does not hide the item hotbar.
+	#ES: Oculta las barras nativas de Minecraft (vida, hambre, armadura, aire, experiencia), para que solo se vea la barra propia del HUD de este mod. No oculta la hotbar de items.
+	hideVanillaBars = true
+

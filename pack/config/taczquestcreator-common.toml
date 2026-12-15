@@ -1,0 +1,61 @@
+
+[board]
+	#How often the quest board refreshes (in ticks). 36000 = 30 minutes.
+	#Range: 1200 ~ 1728000
+	refreshIntervalTicks = 36000
+	#Number of normal quests displayed on the board.
+	#Range: 1 ~ 12
+	normalQuestCount = 6
+	#Number of premium quests displayed on the board.
+	#Range: 1 ~ 6
+	premiumQuestCount = 3
+
+[quests]
+	#Maximum number of active quests a player can have.
+	#Range: 1 ~ 10
+	maxActiveQuests = 3
+	#Default time to complete a quest (in ticks). 72000 = 1 hour.
+	#Range: 1200 ~ 1728000
+	defaultCompletionTimeTicks = 72000
+
+[premium]
+	#Enable the premium quest system.
+	#Premium tier is set per-player via capability (setPremiumTier).
+	#Players with OP level 2+ automatically get tier 1 as fallback.
+	#To set a player's tier use: /questadmin setpremium <player> <0|1|2>
+	#Permission plugins: assign 'taczquestcreator.premium.tier1' or 'taczquestcreator.premium.tier2'
+	enabled = true
+	#Reward multiplier for premium tier 1 players.
+	#Permission: taczquestcreator.premium.tier1 (or OP level 2+)
+	#Range: 1.0 ~ 10.0
+	tier1Multiplier = 1.5
+	#Reward multiplier for premium tier 2 players.
+	#Permission: taczquestcreator.premium.tier2
+	#Range: 1.0 ~ 10.0
+	tier2Multiplier = 2.0
+
+[economy]
+	#Economy mode: COMMAND or HUDCREATOR.
+	#COMMAND: uses giveCommand/takeCommand below (default).
+	#HUDCREATOR: uses EconomyBridge API from HUDCreator mod directly.
+	#If HUDCREATOR is selected but the mod is not loaded, falls back to COMMAND.
+	economyMode = "COMMAND"
+	#Command to give money to a player. Compatible with Vault/EssentialsX.
+	#Placeholders: {player} = player name, {amount} = money amount.
+	#Examples: 'eco give {player} {amount}', 'money give {player} {amount}'
+	giveCommand = "eco give {player} {amount}"
+	#Command to take money from a player. Must return 0 (fail) if insufficient funds.
+	#Placeholders: {player} = player name, {amount} = money amount.
+	#Examples: 'eco take {player} {amount}', 'money take {player} {amount}'
+	takeCommand = "eco take {player} {amount}"
+
+[hud]
+	#Enable the quest HUD overlay.
+	enabled = true
+	#HUD X offset from left edge.
+	#Range: 0 ~ 500
+	xOffset = 5
+	#HUD Y offset from top edge.
+	#Range: 0 ~ 500
+	yOffset = 5
+

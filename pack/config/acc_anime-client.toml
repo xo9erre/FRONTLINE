@@ -1,0 +1,38 @@
+
+#State machine settings for accessory animations.
+#Recommended way to edit: in game open the Mod list, select this mod and press the Config button.
+#Invalid entries fall back to their defaults automatically; the game never crashes on bad values.
+[statemachine]
+	#Extra prefix rules: each entry is "gunAnimationPrefix=action", e.g. "fire=shoot".
+	#Allowed actions: shoot / inspect / inspect_empty / reload / aim.
+	#Longer prefixes match first; these rules can also override built-in matching.
+	actionAliases = []
+	#Priority when several gun actions play at once (first = highest).
+	#Members: reload / shoot / aim / inspect_empty / inspect.
+	actionPriority = ["reload", "shoot", "aim", "inspect_empty", "inspect"]
+	#true = pick a random kill variant among kill / kill_1..kill_100; false = always play the fixed one.
+	killRandom = true
+	#true = the random pick never repeats the previous variant (works only when killRandom = true).
+	killNoRepeat = true
+	#How long (ms) the check-ammo key must be held to count as a long press.
+	#Range: 50 ~ 10000
+	checkAmmoHoldMs = 600
+	#Delay (ms) before the ammo number appears after check-ammo triggers.
+	#Range: 0 ~ 5000
+	checkAmmoDelayMs = 500
+	#How long (ms) the ammo number stays visible once shown.
+	#Range: 0 ~ 20000
+	checkAmmoStayMs = 2000
+	#Maximum time (ms) a kill waits for shooting/reloading/inspecting to finish; cancelled after that.
+	#Range: 1 ~ 10000
+	killPendingWindowMs = 900
+	#Minimum duration (ms) of a kill episode.
+	#Range: 100 ~ 10000
+	killEpisodeMinMs = 800
+	#Default duration (ms) of a kill episode when no kill animation length is available.
+	#Range: 100 ~ 10000
+	killEpisodeDefaultMs = 1500
+	#Maximum duration (ms) of a kill episode.
+	#Range: 100 ~ 20000
+	killEpisodeMaxMs = 4000
+

@@ -1,0 +1,14 @@
+
+[general]
+	#If true, non-player mob deaths from TaCZ guns are broadcast to the kill feed.
+	includeMobKills = true
+	#If true, only kills by a player are broadcast (ignores NPC/turret kills).
+	requirePlayerKiller = false
+	#Radius in blocks to broadcast kill events when installed on the server (0 or negative = global to all online players).
+	#Range: -1.0 ~ 10000.0
+	broadcastRadius = 1000.0
+	#Mark the first PvP (or first server session) gun kill with a First Blood badge.
+	trackFirstBlood = true
+	#Check line-of-sight on kill to detect wallbang / penetration kills.
+	detectWallbangs = true
+

@@ -1,0 +1,82 @@
+#Default and maximum blocks per tick for print and clear tasks
+#Range: 1 ~ 3000
+masterBlocksPerTick = 1500
+
+#General Settings
+[general]
+	#Maximum number of blocks that can be placed per tick (higher values may affect server performance)
+	#Range: 1 ~ 10000
+	maxBlocksPerTick = 1500
+	#Reserved, not read yet. Prints start in auto mode; use /schematic printlayer for layer-by-layer
+	defaultLayerMode = false
+	#If true, players must be in creative mode to use the schematic printer
+	requireCreativeMode = true
+	#List of blocks that cannot be placed by the schematic printer
+	restrictedBlocks = ["minecraft:bedrock", "minecraft:end_portal", "minecraft:nether_portal", "minecraft:command_block", "minecraft:chain_command_block", "minecraft:repeating_command_block", "minecraft:structure_block", "minecraft:jigsaw"]
+	#Reserved, not read yet. The simulate preview is controlled by placement.enablePreviewMode
+	enableSimulationMode = true
+	#Maximum number of blocks allowed in a schematic to prevent server overload
+	#Range: 1000 ~ 50000000
+	max_schematic_size_blocks = 5000000
+	#Legacy alias for max_schematic_size_blocks. Kept for backward compatibility.
+	#Range: 1000 ~ 50000000
+	maxSchematicSizeBlocks = 5000000
+	#Largest schematic file (compressed, in MB) the server will load. Uncompressed NBT may be up to 32x this.
+	#Range: 1 ~ 1024
+	max_schematic_file_mb = 64
+
+#Advanced Settings
+[advanced]
+	#If true, logs each finished print and clearing layer to the server log
+	debugMode = false
+	#Reserved, not implemented yet. No backup is made before printing
+	autoBackupArea = false
+	#Reserved, not implemented yet. Progress is reported in chat after each layer
+	showProgressBar = true
+
+#Speed Control Settings
+[speedControl]
+	#Blocks per tick for slow profile
+	#Range: 1 ~ 20
+	speedProfileSlow = 1
+	#Blocks per tick for normal profile
+	#Range: 1 ~ 100
+	speedProfileNormal = 20
+	#Blocks per tick for fast profile
+	#Range: 1 ~ 500
+	speedProfileFast = 100
+	#Blocks per tick for ultra profile
+	#Range: 1 ~ 1000
+	speedProfileUltra = 500
+	#Blocks per tick for super ultra profile
+	#Range: 1 ~ 3000
+	speedProfileSuperUltra = 1500
+	#If true, automatically adjusts speed based on server load
+	enableAdaptiveSpeed = false
+	#If true, printing starts slow and accelerates to target speed
+	enableAcceleration = false
+	#How quickly printing accelerates (blocks per tick increase per tick)
+	#Range: 1 ~ 50
+	accelerationRate = 5
+
+#Survival Materials
+[survival]
+	#If true, prints by non-creative players consume real items. Pair with general.requireCreativeMode=false on survival servers.
+	#Players can also opt in per print with /schematic survival on.
+	requireMaterials = false
+	#Radius in blocks around the player to pull items from containers (chests, barrels, placed shulkers). 0 disables containers.
+	#Range: 0 ~ 32
+	containerRadius = 8
+
+#Placement Settings
+[placement]
+	#Reserved, not read yet. The pos and rotation arguments are always available
+	enablePrecisePlacement = true
+	#If true, enables a preview of schematic before placement
+	enablePreviewMode = true
+	#Maximum ghost blocks sent to a client preview; larger schematics show bounds only
+	#Range: 0 ~ 100000
+	maxPreviewBlocks = 20000
+	#If true, area-clearing (printing air first) is enabled by default for new prints
+	clearAreaDefault = false
+

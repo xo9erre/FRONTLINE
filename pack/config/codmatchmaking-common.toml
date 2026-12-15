@@ -1,0 +1,49 @@
+
+#Team Deathmatch Configuration
+[tdm]
+	#Default kill limit for new maps
+	#Range: 1 ~ 1000
+	defaultKillLimit = 75
+	#Default match timer in seconds for new maps
+	#Range: 30 ~ 3600
+	defaultTimerSeconds = 600
+	#Default minimum players to start a match
+	#Range: 1 ~ 64
+	defaultMinPlayers = 2
+	#Default maximum players per match
+	#Range: 2 ~ 128
+	defaultMaxPlayers = 64
+	#Countdown duration in seconds before match starts
+	#Range: 3 ~ 60
+	countdownSeconds = 10
+	#Invincibility duration in ticks after respawn (20 ticks = 1 second)
+	#Range: 0 ~ 200
+	respawnInvincibilityTicks = 20
+	#Delay in ticks before resetting after match ends (20 ticks = 1 second)
+	#Range: 40 ~ 600
+	endDelayTicks = 200
+	#Duration in seconds for the map vote phase after a match ends
+	#Range: 5 ~ 60
+	voteDurationSeconds = 15
+	#Maximum number of loadouts per map
+	#Range: 1 ~ 50
+	maxLoadoutsPerMap = 20
+	#XP awarded per kill
+	#Range: 1 ~ 10000
+	xpPerKill = 100
+	#Bonus XP for headshot kills (added on top of xpPerKill)
+	#Range: 0 ~ 5000
+	xpHeadshotBonus = 25
+	#Maximum player level
+	#Range: 1 ~ 200
+	maxLevel = 60
+	#XP required to reach level 1 (start of curve)
+	#Range: 10 ~ 100000
+	xpBaseLevelCost = 1000
+	#XP required to reach the max level (end of curve)
+	#Range: 10 ~ 100000
+	xpMaxLevelCost = 4000
+	#Maximum custom loadout slots per player
+	#Range: 1 ~ 20
+	maxCustomLoadouts = 10
+
