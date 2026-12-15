@@ -47,16 +47,30 @@ import os, re, sys
 log, work, report, status = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 text = open(log, encoding="utf-8", errors="replace").read()
 lines = text.splitlines()
+# Noms des mods du pack (certains contiennent ":", ex. "TaCZ: Presence")
+names = []
+for f in os.listdir("pack/mods") if os.path.isdir("pack/mods") else []:
+    if f.endswith(".pw.toml"):
+        nm = re.search(r'^name\s*=\s*"(.*)"', open(os.path.join("pack/mods", f), encoding="utf-8").read(), re.M)
+        if nm:
+            names.append(nm.group(1))
+names.sort(key=len, reverse=True)
 excluded = []
 for i, l in enumerate(lines):
     if "excluded from the CurseForge API" in l:
         # la ligne precedente (ou celle-ci) commence par "<nom>: "
+        found = None
         for cand in (l, lines[i - 1] if i else ""):
+            found = next((n for n in names if cand.startswith(n + ":")), None)
+            if found:
+                break
             m = re.match(r"^(.+?):\s", cand)
             if m and "Exception" not in m.group(1):
-                excluded.append(m.group(1).strip()); break
-        else:
-            excluded.append("(nom illisible, voir le log)")
+                found = m.group(1).strip()
+                break
+        found = found or "(nom illisible, voir le log)"
+        if found not in excluded:
+            excluded.append(found)
 # Resolution nom -> fichier attendu et projet CurseForge
 details = []
 for name in excluded:

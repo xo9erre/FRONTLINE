@@ -94,7 +94,7 @@ jobs:
             MSG="Rapport : mods a fournir"
           fi
           git diff --cached --quiet || git commit -m "$MSG"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
 
       - name: Echec si des mods manquent
