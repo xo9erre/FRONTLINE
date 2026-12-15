@@ -94,11 +94,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "d2555a23ca4bccd9621ae4dbc4b609068e85a4872bc6982a2d08b61c663432bb"
+hash = "70e27da71151aa7391bebfe66f48d82e0061c0d663d4c72e34f99c9e1fad4ee6"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "1c6bc9af5b3963d607486a7d0eac22f0881379dbde130fae4c938b80056c3bd0"
+hash = "7166ad5a71e9ad40523d0f69afda82276a2147a4fedbe0c9ef535cd092748223"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -784,8 +784,8 @@ hash = "1c0692e461dc65a0f44e979b400dcead25e4b283f8ce504fab95a146fce341cd"
 metafile = true
 
 [[files]]
-file = "mods/frontlinemain-1.5.0.jar"
-hash = "39097129b5d6984ab68416808cd5c7affcade5756519f651bf549c6c278a3ad3"
+file = "mods/frontlinemain-1.6.0.jar"
+hash = "26b932b357fe9ac915de9dc81b11b6828b3b25cd0e51219d81733de9cd057529"
 
 [[files]]
 file = "mods/geckolib.pw.toml"
