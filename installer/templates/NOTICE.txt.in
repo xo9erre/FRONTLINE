@@ -1,0 +1,38 @@
+@SERVER_NAME@ : LANCEUR DU SERVEUR
+=================================
+
+CE QUI EST INSTALLE
+- Prism Launcher @PRISM_VERSION@ (lanceur Minecraft libre et open source),
+  binaire officiel non modifie, en mode portable, dans le dossier choisi.
+- Un theme visuel et une instance preconfiguree pour le serveur @SERVER_NAME@.
+- packwiz-installer-bootstrap : met a jour les mods a chaque lancement.
+Rien n'est installe pour les autres utilisateurs du PC. Aucun droit
+administrateur n'est utilise.
+
+CE QUI EST TELECHARGE AU PREMIER LANCEMENT
+- Minecraft, ses bibliotheques et Java : depuis les serveurs officiels de
+  Mojang / Microsoft (et Adoptium pour Java si necessaire), par Prism Launcher.
+- Forge : depuis les serveurs officiels de Forge.
+- Les mods : depuis CurseForge, aux URL officielles de leurs auteurs.
+  Si un auteur interdit le telechargement par des outils tiers, une fenetre
+  vous demandera de le telecharger vous-meme sur CurseForge (une seule fois).
+- Les reglages du serveur : depuis le depot GitHub @GITHUB_REPO@.
+
+COMPTE
+Un compte Microsoft possedant Minecraft Java Edition est obligatoire. La
+connexion se fait sur la page officielle de Microsoft ; le lanceur ne voit
+jamais votre mot de passe.
+
+NON AFFILIE
+@SERVER_NAME@ n'est ni approuve ni affilie a Mojang, Microsoft, ni a
+l'equipe de Prism Launcher. Minecraft est une marque de Mojang Synergies AB.
+
+LICENCES
+- Prism Launcher : GNU GPL v3. Code source de cette version :
+  https://github.com/PrismLauncher/PrismLauncher/tree/@PRISM_VERSION@
+- packwiz-installer-bootstrap : licence MIT.
+  https://github.com/packwiz/packwiz-installer-bootstrap
+- Polices Oswald et Rajdhani des visuels : SIL Open Font License.
+
+DESINSTALLATION
+Parametres Windows > Applications > @SERVER_NAME@ > Desinstaller.
