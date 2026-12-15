@@ -1,0 +1,13 @@
+name = "[SBW] Superb Warfare"
+filename = "superbwarfare-0.8.9.1-hotfix-mc1.20.1-993063bed-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cd143b04ea8245243624c720ddd482c3aea0521e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8689629
+project-id = 1218165
