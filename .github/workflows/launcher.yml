@@ -94,7 +94,11 @@ jobs:
             MSG="Rapport : mods a fournir"
           fi
           git diff --cached --quiet || git commit -m "$MSG"
-          git pull --rebase --autostash
+          # Le reste (menus regeneres, jar telecharge) est jetable : on le
+          # retire avant de se resynchroniser avec main.
+          git reset -q --hard HEAD
+          git clean -fdq
+          git pull --rebase
           git push
 
       - name: Echec si des mods manquent

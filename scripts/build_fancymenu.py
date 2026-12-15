@@ -127,7 +127,7 @@ def logo_size(target_w):
 
 
 def title_layout(cfg):
-    parts = ["type = fancymenu_layout\n", meta(TITLE), background("title_background.jpg")]
+    parts = ["type = fancymenu_layout\n", meta(TITLE), background("title_background_anim.gif")]
     lw, lh = logo_size(170)
     parts.append(image("frontline_logo", "logo.png", "top-left", 22, 18, lw, lh))
     addr = cfg["SERVER_ADDRESS"]
