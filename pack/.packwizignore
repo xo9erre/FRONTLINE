@@ -3,3 +3,5 @@
 .gitattributes
 .gitignore
 *.zip
+# Exception : pack de skins de couteaux (genere par /tdmskin sur le serveur)
+!tacz/knife_skins.zip

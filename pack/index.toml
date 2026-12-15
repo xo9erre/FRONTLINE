@@ -94,11 +94,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "70e27da71151aa7391bebfe66f48d82e0061c0d663d4c72e34f99c9e1fad4ee6"
+hash = "8d20faef833a5148e296bd186f321af08e681d255b33812f76aa4336b181f7e2"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "7166ad5a71e9ad40523d0f69afda82276a2147a4fedbe0c9ef535cd092748223"
+hash = "31488d7fb1ce173d16a50125fe43a565e40a812fc98bf7efba485ec892fc9fe0"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -948,3 +948,7 @@ metafile = true
 file = "servers.dat"
 hash = "a27d6156d81dd1d769ad219d9007f741609ffb8363a2d18519379b8b32f6e4b5"
 preserve = true
+
+[[files]]
+file = "tacz/knife_skins.zip"
+hash = "b99366be47f1b226f54b477e9cc81807174d44ef064c90a13a2191604395f73a"
