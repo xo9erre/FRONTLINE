@@ -66,14 +66,19 @@ def smooth_noise(w, h, scale, seed):
     return out
 
 
-def contour_layer(w, h, seed, levels=22, alpha=60):
-    """Lignes de niveau type carte topographique militaire."""
-    n = smooth_noise(w // 2, h // 2, 3, seed)
-    bands = (n * levels)
+def contour_layer(w, h, seed, levels=22, alpha=60, phase=0.0):
+    """Lignes de niveau type carte topographique militaire.
+    phase (0..1) decale les niveaux : les lignes glissent, et 1 revient a 0."""
+    n = smooth_noise(w, h, 3, seed)
+    bands = (n * levels) + phase
     frac = bands - np.floor(bands)
-    line = (frac < 0.06).astype(np.uint8) * 255
-    img = Image.fromarray(line).resize((w, h), Image.BILINEAR)
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
+    # distance (en pixels) a la ligne de niveau la plus proche : trait d'epaisseur constante
+    gy, gx = np.gradient(bands)
+    slope = np.maximum(np.hypot(gx, gy), 1e-6)
+    dist = np.minimum(frac, 1 - frac) / slope
+    width = max(0.8, w / 1600)
+    line = (np.clip(1.0 - dist / width, 0, 1) * 255).astype(np.uint8)
+    img = Image.fromarray(line)
     layer = Image.new("RGBA", (w, h), ACCENT + (0,))
     layer.putalpha(img.point(lambda v: int(v * alpha / 255)))
     return layer
@@ -86,7 +91,7 @@ def draw_grid(d, w, h, step, color):
         d.line([(0, y), (w, y)], fill=color, width=1)
 
 
-def background(w=1920, h=1080, seed=7, left_shade=True):
+def background(w=1920, h=1080, seed=7, left_shade=True, phase=0.0, grid_alpha=10):
     # Degrade de base
     y = np.linspace(0, 1, h)[:, None]
     x = np.linspace(0, 1, w)[None, :]
@@ -102,12 +107,12 @@ def background(w=1920, h=1080, seed=7, left_shade=True):
     fog_layer.putalpha(fog)
     img = Image.alpha_composite(img, fog_layer)
 
-    img = Image.alpha_composite(img, contour_layer(w, h, seed, alpha=38))
+    img = Image.alpha_composite(img, contour_layer(w, h, seed, alpha=38, phase=phase))
 
     # Grille fine
     grid = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     gd = ImageDraw.Draw(grid)
-    draw_grid(gd, w, h, 64, (255, 255, 255, 10))
+    draw_grid(gd, w, h, max(16, 64 * w // 1920), (255, 255, 255, grid_alpha))
     img = Image.alpha_composite(img, grid)
 
     # Elements HUD (reticule, marqueurs, coordonnees)
@@ -159,6 +164,19 @@ def background(w=1920, h=1080, seed=7, left_shade=True):
     gl.putalpha(Image.fromarray(g))
     img = Image.alpha_composite(img, gl)
     return img
+
+
+def animated_background(path, w=960, h=540, frames=32, ms=140, seed=7):
+    """Fond anime en boucle (GIF) : les lignes de relief glissent d'un niveau
+    complet sur la boucle et la grille scintille legerement."""
+    imgs = []
+    for i in range(frames):
+        t = i / frames
+        ga = int(10 + 6 * (0.5 + 0.5 * math.sin(2 * math.pi * t * 2)))
+        imgs.append(background(w, h, seed=seed, phase=t, grid_alpha=ga).convert("RGB"))
+    pal = imgs[0].quantize(colors=128, method=Image.MEDIANCUT)
+    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in imgs]
+    q[0].save(path, save_all=True, append_images=q[1:], duration=ms, loop=0, optimize=True, disposal=1)
 
 
 def logo(cfg, w=1200, h=300):
@@ -236,21 +254,50 @@ def ico(path, base):
 
 
 def emblem(cfg, size=512):
+    """Lettres pochoir (EMBLEM_LETTERS, defaut FL) dans un cadre, souligne par une
+    ligne de front a dents (symbole de carte militaire)."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    m = size // 16
-    # bouclier hexagonal
-    pts = []
-    for i in range(6):
-        a = math.radians(60 * i - 90)
-        pts.append((size / 2 + (size / 2 - m) * math.cos(a), size / 2 + (size / 2 - m) * math.sin(a)))
-    d.polygon(pts, fill=BG1 + (255,), outline=ACCENT + (255,), width=size // 24)
-    letter = cfg["SERVER_NAME"].strip()[:1].upper() or "F"
-    f = font("Oswald_wght_700.ttf", int(size * 0.62))
-    tw = d.textlength(letter, font=f)
-    bbox = d.textbbox((0, 0), letter, font=f)
-    d.text(((size - tw) / 2, (size - (bbox[3] - bbox[1])) / 2 - bbox[1]), letter, font=f, fill=WHITE + (255,))
-    d.rectangle([size * 0.30, size * 0.80, size * 0.70, size * 0.80 + size // 28], fill=ACCENT + (255,))
+    u = size / 512
+    x0, y0, x1, y1 = 40 * u, 100 * u, 472 * u, 380 * u
+    d.rectangle([x0, y0, x1, y1], fill=BG1 + (255,), outline=ACCENT + (255,), width=int(10 * u))
+    letters = (cfg.get("EMBLEM_LETTERS") or "FL").upper()[:3]
+    f = font("Oswald_wght_700.ttf", int(200 * u))
+    gap = 22 * u
+    masks = []
+    for ch in letters:
+        bb = d.textbbox((0, 0), ch, font=f)
+        w, h = bb[2] - bb[0], bb[3] - bb[1]
+        m = Image.new("L", (int(w) + 2, int(h) + 2), 0)
+        ImageDraw.Draw(m).text((-bb[0], -bb[1]), ch, font=f, fill=255)
+        a = np.asarray(m) > 127
+        # pont de pochoir : on coupe juste a droite de la barre verticale (colonnes pleines)
+        full = np.where(a.mean(axis=0) > 0.9)[0]
+        if len(full):
+            c = int(full.max()) + 1
+            arr = np.asarray(m).copy()
+            arr[:, c:c + max(2, int(7 * u))] = 0
+            m = Image.fromarray(arr)
+        # lettres elargies : pochoir plus massif, moins "affiche de film"
+        m = m.resize((int(m.width * 1.45), m.height), Image.LANCZOS)
+        masks.append(m)
+    total = sum(m.width for m in masks) + gap * (len(masks) - 1)
+    x = (size - total) / 2
+    hmax = max(m.height for m in masks)
+    yt = (y0 + y1) / 2 - hmax / 2
+    for m in masks:
+        layer = Image.new("RGBA", m.size, WHITE + (255,))
+        img.paste(layer, (int(x), int(yt + hmax - m.height)), m)
+        x += m.width + gap
+    # ligne de front : barre d'accent avec dents vers le bas
+    d = ImageDraw.Draw(img)
+    by = y1 + 16 * u
+    d.rectangle([x0, by, x1, by + 12 * u], fill=ACCENT + (255,))
+    n = 7
+    step = (x1 - x0) / n
+    for i in range(n):
+        cx = x0 + step * (i + 0.5)
+        d.polygon([(cx - 16 * u, by + 12 * u), (cx + 16 * u, by + 12 * u), (cx, by + 34 * u)], fill=ACCENT + (255,))
     return img
 
 
@@ -282,6 +329,7 @@ def main():
     bg.convert("RGB").save(os.path.join(FM_ASSETS, "title_background.jpg"), quality=90, optimize=True)
     background(left_shade=False, seed=11).convert("RGB").resize((1600, 900), Image.LANCZOS).save(
         os.path.join(CATPACKS, "frontline.jpg"), quality=88, optimize=True)
+    animated_background(os.path.join(FM_ASSETS, "title_background_anim.gif"))
     logo(cfg).save(os.path.join(FM_ASSETS, "logo.png"), optimize=True)
     for st in ("normal", "hover", "inactive"):
         button(st).save(os.path.join(FM_ASSETS, f"button_{st}.png"), optimize=True)
