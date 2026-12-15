@@ -60,6 +60,10 @@ public final class CaseBridge {
     private static Method managerOpen;
     private static Method managerGive;
     private static Method displayLabel;
+    private static Method unlockHas;
+    private static Method unlockName;
+    private static Method xpAward;
+    private static Method xpNeeded;
 
     /** Icones lues dans codlrfix-cases.json : caisse -> signature du lot -> icone. */
     private static Map<String, Map<String, String>> icons = new HashMap<>();
@@ -99,6 +103,18 @@ public final class CaseBridge {
             roll = mgr.getDeclaredMethod("roll", List.class);
             markKnives = mgr.getDeclaredMethod("markKnivesExclusive", List.class);
             applyReward = mgr.getDeclaredMethod("applyReward", ServerPlayer.class, lootCls);
+            try {
+                Class<?> um = Class.forName("fr.codlrfix.unlock.UnlockManager");
+                Class<?> xs = Class.forName("fr.codlrfix.xp.XpSources");
+                unlockHas = um.getMethod("has", UUID.class, String.class);
+                unlockName = um.getMethod("displayName", String.class);
+                xpAward = xs.getMethod("award", ServerPlayer.class, int.class, String.class, boolean.class);
+                xpNeeded = xs.getMethod("xpNeededForNextLevel", ServerPlayer.class);
+            } catch (Throwable t) {
+                // Doublons : on laisse alors la regle de codlrfix (duplicateXpPercent global).
+                unlockHas = null;
+                FrontlineMain.LOGGER.warn("[frontlinemain] doublons par rarete indisponibles : {}", t.toString());
+            }
             for (Method m : new Method[]{usableLoot, roll, markKnives, applyReward}) {
                 m.setAccessible(true);
             }
@@ -307,7 +323,10 @@ public final class CaseBridge {
             }
             markKnives.invoke(null, usable);
             dataAdd.invoke(null, player.getUUID(), key, -1);
-            String result = String.valueOf(applyReward.invoke(null, player, won));
+            String result = duplicate(player, won);
+            if (result == null) {
+                result = String.valueOf(applyReward.invoke(null, player, won));
+            }
             Object tier = tiers.get(String.valueOf(field(won, "tier")));
             String tierLabel = String.valueOf(tierCall(tier, "label"));
             int tierRgb = (Integer) tierCall(tier, "rgb");
@@ -342,6 +361,34 @@ public final class CaseBridge {
                 player.sendSystemMessage(Component.literal("Ouverture impossible.").withStyle(ChatFormatting.RED));
             }
             sync(player, false);
+        }
+    }
+
+    /**
+     * Doublon d'arme ou de skin : XP selon la rarete (crates.json, duplicateXpByTier, en % de l'XP
+     * du prochain niveau). Renvoie null si ce n'est pas un doublon : codlrfix donne alors le lot.
+     */
+    private static String duplicate(ServerPlayer player, Object loot) {
+        String type = String.valueOf(field(loot, "type"));
+        if (unlockHas == null || !(type.equals("weapon") || type.equals("knife"))) {
+            return null;
+        }
+        try {
+            String id = String.valueOf(field(loot, "id"));
+            if (!Boolean.TRUE.equals(unlockHas.invoke(null, player.getUUID(), id))) {
+                return null;
+            }
+            double pct = Crates.get().duplicatePercent(String.valueOf(field(loot, "tier")));
+            int needed = (Integer) xpNeeded.invoke(null, player);
+            int xp = (int) Math.max(1L, Math.round(needed * pct / 100.0));
+            xpAward.invoke(null, player, xp, null, false);
+            Object label = field(loot, "label");
+            String name = label != null && !String.valueOf(label).isBlank() ? String.valueOf(label)
+                    : String.valueOf(unlockName.invoke(null, id));
+            return name + " (doublon : +" + xp + " XP)";
+        } catch (Throwable t) {
+            FrontlineMain.LOGGER.warn("[frontlinemain] doublon : regle de codlrfix utilisee ({})", t.toString());
+            return null;
         }
     }
 

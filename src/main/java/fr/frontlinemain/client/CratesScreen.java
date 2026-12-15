@@ -4,8 +4,11 @@ import fr.frontlinemain.net.C2SCrates;
 import fr.frontlinemain.net.FlNetwork;
 import fr.frontlinemain.net.S2CCrateRoll;
 import fr.frontlinemain.net.S2CCrates;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,8 +21,9 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Menu des caisses : liste a gauche (stock), contenu de la caisse choisie a droite (icone, nom,
- * rarete, chance), bouton OUVRIR, infos des sources en bas. A l'ouverture : roulette avec icones.
+ * Menu des caisses : liste a gauche (APERCU puis stock), a droite l'apercu de toutes les caisses
+ * (raretes et icones) ou le contenu de la caisse choisie (icone, nom, rarete, chance) avec OUVRIR,
+ * infos des sources en bas. A l'ouverture : roulette avec icones.
  */
 @OnlyIn(Dist.CLIENT)
 public class CratesScreen extends Screen {
@@ -30,8 +34,10 @@ public class CratesScreen extends Screen {
     private static final int CARD_W = 76;
     private static final int CARD_H = 84;
     private static final int GAP = 4;
+    private static final String OVERVIEW = "__apercu";
+    private static final int ICON = 18;
 
-    private String selected;
+    private String selected = OVERVIEW;
     private int scroll;
 
     private S2CCrateRoll roll;
@@ -73,8 +79,10 @@ public class CratesScreen extends Screen {
                 return c;
             }
         }
-        selected = s.cases.get(0).id();
-        return s.cases.get(0);
+        if (!OVERVIEW.equals(selected)) {
+            selected = OVERVIEW;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ rendu
@@ -95,7 +103,12 @@ public class CratesScreen extends Screen {
             g.drawCenteredString(font, "Aucune caisse configuree (config/codlrfix-cases.json).", width / 2, height / 2, 0xFFAAAAAA);
         } else {
             renderList(g, s, mouseX, mouseY);
-            renderContent(g, current(s), mouseX, mouseY);
+            S2CCrates.Case c = current(s);
+            if (c == null) {
+                renderOverview(g, s, mouseX, mouseY);
+            } else {
+                renderContent(g, c, mouseX, mouseY);
+            }
             renderInfo(g, s);
         }
         super.render(g, mouseX, mouseY, partial);
@@ -110,6 +123,17 @@ public class CratesScreen extends Screen {
         int w = listW();
         g.drawString(font, "MES CAISSES", x, y - 2, 0xFF888888, false);
         y += 10;
+        boolean ovSel = OVERVIEW.equals(selected);
+        boolean ovHover = roll == null && mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2;
+        g.fill(x, y, x + w, y + ROW_H - 2, ovSel ? 0xE0303030 : ovHover ? 0xE0262626 : 0xD0181818);
+        g.fill(x, y, x + 3, y + ROW_H - 2, ACCENT);
+        if (ovSel) {
+            g.fill(x + w - 1, y, x + w, y + ROW_H - 2, ACCENT);
+        }
+        g.drawString(font, "APERCU", x + 8, y + 6, ACCENT, false);
+        String tot = "x" + ClientCrates.total();
+        g.drawString(font, tot, x + w - font.width(tot) - 5, y + 6, 0xFF888888, false);
+        y += ROW_H;
         for (S2CCrates.Case c : s.cases) {
             boolean sel = c.id().equals(selected);
             boolean hover = roll == null && mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2;
@@ -167,6 +191,126 @@ public class CratesScreen extends Screen {
         int[] b = openButton();
         boolean can = c.count() > 0 && roll == null;
         ClientHooks.drawButton(g, font, b, can ? "OUVRIR" : "AUCUNE CAISSE", can ? 0xFF55FF55 : 0xFF666666, can && inside(b, mx, my));
+    }
+
+    /** Totaux par rarete d'une caisse, du plus frequent au plus rare : label -> {rgb, pct}. */
+    private static List<Map.Entry<String, double[]>> tiersOf(S2CCrates.Case c) {
+        Map<String, double[]> m = new LinkedHashMap<>();
+        for (S2CCrates.Loot l : c.loots()) {
+            double[] v = m.computeIfAbsent(l.tier(), k -> new double[]{l.rgb(), 0});
+            v[1] += l.pct();
+        }
+        List<Map.Entry<String, double[]>> out = new ArrayList<>(m.entrySet());
+        out.sort((a, b) -> Double.compare(b.getValue()[1], a.getValue()[1]));
+        return out;
+    }
+
+    private int overviewBlockH(S2CCrates.Case c, int rw) {
+        int perRow = Math.max(1, (rw - 8) / (ICON + 2));
+        int rows = (c.loots().size() + perRow - 1) / perRow;
+        return 12 + 6 + 12 + rows * (ICON + 2) + 10;
+    }
+
+    /** Apercu : chaque caisse avec sa barre de raretes, le detail des chances et les icones de ses lots. */
+    private void renderOverview(GuiGraphics g, S2CCrates s, int mx, int my) {
+        int lx = 10 + listW() + 10;
+        int rw = width - lx - 10;
+        int top = 32;
+        g.drawString(font, "APERCU DES CAISSES", lx, top - 2, ACCENT, false);
+        String hint = "Clique une caisse pour l'ouvrir";
+        g.drawString(font, hint, lx + rw - font.width(hint), top - 2, 0xFF888888, false);
+        int gy = top + 12;
+        int bottom = height - 92;
+        int total = 0;
+        for (S2CCrates.Case c : s.cases) {
+            total += overviewBlockH(c, rw);
+        }
+        scroll = Mth.clamp(scroll, 0, Math.max(0, total - (bottom - gy)));
+        g.enableScissor(lx, gy, lx + rw, bottom);
+        String tip = null;
+        int y = gy - scroll;
+        for (S2CCrates.Case c : s.cases) {
+            int bh = overviewBlockH(c, rw);
+            if (y + bh >= gy && y <= bottom) {
+                boolean hoverHead = roll == null && mx >= lx && mx < lx + rw && my >= y && my < y + 12 && my >= gy && my < bottom;
+                g.fill(lx, y, lx + rw, y + bh - 4, hoverHead ? 0xD0262626 : 0xC0161616);
+                g.fill(lx, y, lx + 2, y + bh - 4, 0xFF000000 | c.rgb());
+                g.drawString(font, c.name().toUpperCase(Locale.ROOT), lx + 6, y + 3, 0xFF000000 | c.rgb(), false);
+                String cnt = c.count() > 0 ? "x" + c.count() : "aucune";
+                g.drawString(font, cnt, lx + rw - font.width(cnt) - 5, y + 3, c.count() > 0 ? ACCENT : 0xFF555555, false);
+                // Barre des raretes
+                List<Map.Entry<String, double[]>> tiers = tiersOf(c);
+                int bx = lx + 6;
+                int bw = rw - 12;
+                int by = y + 14;
+                double sum = 0;
+                for (Map.Entry<String, double[]> t : tiers) {
+                    sum += t.getValue()[1];
+                }
+                int cx = bx;
+                for (int i = 0; i < tiers.size(); i++) {
+                    double[] v = tiers.get(i).getValue();
+                    int segW = i == tiers.size() - 1 ? bx + bw - cx : (int) Math.round(bw * v[1] / Math.max(1e-9, sum));
+                    segW = Math.max(2, segW);
+                    g.fill(cx, by, Math.min(bx + bw, cx + segW), by + 4, 0xFF000000 | (int) v[0]);
+                    if (roll == null && mx >= cx && mx < cx + segW && my >= by - 1 && my < by + 5 && my >= gy && my < bottom) {
+                        tip = tiers.get(i).getKey() + " : " + pct(v[1]);
+                    }
+                    cx += segW;
+                }
+                // Chances par rarete, en texte
+                int tx = bx;
+                int ty = y + 20;
+                for (Map.Entry<String, double[]> t : tiers) {
+                    String lab = t.getKey() + " " + pct(t.getValue()[1]);
+                    int lw = font.width(lab);
+                    if (tx + lw > bx + bw) {
+                        break;
+                    }
+                    g.drawString(font, lab, tx, ty, 0xFF000000 | (int) t.getValue()[0], false);
+                    tx += lw + 8;
+                }
+                // Icones des lots, du plus rare au plus frequent
+                List<S2CCrates.Loot> loots = c.loots();
+                int perRow = Math.max(1, (rw - 8) / (ICON + 2));
+                for (int i = 0; i < loots.size(); i++) {
+                    S2CCrates.Loot l = loots.get(i);
+                    int ix = bx + (i % perRow) * (ICON + 2);
+                    int iy = y + 31 + (i / perRow) * (ICON + 2);
+                    g.fill(ix, iy, ix + ICON, iy + ICON, 0x60000000 | (l.rgb() & 0xFFFFFF));
+                    g.fill(ix, iy + ICON - 2, ix + ICON, iy + ICON, 0xFF000000 | l.rgb());
+                    g.renderItem(ClientCrates.icon(l), ix + 1, iy + 1);
+                    if (roll == null && mx >= ix && mx < ix + ICON && my >= iy && my < iy + ICON && my >= gy && my < bottom) {
+                        tip = l.label() + "  [" + l.tier() + "]  " + pct(l.pct());
+                    }
+                }
+            }
+            y += bh;
+        }
+        g.disableScissor();
+        if (tip != null) {
+            g.renderTooltip(font, Component.literal(tip), mx, my);
+        }
+    }
+
+    /** Caisse dont l'en-tete est sous la souris dans l'apercu, sinon null. */
+    private S2CCrates.Case overviewHit(S2CCrates s, double mx, double my) {
+        int lx = 10 + listW() + 10;
+        int rw = width - lx - 10;
+        int gy = 44;
+        int bottom = height - 92;
+        if (mx < lx || mx >= lx + rw || my < gy || my >= bottom) {
+            return null;
+        }
+        int y = gy - scroll;
+        for (S2CCrates.Case c : s.cases) {
+            int bh = overviewBlockH(c, rw);
+            if (my >= y && my < y + bh - 4) {
+                return c;
+            }
+            y += bh;
+        }
+        return null;
     }
 
     private static String pct(double p) {
@@ -319,6 +463,13 @@ public class CratesScreen extends Screen {
         int x = 10;
         int y = 42;
         int w = listW();
+        if (mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2) {
+            selected = OVERVIEW;
+            scroll = 0;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+            return true;
+        }
+        y += ROW_H;
         for (S2CCrates.Case c : s.cases) {
             if (mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2) {
                 selected = c.id();
@@ -332,6 +483,15 @@ public class CratesScreen extends Screen {
             }
         }
         S2CCrates.Case c = current(s);
+        if (c == null) {
+            S2CCrates.Case hit = overviewHit(s, mx, my);
+            if (hit != null) {
+                selected = hit.id();
+                scroll = 0;
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+                return true;
+            }
+        }
         if (c != null && c.count() > 0 && inside(openButton(), mx, my)) {
             FlNetwork.sendToServer(new C2SCrates(true, c.id()));
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));

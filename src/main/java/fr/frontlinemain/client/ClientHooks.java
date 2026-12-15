@@ -11,6 +11,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -19,7 +21,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Ajouts cote client, sans modifier codmatchmaking :
- *  - deux boutons RANKED et STATS ARMES dans le menu principal (LoadoutSelectionScreen, vue lobby) ;
+ *  - boutons RANKED et STATS ARMES a droite du menu principal (LoadoutSelectionScreen, vue lobby),
+ *    CAISSES a gauche ;
  *  - titre "VOTE : MODE DE JEU" sur l'ecran de vote quand on vote pour un mode.
  * Le menu de codmatchmaking dessine ses boutons a la main : on fait pareil (dessin + clic par evenement).
  */
@@ -32,7 +35,7 @@ public final class ClientHooks {
         MinecraftForge.EVENT_BUS.register(ClientHooks.class);
     }
 
-    /** {x, y, w, h} des boutons RANKED, STATS ARMES et CAISSES. */
+    /** {x, y, w, h} des boutons RANKED, STATS ARMES (a droite du menu) et CAISSES (a gauche). */
     private static int[][] buttons(Screen s) {
         int w = s.width;
         int h = s.height;
@@ -42,10 +45,11 @@ public final class ClientHooks {
         int space = w - (cx + 108) - 4;
         if (space >= 90) {
             int bw = Math.min(140, space);
-            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}, {cx + 108, weaponsY + 76, bw, 30}};
+            // CAISSES a gauche, de la hauteur de PLAY jusqu'a WEAPONS (bouton haut et visible).
+            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}, {cx - 108 - bw, playY, bw, weaponsY + 30 - playY}};
         }
-        // Ecran etroit : dans la barre du haut, de part et d'autre du titre.
-        return new int[][]{{4, 3, 80, 16}, {w - 84, 3, 80, 16}, {w - 84, 21, 80, 16}};
+        // Ecran etroit : dans la barre du haut, CAISSES a gauche, RANKED et STATS ARMES a droite.
+        return new int[][]{{w - 84, 3, 80, 16}, {w - 84, 21, 80, 16}, {4, 3, 80, 16}};
     }
 
     private static boolean inside(int[] r, double mx, double my) {
@@ -66,8 +70,23 @@ public final class ClientHooks {
             drawButton(g, font, b[0], "RANKED", 0xFFFFAA00, inside(b[0], event.getMouseX(), event.getMouseY()));
             drawButton(g, font, b[1], "STATS ARMES", 0xFF55FFFF, inside(b[1], event.getMouseX(), event.getMouseY()));
             int n = ClientCrates.total();
-            drawButton(g, font, b[2], n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFBBBBBB,
-                    inside(b[2], event.getMouseX(), event.getMouseY()));
+            int[] cb = b[2];
+            boolean hov = inside(cb, event.getMouseX(), event.getMouseY());
+            int accent = n > 0 ? 0xFF55FF55 : 0xFFBBBBBB;
+            if (cb[3] >= 60) {
+                // Grand bouton a gauche : coffre x2, CAISSES, puis le stock.
+                drawButton(g, font, cb, "", accent, hov);
+                g.pose().pushPose();
+                g.pose().translate(cb[0] + cb[2] / 2F - 16, cb[1] + cb[3] / 2F - 30, 0);
+                g.pose().scale(2F, 2F, 1F);
+                g.renderItem(new ItemStack(Items.CHEST), 0, 0);
+                g.pose().popPose();
+                g.drawCenteredString(font, "CAISSES", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 8, hov ? 0xFFFFFFFF : accent);
+                g.drawCenteredString(font, n > 0 ? n + " a ouvrir" : "aucune", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 20,
+                        n > 0 ? 0xFFFFAA00 : 0xFF777777);
+            } else {
+                drawButton(g, font, cb, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", accent, hov);
+            }
         } else if (s instanceof MapVoteScreen) {
             List<String> names = ClientGameDataCache.getInstance().getVoteMapNames();
             if (!names.isEmpty() && names.get(0).startsWith(FlMode.VOTE_PREFIX)) {

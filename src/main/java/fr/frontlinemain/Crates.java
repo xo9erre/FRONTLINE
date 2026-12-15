@@ -69,6 +69,29 @@ public final class Crates {
         public Map<String, String> rankCaseByRank = new LinkedHashMap<>();
         /** Ouvrir une caisse pendant une partie. */
         public boolean openDuringMatch = false;
+        /**
+         * Doublon d'arme ou de skin : XP rendue selon la rarete du lot, en % de l'XP du prochain
+         * niveau (5 % par cran de rarete). Rarete absente : duplicateXpDefault.
+         */
+        public Map<String, Double> duplicateXpByTier = defaultDuplicates();
+        public double duplicateXpDefault = 10;
+
+        private static Map<String, Double> defaultDuplicates() {
+            Map<String, Double> m = new LinkedHashMap<>();
+            m.put("commun", 5.0);
+            m.put("peucommun", 10.0);
+            m.put("rare", 15.0);
+            m.put("epique", 20.0);
+            m.put("legendaire", 25.0);
+            m.put("mythique", 30.0);
+            m.put("couteau", 25.0);
+            return m;
+        }
+
+        public double duplicatePercent(String tier) {
+            Double v = duplicateXpByTier == null || tier == null ? null : duplicateXpByTier.get(tier);
+            return Math.max(0, Math.min(100, v == null ? duplicateXpDefault : v));
+        }
     }
 
     private static Config config = new Config();
@@ -81,6 +104,9 @@ public final class Crates {
         c.streaks.removeIf(s -> s == null || s.days <= 0 || s.caseId == null || s.caseId.isBlank());
         if (c.rankCaseByRank == null) {
             c.rankCaseByRank = new LinkedHashMap<>();
+        }
+        if (c.duplicateXpByTier == null) {
+            c.duplicateXpByTier = new LinkedHashMap<>();
         }
         config = c;
         Json.save("crates.json", c);
