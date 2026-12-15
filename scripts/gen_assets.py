@@ -289,15 +289,30 @@ def emblem(cfg, size=512):
         layer = Image.new("RGBA", m.size, WHITE + (255,))
         img.paste(layer, (int(x), int(yt + hmax - m.height)), m)
         x += m.width + gap
-    # ligne de front : barre d'accent avec dents vers le bas
+    # bande "glitch" : barre d'accent coupee en tranches decalees + eclat de flash
     d = ImageDraw.Draw(img)
     by = y1 + 16 * u
-    d.rectangle([x0, by, x1, by + 12 * u], fill=ACCENT + (255,))
-    n = 7
-    step = (x1 - x0) / n
-    for i in range(n):
-        cx = x0 + step * (i + 0.5)
-        d.polygon([(cx - 16 * u, by + 12 * u), (cx + 16 * u, by + 12 * u), (cx, by + 34 * u)], fill=ACCENT + (255,))
+    slices = [  # (decalage x, debut, fin en fraction de largeur, hauteur)
+        (0, 0.00, 0.46, 10), (14, 0.46, 0.71, 10), (-10, 0.71, 1.00, 10),
+        (26, 0.10, 0.38, 5), (-22, 0.58, 0.92, 5),
+    ]
+    yy = by
+    for k, (dx, f0, f1, hh) in enumerate(slices):
+        if k == 3:
+            yy = by + 16 * u
+        if k == 4:
+            yy = by + 25 * u
+        xa, xb = x0 + (x1 - x0) * f0 + dx * u, x0 + (x1 - x0) * f1 + dx * u
+        d.rectangle([xa, yy, xb, yy + hh * u], fill=ACCENT + (255,))
+    # eclat blanc fin qui deborde du cadre
+    d.rectangle([x0 - 24 * u, by + 4 * u, x0 + (x1 - x0) * 0.30, by + 6 * u], fill=WHITE + (235,))
+    d.rectangle([x0 + (x1 - x0) * 0.78, by + 20 * u, x1 + 30 * u, by + 22 * u], fill=WHITE + (200,))
+    # decalage glitch sur une tranche des lettres
+    gy0, gy1 = int(yt + hmax * 0.60), int(yt + hmax * 0.70)
+    bx0, bx1 = int(x0 + 20 * u), int(x1 - 40 * u)
+    band = img.crop((bx0, gy0, bx1, gy1))
+    img.paste(Image.new("RGBA", band.size, BG1 + (255,)), (bx0, gy0))
+    img.alpha_composite(band, (bx0 + int(12 * u), gy0))
     return img
 
 
