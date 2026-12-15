@@ -32,7 +32,7 @@ public final class ClientHooks {
         MinecraftForge.EVENT_BUS.register(ClientHooks.class);
     }
 
-    /** {x, y, w, h} du bouton RANKED puis du bouton STATS ARMES. */
+    /** {x, y, w, h} des boutons RANKED, STATS ARMES et CAISSES. */
     private static int[][] buttons(Screen s) {
         int w = s.width;
         int h = s.height;
@@ -42,10 +42,10 @@ public final class ClientHooks {
         int space = w - (cx + 108) - 4;
         if (space >= 90) {
             int bw = Math.min(140, space);
-            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}};
+            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}, {cx + 108, weaponsY + 76, bw, 30}};
         }
         // Ecran etroit : dans la barre du haut, de part et d'autre du titre.
-        return new int[][]{{4, 3, 80, 16}, {w - 84, 3, 80, 16}};
+        return new int[][]{{4, 3, 80, 16}, {w - 84, 3, 80, 16}, {w - 84, 21, 80, 16}};
     }
 
     private static boolean inside(int[] r, double mx, double my) {
@@ -65,6 +65,9 @@ public final class ClientHooks {
             int[][] b = buttons(s);
             drawButton(g, font, b[0], "RANKED", 0xFFFFAA00, inside(b[0], event.getMouseX(), event.getMouseY()));
             drawButton(g, font, b[1], "STATS ARMES", 0xFF55FFFF, inside(b[1], event.getMouseX(), event.getMouseY()));
+            int n = ClientCrates.total();
+            drawButton(g, font, b[2], n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFBBBBBB,
+                    inside(b[2], event.getMouseX(), event.getMouseY()));
         } else if (s instanceof MapVoteScreen) {
             List<String> names = ClientGameDataCache.getInstance().getVoteMapNames();
             if (!names.isEmpty() && names.get(0).startsWith(FlMode.VOTE_PREFIX)) {
@@ -95,6 +98,11 @@ public final class ClientHooks {
             return;
         }
         int[][] b = buttons(s);
+        if (inside(b[2], event.getMouseX(), event.getMouseY())) {
+            event.setCanceled(true);
+            Minecraft.getInstance().setScreen(new CratesScreen());
+            return;
+        }
         int tab = -1;
         if (inside(b[0], event.getMouseX(), event.getMouseY())) {
             tab = StatsScreen.TAB_RANKED;

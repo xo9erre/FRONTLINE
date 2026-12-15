@@ -30,6 +30,7 @@ public class FrontlineMain {
         BrLoot.load();
         Camos.load();
         Challenges.load();
+        Crates.load();
     }
 
     private static void onServerStarting(ServerStartingEvent event) {

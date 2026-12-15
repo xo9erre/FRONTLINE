@@ -168,6 +168,7 @@ public final class RankedManager {
                 killer.sendSystemMessage(Component.literal("PROMOTION : " + c.rankName(r[1]).toUpperCase(java.util.Locale.ROOT))
                         .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
                 Rewards.announceUnlocked(killer, r[0], r[1]);
+                Crates.onPromotion(killer, r[0], r[1]);
             }
         }
         StatsStore.PlayerStats v = StatsStore.get(victim.getUUID(), victim.getName().getString());

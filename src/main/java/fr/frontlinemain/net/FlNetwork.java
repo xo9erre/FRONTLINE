@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
 public final class FlNetwork {
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(FrontlineMain.MOD_ID, "main"),
             () -> VERSION,
@@ -34,6 +34,15 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CRankInfo.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CRankInfo::encode).decoder(S2CRankInfo::decode)
                 .consumerMainThread(S2CRankInfo::handle).add();
+        CHANNEL.messageBuilder(C2SCrates.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SCrates::encode).decoder(C2SCrates::decode)
+                .consumerMainThread(C2SCrates::handle).add();
+        CHANNEL.messageBuilder(S2CCrates.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCrates::encode).decoder(S2CCrates::decode)
+                .consumerMainThread(S2CCrates::handle).add();
+        CHANNEL.messageBuilder(S2CCrateRoll.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCrateRoll::encode).decoder(S2CCrateRoll::decode)
+                .consumerMainThread(S2CCrateRoll::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {

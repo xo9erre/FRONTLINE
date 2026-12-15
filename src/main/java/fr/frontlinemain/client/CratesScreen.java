@@ -1,0 +1,366 @@
+package fr.frontlinemain.client;
+
+import fr.frontlinemain.net.C2SCrates;
+import fr.frontlinemain.net.FlNetwork;
+import fr.frontlinemain.net.S2CCrateRoll;
+import fr.frontlinemain.net.S2CCrates;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+/**
+ * Menu des caisses : liste a gauche (stock), contenu de la caisse choisie a droite (icone, nom,
+ * rarete, chance), bouton OUVRIR, infos des sources en bas. A l'ouverture : roulette avec icones.
+ */
+@OnlyIn(Dist.CLIENT)
+public class CratesScreen extends Screen {
+    private static final int ACCENT = 0xFFFFAA00;
+    private static final int ROW_H = 22;
+    private static final int TILE_W = 56;
+    private static final int TILE_H = 58;
+    private static final int CARD_W = 76;
+    private static final int CARD_H = 84;
+    private static final int GAP = 4;
+
+    private String selected;
+    private int scroll;
+
+    private S2CCrateRoll roll;
+    private long rollStart;
+    private int lastTickCard = -1;
+    private boolean rollDone;
+
+    public CratesScreen() {
+        super(Component.literal("Caisses"));
+    }
+
+    @Override
+    protected void init() {
+        FlNetwork.sendToServer(new C2SCrates(false, ""));
+    }
+
+    // ------------------------------------------------------------------ geometrie
+
+    private int listW() {
+        return Mth.clamp(width / 4, 110, 170);
+    }
+
+    private int[] openButton() {
+        int lx = 10 + listW() + 10;
+        int rw = width - lx - 10;
+        return new int[]{lx + rw - 130, height - 34, 120, 22};
+    }
+
+    private static boolean inside(int[] r, double mx, double my) {
+        return mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
+    }
+
+    private S2CCrates.Case current(S2CCrates s) {
+        if (s == null || s.cases.isEmpty()) {
+            return null;
+        }
+        for (S2CCrates.Case c : s.cases) {
+            if (c.id().equals(selected)) {
+                return c;
+            }
+        }
+        selected = s.cases.get(0).id();
+        return s.cases.get(0);
+    }
+
+    // ------------------------------------------------------------------ rendu
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        renderBackground(g);
+        g.fill(0, 0, width, 22, 0xF0121212);
+        g.fill(0, 22, width, 23, ACCENT);
+        g.drawCenteredString(font, "CAISSES", width / 2, 7, ACCENT);
+        S2CCrates s = ClientCrates.state();
+        if (s == null) {
+            g.drawCenteredString(font, "Chargement...", width / 2, height / 2, 0xFFAAAAAA);
+        } else if (!s.available) {
+            g.drawCenteredString(font, "Caisses indisponibles : codlrfix absent ou incompatible sur le serveur.",
+                    width / 2, height / 2, 0xFFFF5555);
+        } else if (s.cases.isEmpty()) {
+            g.drawCenteredString(font, "Aucune caisse configuree (config/codlrfix-cases.json).", width / 2, height / 2, 0xFFAAAAAA);
+        } else {
+            renderList(g, s, mouseX, mouseY);
+            renderContent(g, current(s), mouseX, mouseY);
+            renderInfo(g, s);
+        }
+        super.render(g, mouseX, mouseY, partial);
+        if (roll != null) {
+            renderRoll(g, mouseX, mouseY);
+        }
+    }
+
+    private void renderList(GuiGraphics g, S2CCrates s, int mx, int my) {
+        int x = 10;
+        int y = 32;
+        int w = listW();
+        g.drawString(font, "MES CAISSES", x, y - 2, 0xFF888888, false);
+        y += 10;
+        for (S2CCrates.Case c : s.cases) {
+            boolean sel = c.id().equals(selected);
+            boolean hover = roll == null && mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2;
+            boolean empty = c.count() <= 0;
+            g.fill(x, y, x + w, y + ROW_H - 2, sel ? 0xE0303030 : hover ? 0xE0262626 : 0xD0181818);
+            g.fill(x, y, x + 3, y + ROW_H - 2, 0xFF000000 | c.rgb());
+            if (sel) {
+                g.fill(x + w - 1, y, x + w, y + ROW_H - 2, ACCENT);
+            }
+            String count = "x" + c.count();
+            int cw = font.width(count);
+            g.drawString(font, font.plainSubstrByWidth(c.name(), w - cw - 16), x + 8, y + 6, empty ? 0xFF777777 : 0xFFFFFFFF, false);
+            g.drawString(font, count, x + w - cw - 5, y + 6, empty ? 0xFF555555 : ACCENT, false);
+            y += ROW_H;
+            if (y > height - 90) {
+                break;
+            }
+        }
+    }
+
+    private void renderContent(GuiGraphics g, S2CCrates.Case c, int mx, int my) {
+        if (c == null) {
+            return;
+        }
+        int lx = 10 + listW() + 10;
+        int rw = width - lx - 10;
+        int top = 32;
+        g.drawString(font, c.name().toUpperCase(Locale.ROOT), lx, top - 2, 0xFF000000 | c.rgb(), false);
+        String sub = c.count() > 0 ? c.count() + " a ouvrir" : "Aucune en stock";
+        g.drawString(font, sub, lx + rw - font.width(sub), top - 2, 0xFF888888, false);
+        int gy = top + 12;
+        int bottom = height - 92;
+        int cols = Math.max(1, (rw + 4) / (TILE_W + 4));
+        int rows = (c.loots().size() + cols - 1) / cols;
+        int maxScroll = Math.max(0, rows * (TILE_H + 4) - (bottom - gy));
+        scroll = Mth.clamp(scroll, 0, maxScroll);
+        g.enableScissor(lx, gy, lx + rw, bottom);
+        String hoverText = null;
+        for (int i = 0; i < c.loots().size(); i++) {
+            S2CCrates.Loot l = c.loots().get(i);
+            int tx = lx + (i % cols) * (TILE_W + 4);
+            int ty = gy + (i / cols) * (TILE_H + 4) - scroll;
+            if (ty + TILE_H < gy || ty > bottom) {
+                continue;
+            }
+            drawTile(g, l, tx, ty, TILE_W, TILE_H, true);
+            if (roll == null && mx >= tx && mx < tx + TILE_W && my >= ty && my < ty + TILE_H && my >= gy && my < bottom) {
+                hoverText = l.label() + "  [" + l.tier() + "]  " + pct(l.pct());
+            }
+        }
+        g.disableScissor();
+        if (hoverText != null) {
+            g.renderTooltip(font, Component.literal(hoverText), mx, my);
+        }
+        int[] b = openButton();
+        boolean can = c.count() > 0 && roll == null;
+        ClientHooks.drawButton(g, font, b, can ? "OUVRIR" : "AUCUNE CAISSE", can ? 0xFF55FF55 : 0xFF666666, can && inside(b, mx, my));
+    }
+
+    private static String pct(double p) {
+        return p >= 10 ? String.format(Locale.ROOT, "%.0f%%", p) : p >= 1 ? String.format(Locale.ROOT, "%.1f%%", p)
+                : String.format(Locale.ROOT, "%.2f%%", p);
+    }
+
+    /** Tuile d'un lot : fond, icone x2, nom, chance, barre de rarete. */
+    private void drawTile(GuiGraphics g, S2CCrates.Loot l, int x, int y, int w, int h, boolean showPct) {
+        int rgb = 0xFF000000 | l.rgb();
+        g.fillGradient(x, y, x + w, y + h, 0xE01C1C1C, 0x60000000 | (l.rgb() & 0xFFFFFF));
+        g.fill(x, y + h - 3, x + w, y + h, rgb);
+        ItemStack icon = ClientCrates.icon(l);
+        g.pose().pushPose();
+        float scale = Math.min(2F, (h - 26) / 16F);
+        g.pose().translate(x + w / 2F - 8 * scale, y + 4, 0);
+        g.pose().scale(scale, scale, 1);
+        g.renderItem(icon, 0, 0);
+        g.pose().popPose();
+        String name = font.plainSubstrByWidth(l.label(), w - 4);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.drawCenteredString(font, name, x + w / 2, y + h - (showPct ? 22 : 13), 0xFFFFFFFF);
+        if (showPct) {
+            g.drawCenteredString(font, pct(l.pct()), x + w / 2, y + h - 12, rgb);
+        }
+        g.pose().popPose();
+    }
+
+    private void renderInfo(GuiGraphics g, S2CCrates s) {
+        int y = height - 84;
+        g.fill(10, y - 4, 10 + Math.min(width - 160, 330), y - 3, 0x60FFFFFF);
+        for (String line : s.info) {
+            if (y > height - 10) {
+                break;
+            }
+            g.drawString(font, font.plainSubstrByWidth(line, width - 170), 10, y, line.startsWith("  ") ? 0xFF999999 : 0xFFDDDDDD, false);
+            y += 11;
+        }
+    }
+
+    // ------------------------------------------------------------------ roulette
+
+    public void startRoll(S2CCrateRoll r) {
+        roll = r;
+        rollStart = System.currentTimeMillis();
+        lastTickCard = -1;
+        rollDone = false;
+    }
+
+    private static float ease(float t) {
+        float u = 1 - t;
+        return 1 - u * u * u * u;
+    }
+
+    private void renderRoll(GuiGraphics g, int mx, int my) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        g.fill(0, 0, width, height, 0xE0000000);
+        int cy = height / 2;
+        g.drawCenteredString(font, roll.caseName.toUpperCase(Locale.ROOT), width / 2, cy - CARD_H / 2 - 22, ACCENT);
+
+        float t = Math.min(1F, (System.currentTimeMillis() - rollStart) / (float) Math.max(1, roll.durationMs));
+        int step = CARD_W + GAP;
+        // Position finale : l'aiguille (centre de l'ecran) tombe dans la carte gagnante, pas forcement au milieu.
+        float target = roll.winIndex * step + 6 + (CARD_W - 12) * (roll.offset / 1000F);
+        float pos = target * ease(t);
+        int card = (int) (pos / step);
+        if (card != lastTickCard) {
+            lastTickCard = card;
+            if (t < 1F) {
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.6F, 0.25F));
+            }
+        }
+        int stripX = (int) (width / 2F - pos);
+        int top = cy - CARD_H / 2;
+        g.fill(0, top - 4, width, top + CARD_H + 4, 0xFF0C0C0C);
+        g.enableScissor(0, top - 4, width, top + CARD_H + 4);
+        List<S2CCrates.Loot> cards = roll.cards;
+        for (int i = 0; i < cards.size(); i++) {
+            int x = stripX + i * step;
+            if (x + CARD_W < 0 || x > width) {
+                continue;
+            }
+            drawTile(g, cards.get(i), x, top, CARD_W, CARD_H, false);
+            if (rollDone && i == roll.winIndex) {
+                int c = 0xFF000000 | roll.tierRgb;
+                g.fill(x - 2, top - 2, x + CARD_W + 2, top, c);
+                g.fill(x - 2, top + CARD_H, x + CARD_W + 2, top + CARD_H + 2, c);
+                g.fill(x - 2, top, x, top + CARD_H, c);
+                g.fill(x + CARD_W, top, x + CARD_W + 2, top + CARD_H, c);
+            }
+        }
+        g.disableScissor();
+        // Aiguille
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        g.fill(width / 2 - 1, top - 8, width / 2 + 1, top + CARD_H + 8, 0xFFFFD040);
+        g.pose().popPose();
+
+        if (t >= 1F && !rollDone) {
+            rollDone = true;
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.0F, 0.6F));
+        }
+        if (rollDone) {
+            int y = top + CARD_H + 16;
+            g.drawCenteredString(font, roll.result, width / 2, y, 0xFF000000 | roll.tierRgb);
+            g.drawCenteredString(font, roll.tierLabel.toUpperCase(Locale.ROOT), width / 2, y + 12, 0xFFAAAAAA);
+            S2CCrates.Case c = current(ClientCrates.state());
+            int[][] b = rollButtons();
+            if (c != null && c.count() > 0) {
+                ClientHooks.drawButton(g, font, b[0], "ENCORE (" + c.count() + ")", 0xFF55FF55, inside(b[0], mx, my));
+            }
+            ClientHooks.drawButton(g, font, b[1], "RETOUR", 0xFFFFFFFF, inside(b[1], mx, my));
+        } else {
+            g.drawCenteredString(font, "...", width / 2, top + CARD_H + 16, 0xFF888888);
+        }
+        g.pose().popPose();
+    }
+
+    private int[][] rollButtons() {
+        int y = height / 2 + CARD_H / 2 + 44;
+        return new int[][]{{width / 2 - 124, y, 120, 20}, {width / 2 + 4, y, 120, 20}};
+    }
+
+    // ------------------------------------------------------------------ entrees
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        if (button != 0) {
+            return super.mouseClicked(mx, my, button);
+        }
+        if (roll != null) {
+            if (rollDone) {
+                int[][] b = rollButtons();
+                S2CCrates.Case c = current(ClientCrates.state());
+                if (c != null && c.count() > 0 && inside(b[0], mx, my)) {
+                    roll = null;
+                    FlNetwork.sendToServer(new C2SCrates(true, c.id()));
+                } else if (inside(b[1], mx, my)) {
+                    roll = null;
+                }
+            }
+            return true;
+        }
+        S2CCrates s = ClientCrates.state();
+        if (s == null || !s.available) {
+            return super.mouseClicked(mx, my, button);
+        }
+        int x = 10;
+        int y = 42;
+        int w = listW();
+        for (S2CCrates.Case c : s.cases) {
+            if (mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2) {
+                selected = c.id();
+                scroll = 0;
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+                return true;
+            }
+            y += ROW_H;
+            if (y > height - 90) {
+                break;
+            }
+        }
+        S2CCrates.Case c = current(s);
+        if (c != null && c.count() > 0 && inside(openButton(), mx, my)) {
+            FlNetwork.sendToServer(new C2SCrates(true, c.id()));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+            return true;
+        }
+        return super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double delta) {
+        if (roll == null) {
+            scroll -= (int) (delta * 20);
+            return true;
+        }
+        return super.mouseScrolled(mx, my, delta);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        // Echap pendant la roulette : on revient au menu (le gain est deja donne).
+        if (key == 256 && roll != null) {
+            roll = null;
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+}

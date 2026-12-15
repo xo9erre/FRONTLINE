@@ -54,6 +54,10 @@ public final class FlCommand {
             .then(Commands.literal("saison").executes(FlCommand::seasonInfo)));
 
         d.register(Commands.literal("defis").executes(FlCommand::challenges));
+        d.register(Commands.literal("caisses").executes(c -> {
+            CaseBridge.sync(c.getSource().getPlayerOrException(), true);
+            return 1;
+        }));
 
         d.register(Commands.literal("fl").requires(s -> s.hasPermission(2))
             .then(Commands.literal("modes").then(Commands.argument("map", StringArgumentType.word()).suggests(MAPS)

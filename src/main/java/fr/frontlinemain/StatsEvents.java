@@ -121,6 +121,14 @@ public final class StatsEvents {
         }
         // Rang tenu + position : le client en a besoin pour les recompenses ranked des loadouts.
         Rewards.syncRank(p);
+        CaseBridge.sync(p, false);
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Crates.onLogout(p);
+        }
     }
 
     @SubscribeEvent
@@ -128,20 +136,30 @@ public final class StatsEvents {
         StatsStore.load(event.getServer());
         Challenges.loadProgress(event.getServer());
         Seasons.load(event.getServer());
+        Crates.loadData(event.getServer());
     }
 
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
         StatsStore.save();
         Challenges.saveIfDirty();
+        Crates.saveIfDirty();
     }
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         net.minecraft.server.MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
-        if (event.phase == TickEvent.Phase.END && server != null && server.getTickCount() % 1200 == 0) {
+        if (event.phase != TickEvent.Phase.END || server == null) {
+            return;
+        }
+        CaseBridge.tick(server);
+        if (server.getTickCount() % 20 == 0) {
+            Crates.tick(server);
+        }
+        if (server.getTickCount() % 1200 == 0) {
             StatsStore.saveIfDirty();
             Challenges.saveIfDirty();
+            Crates.saveIfDirty();
         }
     }
 }
