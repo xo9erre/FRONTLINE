@@ -1,0 +1,345 @@
+FRONTLINEMAIN 1.5.0 : BR, INFECTE, RANKED, CAMOS, DEFIS ET SAISONS
+=======================================================
+
+Addon Forge 1.20.1 pour "[TACZ] CallOfDuty Matchmaking" 1.1.7 :
+ - un Battle Royale solo (sections 3 a 6) ;
+ - en fin de match, vote du MODE puis de la CARTE (section 7) ;
+ - des parties classees avec points et classement (section 8) ;
+ - un menu de stats par arme : kills, morts, K/D (section 9).
+Il cohabite avec codlrfix (aucune des accroches ne touche les cartes qui ne sont pas BR).
+
+ETAT : CODE NON COMPILE ET NON TESTE. Ecrit sans acces au SDK Forge (bloque dans mon environnement).
+Seule la syntaxe Java et les signatures de codmatchmaking ont ete verifiees.
+Si la compilation echoue, renvoie le log complet (voir plus bas).
+
+
+1. COMPILER (pour la personne qui compile)
+------------------------------------------
+Prerequis : Java 17 (JDK, par exemple Eclipse Temurin 17) et Internet
+(le premier build telecharge Gradle, ForgeGradle et Minecraft : 5 a 15 min).
+
+Windows :   double-clic n'est pas suffisant, ouvrir un terminal dans ce dossier puis
+            gradlew.bat build
+Linux/Mac : ./gradlew build
+
+Resultat : build/libs/frontlinemain-1.4.0.jar
+
+En cas d'erreur :  gradlew.bat build --stacktrace > log.txt 2>&1
+et renvoyer log.txt.
+
+
+2. INSTALLER
+------------
+Copier frontlinemain-1.4.0.jar dans le dossier mods du SERVEUR ET dans vendor/mods du kit
+FRONTLINE (le launcher le distribue aux joueurs). Sans le mod cote joueur on peut quand meme
+jouer, mais sans les boutons RANKED / STATS ARMES du menu.
+Dependances : codmatchmaking 1.1.7, TaCZ (LR Tactical facultatif, utilise pour les grenades).
+
+
+3. PREPARER UNE CARTE (admin, OP niveau 2)
+------------------------------------------
+On part d'une carte codmatchmaking existante, avec des spawns "solo" poses au sol.
+
+  /tdm setmode <carte> ffa          le BR s'appuie sur le mode FFA de codmatchmaking
+  /br map <carte> on                active le Battle Royale sur cette carte
+  /br chest <carte> scan 150        enregistre tous les coffres/tonneaux dans un carre de 300 blocs
+                                    autour de toi (ou : /br chest <carte> add en visant un coffre)
+  /br chest <carte> fill            (test) remplit les coffres pour verifier le loot
+  /br chest <carte> empty           (test) les revide
+  /br info <carte>                  recapitulatif
+
+Zone : par defaut elle est calculee toute seule (carre qui englobe les spawns solo + 32 blocs).
+  /br zone <carte> here 400         centre = ta position, cote = 400 blocs
+  /br zone <carte> size 300         change seulement la taille
+  /br zone <carte> auto             revient au calcul automatique
+
+Nombre de joueurs min/max, lancement, vote de carte : inchanges, c'est codmatchmaking
+(/tdm ..., /play, /tdm forcestart ...). Mets min joueurs >= 2.
+
+
+4. DEROULEMENT D'UNE PARTIE
+---------------------------
+- Au lancement : coffres remplis, chaque joueur est teleporte sur un spawn solo different
+  (au hasard), inventaire vide puis : Glock 19 (gat:glock_19) + caisse de munitions infinie.
+- Inventaire : 5 cases libres (barre 1 a 5) + case 6 = caisse de munitions infinie.
+  Le reste (cases 7 a 9 et tout l'inventaire) est bloque par des barrieres.
+  Seconde main bloquee (sinon elle ferait une 7e case). Armure autorisee.
+  Un objet pose dans une case interdite revient dans une case libre, ou tombe au sol si tout est plein.
+- Pas de regeneration naturelle (sinon codmatchmaking, qui remplit la faim, soignerait en continu) :
+  on se soigne avec ce qu'on trouve (pommes d'or, potions, consommables LR).
+- Mort = eliminee : le butin tombe au sol, le joueur retourne au lobby a la reapparition.
+  Deconnexion = eliminee, butin lache sur place.
+- Zone : bordure visible (bordure du monde fictive envoyee aux seuls joueurs de la partie,
+  le vrai monde n'est pas modifie), degats par seconde hors zone, 4 fermetures puis zone finale.
+- Victoire : dernier en vie. Si le chrono codmatchmaking arrive a 0 (duree auto = phases + 2 min),
+  le survivant avec le plus de kills gagne.
+- Personne ne peut rejoindre une carte BR pendant une partie en cours.
+
+
+5. FICHIERS DE CONFIG (config/frontlinemain/, rechargeables avec /br reload)
+--------------------------------------------------------------------------
+config.json : arme de depart, case de la caisse, nombre de cases libres, regen, phases de zone
+              (attente, retrecissement, taille visee en fraction, degats/s).
+              Pas de zone : "zonePhases": [] et "damageBeforeFirstPhase": 0
+maps.json   : cartes BR, zone, liste des coffres (ecrit par les commandes /br).
+loot.json   : contenu des coffres (2 a 4 objets par coffre, tirage pondere par "weight").
+              Le plus simple pour ajouter n'importe quoi (armure LR, grenade precise, accessoire) :
+              le prendre en main puis   /br loot add hand <poids>
+              /br loot list, /br loot remove <n>, /br loot lrids (liste les grenades LR installees)
+
+
+6. POINTS A VERIFIER EN JEU (non testes)
+----------------------------------------
+- Le Glock 19 apparait bien charge et la caisse de munitions recharge toutes les armes.
+- Les grenades LR tirees au hasard ("lr_random_throwable") sortent bien des coffres.
+  "lr_random_consumable" depend de la version de LR : si la liste n'existe pas, c'est une pomme d'or.
+- Le mod de cadavres Ragdollified : verifier que le butin du mort est recuperable
+  (sol ou cadavre) et qu'il n'y a pas de barrieres dedans.
+- Si la regle keepInventory est active sur le serveur, le mod lache quand meme le butin du mort
+  (option dropLootOnDeath).
+
+
+Code : src/main/java/fr/frontlinemain/
+  mixin/GameSessionMixin   accroches dans le cycle de partie codmatchmaking (debut, reapparition, kill, tick, fin)
+  mixin/GameManagerMixin   bloque l'entree en cours de partie
+  BrManager                logique BR + evenements Forge     BrMatch  etat de partie + zone
+  BrKit                    equipement et inventaire 6 cases  BrChests / BrLoot  coffres et loot
+  BrCommand                commandes /br                     LrCompat acces optionnel a LR Tactical
+  VoteManager / MapModes   vote mode puis carte, modes par carte
+  RankedManager            parties classees                  StatsEvents / StatsStore  stats par arme
+  FlCommand                /ranked, /fl                      net/, client/  reseau et ecrans (menu, stats)
+
+
+7. VOTE DU MODE PUIS DE LA CARTE (fin de match)
+-----------------------------------------------
+A la fin d'un match, l'ecran de vote de codmatchmaking sert deux fois :
+  1. "VOTE : MODE DE JEU" : les modes qu'au moins une carte LIBRE peut accueillir (6 au plus) ;
+  2. vote de la carte parmi les cartes libres configurees pour ce mode
+     (la carte qu'on vient de jouer en fait partie : meme carte, autre mode, c'est le but).
+  La carte gagnante passe dans le mode gagnant (via /tdm setmode, donc codlrfix gere
+  elimination/domination), puis tout le monde y est transfere.
+  S'il n'y a qu'un mode possible, on saute au vote de carte. Une seule carte : annoncee, 3 s.
+Carte libre = personne dessus (une partie en cours n'est jamais detournee).
+
+Une carte accueille un mode si elle est configuree pour, detection automatique :
+  Team Deathmatch, Elimination : spawns rouges ET bleus
+  Domination      : spawns rouges ET bleus + points codlrfix (/tdmdom add)
+  Free For All    : spawns solo
+  Battle Royale   : spawns solo + coffres enregistres (/br chest ...)
+  Gun Game        : spawns du mode + au moins un loadout
+Commandes admin :
+  /fl modes <carte>                     modes possibles, et la raison pour les autres
+  /fl modes <carte> disable <mode>      ne plus proposer ce mode sur cette carte (enable pour annuler)
+  /fl modes <carte> set <mode>          changer le mode tout de suite (carte libre)
+Modes : tdm, ffa, gungame_ffa, gungame_team, elimination, domination, br
+Le vote d'origine (cartes seules) revient avec "modeVote": false dans config.json.
+Attention : une carte dont le nom commence par "elim" est toujours en Elimination pour codlrfix,
+elle ne pourra pas passer en TDM.
+
+
+8. RANKED
+---------
+/ranked (ou bouton RANKED du menu, puis "JOUER EN RANKED") :
+  - rejoint une partie classee qui attend des joueurs ;
+  - sinon en ouvre une : un mode au hasard, puis une carte libre au hasard qui l'accueille
+    (annonce dans le chat pour que les autres rejoignent avec /ranked).
+On ne peut entrer dans une partie classee que par /ranked (pas par /play).
+Points (RP) : +10 par kill, -5 par mort, jamais sous 0 (rankedKillPoints, rankedDeathPoints,
+rankedMinPoints dans config.json).
+
+Rangs : 6 rangs x 3 divisions = 18 paliers (Bronze I, II, III ... Elite I, II, III).
+Reglage dans config.json :
+  "rankNames": ["Bronze","Argent","Or","Platine","Diamant","Elite"],
+  "divisionsPerRank": 3,
+  "rankFirstStep": 100,   points pour passer de Bronze I a Bronze II
+  "rankLastStep": 600,    points pour passer d'Elite II a Elite III
+  "rankCurve": "geometrique"   (ou "lineaire")
+Entre les deux, chaque marche est calculee : en "geometrique" chaque palier coute le meme
+pourcentage de plus que le precedent, en "lineaire" le meme nombre de points de plus.
+Seuils arrondis a 5. Avec 100 / 600 en geometrique :
+  Bronze   0 / 100 / 210      Argent  335 / 475 / 635     Or       810 / 1005 / 1225
+  Platine  1470 / 1740 / 2050 Diamant 2390 / 2775 / 3205  Elite   3685 / 4220 / 4820
+/ranked paliers affiche la table calculee avec la config en cours. /br reload la recharge.
+Les points des joueurs ne bougent pas quand tu changes la courbe : seul leur rang affiche change.
+Promotion / retrogradation annoncees dans le chat du joueur.
+Protection : un palier atteint n'est perdu que si on passe sous son seuil de plus de
+rankProtection (0.25 = 25 %) de la marche precedente. Ex. Or I (810, marche de 175 depuis
+Argent III) : on reste Or I jusqu'a 766 RP. 0 = pas de protection.
+Fin d'une partie classee : pas de vote, la suivante part sur une carte et un mode au hasard.
+/ranked top (top 10), /ranked me (mes points), /fl ranked reset (admin : remise a zero).
+
+Onglet RANKED du menu (apercu : docs/apercu-ranked.png) :
+  - en haut, ta ligne : icone de rang, points / palier suivant, position, parties, K/D,
+    avec une barre de progression vers le palier suivant ;
+  - podium du top 3 sur fond or / argent / cuivre. Le joueur (skin 3D, de face, arme en main)
+    sort de derriere un bandeau de couleur qui porte l'icone de rang, le pseudo, les points et
+    le rang :
+      1er : lance-roquettes tacz:rpg7, 2e : sniper tacz:ai_awp, 3e : mitrailleuse tacz:m249
+      (modifiable : "podiumWeapons" dans config.json) ;
+  - 4e a 10e : tete du skin a gauche, pseudo, icone de rang, points (couleur du rang).
+Les skins des joueurs hors ligne viennent de leur derniere connexion au serveur (sinon Mojang,
+sinon skin par defaut).
+Icones : src/main/resources/assets/frontlinemain/textures/gui/ranks/rank_<rang>_<division>.png
+(rang 0 = Bronze ... 5 = Elite ; division 0 = I, 1 = II, 2 = III). Style low poly :
+  I   = embleme seul + 1 barre
+  II  = + lames laterales + 2 barres
+  III = + cadre octogonal, pointe et halo + 3 barres
+Regenerables avec tools/gen_rank_icons.py (Python + Pillow). Planche : docs/rangs.png.
+Au-dela de 6 rangs ou de 3 divisions, l'icone de la derniere case est reprise.
+Le paquet reseau a change (version 3) : serveur et clients doivent avoir frontlinemain 1.4.0.
+
+
+9. STATS PAR ARME (onglets ARMES, RANKED, DEFIS)
+-----------------
+Bouton STATS ARMES du menu principal (touche du menu codmatchmaking, vue hors partie),
+a droite des boutons PLAY / WEAPONS (dans la barre du haut si l'ecran est etroit).
+Pour chaque arme : KILLS, MORTS, K/D (kills / morts), plus une ligne TOTAL.
+Comptees dans toutes les parties codmatchmaking, tous modes :
+  - kill : l'arme en main du tueur ; si le coup vient d'un projectile qui n'est pas une balle
+    TaCZ (grenade, couteau lance), c'est le projectile qui est compte ;
+  - mort : l'arme que la victime avait en main.
+Apercu : docs/apercu-stats-armes.png et docs/apercu-menu.png (maquettes approximatives,
+le rendu reel utilise la police et les modeles Minecraft).
+Les stats et le classement sont dans <monde>/frontlinemain/stats.json (sauvegarde chaque minute).
+
+
+10. RECOMPENSES RANKED
+---------------------
+Principe : une arme, une grenade, un couteau, un objet, une armure ou un accessoire du
+catalogue codmatchmaking peut etre reserve :
+  - a un palier : "or III" => equipable par tout joueur qui TIENT Or III ou plus
+    (cumulatif : un Diamant a aussi les recompenses Or) ;
+  - au top N du classement : "top 3" => equipable tant qu'on est dans les 3 premiers.
+Le rang "tenu" est celui de la section 8, avec la protection anti-retrogradation : une mort
+ne fait pas perdre une recompense de justesse.
+
+Visible par tous : la recompense reste dans les ecrans LOADOUT / WEAPONS de tout le monde,
+apres les armes a niveau, avec le rang en texte a la place du niveau ("Or III", "TOP 3")
+dans la couleur du rang, verrouillee (croix rouge) tant que le rang n'est pas tenu.
+L'infobulle affiche "Recompense ranked : Or III" et EQUIPABLE / VERROUILLE.
+
+Tant que le rang est tenu :
+  - sauvegarde d'une classe refusee si elle contient une recompense non meritee ;
+  - a chaque apparition, les recompenses dont le rang n'est plus tenu sont retirees de la
+    classe (message a l'ecran) ; le reste de la classe est donne normalement.
+  - a la promotion, le joueur voit dans le chat les recompenses qu'il vient de gagner.
+
+Commandes (admin, objet tenu en MAIN DROITE) :
+  /fl reward hand <rang> <division> [categorie]   ex. /fl reward hand or III
+  /fl reward hand top <n> [categorie]             ex. /fl reward hand top 1
+  /fl reward remove hand                          (ou /fl reward remove id <id>)
+  /fl reward list
+L'identifiant exact est lu sur l'objet tenu :
+  - arme TaCZ          : son GunId (ex. tacz:ai_awp), categorie reprise du catalogue ;
+  - accessoire TaCZ    : son AttachmentId (ex. tacz:scope_acog_ta31) ;
+  - grenade / couteau  : ThrowableId / MeleeWeaponId (NBT), categorie grenade par defaut,
+    car codmatchmaking ne recree ces objets que dans l'emplacement grenade ;
+  - autre objet        : son id (categorie items, ou armor pour une armure).
+[categorie] force la categorie : primary, secondary, grenade, armor, items.
+Le niveau d'origine est garde dans config/frontlinemain/rewards.json et restaure par remove.
+
+Grille conseillee (a adapter a ton catalogue) :
+  rang I   : un accessoire (lunette, silencieux...)
+  rang II  : une grenade ou un couteau
+  rang III : une arme
+  top 1 / top 3 / top 10 : une arme ou un camo exclusif
+
+Limites :
+  - Stockage : la condition est ecrite dans le niveau de deblocage de codmatchmaking
+    (10000 + palier, 20000 + N pour le top). Ne pas repasser ces objets par
+    /tdm weapon setlevel ni par l'editeur d'armes, sinon la recompense devient une arme a
+    niveau normal.
+  - Si tu changes rankNames / divisionsPerRank, les recompenses gardent leur NUMERO de
+    palier (Or III = 9e palier) : refais-les avec /fl reward hand.
+  - Les textes "Or III" des ecrans codmatchmaking viennent de mixins visant ses noms
+    internes : si codmatchmaking change de version, l'affichage peut revenir a "Lvl 10008"
+    (le verrouillage, lui, reste correct).
+
+
+11. MODE INFECTE (v1.5)
+-----------------------
+Carte FFA avec spawns solo. Au lancement, 1 joueur sur 6 (au moins 1) devient infecte :
+inventaire vide, arme de melee seule, Vitesse et Saut. Chaque survivant tue devient infecte.
+Les survivants gagnent s'il en reste au moins un a la fin du temps, les infectes s'ils
+contaminent tout le monde. Le dernier survivant brille (visible a travers les murs).
+Pas de tir ami dans un meme camp. Jamais propose en ranked.
+
+  /fl modes <carte> set infecte     la carte FFA devient une carte Infecte (vote compris)
+  /fl modes <carte> set ffa         revient en FFA classique
+
+config.json :
+  infectedWeapon     arme des infectes (defaut minecraft:iron_sword ; un couteau LR marche)
+  infectedRatio      1 infecte pour N joueurs (defaut 6)
+  infectedSpeed      niveau de Vitesse des infectes (defaut 1)
+  infectedSurviveXp  XP donnee a chaque survivant en fin de partie (defaut 200)
+
+12. CAMOS PAR KILLS (camos.json)
+--------------------------------
+Chaque arme (GunId TaCZ) et chaque couteau (MeleeWeaponId) debloque des paliers :
+Or 100 kills, Diamant 250, Obsidienne 500 (modifiable). Le palier colore le nom de l'arme
+dans l'inventaire et dans STATS ARMES. Maitrise = Obsidienne sur 10 armes, annoncee a
+tout le serveur.
+
+IMPORTANT : pour les armes TaCZ, le camo est une COULEUR DE NOM, pas une texture. Il n'y a
+pas de systeme de skins d'armes a feu. Pour de vrais skins, branche les couteaux sur
+codlrfix via les commandes :
+
+  1. cree le skin : /tdmskin create ...   (SkinForge de codlrfix)
+  2. rends-le exclusif : /tdmweapon reward add <id_du_skin>
+  3. dans camos.json :
+     "weaponCommands": {
+       "lrtactical:karambit": {
+         "Or":         ["tdmweapon give {player} knife_skins:karambit_gold"],
+         "Obsidienne": ["tdmweapon give {player} knife_skins:karambit_obsidian"]
+       }
+     }
+Variables : {player}, {weapon}, {tier}. Les "commands" d'un palier s'appliquent a toutes
+les armes, weaponCommands a une arme precise. Les commandes tournent en console (OP 4).
+
+13. DEFIS QUOTIDIENS ET HEBDOMADAIRES (challenges.json)
+------------------------------------------------------
+3 defis par jour et 3 par semaine, tires au hasard mais identiques pour tout le monde
+(changement a minuit / lundi minuit, fuseau "timezone"). Chaque defi rapporte de l'XP
+codmatchmaking et peut lancer des commandes ("commands", variable {player}).
+Types : KILLS, KNIFE_KILLS, EXPLOSIVE_KILLS, LONG_KILLS (40 blocs et plus), RANKED_KILLS,
+MATCHES, WINS, BR_WINS, INFECTED_SURVIVE, INFECTED_KILLS, CAMOS.
+Exemple d'entree : {"id":"d_knife","type":"KNIFE_KILLS","target":5,"xp":400,
+                    "label":"5 kills au couteau","commands":["tdmcase give {player} 1"]}
+Joueurs : /defis, ou l'onglet DEFIS du menu stats.
+La progression est dans <monde>/frontlinemain/challenges.json (periode en cours seulement).
+
+14. SAISONS RANKED (fin MANUELLE)
+---------------------------------
+Une saison ne se termine jamais toute seule.
+  /fl saison info                    numero, debut, fin prevue
+  /fl saison date 2027-02-01         affiche une date de fin prevue (information seulement)
+  /fl saison date aucune             retire la date
+  /fl saison fin confirmer           TERMINE la saison :
+     - chaque joueur classe recoit un badge "S<n> <meilleur rang atteint>" ;
+     - les commandes seasonRewards (config.json) du meilleur rang sont lancees,
+       ex. "seasonRewards": {"Or": ["tdmweapon give {player} knife_skins:s1_gold"]} ;
+     - remise a zero COMPLETE : points, rang tenu, K/D ranked, parties ;
+     - saison suivante.
+Joueurs : /ranked saison ; badges visibles dans /ranked me et sous l'onglet RANKED.
+
+15. RARETES BATTLE ROYALE ET COFFRES
+------------------------------------
+Placer les coffres :
+  1. pose des coffres ou tonneaux vanilla sur la carte (vides, peu importe le contenu) ;
+  2. /br chest <carte> scan 150      enregistre tous ceux d'un carre de 300 blocs autour de toi
+     ou /br chest <carte> add        en visant un coffre ;
+  3. /br chest <carte> fill / empty  pour tester le remplissage ;
+  4. la carte a aussi besoin de spawns solo.
+Les coffres sont vides puis remplis a chaque lancement de BR (2 a 4 objets).
+
+Rarete de chaque objet de loot.json : champ "rarity" (COMMUN, RARE, EPIQUE, LEGENDAIRE),
+sinon deduite du poids : 6+ commun, 4-5 rare, 2-3 epique, 1 legendaire.
+Rare et plus : nom colore + ligne "★ Rare / Epique / Legendaire" sur l'objet.
+Un coffre qui contient encore un objet Rare ou mieux emet une colonne de particules de la
+couleur de son meilleur objet (bleu 2 blocs, violet 4, or 6 et plus epaisse). La colonne
+disparait des que l'objet est pris.
+
+16. NOM DU MODE DANS LE MENU PLAY
+---------------------------------
+Les cartes BR affichent "BR" (jaune) et les cartes Infecte "INFECTE" (vert) dans la liste
+des cartes, comme ELIM / DOM de codlrfix. Il faut frontlinemain cote client ET serveur.

@@ -1,0 +1,30 @@
+{
+    "name": "Frontline Tactique",
+    "widgets": "Fusion",
+    "qssFilePath": "themeStyle.css",
+    "colors": {
+        "Window": "#0F1215",
+        "WindowText": "#E6EBE3",
+        "Base": "#090B0D",
+        "AlternateBase": "#151A1E",
+        "ToolTipBase": "#151A1E",
+        "ToolTipText": "#E6EBE3",
+        "Text": "#E6EBE3",
+        "Button": "#1A2024",
+        "ButtonText": "#E6EBE3",
+        "BrightText": "#BEF232",
+        "Link": "#BEF232",
+        "Highlight": "#BEF232",
+        "HighlightedText": "#080A0C",
+        "fadeColor": "#0F1215",
+        "fadeAmount": 0.5
+    },
+    "logColors": {
+        "Launcher": "#BEF232",
+        "Message": "#E6EBE3",
+        "Debug": "#8C9691",
+        "Warning": "#F2B632",
+        "Error": "#FF5A4E",
+        "Fatal": "#FF2D55"
+    }
+}
