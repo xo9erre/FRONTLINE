@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -31,3 +33,14 @@ jobs:
           name: FrontlineMain
           path: build/libs/*.jar
           if-no-files-found: error
+
+      - name: Publish jar as release dev-latest
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete dev-latest --yes --cleanup-tag || true
+          gh release create dev-latest build/libs/*.jar \
+            --title "FrontlineMain - dernier build de main" \
+            --notes "Build automatique du commit ${GITHUB_SHA::7}." \
+            --prerelease --target "$GITHUB_SHA"
