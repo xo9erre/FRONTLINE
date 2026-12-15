@@ -94,11 +94,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "fdb32bdf39642764964223ca6513caea4d97f658a290bcd170253dd8cd0def03"
+hash = "90538b89715385521ed9ca1a7c0e1156e51fb857e2550246eaba84f31ebdc401"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "130550e69ccb8b79eb6b727d2129013e1fc71a87b9d64e74f4db2f7ab672e4a6"
+hash = "9cdf09cc661987432d02e61565afc207eb9cbd519479f1a7b0ea01822ae1bf8a"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -785,12 +785,11 @@ metafile = true
 
 [[files]]
 file = "mods/frontlinemain-1.5.0.jar"
-hash = "644feaf84ed4f50847fd79d964cbf138fb9a5b36aed230338b7472c4df93d51f"
+hash = "39097129b5d6984ab68416808cd5c7affcade5756519f651bf549c6c278a3ad3"
 
 [[files]]
-file = "mods/geckolib.pw.toml"
-hash = "b855f143da40d3975a390e76987a55c2ad307b5014208238bded1385bef3268c"
-metafile = true
+file = "mods/geckolib-forge-1.20.1-4.8.4.jar"
+hash = "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747"
 
 [[files]]
 file = "mods/guns-and-targets.pw.toml"
@@ -851,9 +850,8 @@ hash = "68f634be5cbc44e77ab99b9fa782b5d29dbf4bade0a9f9208491e838d90a0407"
 metafile = true
 
 [[files]]
-file = "mods/superb-warfare.pw.toml"
-hash = "d9fc50bccceb0e032ffdba37c8d558d1ab210aed70438ee481725068b9a2104a"
-metafile = true
+file = "mods/superbwarfare-0.8.9.1-hotfix-mc1.20.1-993063bed-all.jar"
+hash = "3aaf4c239bc0fb31f9217927a44d74071d904d1dd03c5308ca3395ecd67d86dc"
 
 [[files]]
 file = "mods/tacz-additions.pw.toml"
