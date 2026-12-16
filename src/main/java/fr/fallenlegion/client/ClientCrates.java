@@ -66,6 +66,10 @@ public final class ClientCrates {
             return cached;
         }
         ItemStack s = parse(l.icon());
+        if (s.isEmpty() && l.kind() == 2 && !l.id().isEmpty()) {
+            // Skin de couteau = objet LR Tactical (lrtactical:melee + NBT), pas une arme TaCZ.
+            s = fr.fallenlegion.core.LrBridge.buildStack(l.id());
+        }
         if (s.isEmpty() && (l.kind() == 1 || l.kind() == 2) && !l.id().isEmpty()) {
             try {
                 ItemStack w = TaczItemCache.getWeaponStack(l.id());

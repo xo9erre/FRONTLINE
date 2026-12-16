@@ -75,7 +75,7 @@ public final class Challenges {
         /** Texte affiche ; vide = "<target> <type>". */
         public String label = "";
         public List<String> commands = new ArrayList<>();
-        /** Caisse donnee a la fin ; vide = celle de crates.json (dailyChallengeCase / weeklyChallengeCase), "aucune" = pas de caisse. */
+        /** Caisse en plus donnee a la fin de CE defi ; vide = aucune (les paliers hebdo sont dans crates.json). */
         public String crate = "";
 
         public Def() {
@@ -213,23 +213,43 @@ public final class Challenges {
             mine.put(key, after);
             dirty = true;
             if (after >= d.target) {
-                complete(player, d, weekly);
+                int done = 0;
+                for (Def o : defs) {
+                    if (mine.getOrDefault(period + "|" + o.id, 0) >= o.target) {
+                        done++;
+                    }
+                }
+                complete(player, d, weekly, done, defs.size());
             } else {
                 Chat.bar(player, Chat.Tag.DEFI, Chat.text(d.text() + "  ").append(Chat.hl(Chat.Tag.DEFI, after + "/" + d.target)));
             }
         }
     }
 
-    private static void complete(ServerPlayer player, Def d, boolean weekly) {
+    private static void complete(ServerPlayer player, Def d, boolean weekly, int done, int total) {
         Chat.send(player, Chat.Tag.DEFI, Chat.text((weekly ? "Défi de la semaine" : "Défi du jour") + " terminé : " + d.text() + " ")
                 .append(Chat.hl(Chat.Tag.DEFI, "+" + d.xp + " XP")));
         Grants.xp(player, d.xp);
         Grants.commands(player.getServer(), d.commands, player.getName().getString(), Map.of());
-        String crate = d.crate != null && !d.crate.isBlank() ? d.crate
-                : (weekly ? Crates.get().weeklyChallengeCase : Crates.get().dailyChallengeCase);
-        if (crate != null && !crate.isBlank() && !crate.equalsIgnoreCase("aucune")) {
-            Crates.give(player, crate, weekly ? "défi de la semaine" : "défi du jour");
+        // Caisse propre au defi (champ "crate"), si elle est definie.
+        if (d.crate != null && !d.crate.isBlank() && !d.crate.equalsIgnoreCase("aucune")) {
+            Crates.give(player, d.crate, weekly ? "défi de la semaine" : "défi du jour");
         }
+        if (!weekly) {
+            return;
+        }
+        // Paliers de la semaine : 1er defi hebdo termine, puis tous les defis hebdo termines.
+        Crates.Config cfg = Crates.get();
+        if (done == 1 && isCase(cfg.firstWeeklyCase)) {
+            Crates.give(player, cfg.firstWeeklyCase, "1er défi de la semaine");
+        }
+        if (done == total && isCase(cfg.allWeeklyCase)) {
+            Crates.give(player, cfg.allWeeklyCase, "tous les défis de la semaine");
+        }
+    }
+
+    private static boolean isCase(String id) {
+        return id != null && !id.isBlank() && !id.equalsIgnoreCase("aucune");
     }
 
     public static List<Row> rows(UUID uuid) {
