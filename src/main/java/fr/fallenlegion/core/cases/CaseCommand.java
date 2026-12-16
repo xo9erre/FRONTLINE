@@ -144,8 +144,7 @@ public final class CaseCommand {
         UUID uuid = target.getUUID();
         CaseData.add(uuid, id, give ? amount : -amount);
         if (give) {
-            target.sendSystemMessage(Component.literal("Tu as recu " + amount + " x " + c.name + " ! Ouvre-la avec /case open " + id)
-                    .withStyle(ChatFormatting.GOLD));
+            fr.fallenlegion.Chat.send(target, fr.fallenlegion.Chat.Tag.CAISSE, "Tu reçois " + amount + " x " + c.name + " : ouvre-la dans le menu CAISSES.");
         }
         reply(ctx, (give ? "+" : "-") + amount + " x " + c.name + " pour " + name + " (total : " + CaseData.get(uuid, id) + ").",
                 ChatFormatting.GREEN, true);

@@ -58,10 +58,25 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CStreakMenu.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CStreakMenu::encode).decoder(S2CStreakMenu::decode)
                 .consumerMainThread(S2CStreakMenu::handle).add();
+        CHANNEL.messageBuilder(S2CNotice.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CNotice::encode).decoder(S2CNotice::decode)
+                .consumerMainThread(S2CNotice::handle).add();
+        CHANNEL.messageBuilder(S2CCosmetics.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCosmetics::encode).decoder(S2CCosmetics::decode)
+                .consumerMainThread(S2CCosmetics::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
+    }
+
+    /** Le client a-t-il Fallen Legion (meme version reseau) ? */
+    public static boolean hasMod(ServerPlayer player) {
+        try {
+            return CHANNEL.isRemotePresent(player.connection.connection);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     public static void sendToServer(Object msg) {

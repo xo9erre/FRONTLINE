@@ -66,20 +66,38 @@ public final class Chat {
         return Component.literal(s);
     }
 
+    /**
+     * Annonce a l'ecran (NoticeHud) pour les joueurs qui ont le mod, chat sinon.
+     * Les reponses aux commandes n'utilisent pas ceci : elles restent dans le chat.
+     */
+    public static void notify(ServerPlayer p, Component full, int color) {
+        if (fr.fallenlegion.net.FlNetwork.hasMod(p)) {
+            fr.fallenlegion.net.FlNetwork.sendTo(p, new fr.fallenlegion.net.S2CNotice(full, color));
+        } else {
+            p.sendSystemMessage(full);
+        }
+    }
+
     public static void send(ServerPlayer p, Tag tag, Component body) {
-        p.sendSystemMessage(of(tag, body));
+        notify(p, of(tag, body), tag.color);
     }
 
     public static void send(ServerPlayer p, Tag tag, String body) {
-        p.sendSystemMessage(of(tag, body));
+        notify(p, of(tag, body), tag.color);
     }
 
     public static void error(ServerPlayer p, String body) {
-        p.sendSystemMessage(of(Tag.ERREUR, body));
+        notify(p, of(Tag.ERREUR, body), Tag.ERREUR.color);
     }
 
     public static void broadcast(MinecraftServer server, Tag tag, Component body) {
-        server.getPlayerList().broadcastSystemMessage(of(tag, body), false);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            notify(p, of(tag, body), tag.color);
+        }
+    }
+
+    public static int color(Tag tag) {
+        return tag.color;
     }
 
     /** Barre d'action (au-dessus de la hotbar). */

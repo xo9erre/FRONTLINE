@@ -36,6 +36,9 @@ public final class StreakHud {
     private static final int SLOT = 25;
     private static final int GAP = 2;
     private static final int BANNER_TICKS = 70;
+    /** Place au-dessus des cases (barres + libelle). */
+    public static final int TOP = 24;
+    public static final int PREVIEW_W = 3 * 25 + 2 * 2;
 
     private static int active;
     private static int support;
@@ -94,7 +97,7 @@ public final class StreakHud {
     @SubscribeEvent
     public static void onRender(RenderGuiEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.player == null || !inGame() || slots.isEmpty()) {
+        if (mc.options.hideGui || mc.player == null || !inGame() || slots.isEmpty() || !ClientSettings.get().streakHud) {
             return;
         }
         GuiGraphics g = e.getGuiGraphics();
@@ -105,8 +108,9 @@ public final class StreakHud {
         // Cases : une par serie equipee, coins bleus pour les passives.
         int n = slots.size();
         int w = n * SLOT + (n - 1) * GAP;
-        int x0 = sw - 8 - w;
-        int y0 = sh - 120 - SLOT;
+        int[] at = ClientSettings.place("streaks", w, SLOT + TOP, sw, sh);
+        int x0 = at[0];
+        int y0 = at[1] + TOP;
         S2CStreak.Slot nextActive = null;
         S2CStreak.Slot nextPassive = null;
         for (int i = 0; i < n; i++) {

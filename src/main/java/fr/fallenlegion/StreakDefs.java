@@ -46,7 +46,13 @@ public final class StreakDefs {
             new Def("soins", "SOINS D'ÉQUIPE", "Soin et Régénération II 10 s pour toi et tes alliés.", true, 6, false, "minecraft:splash_potion{Potion:\"minecraft:strong_healing\"}", "Caisse série 7 jours"),
             new Def("radar_equipe", "RADAR D'ÉQUIPE", "Toute ton équipe voit les ennemis pendant 20 s.", true, 8, false, "minecraft:recovery_compass", "Caisse série 30 jours"),
             new Def("iem", "IEM", "Ennemis : Obscurité et Lenteur pendant 8 s.", true, 10, false, "minecraft:echo_shard", "Caisse Prototype"),
-            new Def("adrenaline", "ADRÉNALINE", "Toi et tes alliés : Vitesse I et Résistance I 30 s.", true, 12, false, "minecraft:totem_of_undying", "Caisse Prototype"));
+            new Def("adrenaline", "ADRÉNALINE", "Toi et tes alliés : Vitesse I et Résistance I 30 s.", true, 12, false, "minecraft:totem_of_undying", "Caisse Prototype"),
+            new Def("invisible", "INVISIBILITÉ TACTIQUE", "Invisible 10 s ; s'arrête dès que tu tires ou frappes.", false, 5, false, "minecraft:splash_potion{Potion:\"minecraft:long_invisibility\"}", "Caisse série 7 jours"),
+            new Def("drone", "DRONE KAMIKAZE", "Drone Superb Warfare lié + moniteur + roquette à accrocher, 2 min.", false, 6, false, "superbwarfare:drone", "Caisse série 7 jours"),
+            new Def("loups", "CHIENS D'ATTAQUE", "3 chiens (faibles) traquent les ennemis pendant 40 s.", false, 9, false, "minecraft:bone", "Caisse série 30 jours"),
+            new Def("bombardier", "BOMBARDIER", "10 explosions en ligne dans la direction visée.", false, 11, false, "minecraft:fire_charge", "Caisse Prototype"),
+            new Def("fantome", "FANTÔME", "60 s invisible aux radars et à l'hélico ennemis.", true, 7, false, "minecraft:phantom_membrane", "Caisse série 30 jours"),
+            new Def("ravito", "RAVITAILLEMENT", "Rend la grenade et les objets de ta classe.", true, 8, false, "minecraft:chest", "Caisse série 7 jours"));
 
     public static Def get(String id) {
         for (Def d : ALL) {

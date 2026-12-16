@@ -180,15 +180,17 @@ public final class CaseManager {
                 XpSources.award(player, amount, null, false);
                 return "+" + amount + " XP";
             }
-            case "streak": {
-                String key = "streak:" + l.id;
-                String name = l.label != null && !l.label.isBlank() ? l.label : "Série " + l.id;
+            case "streak":
+            case "anim": {
+                String key = l.type + ":" + l.id;
+                String name = l.label != null && !l.label.isBlank() ? l.label : (l.type.equals("anim") ? "Animation " : "Série ") + l.id;
                 if (UnlockManager.has(id, key)) {
                     int xp = (int) Math.max(1, Math.round(XpSources.xpNeededForNextLevel(player) * CaseConfig.duplicateXpPercent / 100.0));
                     XpSources.award(player, xp, null, false);
                     return name + " (doublon : +" + xp + " XP)";
                 }
                 UnlockManager.grantForced(player, key);
+                fr.fallenlegion.Cosmetics.sync(player);
                 return name;
             }
             case "weapon":
@@ -256,12 +258,12 @@ public final class CaseManager {
             ServerPlayer sp = XpSources.findPlayer(p.player());
             if (sp != null) {
                 for (String line : p.lines()) {
-                    sp.sendSystemMessage(fr.fallenlegion.Chat.of(fr.fallenlegion.Chat.Tag.CAISSE, Component.literal(line).withStyle(p.color())));
+                    fr.fallenlegion.Chat.send(sp, fr.fallenlegion.Chat.Tag.CAISSE, Component.literal(line).withStyle(p.color()));
                 }
             }
             if (p.broadcast() != null) {
                 for (ServerPlayer other : XpSources.onlinePlayers()) {
-                    other.sendSystemMessage(fr.fallenlegion.Chat.of(fr.fallenlegion.Chat.Tag.CAISSE, Component.literal(p.broadcast()).withStyle(p.broadcastColor())));
+                    fr.fallenlegion.Chat.send(other, fr.fallenlegion.Chat.Tag.CAISSE, Component.literal(p.broadcast()).withStyle(p.broadcastColor()));
                 }
             }
         }

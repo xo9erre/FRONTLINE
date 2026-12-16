@@ -123,6 +123,8 @@ public final class StatsEvents {
         }
         // Rang tenu + position : le client en a besoin pour les recompenses ranked des loadouts.
         Rewards.syncRank(p);
+        Cosmetics.sync(p);
+        Killstreaks.resync(p);
         CaseBridge.sync(p, false);
     }
 

@@ -68,7 +68,7 @@ public class FlPauseScreen extends Screen {
     protected void init() {
         int x = 22;
         int w = PANEL_W - 44;
-        int y = Math.max(70, height / 2 - 100);
+        int y = Math.max(84, height / 2 - 96);
         Minecraft mc = Minecraft.getInstance();
 
         y = add(x, y, w, "REPRENDRE", ACCENT, () -> mc.setScreen(null));
@@ -79,6 +79,7 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
         y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
         y = add(x, y, w, "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
+        y = add(x, y, w, "HUD ET RÉGLAGES", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)));
         y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
         y += 6;
         if (inMatch()) {
@@ -123,8 +124,9 @@ public class FlPauseScreen extends Screen {
         g.fill(0, 0, PANEL_W, height, 0xE80C0F12);
         g.fill(PANEL_W, 0, PANEL_W + 1, height, 0x80FFAA00);
         g.fill(0, 0, PANEL_W, 3, ACCENT);
+        PauseAnims.render(g, PANEL_W, height);
 
-        int ty = Math.max(70, height / 2 - 100) - 46;
+        int ty = Math.max(84, height / 2 - 96) - 56;
         g.pose().pushPose();
         g.pose().translate(22, ty, 0);
         g.pose().scale(2F, 2F, 1F);

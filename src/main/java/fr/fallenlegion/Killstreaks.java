@@ -105,16 +105,44 @@ public final class Killstreaks {
         final GameSession session;
         final ServerLevel level;
         final Vec3 target;
+        /** Points d'impact fixes (bombardier) ; vide = au hasard autour de la cible (artillerie). */
+        final List<Vec3> points;
+        final int shells;
         int ticks;
         int fired;
 
-        Strike(ServerPlayer owner, GameSession session, Vec3 target) {
+        Strike(ServerPlayer owner, GameSession session, Vec3 target, List<Vec3> points, int shells) {
             this.owner = owner.getUUID();
             this.session = session;
             this.level = owner.serverLevel();
             this.target = target;
+            this.points = points;
+            this.shells = shells;
         }
     }
+
+    private static final String DOG_TAG = "fl_ks_dog";
+    private static final String DRONE_TAG = "fl_ks_drone";
+    private static final class Pet {
+        final Entity entity;
+        final UUID owner;
+        final GameSession session;
+        final int life;
+        int ticks;
+
+        Pet(Entity entity, UUID owner, GameSession session, int life) {
+            this.entity = entity;
+            this.owner = owner;
+            this.session = session;
+            this.life = life;
+        }
+    }
+    private static final List<Pet> PETS = new ArrayList<>();
+    /** Taches differees (etapes du drone). */
+    private static final List<Object[]> LATER = new ArrayList<>();
+    /** Fin (tick serveur) de Fantome et de l'invisibilite tactique. */
+    private static final Map<UUID, Long> GHOSTS = new HashMap<>();
+    private static final Map<UUID, Long> INVISIBLE = new HashMap<>();
 
     private static final class Heli {
         final Entity entity;
@@ -157,7 +185,7 @@ public final class Killstreaks {
         STREAK.put(victim.getUUID(), 0);
         send(victim, -1);
         RADARS.remove(victim.getUUID());
-        if (killer == null || !enabled(session) || isHeli(direct) || IN_STRIKE.get() != null) {
+        if (killer == null || !enabled(session) || isStreakKill(killer, direct)) {
             return;
         }
         UUID id = killer.getUUID();
@@ -201,6 +229,12 @@ public final class Killstreaks {
             case "radar_equipe" -> teamRadar(p, s);
             case "iem" -> emp(p, s);
             case "adrenaline" -> adrenaline(p, s);
+            case "loups" -> dogs(p, s);
+            case "drone" -> drone(p, s);
+            case "bombardier" -> bomber(p, s);
+            case "invisible" -> invisible(p);
+            case "fantome" -> ghost(p);
+            case "ravito" -> resupply(p);
             default -> {
             }
         }
@@ -238,6 +272,11 @@ public final class Killstreaks {
     public static void onMatchEnd(GameSession s) {
         RADARS.values().removeIf(r -> r.session == s);
         STRIKES.removeIf(st -> st.session == s);
+        for (Pet pet : PETS) {
+            if (pet.session == s) {
+                pet.ticks = pet.life;
+            }
+        }
         for (Heli h : HELIS) {
             if (h.session == s) {
                 h.ticks = HELI_TICKS;
@@ -251,6 +290,8 @@ public final class Killstreaks {
         SUPPORT.remove(e.getEntity().getUUID());
         STREAK_SESSION.remove(e.getEntity().getUUID());
         RADARS.remove(e.getEntity().getUUID());
+        GHOSTS.remove(e.getEntity().getUUID());
+        INVISIBLE.remove(e.getEntity().getUUID());
     }
 
     // ------------------------------------------------------------------ recompenses
@@ -329,7 +370,7 @@ public final class Killstreaks {
     }
 
     private static void emp(ServerPlayer p, GameSession s) {
-        for (ServerPlayer o : enemies(s, p.getUUID(), p.serverLevel(), p.position(), 512)) {
+        for (ServerPlayer o : enemies(s, p.getUUID(), p.serverLevel(), p.position(), 512, false)) {
             o.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 8, 0, false, false, true));
             o.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 8, 0, false, false, true));
         }
@@ -344,6 +385,245 @@ public final class Killstreaks {
         announce(p, s, "ADRÉNALINE", false);
     }
 
+    // ------------------------------------------------------------------ nouvelles series
+
+    private static final int DOG_COUNT = 3;
+    private static final int DOG_TICKS = 20 * 40;
+    private static final int DRONE_TICKS = 20 * 120;
+    private static final int BOMBER_SHELLS = 10;
+
+    /** 3 loups affaiblis (10 PV, 3 degats) qui traquent les ennemis 40 s ; leurs kills reviennent au joueur. */
+    private static void dogs(ServerPlayer p, GameSession s) {
+        ServerLevel level = p.serverLevel();
+        for (int i = 0; i < DOG_COUNT; i++) {
+            net.minecraft.world.entity.animal.Wolf w = EntityType.WOLF.create(level);
+            if (w == null) {
+                continue;
+            }
+            double a = i * Math.PI * 2 / DOG_COUNT;
+            w.moveTo(p.getX() + Math.cos(a) * 1.5, p.getY(), p.getZ() + Math.sin(a) * 1.5, p.getYRot(), 0f);
+            w.tame(p);
+            w.addTag(DOG_TAG);
+            w.setPersistenceRequired();
+            w.setCustomName(Component.literal("Chien de " + p.getName().getString()));
+            var hp = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            if (hp != null) {
+                hp.setBaseValue(10);
+            }
+            w.setHealth(10);
+            var dmg = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            if (dmg != null) {
+                dmg.setBaseValue(3);
+            }
+            if (level.addFreshEntity(w)) {
+                PETS.add(new Pet(w, p.getUUID(), s, DOG_TICKS));
+            }
+        }
+        announce(p, s, "CHIENS D'ATTAQUE", true);
+    }
+
+    /**
+     * Drone kamikaze Superb Warfare en 3 etapes : le drone apparait (deja lie au joueur), puis le moniteur
+     * lie, puis la roquette RPG a accrocher au drone (clic droit dessus) avant de plonger.
+     */
+    private static void drone(ServerPlayer p, GameSession s) {
+        ServerLevel level = p.serverLevel();
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("superbwarfare", "drone"));
+        net.minecraft.world.item.Item monitor = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "monitor"));
+        net.minecraft.world.item.Item rocket = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "rpg_rocket_standard"));
+        if (type == null || monitor == null || rocket == null || monitor == net.minecraft.world.item.Items.AIR) {
+            radar(p, s);
+            return;
+        }
+        Entity d = type.create(level);
+        if (d == null) {
+            radar(p, s);
+            return;
+        }
+        Vec3 look = p.getLookAngle();
+        d.moveTo(p.getX() + look.x * 2, p.getY() + 1.2, p.getZ() + look.z * 2, p.getYRot(), 0f);
+        net.minecraft.nbt.CompoundTag tag = d.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        tag.putBoolean("Linked", true);
+        tag.putString("Controller", p.getStringUUID());
+        d.load(tag);
+        d.addTag(DRONE_TAG);
+        if (!level.addFreshEntity(d)) {
+            radar(p, s);
+            return;
+        }
+        PETS.add(new Pet(d, p.getUUID(), s, DRONE_TICKS));
+        announce(p, s, "DRONE KAMIKAZE", true);
+        Chat.send(p, Chat.Tag.SERIE, "Drone 1/3 · ton drone est prêt");
+        String droneId = d.getStringUUID();
+        UUID owner = p.getUUID();
+        later(p.server, 20, () -> {
+            ServerPlayer o = p.server.getPlayerList().getPlayer(owner);
+            if (o != null && !d.isRemoved()) {
+                net.minecraft.world.item.ItemStack m = new net.minecraft.world.item.ItemStack(monitor);
+                m.getOrCreateTag().putBoolean("Linked", true);
+                m.getOrCreateTag().putString("LinkedDrone", droneId);
+                o.getInventory().add(m);
+                Chat.send(o, Chat.Tag.SERIE, "Drone 2/3 · moniteur lié : prends-le en main pour piloter");
+            }
+        });
+        later(p.server, 40, () -> {
+            ServerPlayer o = p.server.getPlayerList().getPlayer(owner);
+            if (o != null && !d.isRemoved()) {
+                o.getInventory().add(new net.minecraft.world.item.ItemStack(rocket));
+                Chat.send(o, Chat.Tag.SERIE, "Drone 3/3 · roquette : clic droit sur le drone pour l'accrocher");
+            }
+        });
+    }
+
+    /** 10 explosions en ligne dans la direction visee, a partir de 8 blocs devant soi. */
+    private static void bomber(ServerPlayer p, GameSession s) {
+        ServerLevel level = p.serverLevel();
+        Vec3 dir = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z);
+        if (dir.lengthSqr() < 1e-4) {
+            dir = new Vec3(0, 0, 1);
+        }
+        dir = dir.normalize();
+        List<Vec3> pts = new ArrayList<>();
+        for (int i = 0; i < BOMBER_SHELLS; i++) {
+            double x = p.getX() + dir.x * (8 + i * 4);
+            double z = p.getZ() + dir.z * (8 + i * 4);
+            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+            pts.add(new Vec3(x, y, z));
+        }
+        STRIKES.add(new Strike(p, s, pts.get(0), pts, BOMBER_SHELLS));
+        announce(p, s, "BOMBARDIER", true);
+    }
+
+    private static void invisible(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20 * 10, 0, false, false, true));
+        INVISIBLE.put(p.getUUID(), (long) p.server.getTickCount() + 20 * 10);
+        announce(p, null, "INVISIBILITÉ TACTIQUE", false);
+    }
+
+    /** Tir ou coup porte : l'invisibilite tactique s'arrete. */
+    private static void breakInvisibility(ServerPlayer p) {
+        Long until = INVISIBLE.remove(p.getUUID());
+        if (until != null && until > p.server.getTickCount()) {
+            p.removeEffect(MobEffects.INVISIBILITY);
+        }
+    }
+
+    private static void ghost(ServerPlayer p) {
+        GHOSTS.put(p.getUUID(), (long) p.server.getTickCount() + 20 * 60);
+        announce(p, null, "FANTÔME", false);
+    }
+
+    /** Rend la grenade et les objets de la classe active (cmm). */
+    private static void resupply(ServerPlayer p) {
+        try {
+            var data = com.codmatchmaking.loadout.PlayerLoadoutManager.getInstance().getOrCreate(p.getUUID());
+            var lo = data == null ? null : data.getActiveLoadout();
+            if (lo != null) {
+                List<String> ids = new ArrayList<>();
+                ids.add(lo.getGrenadeId());
+                for (int i = 0; i < com.codmatchmaking.loadout.CustomLoadout.MAX_ITEMS; i++) {
+                    ids.add(lo.getItemId(i));
+                }
+                for (String id : ids) {
+                    if (id == null || id.isBlank()) {
+                        continue;
+                    }
+                    net.minecraft.world.item.ItemStack st = fr.fallenlegion.core.LrBridge.buildStack(id);
+                    if (st.isEmpty() && ResourceLocation.isValidResourceLocation(id)) {
+                        net.minecraft.world.item.Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+                        if (it != null && it != net.minecraft.world.item.Items.AIR) {
+                            st = new net.minecraft.world.item.ItemStack(it);
+                        }
+                    }
+                    if (!st.isEmpty()) {
+                        p.getInventory().add(st);
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            FallenLegion.LOGGER.debug("[Killstreaks] ravitaillement : {}", t.toString());
+        }
+        announce(p, null, "RAVITAILLEMENT", false);
+    }
+
+    private static void later(MinecraftServer server, int delay, Runnable r) {
+        LATER.add(new Object[]{(long) server.getTickCount() + delay, r});
+    }
+
+    private static void tickLater(MinecraftServer server) {
+        long now = server.getTickCount();
+        List<Runnable> due = new ArrayList<>();
+        LATER.removeIf(o -> {
+            if ((Long) o[0] <= now) {
+                due.add((Runnable) o[1]);
+                return true;
+            }
+            return false;
+        });
+        due.forEach(Runnable::run);
+        GHOSTS.values().removeIf(t -> t <= now);
+        INVISIBLE.values().removeIf(t -> t <= now);
+    }
+
+    private static void tickPets(MinecraftServer server) {
+        Iterator<Pet> it = PETS.iterator();
+        while (it.hasNext()) {
+            Pet pet = it.next();
+            Entity e = pet.entity;
+            pet.ticks++;
+            if (e.isRemoved() || !e.isAlive() || pet.ticks >= pet.life || pet.session.getState() != MatchState.PLAYING) {
+                if (!e.isRemoved()) {
+                    ((ServerLevel) e.level()).sendParticles(ParticleTypes.POOF, e.getX(), e.getY() + 0.5, e.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
+                    e.discard();
+                }
+                it.remove();
+                continue;
+            }
+            if (e instanceof net.minecraft.world.entity.animal.Wolf w && pet.ticks % 20 == 1) {
+                ServerPlayer best = null;
+                double bd = 40 * 40;
+                for (ServerPlayer o : enemies(pet.session, pet.owner, (ServerLevel) w.level(), w.position(), 40)) {
+                    double d = o.distanceToSqr(w);
+                    if (d < bd) {
+                        bd = d;
+                        best = o;
+                    }
+                }
+                w.setTarget(best);
+            }
+        }
+    }
+
+    /** Morsure d'un chien : seulement les ennemis, et le kill revient au maitre. */
+    @SubscribeEvent
+    public static void onPetAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        Entity src = e.getSource().getEntity();
+        if (src instanceof ServerPlayer sp && e.getSource().getDirectEntity() == sp && e.getEntity() != sp) {
+            breakInvisibility(sp);
+        }
+        if (!(src instanceof net.minecraft.world.entity.animal.Wolf w) || !w.getTags().contains(DOG_TAG)) {
+            return;
+        }
+        Pet pet = null;
+        for (Pet pt : PETS) {
+            if (pt.entity == w) {
+                pet = pt;
+                break;
+            }
+        }
+        e.setCanceled(true);
+        if (pet == null || !(e.getEntity() instanceof ServerPlayer v) || !isEnemy(pet.session, pet.owner, v.getUUID())) {
+            return;
+        }
+        ServerPlayer owner = w.getServer().getPlayerList().getPlayer(pet.owner);
+        if (owner == null) {
+            return;
+        }
+        DamageSource ds = new DamageSource(w.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(DamageTypes.MOB_ATTACK), w, owner);
+        v.hurt(ds, e.getAmount());
+    }
+
     // ------------------------------------------------------------------ frappe d'artillerie
 
     /** Vise le bloc regarde (150 blocs max), ou devant soi a defaut. */
@@ -352,7 +632,7 @@ public final class Killstreaks {
         Vec3 end = eye.add(p.getLookAngle().scale(150));
         HitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         Vec3 target = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
-        STRIKES.add(new Strike(p, s, target));
+        STRIKES.add(new Strike(p, s, target, List.of(), STRIKE_SHELLS));
         announce(p, s, "FRAPPE D'ARTILLERIE", true);
     }
 
@@ -379,18 +659,28 @@ public final class Killstreaks {
                 continue;
             }
             ServerPlayer owner = server.getPlayerList().getPlayer(st.owner);
-            double a = st.level.random.nextDouble() * Math.PI * 2;
-            double r = st.level.random.nextDouble() * 6;
-            double x = st.target.x + Math.cos(a) * r;
-            double z = st.target.z + Math.sin(a) * r;
+            double x;
+            double y = st.target.y + 0.5;
+            double z;
+            if (st.fired < st.points.size()) {
+                Vec3 pt = st.points.get(st.fired);
+                x = pt.x;
+                y = pt.y + 0.5;
+                z = pt.z;
+            } else {
+                double a = st.level.random.nextDouble() * Math.PI * 2;
+                double r = st.level.random.nextDouble() * 6;
+                x = st.target.x + Math.cos(a) * r;
+                z = st.target.z + Math.sin(a) * r;
+            }
             IN_STRIKE.set(st);
             try {
                 // Pas de casse de blocs ; le tueur est le proprietaire (kill compte dans cmm, pas dans les series).
-                st.level.explode(owner, x, st.target.y + 0.5, z, 3.2f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
+                st.level.explode(owner, x, y, z, 3.2f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
             } finally {
                 IN_STRIKE.remove();
             }
-            if (++st.fired >= STRIKE_SHELLS) {
+            if (++st.fired >= st.shells) {
                 it.remove();
             }
         }
@@ -421,11 +711,20 @@ public final class Killstreaks {
     }
 
     private static List<ServerPlayer> enemies(GameSession s, UUID owner, ServerLevel level, Vec3 from, double range) {
+        return enemies(s, owner, level, from, range, true);
+    }
+
+    /** detection = radar / helico : les joueurs sous Fantome sont ignores. */
+    private static List<ServerPlayer> enemies(GameSession s, UUID owner, ServerLevel level, Vec3 from, double range, boolean detection) {
+        long now = level.getServer().getTickCount();
         List<ServerPlayer> out = new ArrayList<>();
         MinecraftServer server = level.getServer();
         for (UUID id : s.getPlayerUUIDs()) {
             ServerPlayer o = server.getPlayerList().getPlayer(id);
             if (o == null || o.level() != level || !o.isAlive() || o.isSpectator() || !isEnemy(s, owner, id)) {
+                continue;
+            }
+            if (detection && GHOSTS.getOrDefault(id, 0L) > now) {
                 continue;
             }
             if (o.position().distanceToSqr(from) <= range * range) {
@@ -439,6 +738,19 @@ public final class Killstreaks {
 
     public static boolean isHeli(Entity e) {
         return e != null && e.getTags().contains(HELI_TAG);
+    }
+
+    /** Kill fait par une serie (helico, chiens, frappe, bombardier, drone) : hors compteur. */
+    private static boolean isStreakKill(ServerPlayer killer, Entity direct) {
+        if (IN_STRIKE.get() != null || isHeli(direct)) {
+            return true;
+        }
+        if (direct != null && (direct.getTags().contains(DOG_TAG) || direct.getTags().contains(DRONE_TAG))) {
+            return true;
+        }
+        // Drone kamikaze pilote depuis le moniteur.
+        ResourceLocation held = ForgeRegistries.ITEMS.getKey(killer.getMainHandItem().getItem());
+        return held != null && "superbwarfare".equals(held.getNamespace()) && "monitor".equals(held.getPath());
     }
 
     private static void heli(ServerPlayer p, GameSession s) {
@@ -520,6 +832,8 @@ public final class Killstreaks {
         }
         tickRadars(server);
         tickStrikes(server);
+        tickPets(server);
+        tickLater(server);
         Iterator<Heli> it = HELIS.iterator();
         while (it.hasNext()) {
             Heli h = it.next();
@@ -811,6 +1125,22 @@ public final class Killstreaks {
                 evAmount = null;
             }
             MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, (Class<Event>) c, Killstreaks::onTaczHurt);
+            try {
+                // Tir TaCZ : coupe l'invisibilite tactique.
+                Class<? extends Event> shoot = (Class<? extends Event>) Class.forName("com.tacz.guns.api.event.common.GunShootEvent");
+                Method shooter = shoot.getMethod("getShooter");
+                MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, (Class<Event>) shoot, ev -> {
+                    try {
+                        if (shooter.invoke(ev) instanceof ServerPlayer sp) {
+                            breakInvisibility(sp);
+                        }
+                    } catch (Throwable ignored) {
+                        // evenement cote client ou API differente
+                    }
+                });
+            } catch (Throwable t) {
+                FallenLegion.LOGGER.debug("[Killstreaks] GunShootEvent absent : {}", t.toString());
+            }
         } catch (Throwable t) {
             FallenLegion.LOGGER.warn("[Killstreaks] TaCZ absent, l'helico n'aura que la vie Superb Warfare : {}", t.toString());
         }

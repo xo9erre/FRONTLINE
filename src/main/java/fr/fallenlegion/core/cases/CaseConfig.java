@@ -150,12 +150,13 @@ public final class CaseConfig {
             case "weapon":
             case "knife":
             case "streak":
+            case "anim":
                 if (l.id == null || l.id.isBlank()) {
                     return "lot " + l.type + " sans 'id' (ignore)";
                 }
                 return null;
             default:
-                return "type de lot inconnu '" + l.type + "' (xp, weapon, knife ou streak) (ignore)";
+                return "type de lot inconnu '" + l.type + "' (xp, weapon, knife, streak ou anim) (ignore)";
         }
     }
 
