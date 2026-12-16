@@ -22,6 +22,7 @@
     "client.AttachmentSelectScreenMixin",
     "client.WeaponCatalogScreenMixin",
     "client.TaczItemCacheMixin",
-    "client.MapBrowserScreenMixin"
+    "client.MapBrowserScreenMixin",
+    "client.ChatComponentMixin"
   ]
 }
