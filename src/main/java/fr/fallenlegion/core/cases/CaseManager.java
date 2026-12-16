@@ -180,6 +180,17 @@ public final class CaseManager {
                 XpSources.award(player, amount, null, false);
                 return "+" + amount + " XP";
             }
+            case "streak": {
+                String key = "streak:" + l.id;
+                String name = l.label != null && !l.label.isBlank() ? l.label : "Série " + l.id;
+                if (UnlockManager.has(id, key)) {
+                    int xp = (int) Math.max(1, Math.round(XpSources.xpNeededForNextLevel(player) * CaseConfig.duplicateXpPercent / 100.0));
+                    XpSources.award(player, xp, null, false);
+                    return name + " (doublon : +" + xp + " XP)";
+                }
+                UnlockManager.grantForced(player, key);
+                return name;
+            }
             case "weapon":
             case "knife": {
                 String name = l.label != null && !l.label.isBlank() ? l.label : UnlockManager.displayName(l.id);

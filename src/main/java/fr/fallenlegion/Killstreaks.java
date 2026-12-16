@@ -52,22 +52,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Series de kills (remplace killstreaksystem). Comptees sur la mort des joueurs dans une partie
- * codmatchmaking en cours (toutes armes : TaCZ, couteaux, grenades), remises a zero a la mort,
- * au debut de chaque partie et en changeant de partie. Les kills de l'helico ne comptent pas
- * dans la serie de son proprietaire. Desactivees en Battle Royale et en Infecte.
- *
- * 3 kills : SPRINT  (Vitesse II 30 s)
- * 5 kills : RADAR   (ennemis a moins de 60 blocs en surbrillance, visibles par soi seul, 15 s)
- * 8 kills : HELICO  (AH-6 de Superb Warfare au centre de la carte pendant 3 min, IA de tir moyenne,
- *                    80 PV propres pour pouvoir l'abattre au fusil TaCZ)
+ * codmatchmaking en cours (toutes armes : TaCZ, couteaux, grenades). Chaque joueur equipe 3 series
+ * (StreakDefs) : les ACTIVES utilisent un compteur remis a zero a la mort, les PASSIVES un compteur
+ * garde a la mort (remis a zero en debut de partie, et apres la passive la plus chere equipee).
+ * Les kills de l'helico et de la frappe ne comptent pas. Desactivees en Battle Royale et en Infecte.
  */
 public final class Killstreaks {
     private Killstreaks() {
     }
 
-    public static final int SPRINT = 3;
-    public static final int RADAR = 5;
-    public static final int HELI = 8;
 
     private static final String HELI_TAG = "fl_ks_heli";
     private static final ResourceLocation HELI_TYPE = new ResourceLocation("superbwarfare", "ah_6");
@@ -81,6 +74,14 @@ public final class Killstreaks {
     private static final int MAX_HELIS_PER_MATCH = 2;
 
     private static final Map<UUID, Integer> STREAK = new HashMap<>();
+    /** Compteur des series passives : garde a la mort. */
+    private static final Map<UUID, Integer> SUPPORT = new HashMap<>();
+    private static final List<Strike> STRIKES = new ArrayList<>();
+    /** Pendant l'explosion d'une frappe : son proprietaire (kills hors serie, allies proteges). */
+    private static final ThreadLocal<Strike> IN_STRIKE = new ThreadLocal<>();
+    private static final int TEAM_RADAR_TICKS = 20 * 20;
+    private static final int STRIKE_DELAY = 40;
+    private static final int STRIKE_SHELLS = 6;
     private static final Map<UUID, GameSession> STREAK_SESSION = new HashMap<>();
     private static final Map<UUID, Radar> RADARS = new HashMap<>();
     private static final List<Heli> HELIS = new ArrayList<>();
@@ -89,10 +90,29 @@ public final class Killstreaks {
 
     private static final class Radar {
         final GameSession session;
-        int left = RADAR_TICKS;
+        final double range;
+        int left;
 
-        Radar(GameSession session) {
+        Radar(GameSession session, int ticks, double range) {
             this.session = session;
+            this.left = ticks;
+            this.range = range;
+        }
+    }
+
+    private static final class Strike {
+        final UUID owner;
+        final GameSession session;
+        final ServerLevel level;
+        final Vec3 target;
+        int ticks;
+        int fired;
+
+        Strike(ServerPlayer owner, GameSession session, Vec3 target) {
+            this.owner = owner.getUUID();
+            this.session = session;
+            this.level = owner.serverLevel();
+            this.target = target;
         }
     }
 
@@ -134,32 +154,69 @@ public final class Killstreaks {
 
     /** Appele par StatsEvents pour chaque mort de joueur dans une partie en cours. */
     public static void onPlayerDeath(ServerPlayer victim, ServerPlayer killer, GameSession session, Entity direct) {
-        set(victim, 0, -1);
+        STREAK.put(victim.getUUID(), 0);
+        send(victim, -1);
         RADARS.remove(victim.getUUID());
-        if (killer == null || !enabled(session) || isHeli(direct)) {
+        if (killer == null || !enabled(session) || isHeli(direct) || IN_STRIKE.get() != null) {
             return;
         }
-        if (STREAK_SESSION.get(killer.getUUID()) != session) {
-            STREAK.put(killer.getUUID(), 0);
+        UUID id = killer.getUUID();
+        if (STREAK_SESSION.get(id) != session) {
+            STREAK.put(id, 0);
+            SUPPORT.put(id, 0);
         }
-        STREAK_SESSION.put(killer.getUUID(), session);
-        int n = STREAK.getOrDefault(killer.getUUID(), 0) + 1;
-        int earned = n == SPRINT ? 0 : n == RADAR ? 1 : n == HELI ? 2 : -1;
-        set(killer, n, earned);
-        switch (earned) {
-            case 0 -> sprint(killer);
-            case 1 -> radar(killer, session);
-            case 2 -> heli(killer, session);
+        STREAK_SESSION.put(id, session);
+        int n = STREAK.getOrDefault(id, 0) + 1;
+        int sup = SUPPORT.getOrDefault(id, 0) + 1;
+        STREAK.put(id, n);
+        SUPPORT.put(id, sup);
+        List<StreakDefs.Def> slots = StreakDefs.equipped(id);
+        int earned = -1;
+        int maxPassive = 0;
+        for (int i = 0; i < slots.size(); i++) {
+            StreakDefs.Def d = slots.get(i);
+            if (d.passive()) {
+                maxPassive = Math.max(maxPassive, d.cost());
+            }
+            if ((d.passive() ? sup : n) == d.cost()) {
+                earned = i;
+                trigger(killer, session, d.id());
+            }
+        }
+        if (maxPassive > 0 && sup >= maxPassive) {
+            // Toutes les passives obtenues : le compteur passif repart pour un nouveau cycle.
+            SUPPORT.put(id, 0);
+        }
+        send(killer, earned);
+    }
+
+    private static void trigger(ServerPlayer p, GameSession s, String id) {
+        switch (id) {
+            case "sprint" -> sprint(p);
+            case "gilet" -> vest(p);
+            case "radar" -> radar(p, s);
+            case "frappe" -> strike(p, s);
+            case "helico" -> heli(p, s);
+            case "soins" -> heal(p, s);
+            case "radar_equipe" -> teamRadar(p, s);
+            case "iem" -> emp(p, s);
+            case "adrenaline" -> adrenaline(p, s);
             default -> {
             }
         }
     }
 
-    private static void set(ServerPlayer p, int n, int earned) {
-        Integer old = STREAK.put(p.getUUID(), n);
-        if (old == null || old != n || earned >= 0) {
-            FlNetwork.sendTo(p, new S2CStreak(n, earned));
+    private static void send(ServerPlayer p, int earned) {
+        List<S2CStreak.Slot> slots = new ArrayList<>();
+        for (StreakDefs.Def d : StreakDefs.equipped(p.getUUID())) {
+            slots.add(new S2CStreak.Slot(d.name(), d.cost(), d.passive(), d.icon()));
         }
+        FlNetwork.sendTo(p, new S2CStreak(STREAK.getOrDefault(p.getUUID(), 0), SUPPORT.getOrDefault(p.getUUID(), 0), earned, slots));
+    }
+
+    /** Emplacements changes : le HUD se met a jour. */
+    public static void resync(ServerPlayer p) {
+        send(p, -1);
     }
 
     /** Debut de partie : toutes les series de la session repartent de zero. */
@@ -169,10 +226,10 @@ public final class Killstreaks {
             STREAK_SESSION.put(id, s);
             RADARS.remove(id);
             ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(id);
+            STREAK.put(id, 0);
+            SUPPORT.put(id, 0);
             if (p != null) {
-                set(p, 0, -1);
-            } else {
-                STREAK.put(id, 0);
+                send(p, -1);
             }
         }
     }
@@ -180,6 +237,7 @@ public final class Killstreaks {
     /** Fin de partie : l'helico repart, le radar s'eteint. */
     public static void onMatchEnd(GameSession s) {
         RADARS.values().removeIf(r -> r.session == s);
+        STRIKES.removeIf(st -> st.session == s);
         for (Heli h : HELIS) {
             if (h.session == s) {
                 h.ticks = HELI_TICKS;
@@ -190,6 +248,7 @@ public final class Killstreaks {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         STREAK.remove(e.getEntity().getUUID());
+        SUPPORT.remove(e.getEntity().getUUID());
         STREAK_SESSION.remove(e.getEntity().getUUID());
         RADARS.remove(e.getEntity().getUUID());
     }
@@ -198,7 +257,7 @@ public final class Killstreaks {
 
     private static void announce(ServerPlayer p, GameSession s, String what, boolean enemiesWarned) {
         Chat.send(p, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, what))
-                .append(Chat.muted("  (" + STREAK.getOrDefault(p.getUUID(), 0) + " kills)")));
+                .append(Chat.muted("  (série)")));
         p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.8f, 1.4f);
         if (!enemiesWarned) {
             return;
@@ -224,8 +283,129 @@ public final class Killstreaks {
     }
 
     private static void radar(ServerPlayer p, GameSession s) {
-        RADARS.put(p.getUUID(), new Radar(s));
+        RADARS.put(p.getUUID(), new Radar(s, RADAR_TICKS, RADAR_RANGE));
         announce(p, s, "RADAR", true);
+    }
+
+    private static void vest(ServerPlayer p) {
+        p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 2, false, false, true));
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 15, 0, false, false, true));
+        announce(p, null, "GILET LOURD", false);
+    }
+
+    /** Toi et tes allies en vie dans la partie (en FFA : toi seul). */
+    private static List<ServerPlayer> allies(GameSession s, ServerPlayer p) {
+        List<ServerPlayer> out = new ArrayList<>();
+        out.add(p);
+        if (s.isFFA()) {
+            return out;
+        }
+        for (UUID id : s.getPlayerUUIDs()) {
+            ServerPlayer o = p.server.getPlayerList().getPlayer(id);
+            if (o != null && o != p && o.isAlive() && !isEnemy(s, p.getUUID(), id)) {
+                out.add(o);
+            }
+        }
+        return out;
+    }
+
+    private static void heal(ServerPlayer p, GameSession s) {
+        for (ServerPlayer a : allies(s, p)) {
+            a.heal(a.getMaxHealth());
+            a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 1, false, false, true));
+        }
+        announce(p, s, "SOINS D'ÉQUIPE", false);
+    }
+
+    private static void teamRadar(ServerPlayer p, GameSession s) {
+        for (ServerPlayer a : allies(s, p)) {
+            RADARS.put(a.getUUID(), new Radar(s, TEAM_RADAR_TICKS, 512));
+            if (a != p) {
+                Chat.send(a, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, "RADAR D'ÉQUIPE"))
+                        .append(Chat.muted("  de " + p.getName().getString())));
+            }
+        }
+        announce(p, s, "RADAR D'ÉQUIPE", true);
+    }
+
+    private static void emp(ServerPlayer p, GameSession s) {
+        for (ServerPlayer o : enemies(s, p.getUUID(), p.serverLevel(), p.position(), 512)) {
+            o.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 8, 0, false, false, true));
+            o.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 8, 0, false, false, true));
+        }
+        announce(p, s, "IEM", true);
+    }
+
+    private static void adrenaline(ServerPlayer p, GameSession s) {
+        for (ServerPlayer a : allies(s, p)) {
+            a.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 30, 0, false, false, true));
+            a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 30, 0, false, false, true));
+        }
+        announce(p, s, "ADRÉNALINE", false);
+    }
+
+    // ------------------------------------------------------------------ frappe d'artillerie
+
+    /** Vise le bloc regarde (150 blocs max), ou devant soi a defaut. */
+    private static void strike(ServerPlayer p, GameSession s) {
+        Vec3 eye = p.getEyePosition();
+        Vec3 end = eye.add(p.getLookAngle().scale(150));
+        HitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        Vec3 target = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
+        STRIKES.add(new Strike(p, s, target));
+        announce(p, s, "FRAPPE D'ARTILLERIE", true);
+    }
+
+    private static void tickStrikes(MinecraftServer server) {
+        Iterator<Strike> it = STRIKES.iterator();
+        while (it.hasNext()) {
+            Strike st = it.next();
+            st.ticks++;
+            if (st.session.getState() != MatchState.PLAYING) {
+                it.remove();
+                continue;
+            }
+            if (st.ticks <= STRIKE_DELAY) {
+                // Alerte : fumee rouge au sol, sifflement.
+                if (st.ticks % 4 == 0) {
+                    st.level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, st.target.x, st.target.y + 0.5, st.target.z, 3, 2.5, 0.2, 2.5, 0.01);
+                }
+                if (st.ticks == 1 || st.ticks == STRIKE_DELAY - 10) {
+                    st.level.playSound(null, st.target.x, st.target.y, st.target.z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE, 3f, 0.5f);
+                }
+                continue;
+            }
+            if ((st.ticks - STRIKE_DELAY) % 6 != 1) {
+                continue;
+            }
+            ServerPlayer owner = server.getPlayerList().getPlayer(st.owner);
+            double a = st.level.random.nextDouble() * Math.PI * 2;
+            double r = st.level.random.nextDouble() * 6;
+            double x = st.target.x + Math.cos(a) * r;
+            double z = st.target.z + Math.sin(a) * r;
+            IN_STRIKE.set(st);
+            try {
+                // Pas de casse de blocs ; le tueur est le proprietaire (kill compte dans cmm, pas dans les series).
+                st.level.explode(owner, x, st.target.y + 0.5, z, 3.2f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
+            } finally {
+                IN_STRIKE.remove();
+            }
+            if (++st.fired >= STRIKE_SHELLS) {
+                it.remove();
+            }
+        }
+    }
+
+    /** Les obus epargnent les allies du proprietaire (et lui-meme). */
+    @SubscribeEvent
+    public static void onStrikeHurt(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        Strike st = IN_STRIKE.get();
+        if (st == null || !(e.getEntity() instanceof ServerPlayer v)) {
+            return;
+        }
+        if (v.getUUID().equals(st.owner) || !isEnemy(st.session, st.owner, v.getUUID())) {
+            e.setCanceled(true);
+        }
     }
 
     static boolean isEnemy(GameSession s, UUID a, UUID b) {
@@ -339,6 +519,7 @@ public final class Killstreaks {
             return;
         }
         tickRadars(server);
+        tickStrikes(server);
         Iterator<Heli> it = HELIS.iterator();
         while (it.hasNext()) {
             Heli h = it.next();
@@ -364,7 +545,7 @@ public final class Killstreaks {
                 continue;
             }
             if (r.left % 10 == 0) {
-                List<ServerPlayer> list = enemies(r.session, p.getUUID(), p.serverLevel(), p.position(), RADAR_RANGE);
+                List<ServerPlayer> list = enemies(r.session, p.getUUID(), p.serverLevel(), p.position(), r.range);
                 int[] ids = new int[list.size()];
                 for (int i = 0; i < ids.length; i++) {
                     ids[i] = list.get(i).getId();
@@ -672,17 +853,10 @@ public final class Killstreaks {
     /** Pour /fl : force une recompense (tests). */
     public static boolean give(ServerPlayer p, String what) {
         GameSession s = GameManager.getInstance().getSessionForPlayer(p.getUUID());
-        if (s == null) {
+        if (s == null || StreakDefs.get(what) == null) {
             return false;
         }
-        switch (what) {
-            case "sprint" -> sprint(p);
-            case "radar" -> radar(p, s);
-            case "helico" -> heli(p, s);
-            default -> {
-                return false;
-            }
-        }
+        trigger(p, s, what);
         return true;
     }
 }

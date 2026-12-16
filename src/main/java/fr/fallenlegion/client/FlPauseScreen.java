@@ -76,6 +76,7 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, "CLASSES", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()));
         int n = ClientCrates.total();
         y = add(x, y, w, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
+        y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
         y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
         y = add(x, y, w, "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
         y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));

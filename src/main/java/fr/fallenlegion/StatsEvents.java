@@ -139,6 +139,7 @@ public final class StatsEvents {
         Challenges.loadProgress(event.getServer());
         Seasons.load(event.getServer());
         Crates.loadData(event.getServer());
+        StreakDefs.loadData(event.getServer());
     }
 
     @SubscribeEvent

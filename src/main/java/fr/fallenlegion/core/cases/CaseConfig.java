@@ -18,7 +18,7 @@ public final class CaseConfig {
 
     /** Un lot possible dans une caisse. */
     public static final class Loot {
-        public String type;      // xp | weapon | knife
+        public String type;      // xp | weapon | knife | streak (id = id de serie, ex. "helico")
         public String id;        // weapon / knife
         public int amount;       // xp fixe
         public double percent;   // xp : % de l'XP du prochain niveau
@@ -149,12 +149,13 @@ public final class CaseConfig {
                 return null;
             case "weapon":
             case "knife":
+            case "streak":
                 if (l.id == null || l.id.isBlank()) {
                     return "lot " + l.type + " sans 'id' (ignore)";
                 }
                 return null;
             default:
-                return "type de lot inconnu '" + l.type + "' (xp, weapon ou knife) (ignore)";
+                return "type de lot inconnu '" + l.type + "' (xp, weapon, knife ou streak) (ignore)";
         }
     }
 
