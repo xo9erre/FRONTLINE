@@ -34,6 +34,7 @@ public abstract class GameSessionMixin {
     private void frontline$startMatchReturn(CallbackInfo ci) {
         BrManager.onStartMatchReturn(frontline$self());
         InfectedManager.onStartMatchReturn(frontline$self());
+        fr.fallenlegion.Killstreaks.onMatchStart(frontline$self());
     }
 
     @Inject(method = "respawnWithLoadout", at = @At("RETURN"))
@@ -69,6 +70,7 @@ public abstract class GameSessionMixin {
         // Defis "parties jouees / victoires" (une seule fois : endMatch peut etre rappele hors PLAYING).
         Challenges.onMatchEnd(frontline$self());
         InfectedManager.onEndMatchHead(frontline$self());
+        fr.fallenlegion.Killstreaks.onMatchEnd(frontline$self());
         if (BrManager.onEndMatch(frontline$self())) {
             ci.cancel();
         }

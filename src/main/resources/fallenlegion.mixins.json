@@ -23,6 +23,8 @@
     "client.WeaponCatalogScreenMixin",
     "client.TaczItemCacheMixin",
     "client.MapBrowserScreenMixin",
-    "client.ChatComponentMixin"
+    "client.ChatComponentMixin",
+    "client.GlowMixin",
+    "client.GlowColorMixin"
   ]
 }

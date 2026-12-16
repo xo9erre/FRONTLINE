@@ -39,3 +39,4 @@ config/zerocontact-*.toml
 # Fusionnes dans Fallen Legion (vendor/mods/fallenlegion-*.jar, publie par build.yml)
 mods/codlrfix-*.jar
 mods/frontlinemain-*.jar
+mods/killstreaksystem*.jar

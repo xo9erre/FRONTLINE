@@ -69,6 +69,17 @@ public final class FlCommand {
                 .then(Commands.literal("set").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
                     .executes(FlCommand::modesSet)))))
             .then(Commands.literal("ranked").then(Commands.literal("reset").executes(FlCommand::rankedReset)))
+            .then(Commands.literal("serie").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                .then(Commands.argument("recompense", StringArgumentType.word())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("sprint", "radar", "helico"), b))
+                    .executes(c -> {
+                        var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                        if (!Killstreaks.give(p, StringArgumentType.getString(c, "recompense"))) {
+                            c.getSource().sendFailure(Component.literal("Joueur hors partie ou recompense inconnue (sprint, radar, helico)."));
+                            return 0;
+                        }
+                        return 1;
+                    }))))
             .then(Commands.literal("saison")
                 .then(Commands.literal("info").executes(FlCommand::seasonInfo))
                 .then(Commands.literal("fin").then(Commands.literal("confirmer").executes(FlCommand::seasonEnd)))

@@ -18,6 +18,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(BrManager.class);
         MinecraftForge.EVENT_BUS.register(StatsEvents.class);
         MinecraftForge.EVENT_BUS.register(InfectedManager.class);
+        Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> fr.fallenlegion.client.ClientHooks::init);

@@ -26,6 +26,7 @@ public final class Chat {
         SAISON("SAISON", 0xF2C14E),
         XP("XP", 0x6FD3FF),
         DEBLOCAGE("DÉBLOCAGE", 0xC98BF5),
+        SERIE("SÉRIE", 0xFF6A3D),
         ERREUR("✖", 0xE5484D);
 
         final String label;
