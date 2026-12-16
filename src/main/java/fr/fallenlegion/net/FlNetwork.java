@@ -1,0 +1,55 @@
+package fr.fallenlegion.net;
+
+import fr.fallenlegion.FallenLegion;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+/** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
+public final class FlNetwork {
+    private static final String VERSION = "6";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(FallenLegion.MOD_ID, "main"),
+            () -> VERSION,
+            NetworkRegistry.acceptMissingOr(VERSION),
+            NetworkRegistry.acceptMissingOr(VERSION));
+
+    private FlNetwork() {
+    }
+
+    public static void register() {
+        int id = 0;
+        CHANNEL.messageBuilder(C2SRequestStats.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SRequestStats::encode).decoder(C2SRequestStats::decode)
+                .consumerMainThread(C2SRequestStats::handle).add();
+        CHANNEL.messageBuilder(C2SJoinRanked.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SJoinRanked::encode).decoder(C2SJoinRanked::decode)
+                .consumerMainThread(C2SJoinRanked::handle).add();
+        CHANNEL.messageBuilder(S2CStats.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CStats::encode).decoder(S2CStats::decode)
+                .consumerMainThread(S2CStats::handle).add();
+        CHANNEL.messageBuilder(S2CRankInfo.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CRankInfo::encode).decoder(S2CRankInfo::decode)
+                .consumerMainThread(S2CRankInfo::handle).add();
+        CHANNEL.messageBuilder(C2SCrates.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SCrates::encode).decoder(C2SCrates::decode)
+                .consumerMainThread(C2SCrates::handle).add();
+        CHANNEL.messageBuilder(S2CCrates.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCrates::encode).decoder(S2CCrates::decode)
+                .consumerMainThread(S2CCrates::handle).add();
+        CHANNEL.messageBuilder(S2CCrateRoll.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCrateRoll::encode).decoder(S2CCrateRoll::decode)
+                .consumerMainThread(S2CCrateRoll::handle).add();
+    }
+
+    public static void sendTo(ServerPlayer player, Object msg) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
+    }
+
+    public static void sendToServer(Object msg) {
+        CHANNEL.sendToServer(msg);
+    }
+}

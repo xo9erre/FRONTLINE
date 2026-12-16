@@ -1,5 +1,5 @@
 
-name: Build FrontlineMain
+name: Build Fallen Legion
 
 on:
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
       - name: Upload compiled mod
         uses: actions/upload-artifact@v6
         with:
-          name: FrontlineMain
+          name: FallenLegion
           path: build/libs/*.jar
           if-no-files-found: error
 
@@ -49,6 +49,6 @@ jobs:
         run: |
           gh release delete dev-latest --yes --cleanup-tag || true
           gh release create dev-latest build/libs/*.jar \
-            --title "FrontlineMain - dernier build de main" \
+            --title "Fallen Legion - dernier build de main" \
             --notes "Build automatique du commit ${GITHUB_SHA::7}." \
             --prerelease --target "$GITHUB_SHA"

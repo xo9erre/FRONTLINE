@@ -3,16 +3,19 @@ loaderVersion="[47,)"
 license="MIT"
 
 [[mixins]]
-config="frontlinemain.mixins.json"
+config="fallenlegion.mixins.json"
+
+[[mixins]]
+config="fallenlegion-core.mixins.json"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="Frontline"
+authors="Fallen Legion"
 # Un client sans le mod peut se connecter (il n'aura juste pas le menu de stats).
 displayTest="IGNORE_SERVER_VERSION"
-description='''Addon pour [TACZ] CallOfDuty Matchmaking : Battle Royale solo avec raretes, mode Infecte, camos par kills, defis quotidiens et hebdomadaires, saisons ranked, vote du mode puis de la carte en fin de match, parties classees (ranked) avec points et classement, recompenses ranked equipables dans les loadouts, stats de kills/morts/K-D par arme dans le menu.'''
+description='''Fallen Legion : addon tout-en-un pour [TACZ] CallOfDuty Matchmaking et LR Tactical. Battle Royale, Infecte, Elimination, Domination, ranked et saisons, stats, defis, camos, skins de couteaux, caisses, XP externe et deblocages.'''
 
 [[dependencies.${mod_id}]]
     modId="forge"
@@ -39,5 +42,12 @@ description='''Addon pour [TACZ] CallOfDuty Matchmaking : Battle Royale solo ave
     modId="tacz"
     mandatory=true
     versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="lrtactical"
+    mandatory=true
+    versionRange="[0.4.0,)"
     ordering="AFTER"
     side="BOTH"

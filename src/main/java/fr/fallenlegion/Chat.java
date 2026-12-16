@@ -1,0 +1,88 @@
+package fr.fallenlegion;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * Style unique des messages du chat : etiquette coloree en gras, chevron gris, texte clair.
+ * <pre>RANKED » Promotion : OR I</pre>
+ * Les valeurs importantes passent par {@link #hl} (couleur de l'etiquette).
+ */
+public final class Chat {
+    private Chat() {}
+
+    public enum Tag {
+        FL("FALLEN LEGION", 0xE8B04A),
+        RANKED("RANKED", 0xF2C14E),
+        BR("BATTLE ROYALE", 0xE4643C),
+        INFECTE("INFECTÉ", 0x62D04F),
+        DEFI("DÉFI", 0x7FD88E),
+        CAMO("CAMO", 0xB67CF2),
+        CAISSE("CAISSE", 0xF0A030),
+        SAISON("SAISON", 0xF2C14E),
+        XP("XP", 0x6FD3FF),
+        DEBLOCAGE("DÉBLOCAGE", 0xC98BF5),
+        ERREUR("✖", 0xE5484D);
+
+        final String label;
+        final int color;
+
+        Tag(String label, int color) {
+            this.label = label;
+            this.color = color;
+        }
+    }
+
+    private static final int TEXT = 0xDDDDDD;
+    private static final int MUTED = 0x8A8A8A;
+    private static final int ERROR_TEXT = 0xFF9A9A;
+
+    public static MutableComponent of(Tag tag, Component body) {
+        return Component.literal(tag.label).withStyle(Style.EMPTY.withBold(true).withColor(tag.color))
+                .append(Component.literal(" » ").withStyle(Style.EMPTY.withBold(false).withColor(MUTED)))
+                .append(Component.empty().withStyle(Style.EMPTY.withBold(false).withColor(tag == Tag.ERREUR ? ERROR_TEXT : TEXT)).append(body));
+    }
+
+    public static MutableComponent of(Tag tag, String body) {
+        return of(tag, Component.literal(body));
+    }
+
+    /** Texte mis en valeur dans la couleur de l'etiquette. */
+    public static MutableComponent hl(Tag tag, String s) {
+        return Component.literal(s).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(tag.color)).withBold(true));
+    }
+
+    /** Texte discret (precisions entre parentheses). */
+    public static MutableComponent muted(String s) {
+        return Component.literal(s).withStyle(Style.EMPTY.withColor(MUTED).withBold(false));
+    }
+
+    public static MutableComponent text(String s) {
+        return Component.literal(s);
+    }
+
+    public static void send(ServerPlayer p, Tag tag, Component body) {
+        p.sendSystemMessage(of(tag, body));
+    }
+
+    public static void send(ServerPlayer p, Tag tag, String body) {
+        p.sendSystemMessage(of(tag, body));
+    }
+
+    public static void error(ServerPlayer p, String body) {
+        p.sendSystemMessage(of(Tag.ERREUR, body));
+    }
+
+    public static void broadcast(MinecraftServer server, Tag tag, Component body) {
+        server.getPlayerList().broadcastSystemMessage(of(tag, body), false);
+    }
+
+    /** Barre d'action (au-dessus de la hotbar). */
+    public static void bar(ServerPlayer p, Tag tag, Component body) {
+        p.displayClientMessage(Component.empty().append(hl(tag, tag.label)).append(muted("  ")).append(body), true);
+    }
+}

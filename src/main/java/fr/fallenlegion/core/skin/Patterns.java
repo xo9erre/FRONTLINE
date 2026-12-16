@@ -1,0 +1,194 @@
+package fr.fallenlegion.core.skin;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Motifs peints sur une partie du couteau. Un motif est une fonction de deux coordonnees isotropes :
+ * x = position le long du couteau depuis la pointe (0..1, en longueurs de couteau),
+ * y = decalage lateral par rapport a l'axe (en longueurs de couteau).
+ * Les memes coordonnees servent pour la texture du modele et pour l'icone : le motif est donc coherent partout.
+ */
+final class Patterns {
+
+    /** Centre de la partie peinte (sert a placer l'etoile). */
+    record Ctx(double cx, double cy, double halfLen) {}
+
+    interface Fn {
+        /** Renvoie une couleur RGB (sans alpha). */
+        int rgb(double x, double y, Ctx c);
+    }
+
+    record Pattern(String label, Fn fn) {}
+
+    static final Map<String, Pattern> ALL = new LinkedHashMap<>();
+
+    static {
+        ALL.put("chantier", new Pattern("Chantier", stripes(0xF2C200, 0x141414, 0.050)));
+        ALL.put("noel", new Pattern("Noel", stripes(0xD21F1F, 0xF4F4F4, 0.045)));
+        ALL.put("camo_foret", new Pattern("Camo Foret", camo(new int[]{0x2E3B1F, 0x4B5E2A, 0x6B4F2E, 0x15160F})));
+        ALL.put("camo_desert", new Pattern("Camo Desert", camo(new int[]{0xC9A66B, 0xE0C890, 0x8A6A3B, 0x6F6F4A})));
+        ALL.put("camo_ocean", new Pattern("Camo Ocean", camo(new int[]{0x0B2A55, 0x0F5F9A, 0x2BB3C0, 0x061428})));
+        ALL.put("demolition", new Pattern("Demolition", demolition()));
+        ALL.put("carbone", new Pattern("Carbone", carbon()));
+        ALL.put("etoile", new Pattern("Etoile", star(0xF4F1E8, 0xD9A400)));
+    }
+
+    private Patterns() {}
+
+    /** Camo personnalise : camo:rrggbb:rrggbb:rrggbb[:rrggbb]. Renvoie null si ce n'est pas un camo. */
+    static Pattern custom(String spec) {
+        String low = spec.toLowerCase();
+        if (!low.startsWith("camo:")) {
+            return null;
+        }
+        String[] parts = low.substring(5).split(":");
+        if (parts.length < 2 || parts.length > 4) {
+            return null;
+        }
+        int[] cols = new int[4];
+        for (int i = 0; i < 4; i++) {
+            String h = parts[Math.min(i, parts.length - 1)].replace("#", "");
+            if (!h.matches("[0-9a-f]{6}")) {
+                return null;
+            }
+            cols[i] = Integer.parseInt(h, 16);
+        }
+        return new Pattern("Camo perso", camo(cols));
+    }
+
+    // ------------------------------------------------------------------ motifs
+
+    private static Fn stripes(int c1, int c2, double width) {
+        return (x, y, c) -> {
+            double s = (x + y) / width; // bandes a 45 degres
+            return (((long) Math.floor(s)) & 1L) == 0 ? c1 : c2;
+        };
+    }
+
+    private static Fn camo(int[] pal) {
+        return (x, y, c) -> {
+            double ay = y * 2.6; // le couteau est fin : on etire le motif en travers
+            double n1 = noise(x * 9.0, ay * 9.0, 11);
+            double n2 = noise(x * 13.0 + 7.3, ay * 13.0 - 3.1, 23);
+            double n3 = noise(x * 21.0 - 4.4, ay * 21.0 + 9.7, 37);
+            if (n3 > 0.70) {
+                return pal[3];
+            }
+            if (n2 > 0.60) {
+                return pal[2];
+            }
+            if (n1 > 0.52) {
+                return pal[1];
+            }
+            return pal[0];
+        };
+    }
+
+    private static Fn demolition() {
+        int[] pal = {0x6E6E6E, 0x9A9A9A, 0x1A1A1D, 0x1A1A1D, 0xF07800, 0xF07800};
+        return (x, y, c) -> {
+            double g = 0.075; // taille des cases
+            double px = x / g;
+            double py = (y + 1.0) / g;
+            int i0 = (int) Math.floor(px);
+            int j0 = (int) Math.floor(py);
+            for (int j = j0 - 1; j <= j0 + 1; j++) {
+                for (int i = i0 - 1; i <= i0 + 1; i++) {
+                    double[] a = vertex(i, j);
+                    double[] b = vertex(i + 1, j);
+                    double[] d = vertex(i + 1, j + 1);
+                    double[] e = vertex(i, j + 1);
+                    if (inQuad(px, py, a, b, d, e)) {
+                        return pal[(int) (hash(i, j, 5) * pal.length) % pal.length];
+                    }
+                }
+            }
+            return pal[2];
+        };
+    }
+
+    private static double[] vertex(int i, int j) {
+        return new double[]{i + (hash(i, j, 1) - 0.5) * 0.8, j + (hash(i, j, 2) - 0.5) * 0.8};
+    }
+
+    private static boolean inQuad(double px, double py, double[] a, double[] b, double[] c, double[] d) {
+        return side(a, b, px, py) >= 0 == side(b, c, px, py) >= 0
+                && side(b, c, px, py) >= 0 == side(c, d, px, py) >= 0
+                && side(c, d, px, py) >= 0 == side(d, a, px, py) >= 0;
+    }
+
+    private static double side(double[] p, double[] q, double x, double y) {
+        return (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
+    }
+
+    private static Fn carbon() {
+        return (x, y, c) -> {
+            double s = 0.020; // taille d'une maille
+            int u = (int) Math.floor(x / s);
+            int v = (int) Math.floor((y + 1.0) / s);
+            boolean a = ((u + v) & 3) < 2;
+            boolean b = ((u - v) & 3) < 2;
+            // sous-maille pour donner le reflet du tissage
+            double fx = x / s - Math.floor(x / s);
+            double fy = (y + 1.0) / s - Math.floor((y + 1.0) / s);
+            int base = (a ^ b) ? 0x2B2B30 : 0x121214;
+            if ((a ^ b) && (fx + fy) < 0.55) {
+                base = 0x3A3A41;
+            }
+            return base;
+        };
+    }
+
+    private static Fn star(int base, int gold) {
+        return (x, y, c) -> {
+            double r = Math.min(0.075, Math.max(0.03, c.halfLen() * 0.55));
+            double dx = x - c.cx();
+            double dy = y - c.cy();
+            return inStar(dx, dy, r) ? gold : base;
+        };
+    }
+
+    /** Etoile a 5 branches, une branche vers la pointe (x negatif). */
+    private static boolean inStar(double dx, double dy, double r) {
+        double rin = r * 0.40;
+        double[][] v = new double[10][2];
+        for (int k = 0; k < 10; k++) {
+            double ang = Math.PI + k * Math.PI / 5.0; // commence vers -x
+            double rad = (k % 2 == 0) ? r : rin;
+            v[k][0] = Math.cos(ang) * rad;
+            v[k][1] = Math.sin(ang) * rad;
+        }
+        boolean inside = false;
+        for (int i = 0, j = 9; i < 10; j = i++) {
+            if ((v[i][1] > dy) != (v[j][1] > dy)
+                    && dx < (v[j][0] - v[i][0]) * (dy - v[i][1]) / (v[j][1] - v[i][1]) + v[i][0]) {
+                inside = !inside;
+            }
+        }
+        return inside;
+    }
+
+    // ------------------------------------------------------------------ bruit
+
+    private static double hash(int i, int j, int seed) {
+        long h = i * 374761393L + j * 668265263L + seed * 1442695040888963407L;
+        h = (h ^ (h >>> 13)) * 1274126177L;
+        h ^= h >>> 16;
+        return (h & 0xFFFFFFL) / (double) 0x1000000L;
+    }
+
+    private static double noise(double x, double y, int seed) {
+        int i = (int) Math.floor(x);
+        int j = (int) Math.floor(y);
+        double fx = x - i;
+        double fy = y - j;
+        double sx = fx * fx * (3 - 2 * fx);
+        double sy = fy * fy * (3 - 2 * fy);
+        double a = hash(i, j, seed);
+        double b = hash(i + 1, j, seed);
+        double c = hash(i, j + 1, seed);
+        double d = hash(i + 1, j + 1, seed);
+        return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
+    }
+}
