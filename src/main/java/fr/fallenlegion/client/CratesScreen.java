@@ -39,6 +39,8 @@ public class CratesScreen extends Screen {
 
     private String selected = OVERVIEW;
     private int scroll;
+    /** Defilement de la colonne MES CAISSES (molette au-dessus de la liste). */
+    private int listScroll;
 
     private S2CCrateRoll roll;
     private long rollStart;
@@ -58,6 +60,22 @@ public class CratesScreen extends Screen {
 
     private int listW() {
         return Mth.clamp(width / 4, 110, 170);
+    }
+
+    private static final int LIST_TOP = 42;
+
+    private int listBottom() {
+        return height - 90;
+    }
+
+    /** Hauteur totale de la liste (APERCU + caisses) moins la place visible. */
+    private int listMaxScroll(S2CCrates s) {
+        int total = (s.cases.size() + 1) * ROW_H;
+        return Math.max(0, total - (listBottom() - LIST_TOP));
+    }
+
+    private boolean inList(double mx, double my) {
+        return mx >= 10 && mx < 10 + listW() && my >= LIST_TOP && my < listBottom();
     }
 
     private int[] openButton() {
@@ -119,12 +137,16 @@ public class CratesScreen extends Screen {
 
     private void renderList(GuiGraphics g, S2CCrates s, int mx, int my) {
         int x = 10;
-        int y = 32;
         int w = listW();
-        g.drawString(font, "MES CAISSES", x, y - 2, 0xFF888888, false);
-        y += 10;
+        int bottom = listBottom();
+        g.drawString(font, "MES CAISSES", x, LIST_TOP - 12, 0xFF888888, false);
+        int max = listMaxScroll(s);
+        listScroll = Mth.clamp(listScroll, 0, max);
+        boolean canHover = roll == null && inList(mx, my);
+        g.enableScissor(x, LIST_TOP, x + w + 4, bottom);
+        int y = LIST_TOP - listScroll;
         boolean ovSel = OVERVIEW.equals(selected);
-        boolean ovHover = roll == null && mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2;
+        boolean ovHover = canHover && mx < x + w && my >= y && my < y + ROW_H - 2;
         g.fill(x, y, x + w, y + ROW_H - 2, ovSel ? 0xE0303030 : ovHover ? 0xE0262626 : 0xD0181818);
         g.fill(x, y, x + 3, y + ROW_H - 2, ACCENT);
         if (ovSel) {
@@ -132,25 +154,37 @@ public class CratesScreen extends Screen {
         }
         g.drawString(font, "APERCU", x + 8, y + 6, ACCENT, false);
         String tot = "x" + ClientCrates.total();
-        g.drawString(font, tot, x + w - font.width(tot) - 5, y + 6, 0xFF888888, false);
+        g.drawString(font, tot, x + w - font.width(tot) - 5 - (max > 0 ? 4 : 0), y + 6, 0xFF888888, false);
         y += ROW_H;
         for (S2CCrates.Case c : s.cases) {
-            boolean sel = c.id().equals(selected);
-            boolean hover = roll == null && mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2;
-            boolean empty = c.count() <= 0;
-            g.fill(x, y, x + w, y + ROW_H - 2, sel ? 0xE0303030 : hover ? 0xE0262626 : 0xD0181818);
-            g.fill(x, y, x + 3, y + ROW_H - 2, 0xFF000000 | c.rgb());
-            if (sel) {
-                g.fill(x + w - 1, y, x + w, y + ROW_H - 2, ACCENT);
-            }
-            String count = "x" + c.count();
-            int cw = font.width(count);
-            g.drawString(font, font.plainSubstrByWidth(c.name(), w - cw - 16), x + 8, y + 6, empty ? 0xFF777777 : 0xFFFFFFFF, false);
-            g.drawString(font, count, x + w - cw - 5, y + 6, empty ? 0xFF555555 : ACCENT, false);
-            y += ROW_H;
-            if (y > height - 90) {
+            if (y >= bottom) {
                 break;
             }
+            if (y + ROW_H > LIST_TOP) {
+                boolean sel = c.id().equals(selected);
+                boolean hover = canHover && my >= y && my < y + ROW_H - 2;
+                boolean empty = c.count() <= 0;
+                g.fill(x, y, x + w, y + ROW_H - 2, sel ? 0xE0303030 : hover ? 0xE0262626 : 0xD0181818);
+                g.fill(x, y, x + 3, y + ROW_H - 2, 0xFF000000 | c.rgb());
+                if (sel) {
+                    g.fill(x + w - 1, y, x + w, y + ROW_H - 2, ACCENT);
+                }
+                String count = "x" + c.count();
+                int cw = font.width(count);
+                int right = x + w - 5 - (max > 0 ? 4 : 0);
+                g.drawString(font, font.plainSubstrByWidth(c.name(), right - cw - x - 11), x + 8, y + 6, empty ? 0xFF777777 : 0xFFFFFFFF, false);
+                g.drawString(font, count, right - cw, y + 6, empty ? 0xFF555555 : ACCENT, false);
+            }
+            y += ROW_H;
+        }
+        g.disableScissor();
+        if (max > 0) {
+            // Barre de defilement a droite de la liste.
+            int trackH = bottom - LIST_TOP;
+            int thumbH = Math.max(16, trackH * trackH / (trackH + max));
+            int thumbY = LIST_TOP + (trackH - thumbH) * listScroll / max;
+            g.fill(x + w - 3, LIST_TOP, x + w - 1, bottom, 0x60FFFFFF);
+            g.fill(x + w - 3, thumbY, x + w - 1, thumbY + thumbH, ACCENT);
         }
     }
 
@@ -461,9 +495,10 @@ public class CratesScreen extends Screen {
             return super.mouseClicked(mx, my, button);
         }
         int x = 10;
-        int y = 42;
+        int y = LIST_TOP - listScroll;
         int w = listW();
-        if (mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2) {
+        boolean onList = inList(mx, my);
+        if (onList && my >= y && my < y + ROW_H - 2) {
             selected = OVERVIEW;
             scroll = 0;
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
@@ -471,16 +506,13 @@ public class CratesScreen extends Screen {
         }
         y += ROW_H;
         for (S2CCrates.Case c : s.cases) {
-            if (mx >= x && mx < x + w && my >= y && my < y + ROW_H - 2) {
+            if (onList && my >= y && my < y + ROW_H - 2) {
                 selected = c.id();
                 scroll = 0;
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
                 return true;
             }
             y += ROW_H;
-            if (y > height - 90) {
-                break;
-            }
         }
         S2CCrates.Case c = current(s);
         if (c == null) {
@@ -503,7 +535,13 @@ public class CratesScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
         if (roll == null) {
-            scroll -= (int) (delta * 20);
+            S2CCrates s = ClientCrates.state();
+            if (s != null && mx < 10 + listW() + 5) {
+                // Molette au-dessus de la colonne de gauche : on fait defiler la liste des caisses.
+                listScroll = Mth.clamp(listScroll - (int) (delta * ROW_H), 0, listMaxScroll(s));
+            } else {
+                scroll -= (int) (delta * 20);
+            }
             return true;
         }
         return super.mouseScrolled(mx, my, delta);
