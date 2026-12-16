@@ -59,6 +59,7 @@ public final class StatsEvents {
             }
             Challenges.onKill(killer, victim, session, event.getSource(), direct);
         }
+        Medals.onPlayerDeath(victim, killer, session, event.getSource(), event.getSource().getDirectEntity());
         Killstreaks.onPlayerDeath(victim, killer, session, event.getSource().getDirectEntity());
         StatsStore.PlayerStats vs = StatsStore.get(victim.getUUID(), victim.getName().getString());
         record(vs, victim.getMainHandItem(), false);

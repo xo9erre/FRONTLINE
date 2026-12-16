@@ -33,6 +33,7 @@ public class FallenLegion {
         Camos.load();
         Challenges.load();
         Crates.load();
+        Medals.load();
     }
 
     private static void onServerStarting(ServerStartingEvent event) {
