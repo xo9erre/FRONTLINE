@@ -74,7 +74,7 @@ hash = "71870e1c11d1c30d8ca8cfe36dfc4e24af3a33257161495acb2920ffe639c9ba"
 
 [[files]]
 file = "config/fancymenu/assets/logo.png"
-hash = "c527de09f369b8534fb0f63357df099d594b7343cf71298ad1a2d6c11f3afaf3"
+hash = "e7e0da1438e134feeda42fe143617323825c105b7e5102190ec8baf61aa4c575"
 
 [[files]]
 file = "config/fancymenu/assets/pause_panel.png"
@@ -94,11 +94,11 @@ hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "276a926ec21f5a3f9183a8453dceaa9260b1e242e51b6c184a111eddaac20d42"
+hash = "1f6979814b7ab1f387ffe7d57339629a17cc1673e99db1d2fab51c2fdd2b3015"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "0c85da16491686fe95af34f291d1f0b6c838748f629c88e0adcd927989c79a44"
+hash = "19bcb192cc54988fee490bafab0ba15e237a971ebd6f871d84a6941dfd085dae"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -147,7 +147,7 @@ hash = "36ae2c97b7f33f5816c72847cb8104e8a7737de918c46aae98c4ae5ca1ff1552"
 
 [[files]]
 file = "config/modernhud-compass.toml"
-hash = "5408a656f80ec6c4391cd09f7fb6011435bf76094fc416aa61f85d6e2e11fd94"
+hash = "2605e4bb034448a1756390d3a321e2750e9a4d7afbd8cb6efff9f686e853f720"
 
 [[files]]
 file = "config/modernhud-hitindication.toml"
@@ -155,7 +155,7 @@ hash = "6c6a2ec7c67e53e40cea5cfbb4da769ad5c2b2aed3f810634fec2aa1a10943fd"
 
 [[files]]
 file = "config/modernhud-hud.toml"
-hash = "b5f7bc9278ffe75c085c4b87499707ff1e97b4b4c0f7346cfb7b6e8ea7a611b9"
+hash = "48795e474bce503c2963b4079ca4272b7effa7c771524b222e11e48599d68291"
 
 [[files]]
 file = "config/modernhud-killstreak.toml"
@@ -203,7 +203,7 @@ hash = "1fecd7a30826575080e6a9270e7aedf6db991837922b6fbfce46a75a586c7ebf"
 
 [[files]]
 file = "config/tacz_kill_feed_plus-client.toml"
-hash = "18b4e2146b28948a0e4c7c58975d2282e66798435a7d0f0d84aedc9f4cc4a9b8"
+hash = "35b3976ddcc571fb1385011b4cf54bcfd5c3f6f7bed817671bc66aaf559205c2"
 
 [[files]]
 file = "config/tacz_kill_feed_plus-common.toml"
@@ -738,6 +738,10 @@ file = "config/worldedit/worldedit.properties"
 hash = "5d5af6f669ab9d008dc8f3201b26140b932876dfcb3363a7f13b388f2bf0faa9"
 
 [[files]]
+file = "config/xaerominimap.txt"
+hash = "cd742a6c9dfbad54a007d74d15ed389cb4c7906b71f0790f874adbe86e700144"
+
+[[files]]
 file = "config/yacl.json5"
 hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
@@ -761,10 +765,6 @@ hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
 metafile = true
 
 [[files]]
-file = "mods/codlrfix-1.12.1.jar"
-hash = "9f35140e918200195276eff248c521815227a73a4a306aa99cdce2273b879109"
-
-[[files]]
 file = "mods/codmatchmaking-1.1.7.jar"
 hash = "3138f081674234424723e6433d7ab902fd0cad4810747b6720810d979da9f428"
 
@@ -779,13 +779,13 @@ hash = "3226fcaeb136de73c4218e9c7182711e406dec988a71180f000f88714180430a"
 metafile = true
 
 [[files]]
+file = "mods/fallenlegion-2.0.0.jar"
+hash = "074dc608d6d3baffb7f9b20aa465dc2170e06a1a682982b25f777be206c33a13"
+
+[[files]]
 file = "mods/fancymenu.pw.toml"
 hash = "1c0692e461dc65a0f44e979b400dcead25e4b283f8ce504fab95a146fce341cd"
 metafile = true
-
-[[files]]
-file = "mods/frontlinemain-1.6.1.jar"
-hash = "90ca507fc741f01f87d066caf7bbe455b2ba08c2f76ba171a9aa39915d658d30"
 
 [[files]]
 file = "mods/geckolib.pw.toml"
@@ -800,10 +800,6 @@ metafile = true
 [[files]]
 file = "mods/immersive_ballistic-1.3.jar"
 hash = "b1d037714bb106e02476b97976e5d8245b321b5541a97cc4c06f2d24b542539e"
-
-[[files]]
-file = "mods/killstreaksystemv1.0.0.jar"
-hash = "bd8338c1323cde57df43be8175142986f3904259923094b7d66f053774442646"
 
 [[files]]
 file = "mods/konkrete.pw.toml"
@@ -946,7 +942,7 @@ metafile = true
 
 [[files]]
 file = "servers.dat"
-hash = "a27d6156d81dd1d769ad219d9007f741609ffb8363a2d18519379b8b32f6e4b5"
+hash = "b490c075525730c45ad9aab621430e4a4bcb1e0ff6bc570582eb4fe25d1a648a"
 preserve = true
 
 [[files]]

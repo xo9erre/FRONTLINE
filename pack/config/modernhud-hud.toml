@@ -60,7 +60,7 @@
 	offsetX = 6
 	#Vertical distance from the anchor in pixels (absolute Y when anchor is CUSTOM).
 	#Range: -10000 ~ 10000
-	offsetY = 30
+	offsetY = 70
 
 #Bar size and how Absorption points map onto it
 [appearance]

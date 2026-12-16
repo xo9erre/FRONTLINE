@@ -10,7 +10,7 @@
 	offsetX = 0
 	#Vertical margin from screen edge (pixels).
 	#Range: 0 ~ 1000
-	offsetY = 4
+	offsetY = 150
 	#HUD scale multiplier.
 	#Range: 0.4 ~ 2.5
 	scale = 0.78
