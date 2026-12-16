@@ -67,6 +67,10 @@ public final class Crates {
         public String rankCase = "rang";
         /** Caisse differente selon le rang, ex. "Diamant" -> "rang_diamant" (sinon rankCase). */
         public Map<String, String> rankCaseByRank = new LinkedHashMap<>();
+        /** Caisse donnee par defi du jour termine ("" = aucune). */
+        public String dailyChallengeCase = "arsenal";
+        /** Caisse donnee par defi de la semaine termine ("" = aucune). */
+        public String weeklyChallengeCase = "prototype";
         /** Ouvrir une caisse pendant une partie. */
         public boolean openDuringMatch = false;
         /**
@@ -325,6 +329,12 @@ public final class Crates {
         }
         if (config.rankCase != null && !config.rankCase.isBlank()) {
             out.add(CaseBridge.caseName(config.rankCase) + " : 1 par rang et division (saison " + Seasons.number() + ")");
+        }
+        if (config.dailyChallengeCase != null && !config.dailyChallengeCase.isBlank()) {
+            out.add(CaseBridge.caseName(config.dailyChallengeCase) + " : 1 par défi du jour terminé");
+        }
+        if (config.weeklyChallengeCase != null && !config.weeklyChallengeCase.isBlank()) {
+            out.add(CaseBridge.caseName(config.weeklyChallengeCase) + " : 1 par défi de la semaine terminé");
         }
         return out;
     }

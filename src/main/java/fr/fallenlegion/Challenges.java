@@ -75,6 +75,8 @@ public final class Challenges {
         /** Texte affiche ; vide = "<target> <type>". */
         public String label = "";
         public List<String> commands = new ArrayList<>();
+        /** Caisse donnee a la fin ; vide = celle de crates.json (dailyChallengeCase / weeklyChallengeCase), "aucune" = pas de caisse. */
+        public String crate = "";
 
         public Def() {
         }
@@ -223,6 +225,11 @@ public final class Challenges {
                 .append(Chat.hl(Chat.Tag.DEFI, "+" + d.xp + " XP")));
         Grants.xp(player, d.xp);
         Grants.commands(player.getServer(), d.commands, player.getName().getString(), Map.of());
+        String crate = d.crate != null && !d.crate.isBlank() ? d.crate
+                : (weekly ? Crates.get().weeklyChallengeCase : Crates.get().dailyChallengeCase);
+        if (crate != null && !crate.isBlank() && !crate.equalsIgnoreCase("aucune")) {
+            Crates.give(player, crate, weekly ? "défi de la semaine" : "défi du jour");
+        }
     }
 
     public static List<Row> rows(UUID uuid) {
