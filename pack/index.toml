@@ -27,6 +27,7 @@ hash = "9e219402a45354f81c9246789d7ec13489bcfafbb036704cdf80ff26bef839ce"
 [[files]]
 file = "config/codhealthbar-client.toml"
 hash = "44d85db7eb7a60d745ea6eaa4c5ad3587def7eea25dbf64e85a086277e714686"
+preserve = true
 
 [[files]]
 file = "config/codhealthbar-common.toml"
@@ -90,15 +91,11 @@ hash = "1b66afc58d259b0f6a59b222d0c830e5ad2d7d52c98625bd16c12bb59e8d3eee"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "7a2120239c2400cfefdb24bcfa073e686c893050d82f45f4f84f8f56377d4a6a"
-
-[[files]]
-file = "config/fancymenu/customization/frontline_pause.txt"
-hash = "eb2333287f89426655cd17b38f0cd3ecd693934e054d9211c21298b5b10ca363"
+hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "3dcf2cd376ece5c5ab8e90644c23b351681f0c22affc052b8801f4557f2abe3e"
+hash = "8a5ed80da2a31bfe69238743ff28ba8097f96841508bba2f110fe8abab574959"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -156,6 +153,7 @@ hash = "6c6a2ec7c67e53e40cea5cfbb4da769ad5c2b2aed3f810634fec2aa1a10943fd"
 [[files]]
 file = "config/modernhud-hud.toml"
 hash = "48795e474bce503c2963b4079ca4272b7effa7c771524b222e11e48599d68291"
+preserve = true
 
 [[files]]
 file = "config/modernhud-killstreak.toml"
@@ -204,6 +202,7 @@ hash = "1fecd7a30826575080e6a9270e7aedf6db991837922b6fbfce46a75a586c7ebf"
 [[files]]
 file = "config/tacz_kill_feed_plus-client.toml"
 hash = "35b3976ddcc571fb1385011b4cf54bcfd5c3f6f7bed817671bc66aaf559205c2"
+preserve = true
 
 [[files]]
 file = "config/tacz_kill_feed_plus-common.toml"
@@ -947,4 +946,4 @@ preserve = true
 
 [[files]]
 file = "tacz/knife_skins.zip"
-hash = "209c016c9990c6b504efbe68a22a849f12735026bc72d938b1d5ccbb9174ee80"
+hash = "2fb04686eaef362f53d075260a407827ece3877c9ef61fc60e31b828d76f4277"
