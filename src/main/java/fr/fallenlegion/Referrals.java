@@ -43,7 +43,7 @@ public final class Referrals {
 
     public static class Config {
         public int targetLevel = 10;
-        public int windowDays = 7;
+        public int windowDays = 3;
         public boolean blockSameIp = true;
         public int maxRewardedReferrals = 10;
         public int maxReferrals = 50;
