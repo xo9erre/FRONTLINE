@@ -123,7 +123,10 @@ public final class StatsEvents {
         }
         // Rang tenu + position : le client en a besoin pour les recompenses ranked des loadouts.
         Rewards.syncRank(p);
+        Cosmetics.sync(p);
+        Killstreaks.resync(p);
         CaseBridge.sync(p, false);
+        Referrals.onLogin(p);
     }
 
     @SubscribeEvent
@@ -139,6 +142,8 @@ public final class StatsEvents {
         Challenges.loadProgress(event.getServer());
         Seasons.load(event.getServer());
         Crates.loadData(event.getServer());
+        StreakDefs.loadData(event.getServer());
+        Referrals.loadData(event.getServer());
     }
 
     @SubscribeEvent
@@ -157,6 +162,9 @@ public final class StatsEvents {
         CaseBridge.tick(server);
         if (server.getTickCount() % 20 == 0) {
             Crates.tick(server);
+        }
+        if (server.getTickCount() % 600 == 0) {
+            Referrals.tick(server);
         }
         if (server.getTickCount() % 1200 == 0) {
             StatsStore.saveIfDirty();

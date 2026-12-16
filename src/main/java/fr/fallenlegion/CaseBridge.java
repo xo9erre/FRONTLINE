@@ -406,11 +406,13 @@ public final class CaseBridge {
             OPENING.remove(p.player());
             ServerPlayer sp = server.getPlayerList().getPlayer(p.player());
             if (sp != null) {
-                sp.sendSystemMessage(p.line());
+                Chat.notify(sp, p.line(), Chat.color(Chat.Tag.CAISSE));
                 sync(sp, false);
             }
             if (p.broadcast() != null) {
-                server.getPlayerList().broadcastSystemMessage(p.broadcast(), false);
+                for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+                    Chat.notify(o, p.broadcast(), Chat.color(Chat.Tag.CAISSE));
+                }
             }
         }
     }

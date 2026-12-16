@@ -23,6 +23,8 @@ public final class MedalHud {
 
     private static final int LIFE = 55;
     private static final int MAX = 4;
+    public static final int BOX_W = 160;
+    public static final int BOX_H = 56;
 
     private static final class Entry {
         final String name;
@@ -45,7 +47,7 @@ public final class MedalHud {
             ENTRIES.removeLast();
         }
         Minecraft mc = Minecraft.getInstance();
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.6F, 0.35F));
+        if (ClientSettings.get().medalSound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.6F, 0.35F));
     }
 
     @SubscribeEvent
@@ -68,14 +70,16 @@ public final class MedalHud {
     @SubscribeEvent
     public static void onRender(RenderGuiEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.player == null || ENTRIES.isEmpty()) {
+        if (mc.options.hideGui || mc.player == null || ENTRIES.isEmpty() || !ClientSettings.get().medals) {
             return;
         }
         GuiGraphics g = e.getGuiGraphics();
         Font font = mc.font;
         int sw = e.getWindow().getGuiScaledWidth();
         int sh = e.getWindow().getGuiScaledHeight();
-        int y = sh / 2 + 22;
+        int[] at = ClientSettings.place("medals", BOX_W, BOX_H, sw, sh);
+        int cx = at[0] + BOX_W / 2;
+        int y = at[1];
         float pt = e.getPartialTick();
         for (Entry en : ENTRIES) {
             float t = en.age + pt;
@@ -86,7 +90,7 @@ public final class MedalHud {
             String xp = en.xp > 0 ? "+" + en.xp : "";
             int nw = font.width(en.name);
             int total = nw + (xp.isEmpty() ? 0 : 6 + font.width(xp));
-            int x = sw / 2 - total / 2 + (int) ((1 - in) * 18);
+            int x = cx - total / 2 + (int) ((1 - in) * 18);
             int bg = (Math.min(alpha, 0x90) << 24) | 0x0C0F12;
             g.fill(x - 6, y - 2, x + total + 6, y + 10, bg);
             g.fill(x - 6, y - 2, x - 4, y + 10, (alpha << 24) | en.color);

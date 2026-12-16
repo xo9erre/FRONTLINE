@@ -79,6 +79,19 @@ public final class XpSources {
         }
     }
 
+    /** Niveau COD Matchmaking d'un joueur (meme hors ligne), ou -1 si illisible. */
+    public static int level(UUID id) {
+        try {
+            ClassLoader cl = XpSources.class.getClassLoader();
+            Class<?> pmClass = Class.forName("com.codmatchmaking.progression.ProgressionManager", true, cl);
+            Object pm = pmClass.getMethod("getInstance").invoke(null);
+            Object prog = pmClass.getMethod("getOrCreate", UUID.class).invoke(pm, id);
+            return ((Number) prog.getClass().getMethod("getLevel").invoke(prog)).intValue();
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
     /** Envoie le paquet d'XP du mod (popup +XP, annonce de niveau sur le HUD). */
     private static void sendXpPopup(ServerPlayer player, int amount, boolean leveledUp, int level) {
         try {

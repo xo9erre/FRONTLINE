@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
 public final class FlNetwork {
-    private static final String VERSION = "8";
+    private static final String VERSION = "9";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(FallenLegion.MOD_ID, "main"),
             () -> VERSION,
@@ -52,10 +52,37 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CMedal.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CMedal::encode).decoder(S2CMedal::decode)
                 .consumerMainThread(S2CMedal::handle).add();
+        CHANNEL.messageBuilder(C2SStreaks.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SStreaks::encode).decoder(C2SStreaks::decode)
+                .consumerMainThread(C2SStreaks::handle).add();
+        CHANNEL.messageBuilder(S2CStreakMenu.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CStreakMenu::encode).decoder(S2CStreakMenu::decode)
+                .consumerMainThread(S2CStreakMenu::handle).add();
+        CHANNEL.messageBuilder(S2CNotice.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CNotice::encode).decoder(S2CNotice::decode)
+                .consumerMainThread(S2CNotice::handle).add();
+        CHANNEL.messageBuilder(S2CCosmetics.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CCosmetics::encode).decoder(S2CCosmetics::decode)
+                .consumerMainThread(S2CCosmetics::handle).add();
+        CHANNEL.messageBuilder(C2SReferral.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SReferral::encode).decoder(C2SReferral::decode)
+                .consumerMainThread(C2SReferral::handle).add();
+        CHANNEL.messageBuilder(S2CReferral.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CReferral::encode).decoder(S2CReferral::decode)
+                .consumerMainThread(S2CReferral::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
+    }
+
+    /** Le client a-t-il Fallen Legion (meme version reseau) ? */
+    public static boolean hasMod(ServerPlayer player) {
+        try {
+            return CHANNEL.isRemotePresent(player.connection.connection);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     public static void sendToServer(Object msg) {

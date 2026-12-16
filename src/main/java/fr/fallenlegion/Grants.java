@@ -23,8 +23,7 @@ public final class Grants {
         pm.save(player.getUUID());
         pm.syncToPlayer(player);
         if (up) {
-            player.sendSystemMessage(Component.literal("NIVEAU SUPERIEUR ! Niveau "
-                    + pm.getOrCreate(player.getUUID()).getLevel()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            Chat.send(player, Chat.Tag.XP, Chat.text("Niveau supérieur : ").append(Chat.hl(Chat.Tag.XP, "niveau " + pm.getOrCreate(player.getUUID()).getLevel())));
         }
     }
 

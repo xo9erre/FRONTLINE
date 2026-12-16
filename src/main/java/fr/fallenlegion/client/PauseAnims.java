@@ -1,0 +1,535 @@
+package fr.fallenlegion.client;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.joml.Matrix4f;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+
+/**
+ * Animations de fond du menu Echap. "relief" (lignes de niveau du menu principal) est offerte ; les autres se debloquent en caisse
+ * (lot "anim", deblocage "anim:<id>") et se choisissent dans le menu HUD.
+ */
+@OnlyIn(Dist.CLIENT)
+public final class PauseAnims {
+    private PauseAnims() {
+    }
+
+    public static final String FREE = "relief";
+    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "aucune"};
+    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Aucune"};
+    private static final Set<String> UNLOCKED = new HashSet<>(Set.of(FREE, "aucune"));
+
+    public static void setUnlocked(List<String> ids) {
+        UNLOCKED.clear();
+        UNLOCKED.add(FREE);
+        UNLOCKED.add("aucune");
+        UNLOCKED.addAll(ids);
+    }
+
+    public static String name(String id) {
+        for (int i = 0; i < IDS.length; i++) {
+            if (IDS[i].equals(id)) {
+                return NAMES[i] + (UNLOCKED.contains(id) ? "" : " (verrouillée)");
+            }
+        }
+        return "Relief";
+    }
+
+    /** Animation suivante parmi celles debloquees. */
+    public static String next(String cur) {
+        int start = 0;
+        for (int i = 0; i < IDS.length; i++) {
+            if (IDS[i].equals(cur)) {
+                start = i;
+            }
+        }
+        for (int k = 1; k <= IDS.length; k++) {
+            String id = IDS[(start + k) % IDS.length];
+            if (UNLOCKED.contains(id)) {
+                return id;
+            }
+        }
+        return FREE;
+    }
+
+    // ------------------------------------------------------------------ rendu
+
+    private static final Random RNG = new Random();
+    private static long last;
+    private static final List<float[]> PARTS = new ArrayList<>();
+    private static String partsFor = "";
+    private static int lastW;
+    private static int lastH;
+
+    /**
+     * Dessine l'animation choisie sur tout l'ecran (0,0)-(w,h). panelW = largeur du panneau de boutons
+     * (le centre visuel est a droite de celui-ci). Vide la profondeur a la fin : le panneau passe devant.
+     */
+    public static void render(GuiGraphics g, int w, int h, int panelW) {
+        String id = ClientSettings.get().pauseAnim;
+        if (!UNLOCKED.contains(id)) {
+            id = FREE;
+        }
+        long now = System.currentTimeMillis();
+        float dt = last == 0 || now - last > 500 ? 0.016f : Math.min(0.1f, (now - last) / 1000f);
+        last = now;
+        if (!id.equals(partsFor) || w != lastW || h != lastH) {
+            PARTS.clear();
+            partsFor = id;
+            lastW = w;
+            lastH = h;
+        }
+        float t = (now % 1_000_000L) / 1000f;
+        switch (id) {
+            case "radar" -> radar(g, w, h, panelW, t, dt);
+            case "braises" -> embers(g, w, h, t, dt);
+            case "douilles" -> shells(g, w, h, dt);
+            case "glitch" -> glitch(g, w, h, t);
+            case "aucune" -> {
+            }
+            default -> relief(g, w, h, panelW, t);
+        }
+        g.flush();
+        RenderSystem.clear(256, Minecraft.ON_OSX);
+    }
+
+    // ---------------------------------------------------------- primitives
+
+    private static VertexConsumer begin(GuiGraphics g) {
+        g.flush();
+        RenderSystem.disableCull();
+        return g.bufferSource().getBuffer(RenderType.gui());
+    }
+
+    private static void end(GuiGraphics g) {
+        g.flush();
+        RenderSystem.enableCull();
+    }
+
+    private static void v(VertexConsumer vc, Matrix4f m, float x, float y, int argb) {
+        vc.vertex(m, x, y, 0).color((argb >> 16) & 255, (argb >> 8) & 255, argb & 255, (argb >>> 24) & 255).endVertex();
+    }
+
+    /** Triangle (quad degenere). */
+    private static void tri(VertexConsumer vc, Matrix4f m, float x1, float y1, int c1, float x2, float y2, int c2, float x3, float y3, int c3) {
+        v(vc, m, x1, y1, c1);
+        v(vc, m, x2, y2, c2);
+        v(vc, m, x3, y3, c3);
+        v(vc, m, x3, y3, c3);
+    }
+
+    /** Disque doux : couleur pleine au centre, transparent au bord. */
+    private static void glow(VertexConsumer vc, Matrix4f m, float cx, float cy, float r, int center, int edge) {
+        int seg = r > 30 ? 28 : 16;
+        for (int i = 0; i < seg; i++) {
+            double a1 = i * Math.PI * 2 / seg;
+            double a2 = (i + 1) * Math.PI * 2 / seg;
+            tri(vc, m, cx, cy, center, cx + (float) Math.cos(a1) * r, cy + (float) Math.sin(a1) * r, edge,
+                    cx + (float) Math.cos(a2) * r, cy + (float) Math.sin(a2) * r, edge);
+        }
+    }
+
+    /** Anneau fin. */
+    private static void ring(VertexConsumer vc, Matrix4f m, float cx, float cy, float r, float thick, int col) {
+        int seg = Math.max(48, (int) (r / 4));
+        for (int i = 0; i < seg; i++) {
+            double a1 = i * Math.PI * 2 / seg;
+            double a2 = (i + 1) * Math.PI * 2 / seg;
+            float c1 = (float) Math.cos(a1);
+            float s1 = (float) Math.sin(a1);
+            float c2 = (float) Math.cos(a2);
+            float s2 = (float) Math.sin(a2);
+            v(vc, m, cx + c1 * r, cy + s1 * r, col);
+            v(vc, m, cx + c1 * (r + thick), cy + s1 * (r + thick), col);
+            v(vc, m, cx + c2 * (r + thick), cy + s2 * (r + thick), col);
+            v(vc, m, cx + c2 * r, cy + s2 * r, col);
+        }
+    }
+
+    /** Quad tourne autour de son centre. */
+    private static void rotRect(VertexConsumer vc, Matrix4f m, float cx, float cy, float hw, float hh, float ang, int col) {
+        float c = Mth.cos(ang);
+        float s = Mth.sin(ang);
+        float[][] pts = {{-hw, -hh}, {-hw, hh}, {hw, hh}, {hw, -hh}};
+        for (float[] p : pts) {
+            v(vc, m, cx + p[0] * c - p[1] * s, cy + p[0] * s + p[1] * c, col);
+        }
+    }
+
+    private static int argb(float a, int rgb) {
+        return ((int) (Mth.clamp(a, 0, 1) * 255) << 24) | (rgb & 0xFFFFFF);
+    }
+
+    // ---------------------------------------------------------- relief (comme le menu principal)
+
+    private static final ResourceLocation TOPO = new ResourceLocation("fallenlegion", "textures/gui/pause_topo.png");
+    private static final int TOPO_W = 400;
+    private static final int TOPO_H = 225;
+    private static final int TOPO_FRAMES = 16;
+    private static final int ACID = 0xBEF232;
+    private static boolean topoLinear;
+
+    private static void relief(GuiGraphics g, int w, int h, int panelW, float t) {
+        if (!topoLinear) {
+            Minecraft.getInstance().getTextureManager().getTexture(TOPO).setFilter(true, false);
+            topoLinear = true;
+        }
+        // Les lignes glissent d'un niveau complet toutes les 4,5 s ; fondu entre deux images.
+        float f = (t / 4.5f % 1f) * TOPO_FRAMES;
+        int a = (int) f;
+        int b = (a + 1) % TOPO_FRAMES;
+        float mix = f - a;
+        RenderSystem.enableBlend();
+        float r = ((ACID >> 16) & 255) / 255f;
+        float gg = ((ACID >> 8) & 255) / 255f;
+        float bb = (ACID & 255) / 255f;
+        RenderSystem.setShaderColor(r, gg, bb, 0.30f * (1 - mix));
+        g.blit(TOPO, 0, 0, w, h, 0, a * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
+        RenderSystem.setShaderColor(r, gg, bb, 0.30f * mix);
+        g.blit(TOPO, 0, 0, w, h, 0, b * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+
+        // Grille fine qui respire.
+        int ga = (int) (8 + 5 * (0.5f + 0.5f * Mth.sin(t * 2.8f)));
+        int step = Math.max(16, w / 30);
+        for (int x = 0; x < w; x += step) {
+            g.fill(x, 0, x + 1, h, (ga << 24) | 0xFFFFFF);
+        }
+        for (int y = 0; y < h; y += step) {
+            g.fill(0, y, w, y + 1, (ga << 24) | 0xFFFFFF);
+        }
+
+        // Reticule du menu principal, graduations qui tournent lentement.
+        float cx = panelW + (w - panelW) * 0.55f;
+        float cy = h * 0.46f;
+        float rr = h * 0.22f;
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        ring(vc, m, cx, cy, rr, 1.2f, argb(0.28f, ACID));
+        ring(vc, m, cx, cy, rr / 3, 0.8f, argb(0.20f, ACID));
+        float rot = t * 0.12f;
+        for (int i = 0; i < 36; i++) {
+            double ang = rot + i * Math.PI * 2 / 36;
+            float len = i % 3 == 0 ? 7 : 3;
+            float c = (float) Math.cos(ang);
+            float s = (float) Math.sin(ang);
+            rotRect(vc, m, cx + c * (rr - len / 2), cy + s * (rr - len / 2), len / 2, 0.6f, (float) ang, argb(0.35f, ACID));
+        }
+        int col = argb(0.30f, ACID);
+        rotRect(vc, m, cx - rr / 2 - 25, cy, rr / 2 + 13, 0.6f, 0, col);
+        rotRect(vc, m, cx + rr / 2 + 25, cy, rr / 2 + 13, 0.6f, 0, col);
+        rotRect(vc, m, cx, cy - rr / 2 - 25, 0.6f, rr / 2 + 13, 0, col);
+        rotRect(vc, m, cx, cy + rr / 2 + 25, 0.6f, rr / 2 + 13, 0, col);
+        end(g);
+    }
+
+    // ---------------------------------------------------------- glitch
+
+    private static void glitch(GuiGraphics g, int w, int h, float t) {
+        // Bandes lumineuses qui descendent.
+        for (int i = 0; i < 4; i++) {
+            float y = ((t * (40 + i * 25) + i * 137) % (h + 60)) - 30;
+            int a = 0x14 + i * 6;
+            g.fill(0, (int) y, w, (int) y + 2 + i, (a << 24) | 0xFFAA00);
+        }
+        // Lignes de balayage.
+        for (int y = 0; y < h; y += 3) {
+            g.fill(0, y, w, y + 1, 0x08FFFFFF);
+        }
+        // Flash RGB de temps en temps.
+        float phase = t % 4f;
+        if (phase < 0.18f) {
+            RNG.setSeed((long) (t * 20));
+            for (int i = 0; i < 7; i++) {
+                int y = RNG.nextInt(Math.max(1, h));
+                int hh = 2 + RNG.nextInt(8);
+                int off = RNG.nextInt(13) - 6;
+                g.fill(Math.max(0, off), y, w + off, y + hh, 0x40FF2050);
+                g.fill(Math.max(0, -off), y + 1, w - off, y + hh + 1, 0x4020E0FF);
+            }
+        }
+    }
+
+    // ---------------------------------------------------------- radar plein ecran
+
+    private static void radar(GuiGraphics g, int w, int h, int panelW, float t, float dt) {
+        float cx = (panelW + w) / 2f;
+        float cy = h / 2f;
+        // Rayon : jusqu'au coin le plus eloigne, le balayage couvre tout l'ecran.
+        float R = (float) Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy));
+        float step = Math.min(w - panelW, h) / 6f;
+        Matrix4f m = g.pose().last().pose();
+
+        // Quadrillage discret.
+        for (int x = (int) (cx % 32); x < w; x += 32) {
+            g.fill(x, 0, x + 1, h, 0x0A40FF80);
+        }
+        for (int y = (int) (cy % 32); y < h; y += 32) {
+            g.fill(0, y, w, y + 1, 0x0A40FF80);
+        }
+
+        VertexConsumer vc = begin(g);
+        // Anneaux de distance.
+        for (float r = step; r < R; r += step) {
+            ring(vc, m, cx, cy, r, 1f, 0x3040FF80);
+        }
+        // Graduations sur le 2e anneau.
+        for (int i = 0; i < 72; i++) {
+            double a = i * Math.PI * 2 / 72;
+            float len = i % 6 == 0 ? 10 : 4;
+            float r0 = step * 2;
+            float c = (float) Math.cos(a);
+            float s = (float) Math.sin(a);
+            rotRect(vc, m, cx + c * (r0 + len / 2), cy + s * (r0 + len / 2), len / 2, 0.5f, (float) a, 0x6040FF80);
+        }
+        // Axes.
+        rotRect(vc, m, cx, cy, R, 0.5f, 0, 0x2040FF80);
+        rotRect(vc, m, cx, cy, R, 0.5f, (float) (Math.PI / 2), 0x2040FF80);
+
+        // Balayage : eventail degrade qui suit l'aiguille.
+        double sweep = (t * 0.9) % (Math.PI * 2);
+        int steps = 40;
+        double trail = 1.1;
+        for (int k = 0; k < steps; k++) {
+            double a1 = sweep - trail * k / steps;
+            double a2 = sweep - trail * (k + 1) / steps;
+            float al1 = 0.30f * (1 - (float) k / steps);
+            float al2 = 0.30f * (1 - (float) (k + 1) / steps);
+            tri(vc, m, cx, cy, argb(al1 * 0.6f, 0x40FF80),
+                    cx + (float) Math.cos(a1) * R, cy + (float) Math.sin(a1) * R, argb(al1, 0x40FF80),
+                    cx + (float) Math.cos(a2) * R, cy + (float) Math.sin(a2) * R, argb(al2, 0x40FF80));
+        }
+        // Aiguille.
+        float sc = (float) Math.cos(sweep);
+        float ss = (float) Math.sin(sweep);
+        rotRect(vc, m, cx + sc * R / 2, cy + ss * R / 2, R / 2, 1f, (float) sweep, 0xC080FFA0);
+
+        // Echos : s'allument au passage de l'aiguille puis s'eteignent, et changent de place.
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < 16; i++) {
+                PARTS.add(blip(w, h, panelW, cx, cy));
+            }
+        }
+        for (int i = 0; i < PARTS.size(); i++) {
+            float[] p = PARTS.get(i);
+            double ang = Math.atan2(p[1] - cy, p[0] - cx);
+            double diff = Mth.positiveModulo(sweep - ang, Math.PI * 2);
+            if (diff < 0.06 && p[3] == 0) {
+                p[2] = 1f;
+                p[3] = 1;
+            }
+            if (diff > 0.5) {
+                p[3] = 0;
+            }
+            p[2] = Math.max(0, p[2] - dt * 0.35f);
+            if (p[2] > 0) {
+                int col = p[4] == 0 ? 0xFF4040 : 0x40C0FF;
+                glow(vc, m, p[0], p[1], 14, argb(p[2] * 0.5f, col), argb(0, col));
+                glow(vc, m, p[0], p[1], 4, argb(p[2], col), argb(p[2] * 0.6f, col));
+            } else if (p[3] == 0 && RNG.nextFloat() < 0.01f) {
+                float[] n = blip(w, h, panelW, cx, cy);
+                System.arraycopy(n, 0, p, 0, p.length);
+            }
+        }
+        glow(vc, m, cx, cy, 6, 0xFF80FFA0, 0x0040FF80);
+        end(g);
+    }
+
+    /** x, y, eclat, deja vu ce tour, couleur (0 ennemi, 1 allie). */
+    private static float[] blip(int w, int h, int panelW, float cx, float cy) {
+        float x = panelW + 20 + RNG.nextFloat() * Math.max(1, w - panelW - 40);
+        float y = 20 + RNG.nextFloat() * Math.max(1, h - 40);
+        return new float[]{x, y, 0, 0, RNG.nextFloat() < 0.75f ? 0 : 1};
+    }
+
+    // ---------------------------------------------------------- braises (vue tres rapprochee)
+
+    // p : 0 x, 1 y, 2 vx, 3 vy, 4 age, 5 vie, 6 taille, 7 profondeur, 8 type (0 braise, 1 cendre, 2 flou), 9 phase, 10 rotation
+    private static void embers(GuiGraphics g, int w, int h, float t, float dt) {
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < 90; i++) {
+                PARTS.add(ember(w, h, true));
+            }
+        }
+        int target = 110;
+        while (PARTS.size() < target && RNG.nextFloat() < 0.5f) {
+            PARTS.add(ember(w, h, false));
+        }
+        // Chaleur qui monte du bas, tres legere pulsation.
+        float pulse = 0.85f + 0.15f * Mth.sin(t * 1.7f);
+        g.fillGradient(0, h / 2, w, h, 0x00FF4A10, argb(0.28f * pulse, 0xFF4A10));
+        g.fillGradient(0, 0, w, h / 4, 0x50000000, 0x00000000);
+
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        Iterator<float[]> it = PARTS.iterator();
+        while (it.hasNext()) {
+            float[] p = it.next();
+            p[4] += dt;
+            // Turbulence : derive laterale lente, plus forte pour les particules proches.
+            p[2] += Mth.sin(t * 0.9f + p[9]) * 18 * p[7] * dt;
+            p[2] *= 1 - 0.6f * dt;
+            p[0] += p[2] * dt;
+            p[1] += p[3] * dt;
+            p[10] += dt * (p[8] == 1 ? 1.2f : 0.3f) * (p[9] > 3 ? 1 : -1);
+            float s = p[6];
+            if (p[4] > p[5] || p[1] < -s * 3 || p[1] > h + s * 3 || p[0] < -s * 3 || p[0] > w + s * 3) {
+                it.remove();
+                continue;
+            }
+            float life = p[4] / p[5];
+            float fade = Math.min(1, Math.min(p[4] * 1.5f, (1 - life) * 3));
+            float flick = 0.75f + 0.25f * Mth.sin(t * 9 + p[9] * 5);
+            switch ((int) p[8]) {
+                case 2 -> // grosse braise floue au premier plan (bokeh)
+                        glow(vc, m, p[0], p[1], s, argb(0.16f * fade * flick, 0xFF7A2A), argb(0, 0xFF5A10));
+                case 1 -> { // flocon de cendre qui tombe et tourne
+                    int col = p[9] > 4 ? 0x9A9590 : 0x5E5A57;
+                    float edge = 0.55f + 0.45f * Math.abs(Mth.sin(p[10]));
+                    rotRect(vc, m, p[0], p[1], s * edge, s * 0.6f, p[10], argb(0.75f * fade, col));
+                }
+                default -> { // braise qui monte : halo + coeur, refroidit en vieillissant
+                    int core = life < 0.4f ? 0xFFE08A : life < 0.75f ? 0xFFA040 : 0xD8481A;
+                    glow(vc, m, p[0], p[1], s * 3.2f, argb(0.30f * fade * flick, 0xFF6A20), argb(0, 0xFF4A10));
+                    glow(vc, m, p[0], p[1], s, argb(fade * flick, core), argb(0.5f * fade, 0xFF6A20));
+                }
+            }
+        }
+        end(g);
+    }
+
+    private static float[] ember(int w, int h, boolean anywhere) {
+        float roll = RNG.nextFloat();
+        int type = roll < 0.55f ? 0 : roll < 0.9f ? 1 : 2;
+        // Profondeur : plus c'est proche, plus c'est gros et rapide (effet de zoom).
+        float d = 0.15f + RNG.nextFloat() * RNG.nextFloat() * 0.85f;
+        float size;
+        float vy;
+        float y;
+        if (type == 0) {
+            size = 1.2f + d * d * 9f;
+            vy = -(14 + d * 70);
+            y = anywhere ? RNG.nextFloat() * h : h + size * 3;
+        } else if (type == 1) {
+            size = 1.5f + d * d * 10f;
+            vy = 8 + d * 45;
+            y = anywhere ? RNG.nextFloat() * h : -size * 3;
+        } else {
+            size = 30 + d * 90;
+            vy = (RNG.nextBoolean() ? -1 : 1) * (6 + d * 18);
+            y = anywhere ? RNG.nextFloat() * h : (vy < 0 ? h + size : -size);
+        }
+        float x = RNG.nextFloat() * w;
+        float lifeMax = type == 2 ? 14 + RNG.nextFloat() * 10 : 8 + RNG.nextFloat() * 10;
+        return new float[]{x, y, (RNG.nextFloat() - 0.5f) * 20, vy, 0, lifeMax, size, d, type, RNG.nextFloat() * 6.28f,
+                RNG.nextFloat() * 6.28f};
+    }
+
+    // ---------------------------------------------------------- pluie de douilles (modeles 3D TaCZ, ralenti)
+
+    private static final String[] AMMO = {"tacz:556x45", "tacz:762x39", "tacz:308", "tacz:57x28", "tacz:46x30", "tacz:50ae",
+            "tacz:338", "tacz:762x54", "tacz:50bmg", "tacz:12g"};
+    private static List<ItemStack> ammoStacks;
+
+    private static List<ItemStack> ammo() {
+        if (ammoStacks == null) {
+            ammoStacks = new ArrayList<>();
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("tacz", "ammo"));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                for (String id : AMMO) {
+                    ItemStack st = new ItemStack(item);
+                    st.getOrCreateTag().putString("AmmoId", id);
+                    ammoStacks.add(st);
+                }
+            }
+        }
+        return ammoStacks;
+    }
+
+    // p : 0 x, 1 y, 2 vx, 3 vy, 4 rx, 5 ry, 6 rz, 7 wx, 8 wy, 9 wz, 10 taille, 11 type, 12 temps sous l'ecran
+    private static void shells(GuiGraphics g, int w, int h, float dt) {
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < 14; i++) {
+                float[] p = shell(w);
+                p[1] = RNG.nextFloat() * h;
+                PARTS.add(p);
+            }
+        }
+        if (PARTS.size() < 26 && RNG.nextFloat() < 0.06f) {
+            PARTS.add(shell(w));
+        }
+        List<ItemStack> stacks = ammo();
+        Minecraft mc = Minecraft.getInstance();
+        PoseStack ps = g.pose();
+        if (!stacks.isEmpty()) {
+            Lighting.setupFor3DItems();
+        }
+        Iterator<float[]> it = PARTS.iterator();
+        while (it.hasNext()) {
+            float[] p = it.next();
+            // Ralenti : gravite faible et vitesse limite basse.
+            p[3] = Math.min(p[3] + 14 * dt, 55 + p[10] * 0.3f);
+            p[0] += p[2] * dt;
+            p[1] += p[3] * dt;
+            p[4] += p[7] * dt;
+            p[5] += p[8] * dt;
+            p[6] += p[9] * dt;
+            // Pas de sol : une fois sortie par le bas, la douille disparait 1 s plus tard.
+            if (p[1] - p[10] > h) {
+                p[12] += dt;
+                if (p[12] >= 1f) {
+                    it.remove();
+                }
+                continue;
+            }
+            if (stacks.isEmpty()) {
+                int x = (int) p[0];
+                int y = (int) p[1];
+                g.fill(x, y, x + 3, y + 8, 0xD0D4A24C);
+                g.fill(x, y, x + 3, y + 2, 0xD0F0D080);
+                continue;
+            }
+            ps.pushPose();
+            ps.translate(p[0], p[1], 150);
+            ps.scale(p[10], -p[10], p[10]);
+            ps.mulPose(Axis.XP.rotationDegrees(p[4]));
+            ps.mulPose(Axis.YP.rotationDegrees(p[5]));
+            ps.mulPose(Axis.ZP.rotationDegrees(p[6]));
+            ItemStack st = stacks.get((int) p[11] % stacks.size());
+            mc.getItemRenderer().renderStatic(st, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, ps,
+                    g.bufferSource(), mc.level, 0);
+            ps.popPose();
+        }
+        g.flush();
+    }
+
+    private static float[] shell(int w) {
+        // Taille selon la profondeur : quelques douilles tres proches, beaucoup au loin.
+        float d = RNG.nextFloat();
+        float size = 26 + d * d * 90;
+        return new float[]{RNG.nextFloat() * w, -size, (RNG.nextFloat() - 0.5f) * 16, 8 + RNG.nextFloat() * 18,
+                RNG.nextFloat() * 360, RNG.nextFloat() * 360, RNG.nextFloat() * 360,
+                (RNG.nextFloat() - 0.5f) * 70, (RNG.nextFloat() - 0.5f) * 90, (RNG.nextFloat() - 0.5f) * 50,
+                size, RNG.nextInt(AMMO.length), 0};
+    }
+}
