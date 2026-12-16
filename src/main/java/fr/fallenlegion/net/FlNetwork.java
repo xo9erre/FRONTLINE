@@ -64,6 +64,12 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CCosmetics.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CCosmetics::encode).decoder(S2CCosmetics::decode)
                 .consumerMainThread(S2CCosmetics::handle).add();
+        CHANNEL.messageBuilder(C2SReferral.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SReferral::encode).decoder(C2SReferral::decode)
+                .consumerMainThread(C2SReferral::handle).add();
+        CHANNEL.messageBuilder(S2CReferral.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CReferral::encode).decoder(S2CReferral::decode)
+                .consumerMainThread(S2CReferral::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {

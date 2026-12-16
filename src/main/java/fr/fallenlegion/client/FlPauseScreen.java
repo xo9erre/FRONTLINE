@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.OptionsScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -33,6 +34,14 @@ public class FlPauseScreen extends Screen {
     private static final int PANEL_W = 200;
     private static final int BTN_H = 20;
     private static final int BTN_GAP = 4;
+    private int btnH = BTN_H;
+
+    /** Haut de la colonne de boutons : centree si la place le permet, sous le titre sinon. */
+    private int buttonsTop() {
+        int count = inMatch() ? 12 : 11;
+        int total = count * (BTN_H + BTN_GAP) + 12;
+        return Mth.clamp(height / 2 - total / 2 + 20, 66, 84 + Math.max(0, height / 2 - 180));
+    }
 
     public FlPauseScreen() {
         super(Component.literal("Menu"));
@@ -68,8 +77,12 @@ public class FlPauseScreen extends Screen {
     protected void init() {
         int x = 22;
         int w = PANEL_W - 44;
-        int y = Math.max(84, height / 2 - 96);
         Minecraft mc = Minecraft.getInstance();
+        // Hauteur des boutons adaptee a l'ecran (echelle d'interface 3 ou 4 : ecran de 270 a 360 de haut).
+        int count = inMatch() ? 12 : 11;
+        int top = buttonsTop();
+        btnH = Mth.clamp((height - top - 8 - 12) / count - BTN_GAP, 12, BTN_H);
+        int y = top;
 
         y = add(x, y, w, "REPRENDRE", ACCENT, () -> mc.setScreen(null));
         y += 6;
@@ -79,6 +92,7 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
         y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
         y = add(x, y, w, "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
+        y = add(x, y, w, "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
         y = add(x, y, w, "HUD ET RÉGLAGES", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)));
         y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
         y += 6;
@@ -92,8 +106,8 @@ public class FlPauseScreen extends Screen {
     }
 
     private int add(int x, int y, int w, String label, int accent, Runnable action) {
-        addRenderableWidget(new FlButton(x, y, w, BTN_H, label, accent, b -> action.run()));
-        return y + BTN_H + BTN_GAP;
+        addRenderableWidget(new FlButton(x, y, w, btnH, label, accent, b -> action.run()));
+        return y + btnH + BTN_GAP;
     }
 
     private static void openStats(int tab) {
@@ -127,7 +141,7 @@ public class FlPauseScreen extends Screen {
         g.fill(PANEL_W, 0, PANEL_W + 1, height, 0x80FFAA00);
         g.fill(0, 0, PANEL_W, 3, ACCENT);
 
-        int ty = Math.max(84, height / 2 - 96) - 56;
+        int ty = buttonsTop() - 56;
         g.pose().pushPose();
         g.pose().translate(22, ty, 0);
         g.pose().scale(2F, 2F, 1F);

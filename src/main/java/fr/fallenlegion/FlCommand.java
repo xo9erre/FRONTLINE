@@ -59,7 +59,42 @@ public final class FlCommand {
             return 1;
         }));
 
+        // Parrainage sans le menu (joueurs sans le mod) : /parrainage affiche le code, /parrainage <code> le saisit.
+        d.register(Commands.literal("parrainage")
+            .executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                Referrals.onLogin(p);
+                c.getSource().sendSuccess(() -> Component.literal("Ton code de parrainage : " + Referrals.codeFor(p)
+                        + " · un nouveau joueur le saisit avec /parrainage <code>"), false);
+                return 1;
+            })
+            .then(Commands.argument("code", StringArgumentType.word()).executes(c -> {
+                var p = c.getSource().getPlayerOrException();
+                String err = Referrals.submit(p, StringArgumentType.getString(c, "code"));
+                if (err != null) {
+                    c.getSource().sendFailure(Component.literal(err));
+                    return 0;
+                }
+                return 1;
+            })));
+
         d.register(Commands.literal("fl").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("parrainage")
+                .then(Commands.literal("info").then(Commands.argument("joueur", StringArgumentType.word())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(Referrals.knownNames(), b))
+                    .executes(c -> {
+                        for (String line : Referrals.info(StringArgumentType.getString(c, "joueur"))) {
+                            c.getSource().sendSuccess(() -> Component.literal(line), false);
+                        }
+                        return 1;
+                    })))
+                .then(Commands.literal("retirer").then(Commands.argument("joueur", StringArgumentType.word())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(Referrals.knownNames(), b))
+                    .executes(c -> {
+                        String r = Referrals.unlink(StringArgumentType.getString(c, "joueur"));
+                        c.getSource().sendSuccess(() -> Component.literal(r), true);
+                        return 1;
+                    }))))
             .then(Commands.literal("modes").then(Commands.argument("map", StringArgumentType.word()).suggests(MAPS)
                 .executes(FlCommand::modesList)
                 .then(Commands.literal("disable").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
