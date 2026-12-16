@@ -30,7 +30,7 @@ public final class ClientSettings {
         public boolean medals = true;
         public boolean medalSound = true;
         public boolean streakHud = true;
-        public String pauseAnim = "glitch";
+        public String pauseAnim = "relief";
     }
 
     /** Positions par defaut (fx, fy). */

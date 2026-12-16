@@ -73,7 +73,7 @@ public class FlPauseScreen extends Screen {
 
         y = add(x, y, w, "REPRENDRE", ACCENT, () -> mc.setScreen(null));
         y += 6;
-        y = add(x, y, w, "CLASSES", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()));
+        y = add(x, y, w, "LOADOUT", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()));
         int n = ClientCrates.total();
         y = add(x, y, w, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
         y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
@@ -83,7 +83,7 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
         y += 6;
         if (inMatch()) {
-            y = add(x, y, w, "QUITTER LA PARTIE", DANGER, () -> {
+            y = add(x, y, w, "LEAVE GAME", DANGER, () -> {
                 PacketHandler.sendToServer(new C2SRequestLeavePacket());
                 mc.setScreen(null);
             });
@@ -121,10 +121,11 @@ public class FlPauseScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         // Voile leger sur le jeu, panneau opaque a gauche.
         g.fillGradient(0, 0, width, height, 0x60000000, 0x90000000);
-        g.fill(0, 0, PANEL_W, height, 0xE80C0F12);
+        // Animation plein ecran derriere le panneau, puis on vide la profondeur pour que le panneau passe devant.
+        PauseAnims.render(g, width, height, PANEL_W);
+        g.fill(0, 0, PANEL_W, height, 0xD80C0F12);
         g.fill(PANEL_W, 0, PANEL_W + 1, height, 0x80FFAA00);
         g.fill(0, 0, PANEL_W, 3, ACCENT);
-        PauseAnims.render(g, PANEL_W, height);
 
         int ty = Math.max(84, height / 2 - 96) - 56;
         g.pose().pushPose();
