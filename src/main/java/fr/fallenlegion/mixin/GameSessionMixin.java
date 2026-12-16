@@ -35,6 +35,7 @@ public abstract class GameSessionMixin {
         BrManager.onStartMatchReturn(frontline$self());
         InfectedManager.onStartMatchReturn(frontline$self());
         fr.fallenlegion.Killstreaks.onMatchStart(frontline$self());
+        fr.fallenlegion.Medals.onMatchStart(frontline$self());
     }
 
     @Inject(method = "respawnWithLoadout", at = @At("RETURN"))
