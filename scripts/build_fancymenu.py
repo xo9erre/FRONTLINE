@@ -2,9 +2,9 @@
 """Genere les mises en page FancyMenu (v3, Forge 1.20.1) a partir de config.env.
 
 Ecrit dans extra/config/fancymenu/ :
-  customizablemenus.txt          active la personnalisation des ecrans titre et pause
+  customizablemenus.txt          active la personnalisation de l'ecran titre
   customization/frontline_title.txt
-  customization/frontline_pause.txt
+(Le menu pause n'est plus gere par FancyMenu : c'est un ecran du mod, FlPauseScreen.)
   options.txt                    masque la barre d'edition FancyMenu aux joueurs
 
 Format verifie dans le code source FancyMenu 3.11.3 (branche 1.20.1) :
@@ -198,11 +198,13 @@ def main():
     cfg = load_config()
     os.makedirs(os.path.join(FM, "customization"), exist_ok=True)
     with open(os.path.join(FM, "customizablemenus.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("type = customizablemenus\n\n" + container(TITLE, {}) + "\n" + container(PAUSE, {}))
+        f.write("type = customizablemenus\n\n" + container(TITLE, {}))
     with open(os.path.join(FM, "customization", "frontline_title.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(title_layout(cfg))
-    with open(os.path.join(FM, "customization", "frontline_pause.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(pause_layout(cfg))
+    # Ancienne mise en page du menu pause : remplacee par l'ecran du mod.
+    old = os.path.join(FM, "customization", "frontline_pause.txt")
+    if os.path.exists(old):
+        os.remove(old)
     # Format Konkrete Config (dependance de FancyMenu). Les options absentes
     # sont recreees avec leur valeur par defaut au premier lancement.
     with open(os.path.join(FM, "options.txt"), "w", encoding="utf-8", newline="\n") as f:

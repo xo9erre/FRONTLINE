@@ -36,6 +36,7 @@ public final class ClientHooks {
         MinecraftForge.EVENT_BUS.register(UnlockPanel.class);
         MinecraftForge.EVENT_BUS.register(StreakHud.class);
         MinecraftForge.EVENT_BUS.register(MedalHud.class);
+        MinecraftForge.EVENT_BUS.register(FlPauseScreen.class);
     }
 
     /** {x, y, w, h} des boutons RANKED, STATS ARMES (a droite du menu) et CAISSES (a gauche). */
