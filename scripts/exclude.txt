@@ -40,3 +40,6 @@ config/zerocontact-*.toml
 mods/codlrfix-*.jar
 mods/frontlinemain-*.jar
 mods/killstreaksystem*.jar
+# Mods CurseForge a retirer du manifest de l'export (projet:<id CurseForge>)
+# Killstreak System [TACZ-SBW] : remplace par les series de Fallen Legion
+projet:1864870
