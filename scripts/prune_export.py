@@ -38,7 +38,7 @@ def load_rules():
     inc, exc = [], []
     for line in open(os.path.join(ROOT, "scripts", "exclude.txt"), encoding="utf-8"):
         line = line.strip()
-        if not line or line.startswith("#"):
+        if not line or line.startswith("#") or line.startswith("projet:"):
             continue
         if line.startswith("!"):
             exc.append(to_regex(line[1:]))
@@ -47,8 +47,29 @@ def load_rules():
     return inc, exc
 
 
+def prune_manifest(export_dir):
+    """Retire du manifest.json les projets CurseForge listes dans exclude.txt ("projet:<id>")."""
+    import json
+    ids = set()
+    for line in open(os.path.join(ROOT, "scripts", "exclude.txt"), encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("projet:"):
+            ids.add(int(line[7:].strip()))
+    path = os.path.join(export_dir, "manifest.json")
+    if not ids or not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        m = json.load(f)
+    before = len(m.get("files", []))
+    m["files"] = [e for e in m.get("files", []) if e.get("projectID") not in ids]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(m, f, indent=2)
+    print(f"manifest.json : {before - len(m['files'])} mod(s) CurseForge retire(s) (projets {sorted(ids)}).")
+
+
 def main():
     export_dir = sys.argv[1]
+    prune_manifest(export_dir)
     overrides = os.path.join(export_dir, "overrides")
     if not os.path.isdir(overrides):
         print("Pas de dossier overrides/, rien a nettoyer.")
