@@ -22,7 +22,7 @@ on:
       - ".github/workflows/build.yml"
   # Nouveau jar frontlinemain publie : on refait le pack pour l'inclure.
   workflow_run:
-    workflows: ["Build FrontlineMain"]
+    workflows: ["Build Fallen Legion"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -44,13 +44,13 @@ jobs:
         with:
           ref: main
 
-      - name: Ajouter le dernier frontlinemain (release dev-latest)
+      - name: Ajouter le dernier fallenlegion (release dev-latest)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rm -f vendor/mods/frontlinemain-*.jar
-          gh release download dev-latest --repo "$GITHUB_REPOSITORY" --pattern 'frontlinemain-*.jar' --dir vendor/mods \
-            || echo "::warning::Pas de jar frontlinemain dans la release dev-latest : pack construit sans."
+          rm -f vendor/mods/frontlinemain-*.jar vendor/mods/codlrfix-*.jar vendor/mods/fallenlegion-*.jar
+          gh release download dev-latest --repo "$GITHUB_REPOSITORY" --pattern 'fallenlegion-*.jar' --dir vendor/mods \
+            || echo "::warning::Pas de jar fallenlegion dans la release dev-latest : pack construit sans."
 
       - uses: actions/setup-go@v5
         with:

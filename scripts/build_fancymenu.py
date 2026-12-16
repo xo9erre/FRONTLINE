@@ -98,6 +98,24 @@ def button(ident, label, actions, anchor, x, y, w=170, h=18):
     return container("element", p)
 
 
+def restyle_vanilla(widget_id, label, anchor, x, y, w=170, h=18):
+    """Bouton vanilla garde (son action d'origine), deplace et habille comme nos boutons.
+    Evite l'action mimicbutton, que FancyMenu ne sait pas executer sur l'ecran pause."""
+    p = base_element("vanilla_button", "vanillabtn:" + widget_id, anchor, x, y, w, h)
+    p.update({
+        "label": "§f§l" + label,
+        "hoverlabel": "§0§l" + label,
+        "backgroundnormal": ASSET + "button_normal.png",
+        "backgroundhovered": ASSET + "button_hover.png",
+        "background_texture_inactive": ASSET + "button_inactive.png",
+        "restartbackgroundanimations": "true",
+        "nine_slice_custom_background": "false",
+        "navigatable": "true",
+        "is_hidden": "false",
+    })
+    return container("vanilla_button", p)
+
+
 def hide_vanilla(widget_id):
     return container("vanilla_button", {
         "element_type": "vanilla_button",
@@ -159,18 +177,18 @@ def pause_layout(cfg):
     lw, lh = logo_size(130)
     parts.append(image("frontline_pause_logo", "logo.png", "top-left", 22, 18, lw, lh))
     y0, step = -33, 22
+    # Boutons vanilla deplaces (pas de mimicbutton : "Failed to mimic the click action" sur l'ecran pause).
     entries = [
-        ("frontline_pause_resume", "REPRENDRE", [("closegui", "")]),
-        ("frontline_pause_adv", "PROGRES", [("mimicbutton", "pause_screen:mc_pausescreen_advancements_button")]),
-        ("frontline_pause_options", "OPTIONS", [("mimicbutton", "pause_screen:mc_pausescreen_options_button")]),
-        ("frontline_pause_quit", "QUITTER LA PARTIE", [("mimicbutton", "pause_screen:mc_pausescreen_disconnect_button")]),
+        ("mc_pausescreen_return_to_game_button", "REPRENDRE"),
+        ("mc_pausescreen_advancements_button", "PROGRES"),
+        ("mc_pausescreen_options_button", "OPTIONS"),
+        ("mc_pausescreen_disconnect_button", "QUITTER LA PARTIE"),
     ]
-    for i, (ident, label, actions) in enumerate(entries):
-        parts.append(button(ident, label, actions, "mid-left", 22, y0 + i * step))
-    for wid in ("mc_pausescreen_return_to_game_button", "mc_pausescreen_advancements_button",
-                "mc_pausescreen_stats_button", "mc_pausescreen_feedback_button",
-                "mc_pausescreen_report_bugs_button", "mc_pausescreen_options_button",
-                "mc_pausescreen_lan_button", "mc_pausescreen_disconnect_button",
+    for i, (wid, label) in enumerate(entries):
+        parts.append(restyle_vanilla(wid, label, "mid-left", 22, y0 + i * step))
+    for wid in ("mc_pausescreen_stats_button", "mc_pausescreen_feedback_button",
+                "mc_pausescreen_report_bugs_button",
+                "mc_pausescreen_lan_button",
                 "pause_share_to_lan_button", "pause_player_reporting_button"):
         parts.append(hide_vanilla(wid))
     return "\n".join(parts)

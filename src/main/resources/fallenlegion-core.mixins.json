@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.fallenlegion.core.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LoadoutBuilderMixin",
+    "ApplyLoadoutMixin",
+    "WeaponRegistryMixin",
+    "GameSessionMixin",
+    "ServerEventHandlerMixin",
+    "SaveLoadoutPacketMixin",
+    "TdmSetModeMixin",
+    "MapListMixin"
+  ],
+  "client": [
+    "TaczItemCacheMixin",
+    "MapBrowserMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

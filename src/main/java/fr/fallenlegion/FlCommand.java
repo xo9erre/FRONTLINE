@@ -1,0 +1,381 @@
+package fr.fallenlegion;
+
+import com.codmatchmaking.map.MapDefinition;
+import com.codmatchmaking.map.MapRegistry;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+
+/**
+ * Joueurs : /ranked (rejoindre), /ranked top, /ranked me
+ * Admin (OP 2) :
+ *   /fl modes <carte>                      modes possibles et pourquoi pas les autres
+ *   /fl modes <carte> disable|enable <mode>
+ *   /fl modes <carte> set <mode>           change le mode maintenant (carte libre)
+ *   /fl ranked reset                       remet le classement a zero
+ */
+public final class FlCommand {
+    private static final SuggestionProvider<CommandSourceStack> MAPS =
+            (ctx, b) -> SharedSuggestionProvider.suggest(MapRegistry.getInstance().getMapNames(), b);
+    private static final SuggestionProvider<CommandSourceStack> MODES =
+            (ctx, b) -> SharedSuggestionProvider.suggest(Arrays.stream(FlMode.values()).map(m -> m.name().toLowerCase(Locale.ROOT)), b);
+
+    private static final SuggestionProvider<CommandSourceStack> RANKS =
+            (ctx, b) -> SharedSuggestionProvider.suggest(BrConfig.get().rankNames.stream().map(n -> n.toLowerCase(Locale.ROOT)), b);
+    private static final SuggestionProvider<CommandSourceStack> DIVISIONS =
+            (ctx, b) -> SharedSuggestionProvider.suggest(java.util.stream.IntStream.rangeClosed(1, BrConfig.get().divisions())
+                    .mapToObj(BrConfig::roman), b);
+    private static final SuggestionProvider<CommandSourceStack> CATEGORIES =
+            (ctx, b) -> SharedSuggestionProvider.suggest(new String[]{"primary", "secondary", "grenade", "armor", "items"}, b);
+    private static final SuggestionProvider<CommandSourceStack> REWARD_IDS =
+            (ctx, b) -> SharedSuggestionProvider.suggest(Rewards.list().stream().map(r -> r[1]), b);
+
+    private FlCommand() {
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("ranked")
+            .executes(FlCommand::rankedJoin)
+            .then(Commands.literal("top").executes(FlCommand::rankedTop))
+            .then(Commands.literal("me").executes(FlCommand::rankedMe))
+            .then(Commands.literal("paliers").executes(FlCommand::rankedTiers))
+            .then(Commands.literal("saison").executes(FlCommand::seasonInfo)));
+
+        d.register(Commands.literal("defis").executes(FlCommand::challenges));
+        d.register(Commands.literal("caisses").executes(c -> {
+            CaseBridge.sync(c.getSource().getPlayerOrException(), true);
+            return 1;
+        }));
+
+        d.register(Commands.literal("fl").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("modes").then(Commands.argument("map", StringArgumentType.word()).suggests(MAPS)
+                .executes(FlCommand::modesList)
+                .then(Commands.literal("disable").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
+                    .executes(c -> modesToggle(c, false))))
+                .then(Commands.literal("enable").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
+                    .executes(c -> modesToggle(c, true))))
+                .then(Commands.literal("set").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
+                    .executes(FlCommand::modesSet)))))
+            .then(Commands.literal("ranked").then(Commands.literal("reset").executes(FlCommand::rankedReset)))
+            .then(Commands.literal("serie").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                .then(Commands.argument("recompense", StringArgumentType.word())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("sprint", "radar", "helico"), b))
+                    .executes(c -> {
+                        var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                        if (!Killstreaks.give(p, StringArgumentType.getString(c, "recompense"))) {
+                            c.getSource().sendFailure(Component.literal("Joueur hors partie ou recompense inconnue (sprint, radar, helico)."));
+                            return 0;
+                        }
+                        return 1;
+                    }))))
+            .then(Commands.literal("saison")
+                .then(Commands.literal("info").executes(FlCommand::seasonInfo))
+                .then(Commands.literal("fin").then(Commands.literal("confirmer").executes(FlCommand::seasonEnd)))
+                .then(Commands.literal("date")
+                    .then(Commands.literal("aucune").executes(c -> seasonDate(c, null)))
+                    .then(Commands.argument("date", StringArgumentType.word())
+                        .executes(c -> seasonDate(c, StringArgumentType.getString(c, "date"))))))
+            .then(Commands.literal("reward")
+                .then(Commands.literal("list").executes(FlCommand::rewardList))
+                .then(Commands.literal("hand")
+                    .then(Commands.literal("top").then(Commands.argument("n", IntegerArgumentType.integer(1, 100))
+                        .executes(c -> rewardTop(c, null))
+                        .then(Commands.argument("categorie", StringArgumentType.word()).suggests(CATEGORIES)
+                            .executes(c -> rewardTop(c, StringArgumentType.getString(c, "categorie"))))))
+                    .then(Commands.argument("rang", StringArgumentType.word()).suggests(RANKS)
+                        .then(Commands.argument("division", StringArgumentType.word()).suggests(DIVISIONS)
+                            .executes(c -> rewardRank(c, null))
+                            .then(Commands.argument("categorie", StringArgumentType.word()).suggests(CATEGORIES)
+                                .executes(c -> rewardRank(c, StringArgumentType.getString(c, "categorie")))))))
+                .then(Commands.literal("id")
+                    .then(Commands.argument("id", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                        .then(Commands.argument("rang", StringArgumentType.word()).suggests(RANKS)
+                            .then(Commands.argument("division", StringArgumentType.word()).suggests(DIVISIONS)
+                                .executes(FlCommand::rewardRankId)))))
+                .then(Commands.literal("remove")
+                    .then(Commands.literal("hand").executes(FlCommand::rewardRemoveHand))
+                    .then(Commands.literal("id").then(Commands.argument("id", StringArgumentType.greedyString()).suggests(REWARD_IDS)
+                        .executes(c -> rewardRemove(c, StringArgumentType.getString(c, "id"))))))));
+    }
+
+    private static void line(CommandContext<CommandSourceStack> c, String text, ChatFormatting color) {
+        c.getSource().sendSuccess(() -> Component.literal(text).withStyle(color), false);
+    }
+
+    private static int fail(CommandContext<CommandSourceStack> c, String text) {
+        c.getSource().sendFailure(Component.literal(text));
+        return 0;
+    }
+
+    private static int rankedJoin(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        RankedManager.joinRanked(c.getSource().getPlayerOrException());
+        return 1;
+    }
+
+    private static int rankedTop(CommandContext<CommandSourceStack> c) {
+        List<Map.Entry<String, StatsStore.PlayerStats>> board = StatsStore.leaderboard();
+        line(c, "== CLASSEMENT RANKED ==", ChatFormatting.GOLD);
+        if (board.isEmpty()) {
+            line(c, "Personne n'a encore joue en ranked.", ChatFormatting.GRAY);
+        }
+        for (int i = 0; i < Math.min(10, board.size()); i++) {
+            StatsStore.PlayerStats p = board.get(i).getValue();
+            line(c, "#" + (i + 1) + "  " + p.name + "  " + p.points + " RP  (" + Ranks.name(p) + ")",
+                    i == 0 ? ChatFormatting.YELLOW : ChatFormatting.WHITE);
+        }
+        return board.size();
+    }
+
+    private static int rankedMe(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var player = c.getSource().getPlayerOrException();
+        StatsStore.PlayerStats p = StatsStore.get(player.getUUID(), player.getName().getString());
+        double kd = p.rankedDeaths > 0 ? (double) p.rankedKills / p.rankedDeaths : p.rankedKills;
+        line(c, p.points + " RP (" + Ranks.name(p) + ")  |  " + p.rankedMatches + " parties  |  "
+                + p.rankedKills + " kills / " + p.rankedDeaths + " morts  |  K/D " + String.format(Locale.ROOT, "%.2f", kd),
+                ChatFormatting.GOLD);
+        if (Seasons.enabled()) {
+            line(c, Seasons.label() + (p.seasonBest != null ? "  |  meilleur rang : " + BrConfig.get().rankName(p.seasonBest) : ""),
+                    ChatFormatting.YELLOW);
+        }
+        if (p.badges != null && !p.badges.isEmpty()) {
+            line(c, "Badges : " + String.join(", ", p.badges), ChatFormatting.LIGHT_PURPLE);
+        }
+        return 1;
+    }
+
+    /** Table des paliers generee par la courbe de config.json. */
+    private static int rankedTiers(CommandContext<CommandSourceStack> c) {
+        BrConfig cfg = BrConfig.get();
+        int[] t = cfg.rankThresholds();
+        line(c, "== PALIERS RANKED (" + cfg.rankCurve + ", " + cfg.rankFirstStep + " -> " + cfg.rankLastStep + " RP) ==",
+                ChatFormatting.GOLD);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < t.length; i++) {
+            sb.append(cfg.rankName(i)).append(" ").append(t[i]);
+            if (cfg.rankDivision(i) == cfg.divisions() - 1 || i == t.length - 1) {
+                line(c, sb.toString(), ChatFormatting.WHITE);
+                sb.setLength(0);
+            } else {
+                sb.append("  |  ");
+            }
+        }
+        return t.length;
+    }
+
+    // ------------------------------------------------------------------ defis et saisons
+
+    private static int challenges(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var player = c.getSource().getPlayerOrException();
+        List<Challenges.Row> rows = Challenges.rows(player.getUUID());
+        boolean weekly = false;
+        line(c, "== DEFIS DU JOUR (renouvellement dans " + Challenges.timeLeft(false) + ") ==", ChatFormatting.GOLD);
+        for (Challenges.Row r : rows) {
+            if (r.weekly() && !weekly) {
+                weekly = true;
+                line(c, "== DEFIS DE LA SEMAINE (renouvellement dans " + Challenges.timeLeft(true) + ") ==", ChatFormatting.GOLD);
+            }
+            boolean done = r.progress() >= r.target();
+            line(c, (done ? "[OK] " : "[  ] ") + r.text() + "  " + r.progress() + "/" + r.target() + "  (+" + r.xp() + " XP)",
+                    done ? ChatFormatting.GREEN : ChatFormatting.WHITE);
+        }
+        return rows.size();
+    }
+
+    private static int seasonInfo(CommandContext<CommandSourceStack> c) {
+        if (!Seasons.enabled()) {
+            return fail(c, "Pas de saisons (\"seasons\": false dans config.json).");
+        }
+        line(c, Seasons.label() + ". En fin de saison : badge du meilleur rang atteint, puis tout le monde repart Bronze I.",
+                ChatFormatting.GOLD);
+        return 1;
+    }
+
+    private static int seasonDate(CommandContext<CommandSourceStack> c, String date) {
+        try {
+            Seasons.setPlannedEnd(date == null ? null : java.time.LocalDate.parse(date));
+        } catch (java.time.format.DateTimeParseException e) {
+            return fail(c, "Date invalide, format AAAA-MM-JJ (ex. 2027-02-01).");
+        }
+        line(c, (date == null ? "Date de fin retiree. " : "Fin annoncee : " + date + ". ")
+                + "Le reset reste manuel : /fl saison fin confirmer.", ChatFormatting.GREEN);
+        return 1;
+    }
+
+    private static int seasonEnd(CommandContext<CommandSourceStack> c) {
+        Seasons.end(c.getSource().getServer());
+        line(c, "Saison terminee de force.", ChatFormatting.GREEN);
+        return 1;
+    }
+
+    // ------------------------------------------------------------------ recompenses ranked
+
+    private static int rewardRank(CommandContext<CommandSourceStack> c, String category) throws CommandSyntaxException {
+        int palier = Rewards.parsePalier(StringArgumentType.getString(c, "rang"), StringArgumentType.getString(c, "division"));
+        if (palier < 0) {
+            return fail(c, "Rang inconnu. Exemple : /fl reward hand or III  (rangs : "
+                    + String.join(", ", BrConfig.get().rankNames) + ", divisions I a " + BrConfig.roman(BrConfig.get().divisions()) + ")");
+        }
+        return rewardHand(c, Rewards.RANK_BASE + palier, category);
+    }
+
+    /** /fl reward id <id> <rang> <division> : comme "hand", sans tenir l'objet (doit etre au catalogue). */
+    private static int rewardRankId(CommandContext<CommandSourceStack> c) {
+        String id = net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "id").toString();
+        int palier = Rewards.parsePalier(StringArgumentType.getString(c, "rang"), StringArgumentType.getString(c, "division"));
+        if (palier < 0) {
+            return fail(c, "Rang inconnu (rangs : " + String.join(", ", BrConfig.get().rankNames)
+                    + ", divisions I a " + BrConfig.roman(BrConfig.get().divisions()) + ")");
+        }
+        com.codmatchmaking.weapon.WeaponDefinition def = com.codmatchmaking.weapon.WeaponRegistry.getInstance().getWeapon(id);
+        if (def == null) {
+            return fail(c, id + " n'est pas dans le catalogue (redemarre le serveur apres avoir ajoute un skin).");
+        }
+        // Une arme "recompense seulement" (caisses) resterait bloquee pour tous : on la sort de cette liste.
+        boolean wasCrateOnly = fr.fallenlegion.core.unlock.UnlockManager.isRewardOnly(id)
+                && fr.fallenlegion.core.unlock.UnlockManager.removeReward(id);
+        int level = Rewards.RANK_BASE + palier;
+        Rewards.register(c.getSource().getServer(), new Rewards.HandItem(id, false, def.getCategory(), def.getDisplayName()), level, null);
+        line(c, "Recompense " + Rewards.label(level) + " : " + def.getDisplayName() + "  [" + id + "]"
+                + (wasCrateOnly ? " (retiree des recompenses de caisse)" : ""), ChatFormatting.GREEN);
+        return 1;
+    }
+
+    private static int rewardTop(CommandContext<CommandSourceStack> c, String category) throws CommandSyntaxException {
+        return rewardHand(c, Rewards.TOP_BASE + IntegerArgumentType.getInteger(c, "n"), category);
+    }
+
+    private static int rewardHand(CommandContext<CommandSourceStack> c, int level, String category) throws CommandSyntaxException {
+        var player = c.getSource().getPlayerOrException();
+        Rewards.HandItem item = Rewards.identify(player.getMainHandItem());
+        if (item == null) {
+            return fail(c, "Tiens en main (main droite) l'arme, la grenade, le couteau, l'objet ou l'accessoire a recompenser.");
+        }
+        com.codmatchmaking.weapon.WeaponCategory cat = null;
+        if (category != null) {
+            if (item.attachment()) {
+                return fail(c, "Un accessoire n'a pas de categorie : retire le dernier argument.");
+            }
+            cat = com.codmatchmaking.weapon.WeaponCategory.fromString(category);
+            if (cat == null) {
+                return fail(c, "Categorie inconnue : primary, secondary, grenade, armor ou items.");
+            }
+        }
+        String id = Rewards.register(c.getSource().getServer(), item, level, cat);
+        if (id == null) {
+            return fail(c, "Accessoire " + item.id() + " introuvable dans le catalogue codmatchmaking (essaie /tdm weapon scan).");
+        }
+        com.codmatchmaking.weapon.WeaponDefinition def = com.codmatchmaking.weapon.WeaponRegistry.getInstance().getWeapon(id);
+        String kind = item.attachment() ? "accessoire" : def != null ? def.getCategory().name().toLowerCase(Locale.ROOT) : "?";
+        line(c, "Recompense " + Rewards.label(level) + " : " + item.name() + "  [" + id + ", " + kind + "]", ChatFormatting.GREEN);
+        if (!item.attachment() && def != null && def.getCategory() == com.codmatchmaking.weapon.WeaponCategory.ITEMS
+                && item.id().contains(":") && player.getMainHandItem().hasTag()) {
+            line(c, "Attention : en categorie items, codmatchmaking recree l'objet sans ses donnees NBT.", ChatFormatting.YELLOW);
+        }
+        return 1;
+    }
+
+    private static int rewardRemoveHand(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        Rewards.HandItem item = Rewards.identify(c.getSource().getPlayerOrException().getMainHandItem());
+        if (item == null) {
+            return fail(c, "Rien en main.");
+        }
+        return rewardRemove(c, item.id());
+    }
+
+    private static int rewardRemove(CommandContext<CommandSourceStack> c, String id) {
+        if (!Rewards.unregister(c.getSource().getServer(), id.trim())) {
+            return fail(c, id + " n'est pas une recompense ranked.");
+        }
+        line(c, id + " n'est plus une recompense (niveau d'origine restaure).", ChatFormatting.GREEN);
+        return 1;
+    }
+
+    private static int rewardList(CommandContext<CommandSourceStack> c) {
+        List<String[]> rows = Rewards.list();
+        line(c, "== RECOMPENSES RANKED (" + rows.size() + ") ==", ChatFormatting.GOLD);
+        for (String[] r : rows) {
+            line(c, r[0] + "  " + r[2] + "  [" + r[1] + ", " + r[3].toLowerCase(Locale.ROOT) + "]", ChatFormatting.WHITE);
+        }
+        return rows.size();
+    }
+
+    private static MapDefinition map(CommandContext<CommandSourceStack> c) {
+        return MapRegistry.getInstance().getMap(StringArgumentType.getString(c, "map"));
+    }
+
+    private static int modesList(CommandContext<CommandSourceStack> c) {
+        MapDefinition def = map(c);
+        if (def == null) {
+            return fail(c, "Carte inconnue.");
+        }
+        line(c, "== " + def.getName() + " (mode actuel : " + MapModes.current(def).displayName + ") ==", ChatFormatting.GOLD);
+        int ok = 0;
+        for (FlMode m : FlMode.values()) {
+            String why = MapModes.whyNot(def, m);
+            if (why == null) {
+                ok++;
+                line(c, " OK  " + m.displayName, ChatFormatting.GREEN);
+            } else {
+                line(c, " --  " + m.displayName + " : " + why, ChatFormatting.GRAY);
+            }
+        }
+        return ok;
+    }
+
+    private static int modesToggle(CommandContext<CommandSourceStack> c, boolean enable) {
+        MapDefinition def = map(c);
+        FlMode mode = FlMode.parse(StringArgumentType.getString(c, "mode"));
+        if (def == null || mode == null) {
+            return fail(c, "Carte ou mode inconnu.");
+        }
+        BrMaps.MapData d = BrMaps.getOrCreate(def.getName());
+        d.disabledModes.removeIf(m -> m.equalsIgnoreCase(mode.name()));
+        if (!enable) {
+            d.disabledModes.add(mode.name());
+        }
+        BrMaps.save();
+        String why = MapModes.whyNot(def, mode);
+        line(c, mode.displayName + " sur " + def.getName() + " : " + (why == null ? "propose au vote/ranked" : "non propose (" + why + ")"),
+                why == null ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
+        return 1;
+    }
+
+    private static int modesSet(CommandContext<CommandSourceStack> c) {
+        MapDefinition def = map(c);
+        FlMode mode = FlMode.parse(StringArgumentType.getString(c, "mode"));
+        if (def == null || mode == null) {
+            return fail(c, "Carte ou mode inconnu.");
+        }
+        if (!MapModes.isFree(def, null)) {
+            return fail(c, "Carte occupee par une partie.");
+        }
+        String why = MapModes.whyNot(def, mode);
+        if (why != null) {
+            return fail(c, "Impossible : " + why);
+        }
+        boolean done = MapModes.apply(c.getSource().getServer(), def.getName(), mode);
+        line(c, done ? def.getName() + " passe en " + mode.displayName : "Echec, mode actuel : " + MapModes.current(def).displayName,
+                done ? ChatFormatting.GREEN : ChatFormatting.RED);
+        return done ? 1 : 0;
+    }
+
+    private static int rankedReset(CommandContext<CommandSourceStack> c) {
+        StatsStore.resetRanked();
+        StatsStore.save();
+        Rewards.syncRankAll(c.getSource().getServer());
+        line(c, "Classement ranked remis a zero (stats d'armes conservees).", ChatFormatting.GREEN);
+        return 1;
+    }
+}
