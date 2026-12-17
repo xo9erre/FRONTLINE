@@ -12,7 +12,8 @@
     "LoadoutBuilderMixin",
     "WeaponDefinitionMixin",
     "AttachmentDefinitionMixin",
-    "MapInfoMixin"
+    "MapInfoMixin",
+    "DroneCrashMixin"
   ],
   "injectors": {
     "defaultRequire": 1
