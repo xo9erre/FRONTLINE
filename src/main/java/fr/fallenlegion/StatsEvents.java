@@ -144,6 +144,8 @@ public final class StatsEvents {
         Crates.loadData(event.getServer());
         StreakDefs.loadData(event.getServer());
         Referrals.loadData(event.getServer());
+        Noel.loadData(event.getServer());
+        Armors.onServerStarted(event.getServer());
     }
 
     @SubscribeEvent
@@ -151,6 +153,8 @@ public final class StatsEvents {
         StatsStore.save();
         Challenges.saveIfDirty();
         Crates.saveIfDirty();
+        Noel.saveIfDirty();
+        Armors.onServerStopped();
     }
 
     @SubscribeEvent
@@ -162,6 +166,7 @@ public final class StatsEvents {
         CaseBridge.tick(server);
         if (server.getTickCount() % 20 == 0) {
             Crates.tick(server);
+            Noel.tick(server);
         }
         if (server.getTickCount() % 600 == 0) {
             Referrals.tick(server);
@@ -170,6 +175,7 @@ public final class StatsEvents {
             StatsStore.saveIfDirty();
             Challenges.saveIfDirty();
             Crates.saveIfDirty();
+            Noel.saveIfDirty();
         }
     }
 }

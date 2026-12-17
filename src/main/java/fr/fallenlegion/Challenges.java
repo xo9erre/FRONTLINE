@@ -88,6 +88,13 @@ public final class Challenges {
             this.xp = xp;
         }
 
+        static Def noel(String id, Type type, int target, int xp, String label) {
+            Def d = new Def(id, type, target, xp);
+            d.label = label;
+            d.crate = "noel";
+            return d;
+        }
+
         public String text() {
             return label != null && !label.isBlank() ? label : target + " " + type.label;
         }
@@ -115,6 +122,15 @@ public final class Challenges {
                 new Def("w_camos", Type.CAMOS, 2, 2000),
                 new Def("w_knife", Type.KNIFE_KILLS, 30, 2000),
                 new Def("w_matches", Type.MATCHES, 20, 2000)));
+        /** Defis de Noel : tires en plus des defis du jour pendant l'event (noel.json), chacun donne une caisse de Noel. */
+        public int noelCount = 2;
+        public List<Def> noel = new ArrayList<>(List.of(
+                Def.noel("n_kills", Type.KILLS, 30, 400, "Noël : 30 kills"),
+                Def.noel("n_knife", Type.KNIFE_KILLS, 3, 400, "Noël : 3 kills au couteau"),
+                Def.noel("n_matches", Type.MATCHES, 4, 400, "Noël : termine 4 parties"),
+                Def.noel("n_win", Type.WINS, 2, 500, "Noël : 2 victoires"),
+                Def.noel("n_explo", Type.EXPLOSIVE_KILLS, 4, 400, "Noël : 4 kills à l'explosif"),
+                Def.noel("n_long", Type.LONG_KILLS, 4, 400, "Noël : 4 kills à plus de 40 blocs")));
     }
 
     /** Ligne affichee (commande /defis et onglet DEFIS). */
@@ -137,6 +153,10 @@ public final class Challenges {
         }
         c.daily.removeIf(d -> d == null || d.id == null || d.type == null || d.target <= 0);
         c.weekly.removeIf(d -> d == null || d.id == null || d.type == null || d.target <= 0);
+        if (c.noel == null) {
+            c.noel = new ArrayList<>();
+        }
+        c.noel.removeIf(d -> d == null || d.id == null || d.type == null || d.target <= 0);
         config = c;
         Json.save("challenges.json", c);
     }
@@ -171,7 +191,11 @@ public final class Challenges {
     }
 
     public static List<Def> activeDaily() {
-        return pick(config.daily, config.dailyCount, today().toEpochDay());
+        List<Def> out = new ArrayList<>(pick(config.daily, config.dailyCount, today().toEpochDay()));
+        if (Noel.active()) {
+            out.addAll(pick(config.noel, config.noelCount, today().toEpochDay() + 7919));
+        }
+        return out;
     }
 
     public static List<Def> activeWeekly() {
@@ -227,7 +251,7 @@ public final class Challenges {
     }
 
     private static void complete(ServerPlayer player, Def d, boolean weekly, int done, int total) {
-        Chat.send(player, Chat.Tag.DEFI, Chat.text((weekly ? "Défi de la semaine" : "Défi du jour") + " terminé : " + d.text() + " ")
+        Chat.send(player, Chat.Tag.DEFI, Chat.text((weekly ? "Défi de la semaine" : d.id.startsWith("n_") ? "Défi de Noël" : "Défi du jour") + " terminé : " + d.text() + " ")
                 .append(Chat.hl(Chat.Tag.DEFI, "+" + d.xp + " XP")));
         Grants.xp(player, d.xp);
         Grants.commands(player.getServer(), d.commands, player.getName().getString(), Map.of());

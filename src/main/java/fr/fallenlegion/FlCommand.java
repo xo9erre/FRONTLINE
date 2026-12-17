@@ -54,6 +54,19 @@ public final class FlCommand {
             .then(Commands.literal("saison").executes(FlCommand::seasonInfo)));
 
         d.register(Commands.literal("defis").executes(FlCommand::challenges));
+        d.register(Commands.literal("noel").executes(c -> {
+            var p = c.getSource().getPlayerOrException();
+            if (!Noel.active()) {
+                return fail(c, "Pas d'event de Noël en cours.");
+            }
+            line(c, "== CALENDRIER DE L'AVENT : " + Noel.opened(p.getUUID()) + "/" + Noel.total() + " (fin dans " + Noel.daysLeft() + ") ==",
+                    ChatFormatting.RED);
+            for (String l : Noel.lines(p.getUUID())) {
+                line(c, l, l.startsWith("✔") ? ChatFormatting.GREEN : ChatFormatting.WHITE);
+            }
+            line(c, "Une case par jour de connexion. Les défis de Noël sont dans /defis.", ChatFormatting.GRAY);
+            return 1;
+        }));
         d.register(Commands.literal("caisses").executes(c -> {
             CaseBridge.sync(c.getSource().getPlayerOrException(), true);
             return 1;

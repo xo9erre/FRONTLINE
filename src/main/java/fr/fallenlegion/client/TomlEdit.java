@@ -54,6 +54,35 @@ final class TomlEdit {
         return v == null ? def : Boolean.parseBoolean(v);
     }
 
+    /**
+     * Change une option d'un autre mod tout de suite : valeur en memoire (Forge) + evenement de rechargement
+     * + sauvegarde du fichier. Si le mod n'est pas trouve, on ecrit seulement le fichier.
+     * value : Boolean, Integer ou String (enum sans guillemets).
+     */
+    static void apply(String fileName, String section, String key, Object value) {
+        boolean live = false;
+        try {
+            net.minecraftforge.fml.config.ModConfig mc = net.minecraftforge.fml.config.ConfigTracker.INSTANCE.fileMap().get(fileName);
+            if (mc != null && mc.getConfigData() != null) {
+                mc.getConfigData().set(java.util.List.of(section, key), value);
+                if (mc.getSpec() instanceof net.minecraftforge.common.ForgeConfigSpec spec) {
+                    spec.afterReload();
+                }
+                mc.save();
+                java.lang.reflect.Method fire = net.minecraftforge.fml.config.ModConfig.class
+                        .getDeclaredMethod("fireEvent", net.minecraftforge.fml.config.IConfigEvent.class);
+                fire.setAccessible(true);
+                fire.invoke(mc, net.minecraftforge.fml.config.IConfigEvent.reloading(mc));
+                live = true;
+            }
+        } catch (Throwable ignored) {
+            // on se rabat sur l'ecriture du fichier
+        }
+        if (!live) {
+            set(fileName, section, key, value instanceof String str ? "\"" + str + "\"" : String.valueOf(value));
+        }
+    }
+
     /** Remplace la valeur (deja formatee : 12, true, "TEXTE") ; false si la cle est absente. */
     static boolean set(String fileName, String section, String key, String value) {
         try {
