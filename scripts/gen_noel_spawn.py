@@ -272,7 +272,7 @@ def snowman(x, z):
 
 
 def sign(x, y, z, lines, rot=8, wood="spruce", wall=None):
-    msgs = ",".join("'{\"text\":\"%s\",\"bold\":%s}'" % (l.replace('"', ''), "true" if i == 0 else "false")
+    msgs = ",".join("'{\"text\":\"%s\",\"bold\":%s}'" % (l.replace('"', '').replace("'", "\\'"), "true" if i == 0 else "false")
                     for i, l in enumerate((lines + ["", "", "", ""])[:4]))
     state = f"[facing={wall}]" if wall else f"[rotation={rot}]"
     kind = f"{wood}_wall_sign" if wall else f"{wood}_sign"
