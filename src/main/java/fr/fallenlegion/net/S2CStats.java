@@ -57,7 +57,7 @@ public class S2CStats {
     public record QuestObjective(String text, int progress, int target) {
     }
 
-    public record QuestRow(String name, String reward, String icon, boolean done, boolean hard, boolean locked, List<QuestObjective> objectives) {
+    public record QuestRow(String name, String reward, String icon, boolean done, boolean hard, boolean locked, boolean secret, List<QuestObjective> objectives) {
     }
 
     public List<QuestRow> quests = new ArrayList<>();
@@ -148,7 +148,7 @@ public class S2CStats {
             for (fr.fallenlegion.Quests.Objective o : r.objectives()) {
                 objs.add(new QuestObjective(o.text(), o.progress(), o.target()));
             }
-            out.quests.add(new QuestRow(r.name(), r.reward(), r.icon(), r.done(), r.hard(), r.locked(), objs));
+            out.quests.add(new QuestRow(r.name(), r.reward(), r.icon(), r.done(), r.hard(), r.locked(), r.secret(), objs));
         }
         out.questsTotal = fr.fallenlegion.Quests.total();
         out.questsHidden = fr.fallenlegion.Quests.hidden(player.getUUID());
@@ -216,6 +216,7 @@ public class S2CStats {
             buf.writeBoolean(q.done());
             buf.writeBoolean(q.hard());
             buf.writeBoolean(q.locked());
+            buf.writeBoolean(q.secret());
             buf.writeVarInt(q.objectives().size());
             for (QuestObjective o : q.objectives()) {
                 buf.writeUtf(o.text());
@@ -275,12 +276,13 @@ public class S2CStats {
             boolean done = buf.readBoolean();
             boolean hard = buf.readBoolean();
             boolean locked = buf.readBoolean();
+            boolean secret = buf.readBoolean();
             int on = buf.readVarInt();
             List<QuestObjective> objs = new ArrayList<>();
             for (int j = 0; j < on; j++) {
                 objs.add(new QuestObjective(buf.readUtf(), buf.readVarInt(), buf.readVarInt()));
             }
-            out.quests.add(new QuestRow(name, reward, icon, done, hard, locked, objs));
+            out.quests.add(new QuestRow(name, reward, icon, done, hard, locked, secret, objs));
         }
         out.questsTotal = buf.readVarInt();
         out.questsHidden = buf.readVarInt();

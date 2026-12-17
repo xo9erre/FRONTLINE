@@ -291,7 +291,7 @@ public final class Quests {
     }
 
     /** Ligne de l'onglet DEFIS. */
-    public record Row(String name, String reward, String icon, boolean done, boolean hard, boolean locked, List<Objective> objectives) {
+    public record Row(String name, String reward, String icon, boolean done, boolean hard, boolean locked, boolean secret, List<Objective> objectives) {
     }
 
     private static Config cfg = new Config();
@@ -484,7 +484,7 @@ public final class Quests {
                 int now = Math.min(goal.target, before + amount);
                 counters.put(key, now);
                 dirty = true;
-                if (revealed && now < goal.target && milestone(before, now, goal.target)) {
+                if (revealed && d.visible && now < goal.target && milestone(before, now, goal.target)) {
                     Chat.bar(player, Chat.Tag.QUETE, Chat.text(d.name + " · " + goal.text() + " : ")
                             .append(Chat.hl(Chat.Tag.QUETE, now + "/" + goal.target)));
                 }
@@ -562,8 +562,12 @@ public final class Quests {
         if (d.flavor != null && !d.flavor.isBlank()) {
             Chat.send(player, Chat.Tag.QUETE, Chat.muted("« " + d.flavor + " »"));
         }
-        for (Goal goal : d.objectives) {
-            Chat.send(player, Chat.Tag.QUETE, Chat.text(" • " + goal.text()));
+        if (d.visible) {
+            for (Goal goal : d.objectives) {
+                Chat.send(player, Chat.Tag.QUETE, Chat.text(" • " + goal.text()));
+            }
+        } else {
+            Chat.send(player, Chat.Tag.QUETE, Chat.muted("Objectifs secrets : ils ne seront révélés qu'à la fin."));
         }
         Chat.send(player, Chat.Tag.QUETE, Chat.text("Récompense : ").append(Chat.hl(Chat.Tag.QUETE, d.rewardText())));
         Chat.send(player, Chat.Tag.QUETE, Chat.muted("Suivi : menu DÉFIS."));
@@ -632,14 +636,14 @@ public final class Quests {
                     Goal goal = d.reveal.get(i);
                     objs.add(new Objective(goal.text(), value(uuid, pd.reveal, d.id + "#" + i, goal), goal.target));
                 }
-            } else {
+            } else if (done || d.visible) {
                 for (int i = 0; i < d.objectives.size(); i++) {
                     Goal goal = d.objectives.get(i);
                     int v = done ? goal.target : value(uuid, pd.progress, d.id + "#" + i, goal);
                     objs.add(new Objective(goal.text(), v, goal.target));
                 }
             }
-            out.add(new Row(d.name, d.rewardText(), d.icon == null ? "" : d.icon, done, d.hard, locked, objs));
+            out.add(new Row(d.name, d.rewardText(), d.icon == null ? "" : d.icon, done, d.hard, locked, !done && !d.visible, objs));
         }
         return out;
     }

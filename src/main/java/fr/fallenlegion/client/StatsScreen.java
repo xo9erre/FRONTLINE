@@ -250,13 +250,13 @@ public class StatsScreen extends Screen {
             boolean done = q.done();
             boolean locked = q.locked();
             int accent = done ? 0xFF55E05A : locked ? (q.hard() ? 0xFF9A5A5C : 0xFF8F8670) : q.hard() ? 0xFFE5484D : QUEST;
-            int h = 26 + 11 * q.objectives().size() + (locked ? 11 : 0);
+            int h = 26 + 11 * q.objectives().size() + (locked || q.secret() ? 11 : 0);
             g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : locked ? 0xA0141414 : q.hard() ? 0xA0221212 : 0xA0201A10);
             g.fill(x, y, x + 2, y + h, accent);
             g.renderItem(questIcon(q.icon()), x + 6, y + 4);
             int tx = x + 28;
             g.drawString(font, q.name(), tx, y + 3, accent, false);
-            String tag = done ? "ACCOMPLIE" : locked ? (q.hard() ? "VERROUILLÉE · DIFFICILE" : "VERROUILLÉE") : q.hard() ? "DIFFICILE" : "";
+            String tag = done ? "ACCOMPLIE" : q.secret() ? (q.hard() ? "SECRÈTE · DIFFICILE" : "SECRÈTE") : locked ? (q.hard() ? "VERROUILLÉE · DIFFICILE" : "VERROUILLÉE") : q.hard() ? "DIFFICILE" : "";
             if (!tag.isEmpty()) {
                 g.drawString(font, tag, x + tw - 4 - font.width(tag), y + 3, accent, false);
             }
@@ -264,6 +264,9 @@ public class StatsScreen extends Screen {
             int oy = y + 26;
             if (locked) {
                 g.drawString(font, "§oPour la débloquer :", tx, oy, 0xFF888888, false);
+                oy += 11;
+            } else if (q.secret()) {
+                g.drawString(font, "§o??? Objectifs secrets, révélés à la fin.", tx, oy, 0xFF888888, false);
                 oy += 11;
             }
             int bw = 90;
