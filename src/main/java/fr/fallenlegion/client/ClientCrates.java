@@ -95,7 +95,7 @@ public final class ClientCrates {
     }
 
     /** "ns:objet" ou "ns:objet{NBT}". */
-    private static ItemStack parse(String spec) {
+    static ItemStack parse(String spec) {
         if (spec == null || spec.isBlank()) {
             return ItemStack.EMPTY;
         }

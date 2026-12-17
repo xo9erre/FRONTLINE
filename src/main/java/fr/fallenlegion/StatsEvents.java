@@ -127,6 +127,9 @@ public final class StatsEvents {
         Killstreaks.resync(p);
         CaseBridge.sync(p, false);
         Referrals.onLogin(p);
+        if (Noel.active() && fr.fallenlegion.net.FlNetwork.hasMod(p)) {
+            Noel.sendMenu(p, false, -1);
+        }
     }
 
     @SubscribeEvent
