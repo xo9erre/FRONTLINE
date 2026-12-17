@@ -22,6 +22,61 @@ final class ModelParts {
         List<double[]> faces = new ArrayList<>(); // [u, v, w, h, signeU, signeV]
         List<String> faceNames = new ArrayList<>();
         double t; // position le long de l'axe depuis la POINTE, 0..1
+        /** Rotations a appliquer (cube puis os, de l'enfant vers la racine) : {matrice 3x3 a plat, pivot}. */
+        List<double[][]> xf = new ArrayList<>();
+        double[] wlo; // boite englobante apres rotations
+        double[] whi;
+
+        double[] world(double[] p) {
+            double[] q = p;
+            for (double[][] t : xf) {
+                double[] m = t[0];
+                double[] pv = t[1];
+                double a = q[0] - pv[0];
+                double b = q[1] - pv[1];
+                double d = q[2] - pv[2];
+                q = new double[]{m[0] * a + m[1] * b + m[2] * d + pv[0],
+                        m[3] * a + m[4] * b + m[5] * d + pv[1],
+                        m[6] * a + m[7] * b + m[8] * d + pv[2]};
+            }
+            return q;
+        }
+
+        void bounds() {
+            wlo = new double[]{1e9, 1e9, 1e9};
+            whi = new double[]{-1e9, -1e9, -1e9};
+            for (int i = 0; i < 8; i++) {
+                double[] p = world(new double[]{origin[0] + ((i & 1) != 0 ? size[0] : 0),
+                        origin[1] + ((i & 2) != 0 ? size[1] : 0), origin[2] + ((i & 4) != 0 ? size[2] : 0)});
+                for (int a = 0; a < 3; a++) {
+                    wlo[a] = Math.min(wlo[a], p[a]);
+                    whi[a] = Math.max(whi[a], p[a]);
+                }
+            }
+        }
+    }
+
+    /** Rotation Bedrock (degres) : Rz * Ry * Rx avec x et y inverses. */
+    private static double[][] rotXf(double[] r, double[] pivot) {
+        double rx = Math.toRadians(-r[0]);
+        double ry = Math.toRadians(-r[1]);
+        double rz = Math.toRadians(r[2]);
+        double cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz);
+        double[][] rxm = {{1, 0, 0}, {0, cx, -sx}, {0, sx, cx}};
+        double[][] rym = {{cy, 0, sy}, {0, 1, 0}, {-sy, 0, cy}};
+        double[][] rzm = {{cz, -sz, 0}, {sz, cz, 0}, {0, 0, 1}};
+        double[][] m = mul(rzm, mul(rym, rxm));
+        return new double[][]{{m[0][0], m[0][1], m[0][2], m[1][0], m[1][1], m[1][2], m[2][0], m[2][1], m[2][2]}, pivot};
+    }
+
+    private static double[][] mul(double[][] a, double[][] b) {
+        double[][] r = new double[3][3];
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                r[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j];
+            }
+        }
+        return r;
     }
 
     final int texW;
@@ -55,6 +110,11 @@ final class ModelParts {
         int th = (int) MiniJson.num(desc.get("texture_height"), 16);
 
         List<Cube> all = new ArrayList<>();
+        Map<String, Map<String, Object>> byName = new java.util.HashMap<>();
+        for (Object bo : MiniJson.list(geo.get("bones"))) {
+            Map<String, Object> bone = MiniJson.obj(bo);
+            byName.put(String.valueOf(bone.get("name")), bone);
+        }
         for (Object bo : MiniJson.list(geo.get("bones"))) {
             Map<String, Object> bone = MiniJson.obj(bo);
             String name = String.valueOf(bone.get("name")).toLowerCase();
@@ -68,6 +128,18 @@ final class ModelParts {
                 cube.origin = vec(c.get("origin"));
                 cube.size = vec(c.get("size"));
                 readFaces(c.get("uv"), cube);
+                if (c.get("rotation") != null) {
+                    cube.xf.add(rotXf(vec(c.get("rotation")), c.get("pivot") != null ? vec(c.get("pivot")) : new double[3]));
+                }
+                Map<String, Object> b = bone;
+                for (int guard = 0; b != null && guard < 64; guard++) {
+                    if (b.get("rotation") != null) {
+                        cube.xf.add(rotXf(vec(b.get("rotation")), b.get("pivot") != null ? vec(b.get("pivot")) : new double[3]));
+                    }
+                    Object par = b.get("parent");
+                    b = par == null ? null : byName.get(String.valueOf(par));
+                }
+                cube.bounds();
                 all.add(cube);
             }
         }
@@ -80,8 +152,8 @@ final class ModelParts {
         double[] hi = {-1e9, -1e9, -1e9};
         for (Cube c : all) {
             for (int a = 0; a < 3; a++) {
-                lo[a] = Math.min(lo[a], c.origin[a]);
-                hi[a] = Math.max(hi[a], c.origin[a] + c.size[a]);
+                lo[a] = Math.min(lo[a], c.wlo[a]);
+                hi[a] = Math.max(hi[a], c.whi[a]);
             }
         }
         int ax = 0;
@@ -105,12 +177,12 @@ final class ModelParts {
             double[] mx = {-1e9, -1e9};
             boolean any = false;
             for (Cube c : all) {
-                if (c.origin[ax] < a1 && c.origin[ax] + c.size[ax] > a0) {
+                if (c.wlo[ax] < a1 && c.whi[ax] > a0) {
                     any = true;
-                    mn[0] = Math.min(mn[0], c.origin[o1]);
-                    mx[0] = Math.max(mx[0], c.origin[o1] + c.size[o1]);
-                    mn[1] = Math.min(mn[1], c.origin[o2]);
-                    mx[1] = Math.max(mx[1], c.origin[o2] + c.size[o2]);
+                    mn[0] = Math.min(mn[0], c.wlo[o1]);
+                    mx[0] = Math.max(mx[0], c.whi[o1]);
+                    mn[1] = Math.min(mn[1], c.wlo[o2]);
+                    mx[1] = Math.max(mx[1], c.whi[o2]);
                 }
             }
             area[k] = any ? (mx[0] - mn[0]) * (mx[1] - mn[1]) : 0;
@@ -128,7 +200,7 @@ final class ModelParts {
         }
         // position depuis la pointe
         for (Cube c : all) {
-            double mid = (c.origin[ax] + c.size[ax] / 2 - lo[ax]) / len;
+            double mid = ((c.wlo[ax] + c.whi[ax]) / 2 - lo[ax]) / len;
             c.t = tipAtLow ? mid : 1 - mid;
         }
         double[] prof = new double[n]; // profil depuis la pointe
@@ -260,7 +332,7 @@ final class ModelParts {
                 z = o[2] + sz[2] * (1 - fv);
             }
         }
-        return new double[]{x, y, z};
+        return c.world(new double[]{x, y, z});
     }
 
     /** Pour chaque pixel : partie (LAME / MANCHE / non utilise) et coordonnees isotropes (x depuis la pointe, y lateral). */

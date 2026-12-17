@@ -432,6 +432,9 @@ public final class SkinForge {
             } catch (RuntimeException e) {
                 throw new SkinException("Impossible d'analyser le modele pour separer lame et manche (" + e.getMessage() + ").");
             }
+            if (hasPattern(o.blade()) || hasPattern(o.handle())) {
+                uv = upscaleFor(uv, parts.texW);
+            }
             uvMap = parts.textureMap(uv);
             slotMap = slot == null ? null : parts.iconMap(slot, o.inverse());
         }
@@ -1019,6 +1022,32 @@ public final class SkinForge {
 
     // ------------------------------------------------------------------ images
 
+    private static boolean hasPattern(Style s) {
+        return s != null && s.pattern() != null;
+    }
+
+    /**
+     * Agrandit la texture (plus proche voisin) pour qu'un motif ait assez de texels par unite du modele.
+     * Les modeles lrtactical declarent une taille de texture et le rendu normalise par elle,
+     * une texture plus grande reste donc correctement plaquee. Cible : ~12 texels par unite, 2048 max.
+     */
+    static BufferedImage upscaleFor(BufferedImage img, int declaredW) {
+        int w = img.getWidth();
+        int h = img.getHeight();
+        int k = (int) Math.round(12.0 * declaredW / Math.max(1, w));
+        k = Math.min(k, 2048 / Math.max(w, h));
+        if (k <= 1) {
+            return img;
+        }
+        BufferedImage out = new BufferedImage(w * k, h * k, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < h * k; y++) {
+            for (int x = 0; x < w * k; x++) {
+                out.setRGB(x, y, img.getRGB(x / k, y / k));
+            }
+        }
+        return out;
+    }
+
     private static BufferedImage loadTexture(List<Source> sources, Source preferred, String id) throws SkinException {
         int c = id.indexOf(':');
         String path = "assets/" + (c > 0 ? id.substring(0, c) : "minecraft") + "/textures/" + id.substring(c + 1) + ".png";
@@ -1082,6 +1111,17 @@ public final class SkinForge {
     private static void writeZip(Path zip, Map<String, byte[]> files) throws IOException {
         Path tmp = zip.resolveSibling(zip.getFileName() + ".tmp");
         try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(tmp))) {
+            // entrees de dossiers d'abord (certains lecteurs de packs les attendent)
+            java.util.Set<String> dirs = new java.util.TreeSet<>();
+            for (String name : files.keySet()) {
+                for (int i = name.indexOf('/'); i >= 0; i = name.indexOf('/', i + 1)) {
+                    dirs.add(name.substring(0, i + 1));
+                }
+            }
+            for (String d : dirs) {
+                zos.putNextEntry(new ZipEntry(d));
+                zos.closeEntry();
+            }
             for (Map.Entry<String, byte[]> e : files.entrySet()) {
                 zos.putNextEntry(new ZipEntry(e.getKey()));
                 zos.write(e.getValue());

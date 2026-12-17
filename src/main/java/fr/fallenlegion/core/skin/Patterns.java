@@ -32,6 +32,10 @@ final class Patterns {
         ALL.put("demolition", new Pattern("Demolition", demolition()));
         ALL.put("carbone", new Pattern("Carbone", carbon()));
         ALL.put("etoile", new Pattern("Etoile", star(0xF4F1E8, 0xD9A400)));
+        // Noel : sapin a boules, givre a flocons, pull tricote.
+        ALL.put("sapin", new Pattern("Sapin", fir()));
+        ALL.put("givre", new Pattern("Givre", frost()));
+        ALL.put("pull", new Pattern("Pull de Noel", sweater()));
     }
 
     private Patterns() {}
@@ -167,6 +171,123 @@ final class Patterns {
             }
         }
         return inside;
+    }
+
+    // ------------------------------------------------------------------ motifs de Noel
+
+    /** Aiguilles de sapin (deux verts) et boules rouges / or / argent. */
+    private static Fn fir() {
+        int[] baubles = {0xD7263D, 0xE8B931, 0xD7263D, 0xE6E6EE};
+        return (x, y, c) -> {
+            double g = 0.055;
+            double py = y + 1.0;
+            int i0 = (int) Math.floor(x / g);
+            int j0 = (int) Math.floor(py / g);
+            for (int j = j0 - 1; j <= j0 + 1; j++) {
+                for (int i = i0 - 1; i <= i0 + 1; i++) {
+                    if (hash(i, j, 41) < 0.45) {
+                        continue;
+                    }
+                    double cx = (i + 0.2 + hash(i, j, 42) * 0.6) * g;
+                    double cy = (j + 0.2 + hash(i, j, 43) * 0.6) * g;
+                    double dx = x - cx;
+                    double dy = py - cy;
+                    double r = g * 0.24;
+                    double d2 = dx * dx + dy * dy;
+                    if (d2 < r * r) {
+                        int col = baubles[(int) (hash(i, j, 44) * baubles.length) % baubles.length];
+                        // reflet en haut a gauche de la boule
+                        double hx = dx + r * 0.35;
+                        double hy = dy + r * 0.35;
+                        return hx * hx + hy * hy < r * r * 0.12 ? 0xFFFFFF : col;
+                    }
+                }
+            }
+            double n = noise(x * 60.0, py * 22.0, 45);
+            double m = noise(x * 18.0, py * 18.0, 46);
+            if (n > 0.62) {
+                return 0x2F7A3A;
+            }
+            return m > 0.55 ? 0x1B5E2A : 0x154A22;
+        };
+    }
+
+    /** Fond bleu glace et flocons blancs a six branches. */
+    private static Fn frost() {
+        return (x, y, c) -> {
+            double g = 0.07;
+            double py = y + 1.0;
+            int i0 = (int) Math.floor(x / g);
+            int j0 = (int) Math.floor(py / g);
+            for (int j = j0 - 1; j <= j0 + 1; j++) {
+                for (int i = i0 - 1; i <= i0 + 1; i++) {
+                    if (hash(i, j, 51) < 0.40) {
+                        continue;
+                    }
+                    double cx = (i + 0.25 + hash(i, j, 52) * 0.5) * g;
+                    double cy = (j + 0.25 + hash(i, j, 53) * 0.5) * g;
+                    double r = g * (0.30 + hash(i, j, 54) * 0.12);
+                    if (inFlake(x - cx, py - cy, r, g * 0.045)) {
+                        return 0xFFFFFF;
+                    }
+                }
+            }
+            double n = noise(x * 14.0, py * 14.0, 55);
+            double t = Math.max(0, Math.min(1, n));
+            int r1 = (int) (0x3E + (0x9F - 0x3E) * t);
+            int g1 = (int) (0x9C + (0xD8 - 0x9C) * t);
+            int b1 = (int) (0xD8 + (0xF5 - 0xD8) * t);
+            return (r1 << 16) | (g1 << 8) | b1;
+        };
+    }
+
+    private static boolean inFlake(double dx, double dy, double r, double th) {
+        double d = Math.sqrt(dx * dx + dy * dy);
+        if (d > r) {
+            return false;
+        }
+        for (int k = 0; k < 3; k++) {
+            double a = k * Math.PI / 3.0;
+            double ca = Math.cos(a);
+            double sa = Math.sin(a);
+            double along = dx * ca + dy * sa;
+            double across = -dx * sa + dy * ca;
+            if (Math.abs(across) < th) {
+                return true;
+            }
+            // petites branches en V aux deux tiers
+            double t = Math.abs(along) - r * 0.62;
+            if (Math.abs(t) < r * 0.18 && Math.abs(Math.abs(across) - Math.abs(t) * 0.9) < th) {
+                return true;
+            }
+        }
+        return d < th * 1.6;
+    }
+
+    /** Pull de Noel : rouge tricote, bandes blanches, bande verte a zigzag blanc. */
+    private static Fn sweater() {
+        return (x, y, c) -> {
+            double p = 0.18;
+            double t = x / p - Math.floor(x / p);
+            double py = y + 1.0;
+            if (t < 0.07 || (t > 0.38 && t < 0.45)) {
+                return 0xF2F2F2;
+            }
+            if (t >= 0.07 && t <= 0.38) {
+                double w = 0.045;
+                double tri = Math.abs((py / w) - Math.floor(py / w) - 0.5) * 2.0; // 0..1
+                double z = 0.135 + tri * 0.18;
+                return Math.abs(t - z) < 0.045 ? 0xF2F2F2 : 0x1E6B34;
+            }
+            // maille : petits points clairs reguliers dans le rouge
+            double m = 0.022;
+            double fx = x / m - Math.floor(x / m) - 0.5;
+            double fy = py / m - Math.floor(py / m) - 0.5;
+            if ((((long) Math.floor(x / m) + (long) Math.floor(py / m)) % 3 == 0) && fx * fx + fy * fy < 0.05) {
+                return 0xE9DCDC;
+            }
+            return 0xB3121F;
+        };
     }
 
     // ------------------------------------------------------------------ bruit
