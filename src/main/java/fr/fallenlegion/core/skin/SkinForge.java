@@ -1111,6 +1111,17 @@ public final class SkinForge {
     private static void writeZip(Path zip, Map<String, byte[]> files) throws IOException {
         Path tmp = zip.resolveSibling(zip.getFileName() + ".tmp");
         try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(tmp))) {
+            // entrees de dossiers d'abord (certains lecteurs de packs les attendent)
+            java.util.Set<String> dirs = new java.util.TreeSet<>();
+            for (String name : files.keySet()) {
+                for (int i = name.indexOf('/'); i >= 0; i = name.indexOf('/', i + 1)) {
+                    dirs.add(name.substring(0, i + 1));
+                }
+            }
+            for (String d : dirs) {
+                zos.putNextEntry(new ZipEntry(d));
+                zos.closeEntry();
+            }
             for (Map.Entry<String, byte[]> e : files.entrySet()) {
                 zos.putNextEntry(new ZipEntry(e.getKey()));
                 zos.write(e.getValue());
