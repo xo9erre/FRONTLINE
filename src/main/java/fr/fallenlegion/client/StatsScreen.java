@@ -26,6 +26,12 @@ public class StatsScreen extends Screen {
 
     private int tab;
     private int scroll;
+    /** Onglet DEFIS : defilement en pixels, hauteur du contenu, glisser de la barre. */
+    private int chScroll;
+    private int chContent;
+    private boolean chDrag;
+    private double chDragY;
+    private int chDragStart;
 
     public StatsScreen(int tab) {
         super(Component.literal("Stats"));
@@ -140,14 +146,41 @@ public class StatsScreen extends Screen {
         }
     }
 
+    private int chTop() {
+        return 30;
+    }
+
+    private int chBottom() {
+        return height - 20;
+    }
+
+    private int chMaxScroll() {
+        return Math.max(0, chContent - (chBottom() - chTop()));
+    }
+
+    /** Barre de defilement {x, y, w, h} du pouce, ou null si tout tient. */
+    private int[] chThumb() {
+        int view = chBottom() - chTop();
+        if (chContent <= view) {
+            return null;
+        }
+        int x = (width + tableWidth()) / 2 + 4;
+        int h = Math.max(14, view * view / chContent);
+        int y = chTop() + (int) ((view - h) * (chScroll / (float) chMaxScroll()));
+        return new int[] {x, y, 4, h};
+    }
+
     private void renderChallenges(GuiGraphics g, S2CStats d) {
         int tw = tableWidth();
         int x = (width - tw) / 2;
-        int y = 32;
-        if (d.challenges.isEmpty()) {
+        if (d.challenges.isEmpty() && d.quests.isEmpty() && d.questsTotal == 0) {
             g.drawCenteredString(font, "Aucun defi actif.", width / 2, height / 2, 0xFFAAAAAA);
             return;
         }
+        chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+        int top = chTop();
+        int y = top + 2 - chScroll;
+        g.enableScissor(0, top, width, chBottom());
         boolean[] kinds = {false, true};
         for (boolean weekly : kinds) {
             String head = weekly ? "HEBDOMADAIRES" : "QUOTIDIENS";
@@ -178,6 +211,78 @@ public class StatsScreen extends Screen {
             }
             y += 6;
         }
+        y = renderQuests(g, d, x, tw, y);
+        g.disableScissor();
+        chContent = y + chScroll - top;
+        int[] th = chThumb();
+        if (th != null) {
+            g.fill(th[0], top, th[0] + th[2], chBottom(), 0x60000000);
+            g.fill(th[0], th[1], th[0] + th[2], th[1] + th[3], chDrag ? 0xFFFFFFFF : ACCENT);
+            // Fondu en bas : il reste des defis plus bas.
+            if (chScroll < chMaxScroll()) {
+                g.fillGradient(x, chBottom() - 10, x + tw, chBottom(), 0x00000000, 0xA0000000);
+            }
+        }
+    }
+
+    private static final int QUEST = 0xFFE8C15A;
+    private final java.util.Map<String, ItemStack> questIcons = new java.util.HashMap<>();
+
+    private ItemStack questIcon(String id) {
+        return questIcons.computeIfAbsent(id, k -> {
+            ResourceLocation rl = ResourceLocation.tryParse(k);
+            net.minecraft.world.item.Item it = rl == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(rl);
+            return it == null || it == net.minecraft.world.item.Items.AIR ? new ItemStack(net.minecraft.world.item.Items.PAPER) : new ItemStack(it);
+        });
+    }
+
+    /** Quetes speciales : seules les decouvertes sont listees, les autres ne sont qu'un nombre. */
+    private int renderQuests(GuiGraphics g, S2CStats d, int x, int tw, int y) {
+        if (d.questsTotal <= 0 && d.quests.isEmpty()) {
+            return y;
+        }
+        g.drawString(font, "QUÊTES SPÉCIALES", x, y, QUEST, false);
+        String count = d.quests.size() + " / " + d.questsTotal + " découvertes";
+        g.drawString(font, count, x + tw - font.width(count), y, 0xFF888888, false);
+        y += 12;
+        for (S2CStats.QuestRow q : d.quests) {
+            boolean done = q.done();
+            int accent = done ? 0xFF55E05A : q.hard() ? 0xFFE5484D : QUEST;
+            int h = 26 + 11 * q.objectives().size();
+            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : q.hard() ? 0xA0221212 : 0xA0201A10);
+            g.fill(x, y, x + 2, y + h, accent);
+            g.renderItem(questIcon(q.icon()), x + 6, y + 4);
+            int tx = x + 28;
+            g.drawString(font, q.name(), tx, y + 3, accent, false);
+            String tag = done ? "ACCOMPLIE" : q.hard() ? "DIFFICILE" : "";
+            if (!tag.isEmpty()) {
+                g.drawString(font, tag, x + tw - 4 - font.width(tag), y + 3, accent, false);
+            }
+            g.drawString(font, font.plainSubstrByWidth("Récompense : " + q.reward(), tw - (tx - x) - 6), tx, y + 14, 0xFFB08CF0, false);
+            int oy = y + 26;
+            int bw = 90;
+            for (S2CStats.QuestObjective o : q.objectives()) {
+                boolean ok = o.progress() >= o.target();
+                String prog = Math.min(o.progress(), o.target()) + " / " + o.target();
+                int px = x + tw - 4 - font.width(prog);
+                int bx = px - 6 - bw;
+                g.drawString(font, font.plainSubstrByWidth((ok ? "✔ " : "• ") + o.text(), bx - tx - 6), tx, oy, ok ? 0xFF55E05A : 0xFFCCCCCC, false);
+                float p = o.target() <= 0 ? 1F : Math.min(1F, (float) o.progress() / o.target());
+                g.fill(bx, oy + 2, bx + bw, oy + 6, 0xFF333333);
+                g.fill(bx, oy + 2, bx + (int) (bw * p), oy + 6, ok ? 0xFF55E05A : accent);
+                g.drawString(font, prog, px, oy, ok ? 0xFF55E05A : 0xFFAAAAAA, false);
+                oy += 11;
+            }
+            y += h + 3;
+        }
+        int hidden = Math.max(0, d.questsTotal - d.quests.size());
+        if (hidden > 0) {
+            g.fill(x, y, x + tw, y + 18, 0x80101010);
+            String t = hidden + (hidden > 1 ? " quêtes cachées : à toi de les trouver..." : " quête cachée : à toi de la trouver...");
+            g.drawCenteredString(font, "§o" + t, x + tw / 2, y + 5, 0xFF777777);
+            y += 21;
+        }
+        return y + 6;
     }
 
     private static final ResourceLocation[][] RANK_ICONS = new ResourceLocation[6][3];
@@ -357,6 +462,22 @@ public class StatsScreen extends Screen {
                 if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
                     tab = i;
                     scroll = 0;
+                    chScroll = 0;
+                    return true;
+                }
+            }
+            if (tab == TAB_CHALLENGES) {
+                int[] th = chThumb();
+                if (th != null && mx >= th[0] - 2 && mx < th[0] + th[2] + 2 && my >= chTop() && my < chBottom()) {
+                    if (my < th[1] || my >= th[1] + th[3]) {
+                        // Clic sur le rail : le pouce saute sous la souris.
+                        int view = chBottom() - chTop();
+                        chScroll = (int) ((my - chTop() - th[3] / 2.0) / (view - th[3]) * chMaxScroll());
+                        chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+                    }
+                    chDrag = true;
+                    chDragY = my;
+                    chDragStart = chScroll;
                     return true;
                 }
             }
@@ -381,7 +502,39 @@ public class StatsScreen extends Screen {
             scroll -= (int) Math.signum(delta);
             return true;
         }
+        if (tab == TAB_CHALLENGES) {
+            chScroll = Math.max(0, Math.min(chMaxScroll(), chScroll - (int) (delta * 29)));
+            return true;
+        }
         return super.mouseScrolled(mx, my, delta);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        int[] th = chThumb();
+        if (chDrag && th != null) {
+            int view = chBottom() - chTop();
+            chScroll = chDragStart + (int) ((my - chDragY) / Math.max(1, view - th[3]) * chMaxScroll());
+            chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        chDrag = false;
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (tab == TAB_CHALLENGES && (key == 264 || key == 265 || key == 266 || key == 267)) {
+            int step = key == 264 ? 29 : key == 265 ? -29 : key == 267 ? chBottom() - chTop() : -(chBottom() - chTop());
+            chScroll = Math.max(0, Math.min(chMaxScroll(), chScroll + step));
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
     }
 
     @Override

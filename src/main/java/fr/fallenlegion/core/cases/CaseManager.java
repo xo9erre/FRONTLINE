@@ -149,6 +149,7 @@ public final class CaseManager {
             LrBridge.LOGGER.warn("[FallenLegion] Animation de caisse impossible : {}", String.valueOf(t));
         }
         OPENING.add(id);
+        fr.fallenlegion.Quests.event(player, fr.fallenlegion.Quests.Trigger.CRATES, 1);
 
         ChatFormatting color = nearest(tier.rgb());
         String name = player.getName().getString();

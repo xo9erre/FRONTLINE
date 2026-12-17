@@ -220,6 +220,7 @@ public final class Challenges {
         }
         apply(player, type, amount, activeDaily(), dayKey(), false);
         apply(player, type, amount, activeWeekly(), weekKey(), true);
+        Quests.onChallenge(player, type, amount);
     }
 
     private static void apply(ServerPlayer player, Type type, int amount, List<Def> defs, String period, boolean weekly) {
@@ -324,6 +325,7 @@ public final class Challenges {
             if (p != null) {
                 players.add(p);
                 progress(p, Type.MATCHES, 1);
+                Quests.onMatchFinished(p);
             }
         }
         if (BrManager.isBrSession(s) || InfectedManager.isActive(s)) {

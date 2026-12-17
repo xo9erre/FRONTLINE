@@ -68,6 +68,8 @@ public final class Killstreaks {
     private static final int HELI_TICKS = 20 * 180;
     private static final int RADAR_TICKS = 20 * 15;
     private static final double RADAR_RANGE = 60;
+    /** Intervalle entre deux impulsions du radar (ticks). */
+    private static final int RADAR_PULSE = 40;
     private static final double HELI_RANGE = 70;
     private static final double ORBIT_RADIUS = 14;
     private static final float SHOT_DAMAGE = 3.0f;
@@ -92,6 +94,7 @@ public final class Killstreaks {
         final GameSession session;
         final double range;
         int left;
+        int age;
 
         Radar(GameSession session, int ticks, double range) {
             this.session = session;
@@ -1040,13 +1043,16 @@ public final class Killstreaks {
                 }
                 continue;
             }
-            if (r.left % 10 == 0) {
+            // Impulsion toutes les 2 s : onde + bip cote client, chaque ennemi s'allume quand l'onde l'atteint.
+            if (r.age++ % RADAR_PULSE == 0) {
                 List<ServerPlayer> list = enemies(r.session, p.getUUID(), p.serverLevel(), p.position(), r.range);
                 int[] ids = new int[list.size()];
+                float[] dists = new float[list.size()];
                 for (int i = 0; i < ids.length; i++) {
                     ids[i] = list.get(i).getId();
+                    dists[i] = (float) list.get(i).distanceTo(p);
                 }
-                FlNetwork.sendTo(p, new S2CGlow(ids, 25));
+                FlNetwork.sendTo(p, new fr.fallenlegion.net.S2CRadarPulse(ids, dists, (float) r.range, RADAR_PULSE + 6));
             }
         }
     }
@@ -1091,6 +1097,7 @@ public final class Killstreaks {
         } else {
             yaw = (float) (h.angle * (180 / Math.PI));
         }
+        spinRotors(e);
         e.setPos(x, h.center.y + bob, z);
         e.setDeltaMovement(Vec3.ZERO);
         e.setYRot(yaw);
@@ -1251,6 +1258,31 @@ public final class Killstreaks {
     private static Method getHealth;
     private static Method setHealth;
     private static Method getMaxHealth;
+    private static Method setPower;
+    private static boolean powerLooked;
+    /** Puissance moteur imposee a l'helico de serie : fait tourner les rotors (et le son moteur). */
+    private static final float HELI_POWER = 0.12f;
+
+    /**
+     * Sans pilote, Superb Warfare laisse retomber "power" a 0 : rotors figes et moteur muet. On la
+     * maintient a chaque tick ; la portance ajoutee est sans effet (position imposee juste apres).
+     */
+    private static void spinRotors(Entity e) {
+        if (!powerLooked) {
+            powerLooked = true;
+            try {
+                setPower = e.getClass().getMethod("setPower", float.class);
+            } catch (Throwable t) {
+                FallenLegion.LOGGER.warn("[Killstreaks] Puissance Superb Warfare introuvable, rotors figes : {}", t.toString());
+            }
+        }
+        if (setPower != null) {
+            try {
+                setPower.invoke(e, HELI_POWER);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
 
     private static void sbwMethods(Entity e) {
         if (getHealth != null) {

@@ -61,6 +61,7 @@ public final class StatsEvents {
         }
         Medals.onPlayerDeath(victim, killer, session, event.getSource(), event.getSource().getDirectEntity());
         Killstreaks.onPlayerDeath(victim, killer, session, event.getSource().getDirectEntity());
+        Quests.event(victim, Quests.Trigger.DEATHS, 1);
         StatsStore.PlayerStats vs = StatsStore.get(victim.getUUID(), victim.getName().getString());
         record(vs, victim.getMainHandItem(), false);
 
@@ -127,6 +128,7 @@ public final class StatsEvents {
         Killstreaks.resync(p);
         CaseBridge.sync(p, false);
         Referrals.onLogin(p);
+        Quests.refresh(p);
         if (Noel.active() && fr.fallenlegion.net.FlNetwork.hasMod(p)) {
             Noel.sendMenu(p, false, -1);
         }
@@ -149,6 +151,7 @@ public final class StatsEvents {
         Referrals.loadData(event.getServer());
         Noel.loadData(event.getServer());
         Armors.onServerStarted(event.getServer());
+        Quests.onServerStarted(event.getServer());
     }
 
     @SubscribeEvent
@@ -157,6 +160,7 @@ public final class StatsEvents {
         Challenges.saveIfDirty();
         Crates.saveIfDirty();
         Noel.saveIfDirty();
+        Quests.saveIfDirty();
         Armors.onServerStopped();
     }
 
@@ -179,6 +183,7 @@ public final class StatsEvents {
             Challenges.saveIfDirty();
             Crates.saveIfDirty();
             Noel.saveIfDirty();
+            Quests.saveIfDirty();
         }
     }
 }

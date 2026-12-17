@@ -194,6 +194,30 @@ public final class FlCommand {
                         c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                         return 1;
                     }))))
+            .then(Commands.literal("quete")
+                .then(Commands.literal("statut").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                    .executes(c -> {
+                        var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                        String st = Quests.status(p.getUUID());
+                        c.getSource().sendSuccess(() -> Component.literal("Quêtes de " + p.getName().getString() + " :" + st), false);
+                        return 1;
+                    })))
+                .then(Commands.argument("action", StringArgumentType.word())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("reveler", "terminer", "reset"), b))
+                    .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                        .then(Commands.argument("quete", StringArgumentType.word())
+                            .suggests((c, b) -> SharedSuggestionProvider.suggest(Quests.ids(), b))
+                            .executes(c -> {
+                                var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                                Quests.Def qd = Quests.def(StringArgumentType.getString(c, "quete"));
+                                if (qd == null) {
+                                    c.getSource().sendFailure(Component.literal("Quête inconnue (voir quests.json)."));
+                                    return 0;
+                                }
+                                String r = Quests.admin(p, StringArgumentType.getString(c, "action"), qd);
+                                c.getSource().sendSuccess(() -> Component.literal(r), false);
+                                return 1;
+                            })))))
             .then(Commands.literal("anim")
                 .then(Commands.literal("give").then(Commands.argument("anim", StringArgumentType.word()).suggests(ANIM_IDS)
                     .executes(c -> unlockCmd(c, "anim", Cosmetics.ANIMS, StringArgumentType.getString(c, "anim"),

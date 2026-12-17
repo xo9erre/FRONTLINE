@@ -114,6 +114,11 @@ public final class Armors {
         lr(c, "atf_vest", 70, top, 2);
         lr(c, "joker_armed", 80, top, 2);
         lr(c, "fbi_armed", 90, top, 2);
+        // Tenues prestige des quetes speciales (Quests) : hors catalogue par niveau (-1), meme puissance.
+        for (String suit : new String[]{"joker", "medical", "chemical_protective", "armored_chemical",
+                "dea_armed", "atf", "irs", "fbi", "dea"}) {
+            lr(c, suit, new int[]{-1, -1, -1, -1}, top, 2);
+        }
         return c;
     }
 
@@ -123,6 +128,17 @@ public final class Armors {
         Config c = Json.load("armors.json", Config.class, Armors::defaults);
         if (c.pieces == null) {
             c.pieces = new LinkedHashMap<>();
+        }
+        // Ajoute les pieces hors catalogue (prestige) absentes d'une ancienne config.
+        boolean added = false;
+        for (Map.Entry<String, Piece> e : defaults().pieces.entrySet()) {
+            if (e.getValue().level < 0 && !c.pieces.containsKey(e.getKey())) {
+                c.pieces.put(e.getKey(), e.getValue());
+                added = true;
+            }
+        }
+        if (added) {
+            Json.save("armors.json", c);
         }
         config = c;
         if (started) {

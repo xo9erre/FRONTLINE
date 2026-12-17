@@ -26,6 +26,7 @@
     "client.ChatComponentMixin",
     "client.GlowMixin",
     "client.GlowColorMixin",
-    "client.CustomLoadoutScreenMixin"
+    "client.CustomLoadoutScreenMixin",
+    "client.InvisibleLayersMixin"
   ]
 }

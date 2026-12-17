@@ -1,0 +1,6 @@
+{
+  "radar_ping": {
+    "category": "player",
+    "sounds": [{"name": "fallenlegion:radar_ping", "stream": false}]
+  }
+}
