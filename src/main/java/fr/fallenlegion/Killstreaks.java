@@ -110,6 +110,8 @@ public final class Killstreaks {
         final int shells;
         int ticks;
         int fired;
+        /** Livraison du Pere Noel : grelots et neige au lieu de la fumee et du sifflement. */
+        boolean festive;
 
         Strike(ServerPlayer owner, GameSession session, Vec3 target, List<Vec3> points, int shells) {
             this.owner = owner.getUUID();
@@ -235,6 +237,10 @@ public final class Killstreaks {
             case "invisible" -> invisible(p);
             case "fantome" -> ghost(p);
             case "ravito" -> resupply(p);
+            case "cadeau" -> giftTrap(p, s);
+            case "blizzard" -> blizzard(p, s);
+            case "pere_noel" -> santa(p, s);
+            case "esprit" -> christmasSpirit(p, s);
             default -> {
             }
         }
@@ -272,6 +278,12 @@ public final class Killstreaks {
     public static void onMatchEnd(GameSession s) {
         RADARS.values().removeIf(r -> r.session == s);
         STRIKES.removeIf(st -> st.session == s);
+        for (Trap t : TRAPS) {
+            if (t.strike.session == s) {
+                t.ticks = TRAP_TICKS;
+            }
+        }
+        BLIZZARDS.removeIf(b -> b.session == s);
         for (Pet pet : PETS) {
             if (pet.session == s) {
                 pet.ticks = pet.life;
@@ -624,6 +636,160 @@ public final class Killstreaks {
         v.hurt(ds, e.getAmount());
     }
 
+    // ------------------------------------------------------------------ series de Noel
+
+    private static final String TRAP_TAG = "fl_ks_gift";
+    private static final int TRAP_TICKS = 20 * 90;
+    private static final double TRAP_RADIUS = 2.6;
+    private static final int BLIZZARD_TICKS = 20 * 8;
+    private static final int SANTA_SHELLS = 8;
+    private static final List<Trap> TRAPS = new ArrayList<>();
+    private static final List<Blizzard> BLIZZARDS = new ArrayList<>();
+
+    private static final class Trap {
+        final net.minecraft.world.entity.decoration.ArmorStand stand;
+        final Strike strike;
+        int ticks;
+
+        Trap(net.minecraft.world.entity.decoration.ArmorStand stand, Strike strike) {
+            this.stand = stand;
+            this.strike = strike;
+        }
+    }
+
+    private static final class Blizzard {
+        final UUID owner;
+        final GameSession session;
+        final ServerLevel level;
+        int left = BLIZZARD_TICKS;
+
+        Blizzard(ServerPlayer owner, GameSession session) {
+            this.owner = owner.getUUID();
+            this.session = session;
+            this.level = owner.serverLevel();
+        }
+    }
+
+    /** Cadeau piege pose aux pieds : explose quand un ennemi approche (90 s max). */
+    private static void giftTrap(ServerPlayer p, GameSession s) {
+        ServerLevel level = p.serverLevel();
+        net.minecraft.world.entity.decoration.ArmorStand stand = EntityType.ARMOR_STAND.create(level);
+        if (stand == null) {
+            return;
+        }
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putBoolean("Small", true);
+        tag.putBoolean("Invisible", true);
+        tag.putBoolean("Marker", true);
+        tag.putBoolean("NoBasePlate", true);
+        stand.readAdditionalSaveData(tag);
+        stand.setInvulnerable(true);
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RED_SHULKER_BOX));
+        stand.moveTo(p.getX(), p.getY() - 0.45, p.getZ(), p.getYRot(), 0f);
+        stand.addTag(TRAP_TAG);
+        if (level.addFreshEntity(stand)) {
+            Strike st = new Strike(p, s, stand.position(), List.of(), 1);
+            st.festive = true;
+            TRAPS.add(new Trap(stand, st));
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1f, 1.6f);
+        }
+        announce(p, s, "CADEAU PIÉGÉ", false);
+    }
+
+    private static void tickTraps(MinecraftServer server) {
+        Iterator<Trap> it = TRAPS.iterator();
+        while (it.hasNext()) {
+            Trap t = it.next();
+            t.ticks++;
+            net.minecraft.world.entity.decoration.ArmorStand stand = t.stand;
+            ServerLevel level = (ServerLevel) stand.level();
+            if (stand.isRemoved() || t.ticks >= TRAP_TICKS || t.strike.session.getState() != MatchState.PLAYING) {
+                if (!stand.isRemoved()) {
+                    level.sendParticles(ParticleTypes.POOF, stand.getX(), stand.getY() + 0.8, stand.getZ(), 8, 0.2, 0.2, 0.2, 0.02);
+                    stand.discard();
+                }
+                it.remove();
+                continue;
+            }
+            if (t.ticks % 30 == 0) {
+                level.sendParticles(ParticleTypes.END_ROD, stand.getX(), stand.getY() + 1.1, stand.getZ(), 1, 0.15, 0.1, 0.15, 0.0);
+            }
+            if (t.ticks < 20 || t.ticks % 2 != 0) {
+                continue;
+            }
+            Vec3 at = stand.position().add(0, 0.6, 0);
+            if (enemies(t.strike.session, t.strike.owner, level, at, TRAP_RADIUS, false).isEmpty()) {
+                continue;
+            }
+            ServerPlayer owner = server.getPlayerList().getPlayer(t.strike.owner);
+            stand.discard();
+            it.remove();
+            IN_STRIKE.set(t.strike);
+            try {
+                level.explode(owner, at.x, at.y, at.z, 3.6f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
+            } finally {
+                IN_STRIKE.remove();
+            }
+            level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 40, 1, 1, 1, 0.15);
+            level.sendParticles(ParticleTypes.FIREWORK, at.x, at.y, at.z, 30, 0.5, 0.5, 0.5, 0.15);
+        }
+    }
+
+    /** Blizzard : ennemis ralentis, vue givree (sans degats de gel) pendant 8 s. */
+    private static void blizzard(ServerPlayer p, GameSession s) {
+        for (ServerPlayer o : enemies(s, p.getUUID(), p.serverLevel(), p.position(), 512, false)) {
+            o.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BLIZZARD_TICKS, 0, false, false, true));
+            o.playNotifySound(SoundEvents.POWDER_SNOW_STEP, SoundSource.MASTER, 1f, 0.6f);
+        }
+        BLIZZARDS.add(new Blizzard(p, s));
+        announce(p, s, "BLIZZARD", true);
+    }
+
+    private static void tickBlizzards(MinecraftServer server) {
+        Iterator<Blizzard> it = BLIZZARDS.iterator();
+        while (it.hasNext()) {
+            Blizzard b = it.next();
+            b.left--;
+            boolean over = b.left <= 0 || b.session.getState() != MatchState.PLAYING;
+            for (ServerPlayer o : enemies(b.session, b.owner, b.level, Vec3.ZERO, 1e7, false)) {
+                // 139 : givre plein ecran sans atteindre le seuil des degats de gel (140).
+                o.setTicksFrozen(over ? 0 : Math.max(o.getTicksFrozen(), 139));
+                if (!over && b.left % 5 == 0) {
+                    b.level.sendParticles(ParticleTypes.SNOWFLAKE, o.getX(), o.getY() + 1.2, o.getZ(), 4, 0.5, 0.6, 0.5, 0.01);
+                }
+            }
+            if (over) {
+                it.remove();
+            }
+        }
+    }
+
+    /** Livraison du Pere Noel : grelots puis 8 cadeaux explosifs autour du point vise. */
+    private static void santa(ServerPlayer p, GameSession s) {
+        Vec3 eye = p.getEyePosition();
+        Vec3 end = eye.add(p.getLookAngle().scale(150));
+        HitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        Vec3 target = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
+        Strike st = new Strike(p, s, target, List.of(), SANTA_SHELLS);
+        st.festive = true;
+        STRIKES.add(st);
+        announce(p, s, "LIVRAISON DU PÈRE NOËL", true);
+    }
+
+    /** Esprit de Noel (passive) : toi et tes allies, Regeneration I 20 s et 2 coeurs d'or. */
+    private static void christmasSpirit(ServerPlayer p, GameSession s) {
+        for (ServerPlayer a : allies(s, p)) {
+            a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 0, false, false, true));
+            a.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 30, 0, false, false, true));
+            a.serverLevel().sendParticles(ParticleTypes.SNOWFLAKE, a.getX(), a.getY() + 1, a.getZ(), 20, 0.5, 0.8, 0.5, 0.02);
+            if (a != p) {
+                Chat.send(a, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, "ESPRIT DE NOËL"))
+                        .append(Chat.muted("  de " + p.getName().getString())));
+            }
+        }
+        announce(p, s, "ESPRIT DE NOËL", false);
+    }
+
     // ------------------------------------------------------------------ frappe d'artillerie
 
     /** Vise le bloc regarde (150 blocs max), ou devant soi a defaut. */
@@ -647,6 +813,16 @@ public final class Killstreaks {
             }
             if (st.ticks <= STRIKE_DELAY) {
                 // Alerte : fumee rouge au sol, sifflement.
+                if (st.festive) {
+                    if (st.ticks % 3 == 0) {
+                        st.level.sendParticles(ParticleTypes.SNOWFLAKE, st.target.x, st.target.y + 6, st.target.z, 12, 4, 2, 4, 0.02);
+                    }
+                    if (st.ticks % 8 == 1) {
+                        st.level.playSound(null, st.target.x, st.target.y + 10, st.target.z, SoundEvents.NOTE_BLOCK_BELL.value(),
+                                SoundSource.HOSTILE, 3f, 1.4f + (st.ticks % 16 == 1 ? 0.3f : 0f));
+                    }
+                    continue;
+                }
                 if (st.ticks % 4 == 0) {
                     st.level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, st.target.x, st.target.y + 0.5, st.target.z, 3, 2.5, 0.2, 2.5, 0.01);
                 }
@@ -679,6 +855,10 @@ public final class Killstreaks {
                 st.level.explode(owner, x, y, z, 3.2f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
             } finally {
                 IN_STRIKE.remove();
+            }
+            if (st.festive) {
+                st.level.sendParticles(ParticleTypes.SNOWFLAKE, x, y + 0.5, z, 40, 1.2, 1.2, 1.2, 0.15);
+                st.level.sendParticles(ParticleTypes.FIREWORK, x, y + 0.5, z, 25, 0.6, 0.6, 0.6, 0.12);
             }
             if (++st.fired >= st.shells) {
                 it.remove();
@@ -740,7 +920,7 @@ public final class Killstreaks {
         return e != null && e.getTags().contains(HELI_TAG);
     }
 
-    /** Kill fait par une serie (helico, chiens, frappe, bombardier, drone) : hors compteur. */
+    /** Kill fait par une serie (helico, chiens, frappe, bombardier, drone, cadeaux) : hors compteur. */
     private static boolean isStreakKill(ServerPlayer killer, Entity direct) {
         if (IN_STRIKE.get() != null || isHeli(direct)) {
             return true;
@@ -832,6 +1012,8 @@ public final class Killstreaks {
         }
         tickRadars(server);
         tickStrikes(server);
+        tickTraps(server);
+        tickBlizzards(server);
         tickPets(server);
         tickLater(server);
         Iterator<Heli> it = HELIS.iterator();
@@ -1056,6 +1238,10 @@ public final class Killstreaks {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
         if (!e.getLevel().isClientSide() && isHeli(e.getEntity()) && !OWN_HELIS.contains(e.getEntity().getUUID())) {
+            e.setCanceled(true);
+        }
+        if (!e.getLevel().isClientSide() && e.getEntity().getTags().contains(TRAP_TAG)
+                && TRAPS.stream().noneMatch(t -> t.stand == e.getEntity())) {
             e.setCanceled(true);
         }
     }

@@ -312,6 +312,10 @@ public final class Noel {
         if (u.startsWith("anim:")) {
             return u.equals("anim:neige") ? "minecraft:snowball" : "minecraft:painting";
         }
+        if (u.startsWith("streak:")) {
+            StreakDefs.Def d = StreakDefs.get(u.substring(7));
+            return d != null ? d.icon() : "minecraft:clock";
+        }
         if (!u.isBlank()) {
             return "minecraft:nether_star";
         }
@@ -328,6 +332,9 @@ public final class Noel {
             out.add("Trim d'armure : " + Trims.label(u.substring(Trims.PREFIX.length())));
         } else if (u.startsWith("anim:")) {
             out.add("Fond animé des menus");
+        } else if (u.startsWith("streak:")) {
+            StreakDefs.Def d = StreakDefs.get(u.substring(7));
+            out.add("Série : " + (d != null ? d.name() : u.substring(7)));
         } else if (!u.isBlank()) {
             out.add("Déblocage : " + UnlockManager.displayName(u));
         }

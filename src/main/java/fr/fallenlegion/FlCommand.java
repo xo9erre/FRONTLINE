@@ -194,7 +194,33 @@ public final class FlCommand {
                         c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                         return 1;
                     }))))
-            .then(Commands.literal("serie").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+            .then(Commands.literal("anim")
+                .then(Commands.literal("give").then(Commands.argument("anim", StringArgumentType.word()).suggests(ANIM_IDS)
+                    .executes(c -> unlockCmd(c, "anim", Cosmetics.ANIMS, StringArgumentType.getString(c, "anim"),
+                            c.getSource().getPlayerOrException(), true))
+                    .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                        .executes(c -> unlockCmd(c, "anim", Cosmetics.ANIMS, StringArgumentType.getString(c, "anim"),
+                                net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur"), true)))))
+                .then(Commands.literal("retirer").then(Commands.argument("anim", StringArgumentType.word()).suggests(ANIM_IDS)
+                    .executes(c -> unlockCmd(c, "anim", Cosmetics.ANIMS, StringArgumentType.getString(c, "anim"),
+                            c.getSource().getPlayerOrException(), false))
+                    .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                        .executes(c -> unlockCmd(c, "anim", Cosmetics.ANIMS, StringArgumentType.getString(c, "anim"),
+                                net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur"), false))))))
+            .then(Commands.literal("serie")
+                .then(Commands.literal("debloquer").then(Commands.argument("serie", StringArgumentType.word()).suggests(STREAK_IDS)
+                    .executes(c -> unlockCmd(c, "streak", streakIds(), StringArgumentType.getString(c, "serie"),
+                            c.getSource().getPlayerOrException(), true))
+                    .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                        .executes(c -> unlockCmd(c, "streak", streakIds(), StringArgumentType.getString(c, "serie"),
+                                net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur"), true)))))
+                .then(Commands.literal("retirer").then(Commands.argument("serie", StringArgumentType.word()).suggests(STREAK_IDS)
+                    .executes(c -> unlockCmd(c, "streak", streakIds(), StringArgumentType.getString(c, "serie"),
+                            c.getSource().getPlayerOrException(), false))
+                    .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                        .executes(c -> unlockCmd(c, "streak", streakIds(), StringArgumentType.getString(c, "serie"),
+                                net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur"), false)))))
+                .then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
                 .then(Commands.argument("recompense", StringArgumentType.word())
                     .suggests((c, b) -> SharedSuggestionProvider.suggest(StreakDefs.ALL.stream().map(StreakDefs.Def::id).toList(), b))
                     .executes(c -> {
@@ -237,6 +263,43 @@ public final class FlCommand {
 
     private static void line(CommandContext<CommandSourceStack> c, String text, ChatFormatting color) {
         c.getSource().sendSuccess(() -> Component.literal(text).withStyle(color), false);
+    }
+
+    private static final SuggestionProvider<CommandSourceStack> ANIM_IDS = (c, b) -> SharedSuggestionProvider.suggest(
+            java.util.stream.Stream.concat(Cosmetics.ANIMS.stream(), java.util.stream.Stream.of("tout")).toList(), b);
+    private static final SuggestionProvider<CommandSourceStack> STREAK_IDS = (c, b) -> SharedSuggestionProvider.suggest(
+            java.util.stream.Stream.concat(streakIds().stream(), java.util.stream.Stream.of("tout")).toList(), b);
+
+    private static List<String> streakIds() {
+        return StreakDefs.ALL.stream().filter(d -> !d.free()).map(StreakDefs.Def::id).toList();
+    }
+
+    /** /fl anim give|retirer et /fl serie debloquer|retirer : deblocage "type:id", ou "tout". */
+    private static int unlockCmd(CommandContext<CommandSourceStack> c, String type, List<String> known, String id,
+                                 net.minecraft.server.level.ServerPlayer p, boolean give) {
+        String key = id.toLowerCase(Locale.ROOT);
+        List<String> ids = key.equals("tout") ? known : List.of(key);
+        if (!key.equals("tout") && !known.contains(key)) {
+            return fail(c, "Inconnu : " + id + " (" + String.join(", ", known) + ", tout)");
+        }
+        int n = 0;
+        for (String k : ids) {
+            boolean done = give ? fr.fallenlegion.core.unlock.UnlockManager.grantForced(p, type + ":" + k)
+                    : fr.fallenlegion.core.unlock.UnlockManager.revoke(p, type + ":" + k);
+            if (done) {
+                n++;
+            }
+        }
+        if (type.equals("anim")) {
+            Cosmetics.sync(p);
+        } else {
+            Killstreaks.resync(p);
+        }
+        int total = n;
+        String what = type.equals("anim") ? "animation(s)" : "série(s)";
+        c.getSource().sendSuccess(() -> Component.literal(total + " " + what + (give ? " donnée(s) à " : " retirée(s) à ")
+                + p.getName().getString() + (total == 0 ? " (rien à changer)" : "")), true);
+        return Math.max(1, total);
     }
 
     private static int fail(CommandContext<CommandSourceStack> c, String text) {

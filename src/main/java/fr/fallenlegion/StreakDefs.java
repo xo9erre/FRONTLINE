@@ -52,7 +52,16 @@ public final class StreakDefs {
             new Def("loups", "CHIENS D'ATTAQUE", "3 chiens (faibles) traquent les ennemis pendant 40 s.", false, 9, false, "minecraft:bone", "Caisse série 30 jours"),
             new Def("bombardier", "BOMBARDIER", "10 explosions en ligne dans la direction visée.", false, 11, false, "minecraft:fire_charge", "Caisse Prototype"),
             new Def("fantome", "FANTÔME", "60 s invisible aux radars et à l'hélico ennemis.", true, 7, false, "minecraft:phantom_membrane", "Caisse série 30 jours"),
-            new Def("ravito", "RAVITAILLEMENT", "Rend la grenade et les objets de ta classe.", true, 8, false, "minecraft:chest", "Caisse série 7 jours"));
+            new Def("ravito", "RAVITAILLEMENT", "Rend la grenade et les objets de ta classe.", true, 8, false, "minecraft:chest", "Caisse série 7 jours"),
+            // Series de l'event de Noel : gagnees pendant l'event, gardees ensuite.
+            new Def("cadeau", "CADEAU PIÉGÉ", "Pose un cadeau qui explose quand un ennemi s'approche (90 s).", false, 5, false,
+                    "minecraft:red_shulker_box", "Event de Noël : caisse de Noël"),
+            new Def("blizzard", "BLIZZARD", "Tous les ennemis gelés 8 s : ralentis, vue givrée.", false, 8, false,
+                    "minecraft:powder_snow_bucket", "Event de Noël : caisse de Noël"),
+            new Def("pere_noel", "LIVRAISON DU PÈRE NOËL", "8 cadeaux explosifs largués sur le point visé, après 2 s de grelots.", false, 9, false,
+                    "minecraft:bell", "Event de Noël : calendrier de l'Avent"),
+            new Def("esprit", "ESPRIT DE NOËL", "Toi et tes alliés : Régénération I 20 s et 2 cœurs d'or.", true, 7, false,
+                    "minecraft:spruce_sapling", "Event de Noël : caisse de Noël"));
 
     public static Def get(String id) {
         for (Def d : ALL) {

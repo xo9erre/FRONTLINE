@@ -12,6 +12,9 @@ public final class Cosmetics {
     private Cosmetics() {
     }
 
+    /** Animations a debloquer (la "relief" et "aucune" sont offertes) ; meme liste que PauseAnims cote client. */
+    public static final List<String> ANIMS = List.of("glitch", "radar", "braises", "douilles", "neige");
+
     public static void sync(ServerPlayer p) {
         List<String> anims = new ArrayList<>();
         for (String id : UnlockManager.list(p.getUUID())) {
