@@ -6,7 +6,7 @@ setblock 2936 101 3013 minecraft:lantern
 setblock 2940 101 3013 minecraft:lantern
 setblock 3000 101 3025 minecraft:spruce_sign[rotation=8]{front_text:{color:"white",has_glowing_text:1b,messages:['{"text":"JOYEUX NOEL","bold":true}','{"text":"Calendrier : /noel","bold":false}','{"text":"Defis de Noel : /defis","bold":false}','{"text":"Menus : touche Echap","bold":false}']}}
 setblock 3058 101 3071 minecraft:spruce_sign[rotation=8]{front_text:{color:"white",has_glowing_text:1b,messages:['{"text":"ETANG GELE","bold":true}','{"text":"","bold":false}','{"text":"","bold":false}','{"text":"","bold":false}']}}
-setblock 3000 101 3079 minecraft:spruce_sign[rotation=8]{front_text:{color:"white",has_glowing_text:1b,messages:['{"text":"FALLEN LEGION","bold":true}','{"text":"Joyeux Noel !","bold":false}','{"text":"Event jusqu'au 6/01","bold":false}','{"text":"","bold":false}']}}
+setblock 3000 101 3079 minecraft:spruce_sign[rotation=8]{front_text:{color:"white",has_glowing_text:1b,messages:['{"text":"FALLEN LEGION","bold":true}','{"text":"Joyeux Noel !","bold":false}','{"text":"Event jusqu\'au 6/01","bold":false}','{"text":"","bold":false}']}}
 setblock 2960 102 2903 minecraft:sea_lantern
 setblock 2938 102 2910 minecraft:sea_lantern
 setblock 3045 102 2931 minecraft:white_carpet
