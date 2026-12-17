@@ -19,5 +19,6 @@ public abstract class ApplyLoadoutMixin {
     @Inject(method = "applyToPlayer", at = @At(value = "RETURN", remap = false), remap = false)
     private static void codlrfix$items(ServerPlayer player, CustomLoadout loadout, CallbackInfo ci) {
         LrBridge.giveItemSlots(player, loadout);
+        fr.fallenlegion.Trims.apply(player, loadout);
     }
 }

@@ -25,6 +25,7 @@
     "client.MapBrowserScreenMixin",
     "client.ChatComponentMixin",
     "client.GlowMixin",
-    "client.GlowColorMixin"
+    "client.GlowColorMixin",
+    "client.CustomLoadoutScreenMixin"
   ]
 }

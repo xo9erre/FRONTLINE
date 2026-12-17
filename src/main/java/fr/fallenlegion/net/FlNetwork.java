@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
 public final class FlNetwork {
-    private static final String VERSION = "9";
+    private static final String VERSION = "10";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(FallenLegion.MOD_ID, "main"),
             () -> VERSION,
@@ -70,6 +70,12 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CReferral.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CReferral::encode).decoder(S2CReferral::decode)
                 .consumerMainThread(S2CReferral::handle).add();
+        CHANNEL.messageBuilder(C2STrims.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2STrims::encode).decoder(C2STrims::decode)
+                .consumerMainThread(C2STrims::handle).add();
+        CHANNEL.messageBuilder(S2CTrims.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CTrims::encode).decoder(S2CTrims::decode)
+                .consumerMainThread(S2CTrims::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {

@@ -65,6 +65,32 @@ public final class ClientHooks {
         return s instanceof LoadoutSelectionScreen && !ClientGameDataCache.getInstance().isInGame();
     }
 
+    /**
+     * Fond anime commun : l'animation choisie dans le menu HUD (celle du menu Echap) passe aussi derriere
+     * nos menus (caisses, stats, parrainage, series, trims...) et ceux de codmatchmaking (loadouts, catalogue, vote).
+     * L'editeur de HUD garde un fond transparent (il faut voir le HUD) ; le menu Echap dessine deja la sienne.
+     */
+    @SubscribeEvent
+    public static void onBackground(ScreenEvent.BackgroundRendered event) {
+        if (!animatedBackground(event.getScreen())) {
+            return;
+        }
+        Screen s = event.getScreen();
+        try {
+            PauseAnims.render(event.getGuiGraphics(), s.width, s.height, 0);
+        } catch (Throwable t) {
+            // un fond ne doit jamais casser un menu
+        }
+    }
+
+    static boolean animatedBackground(Screen s) {
+        if (s == null || s instanceof HudEditorScreen || s instanceof FlPauseScreen) {
+            return false;
+        }
+        String n = s.getClass().getName();
+        return n.startsWith("fr.fallenlegion.") || n.startsWith("com.codmatchmaking.client.gui.");
+    }
+
     @SubscribeEvent
     public static void onRender(ScreenEvent.Render.Post event) {
         Screen s = event.getScreen();

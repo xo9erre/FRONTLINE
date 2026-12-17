@@ -32,6 +32,7 @@ public final class CaseConfig {
             }
             return switch (type) {
                 case "xp" -> percent > 0 ? "+" + trim(percent) + "% de niveau" : "+" + amount + " XP";
+                case "trim" -> fr.fallenlegion.Trims.label(id);
                 default -> id;
             };
         }
@@ -151,12 +152,13 @@ public final class CaseConfig {
             case "knife":
             case "streak":
             case "anim":
+            case "trim":
                 if (l.id == null || l.id.isBlank()) {
                     return "lot " + l.type + " sans 'id' (ignore)";
                 }
                 return null;
             default:
-                return "type de lot inconnu '" + l.type + "' (xp, weapon, knife, streak ou anim) (ignore)";
+                return "type de lot inconnu '" + l.type + "' (xp, weapon, knife, streak, anim ou trim) (ignore)";
         }
     }
 
@@ -171,6 +173,7 @@ public final class CaseConfig {
                 //   { "type": "xp",     "percent": 25,  "tier": "rare" }              -> 25% de l'XP du prochain niveau du joueur
                 //   { "type": "weapon", "id": "tacz:ak47", "tier": "legendaire" }     -> debloque l'arme (id du registre COD Matchmaking)
                 //   { "type": "knife",  "id": "knife_skins:dagger_prestige", "tier": "couteau" } -> skin de couteau (exclusif : cache aux autres)
+                //   { "type": "trim",   "id": "pattern:dune", "tier": "rare" }      -> trim d'armure (motif "pattern:<id>" ou materiau "material:<id>", voir trims.json)
                 //   facultatif sur chaque lot : "label": "nom affiche", "weight": 2 (chance relative dans son palier)
                 // Niveaux : 450 XP du niveau 0 au 1, 50000 XP du niveau 99 au 100 -> utilise "percent" pour que les gains suivent le niveau.
                 {
