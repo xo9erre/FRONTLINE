@@ -100,8 +100,8 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
         if (CalendarScreen.eventActive()) {
             boolean gift = CalendarScreen.available();
-            y = add(x, y, w, gift ? "CALENDRIER DE NOËL (1)" : "CALENDRIER DE NOËL", gift ? 0xFF55FF55 : 0xFFE8ECF0,
-                    () -> mc.setScreen(new CalendarScreen(this)));
+            y = add(x, y, w, gift ? "ÉVÉNEMENT (1)" : "ÉVÉNEMENT", gift ? 0xFF55FF55 : 0xFFFFC94A,
+                    () -> mc.setScreen(new EventScreen(this)));
         }
         y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
         y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));

@@ -131,7 +131,9 @@ public final class StatsEvents {
         Quests.refresh(p);
         if (Noel.active() && fr.fallenlegion.net.FlNetwork.hasMod(p)) {
             Noel.sendMenu(p, false, -1);
+            Noel.sendEvent(p, false);
         }
+        Noel.deliver(p);
     }
 
     @SubscribeEvent

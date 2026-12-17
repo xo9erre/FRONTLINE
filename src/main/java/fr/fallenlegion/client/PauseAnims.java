@@ -35,8 +35,8 @@ public final class PauseAnims {
     }
 
     public static final String FREE = "relief";
-    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "neige", "aucune"};
-    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Chute de neige", "Aucune"};
+    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "neige", "aurore", "cadeaux", "aucune"};
+    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Chute de neige", "Aurore boréale", "Chute de cadeaux", "Aucune"};
     private static final Set<String> UNLOCKED = new HashSet<>(Set.of(FREE, "aucune"));
 
     public static void setUnlocked(List<String> ids) {
@@ -47,7 +47,8 @@ public final class PauseAnims {
     }
 
     private static final String[] SOURCES = {"Offerte", "Caisse série 7 jours", "Caisse série 30 jours", "Caisse série 30 jours",
-            "Caisse série 7 jours", "Event de Noël (calendrier, caisse de Noël)", "Offerte"};
+            "Caisse série 7 jours", "Event de Noël (calendrier, caisse de Noël)",
+            "Event de Noël : top 1 du classement", "Event de Noël : top 3 du classement", "Offerte"};
 
     public static boolean unlocked(String id) {
         return UNLOCKED.contains(id);
@@ -132,6 +133,8 @@ public final class PauseAnims {
             case "braises" -> embers(g, w, h, t, dt);
             case "douilles" -> shells(g, w, h, dt);
             case "neige" -> snow(g, w, h, t, dt);
+            case "aurore" -> aurora(g, w, h, t);
+            case "cadeaux" -> gifts(g, w, h, t, dt);
             case "glitch" -> glitch(g, w, h, t);
             case "aucune" -> {
             }
@@ -603,5 +606,262 @@ public final class PauseAnims {
                 RNG.nextFloat() * 360, RNG.nextFloat() * 360, RNG.nextFloat() * 360,
                 (RNG.nextFloat() - 0.5f) * 70, (RNG.nextFloat() - 0.5f) * 90, (RNG.nextFloat() - 0.5f) * 50,
                 size, RNG.nextInt(AMMO.length), 0};
+    }
+
+    // ---------------------------------------------------------- aurore boreale (top 1 de l'event de Noel)
+
+    private static void aurora(GuiGraphics g, int w, int h, float t) {
+        g.fillGradient(0, 0, w, h, 0xF0060B1E, 0xF0020409);
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        // Etoiles fixes qui scintillent.
+        for (int k = 0; k < 160; k++) {
+            long hh = k * 2654435761L;
+            float x = (hh >>> 4 & 0xFFFF) / 65535f * w;
+            float y = (hh >>> 20 & 0xFFFF) / 65535f * h * 0.8f;
+            float a = 0.25f + 0.45f * (0.5f + 0.5f * Mth.sin(t * (0.6f + (hh & 7) * 0.25f) + k));
+            float r = (hh & 15) == 0 ? 1.3f : 0.7f;
+            rotRect(vc, m, x, y, r, r, 0, argb(a, 0xDDE8FF));
+        }
+        // Trois rideaux : base ondulante, hauteur et intensite qui respirent.
+        int[][] cols = {{0x3CFF9A, 0x7A4DFF}, {0x2EE6C8, 0x3C8CFF}, {0x8CFF6A, 0xC24DFF}};
+        float step = Math.max(3, w / 220f);
+        for (int k = 0; k < 3; k++) {
+            int lo = cols[k][0];
+            int hi = cols[k][1];
+            float px = -1;
+            float[] prev = null;
+            for (float x = 0; x <= w + step; x += step) {
+                float[] c = curtain(x, w, h, t, k);
+                if (prev != null) {
+                    // c = {base, top, intensite}
+                    float i0 = prev[2];
+                    float i1 = c[2];
+                    float m0 = prev[0] - (prev[0] - prev[1]) * 0.35f;
+                    float m1 = c[0] - (c[0] - c[1]) * 0.35f;
+                    quad(vc, m, px, prev[1], argb(0, hi), x, c[1], argb(0, hi), x, m1, argb(i1 * 0.35f, mix(lo, hi, 0.45f)),
+                            px, m0, argb(i0 * 0.35f, mix(lo, hi, 0.45f)));
+                    quad(vc, m, px, m0, argb(i0 * 0.35f, mix(lo, hi, 0.45f)), x, m1, argb(i1 * 0.35f, mix(lo, hi, 0.45f)),
+                            x, c[0], argb(i1 * 0.75f, lo), px, prev[0], argb(i0 * 0.75f, lo));
+                    quad(vc, m, px, prev[0], argb(i0 * 0.75f, lo), x, c[0], argb(i1 * 0.75f, lo),
+                            x, c[0] + h * 0.03f, argb(0, lo), px, prev[0] + h * 0.03f, argb(0, lo));
+                }
+                prev = c;
+                px = x;
+            }
+        }
+        // Lueur verte a l'horizon, pour detacher la crete de sapins.
+        float base = h * 0.86f;
+        quad(vc, m, 0, h * 0.55f, argb(0, 0x1E6B4A), w, h * 0.55f, argb(0, 0x1E6B4A), w, base, argb(0.32f, 0x1E6B4A),
+                0, base, argb(0.32f, 0x1E6B4A));
+        quad(vc, m, 0, base, 0xFF03050A, w, base, 0xFF03050A, w, h, 0xFF010204, 0, h, 0xFF010204);
+        for (int k = 0; k < Math.max(18, w / 26); k++) {
+            long hh = (k + 7) * 0x9E3779B97F4A7C15L;
+            float x = (hh >>> 8 & 0xFFFF) / 65535f * w;
+            float th = h * (0.06f + (hh >>> 30 & 0xFF) / 255f * 0.10f);
+            float tw = th * 0.32f;
+            float by = base + h * 0.015f * Mth.sin(x * 0.02f);
+            for (int s = 0; s < 3; s++) {
+                float sy = by - th * s * 0.3f;
+                float sw = tw * (1 - s * 0.25f);
+                tri(vc, m, x - sw, sy + 2, 0xFF03050A, x + sw, sy + 2, 0xFF03050A, x, sy - th * 0.55f, 0xFF03050A);
+            }
+        }
+        end(g);
+    }
+
+    /** Rideau k a l'abscisse x : {y de base, y du sommet, intensite 0..1}. */
+    private static float[] curtain(float x, int w, int h, float t, int k) {
+        float u = x / Math.max(1, w);
+        float base = h * (0.34f + k * 0.07f + 0.07f * Mth.sin(u * 5.1f + t * 0.17f + k * 1.7f) + 0.035f * Mth.sin(u * 13.3f - t * 0.31f + k));
+        float height = h * (0.20f + 0.10f * Mth.sin(u * 3.7f + t * 0.23f + k * 2.1f) + 0.05f * Mth.sin(u * 17f + t * 0.9f));
+        float i = 0.55f + 0.30f * Mth.sin(u * 23f + t * 1.1f + k * 3) + 0.15f * Mth.sin(u * 61f - t * 2.3f);
+        float edge = Mth.clamp(Math.min(u, 1 - u) * 6, 0, 1);
+        return new float[]{base, base - height, Mth.clamp(i, 0, 1) * edge * (k == 0 ? 1f : 0.7f)};
+    }
+
+    private static void quad(VertexConsumer vc, Matrix4f m, float x1, float y1, int c1, float x2, float y2, int c2,
+                             float x3, float y3, int c3, float x4, float y4, int c4) {
+        v(vc, m, x1, y1, c1);
+        v(vc, m, x2, y2, c2);
+        v(vc, m, x3, y3, c3);
+        v(vc, m, x4, y4, c4);
+    }
+
+    private static int mix(int a, int b, float f) {
+        int r = (int) (((a >> 16) & 255) * (1 - f) + ((b >> 16) & 255) * f);
+        int gg = (int) (((a >> 8) & 255) * (1 - f) + ((b >> 8) & 255) * f);
+        int bb = (int) ((a & 255) * (1 - f) + (b & 255) * f);
+        return (r << 16) | (gg << 8) | bb;
+    }
+
+    private static int shade(int rgb, float f) {
+        int r = Math.min(255, (int) (((rgb >> 16) & 255) * f));
+        int gg = Math.min(255, (int) (((rgb >> 8) & 255) * f));
+        int b = Math.min(255, (int) ((rgb & 255) * f));
+        return 0xFF000000 | (r << 16) | (gg << 8) | b;
+    }
+
+    // ---------------------------------------------------------- chute de cadeaux (top 3 de l'event de Noel)
+
+    /** {papier, ruban}. */
+    private static final int[][] GIFT_COLORS = {{0xD7263D, 0xF2C14E}, {0x1E8C4E, 0xE8384F}, {0xF2C14E, 0xC0392B},
+            {0x2F5FD0, 0xE8E8F0}, {0x8E44AD, 0xF2C14E}, {0xEDEDED, 0xD7263D}, {0x14A3A3, 0xF7F7F7}};
+    /** Sommets du cube (demi-hauteur 0.8) et faces : 4 sommets + axe normal (0 x, 1 y, 2 z) et signe. */
+    private static final float[][] CUBE = {{-1, -0.8f, -1}, {1, -0.8f, -1}, {1, 0.8f, -1}, {-1, 0.8f, -1},
+            {-1, -0.8f, 1}, {1, -0.8f, 1}, {1, 0.8f, 1}, {-1, 0.8f, 1}};
+    private static final int[][] FACES = {{0, 1, 2, 3, 2, -1}, {5, 4, 7, 6, 2, 1}, {4, 0, 3, 7, 0, -1}, {1, 5, 6, 2, 0, 1},
+            {4, 5, 1, 0, 1, -1}, {3, 2, 6, 7, 1, 1}};
+    private static final float RIB = 0.16f;
+
+    // p : 0 x, 1 y, 2 vx, 3 vy, 4 rx, 5 ry, 6 rz, 7 wx, 8 wy, 9 wz, 10 taille, 11 couleur, 12 phase, 13 temps sous l'ecran
+    private static void gifts(GuiGraphics g, int w, int h, float t, float dt) {
+        g.fillGradient(0, 0, w, h, 0xC0140A1E, 0xC0200C10);
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < 12; i++) {
+                float[] p = gift(w);
+                p[1] = RNG.nextFloat() * h;
+                PARTS.add(p);
+            }
+        }
+        if (PARTS.size() < 20 && RNG.nextFloat() < 0.05f) {
+            PARTS.add(gift(w));
+        }
+        PARTS.sort((a, b) -> Float.compare(a[10], b[10]));
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        Iterator<float[]> it = PARTS.iterator();
+        while (it.hasNext()) {
+            float[] p = it.next();
+            p[3] = Math.min(p[3] + 12 * dt, 45 + p[10] * 0.35f);
+            p[0] += (p[2] + Mth.sin(t * 0.8f + p[12]) * 10) * dt;
+            p[1] += p[3] * dt;
+            p[4] += p[7] * dt;
+            p[5] += p[8] * dt;
+            p[6] += p[9] * dt;
+            if (p[1] - p[10] > h) {
+                p[13] += dt;
+                if (p[13] >= 1f) {
+                    it.remove();
+                }
+                continue;
+            }
+            drawGift(vc, m, p);
+        }
+        end(g);
+    }
+
+    private static float[] gift(int w) {
+        float d = RNG.nextFloat();
+        float size = 14 + d * d * 46;
+        return new float[]{RNG.nextFloat() * w, -size * 2, (RNG.nextFloat() - 0.5f) * 14, 8 + RNG.nextFloat() * 14,
+                RNG.nextFloat() * 6.28f, RNG.nextFloat() * 6.28f, RNG.nextFloat() * 6.28f,
+                (RNG.nextFloat() - 0.5f) * 1.4f, (RNG.nextFloat() - 0.5f) * 1.8f, (RNG.nextFloat() - 0.5f) * 1.0f,
+                size, RNG.nextInt(GIFT_COLORS.length), RNG.nextFloat() * 6.28f, 0};
+    }
+
+    /** Rotation X puis Y puis Z d'un point. */
+    private static float[] rot(float[] v, float rx, float ry, float rz) {
+        float x = v[0];
+        float y = v[1];
+        float z = v[2];
+        float c = Mth.cos(rx);
+        float s = Mth.sin(rx);
+        float y1 = y * c - z * s;
+        float z1 = y * s + z * c;
+        c = Mth.cos(ry);
+        s = Mth.sin(ry);
+        float x2 = x * c + z1 * s;
+        float z2 = -x * s + z1 * c;
+        c = Mth.cos(rz);
+        s = Mth.sin(rz);
+        return new float[]{x2 * c - y1 * s, x2 * s + y1 * c, z2};
+    }
+
+    /** Cube colore avec ruban en croix et noeud, faces triees de l'arriere vers l'avant. */
+    private static void drawGift(VertexConsumer vc, Matrix4f m, float[] p) {
+        float sc = p[10] / 2;
+        int paper = GIFT_COLORS[(int) p[11]][0];
+        int ribbon = GIFT_COLORS[(int) p[11]][1];
+        float[][] pts = new float[8][];
+        for (int i = 0; i < 8; i++) {
+            pts[i] = rot(CUBE[i], p[4], p[5], p[6]);
+        }
+        // Lumiere venant du haut a gauche, vers l'ecran (z negatif = vers le spectateur).
+        float lx = -0.45f;
+        float ly = -0.75f;
+        float lz = -0.5f;
+        List<float[]> order = new ArrayList<>();
+        for (int f = 0; f < FACES.length; f++) {
+            float[] n = new float[3];
+            n[FACES[f][4]] = FACES[f][5];
+            float[] rn = rot(n, p[4], p[5], p[6]);
+            if (rn[2] >= 0) {
+                continue;
+            }
+            float z = 0;
+            for (int k = 0; k < 4; k++) {
+                z += pts[FACES[f][k]][2];
+            }
+            float light = 0.5f + 0.55f * Math.max(0, rn[0] * lx + rn[1] * ly + rn[2] * lz);
+            order.add(new float[]{f, z, light});
+        }
+        order.sort((a, b) -> Float.compare(b[1], a[1]));
+        for (float[] o : order) {
+            int f = (int) o[0];
+            int[] fc = FACES[f];
+            float[] a = pts[fc[0]];
+            float[] b = pts[fc[1]];
+            float[] c = pts[fc[2]];
+            float[] d = pts[fc[3]];
+            int col = shade(paper, o[2]);
+            quad(vc, m, p[0] + a[0] * sc, p[1] + a[1] * sc, col, p[0] + b[0] * sc, p[1] + b[1] * sc, col,
+                    p[0] + c[0] * sc, p[1] + c[1] * sc, col, p[0] + d[0] * sc, p[1] + d[1] * sc, col);
+            int rc = shade(ribbon, o[2]);
+            // Ruban : bandes dans les plans x = 0 et z = 0 (croix sur le dessus et le dessous).
+            int axis = fc[4];
+            for (int band = 0; band < 3; band += 2) {
+                if (band == axis) {
+                    continue;
+                }
+                float[][] q = new float[4][];
+                // Coins de la bande : parametrage bilineaire de la face (u le long de a->b, v le long de a->d).
+                boolean alongU = Math.abs(CUBE[fc[1]][band] - CUBE[fc[0]][band]) > 0.5f;
+                for (int k = 0; k < 4; k++) {
+                    float u = alongU ? 0.5f + (k == 0 || k == 3 ? -RIB : RIB) / 2 : (k == 0 || k == 3 ? 0 : 1);
+                    float v = alongU ? (k < 2 ? 0 : 1) : 0.5f + (k < 2 ? -RIB : RIB) / 2;
+                    q[k] = bilerp(a, b, c, d, u, v);
+                }
+                quad(vc, m, p[0] + q[0][0] * sc, p[1] + q[0][1] * sc, rc, p[0] + q[1][0] * sc, p[1] + q[1][1] * sc, rc,
+                        p[0] + q[2][0] * sc, p[1] + q[2][1] * sc, rc, p[0] + q[3][0] * sc, p[1] + q[3][1] * sc, rc);
+            }
+        }
+        // Noeud : deux boucles au-dessus du couvercle (y = -0.8), visibles si le dessus est tourne vers nous.
+        float[] up = rot(new float[]{0, -1, 0}, p[4], p[5], p[6]);
+        if (up[2] < 0.25f) {
+            // Quatre boucles : deux dans le plan du ruban x, deux dans celui du ruban z.
+            for (int loop = 0; loop < 4; loop++) {
+                float sgn = loop % 2 == 0 ? 1 : -1;
+                boolean inX = loop < 2;
+                float[][] lp = {{0, -0.8f}, {0.35f * sgn, -1.35f}, {0.8f * sgn, -1.15f}, {0.45f * sgn, -0.82f}};
+                float[][] q = new float[4][];
+                for (int k = 0; k < 4; k++) {
+                    q[k] = rot(inX ? new float[]{lp[k][0], lp[k][1], 0} : new float[]{0, lp[k][1], lp[k][0]}, p[4], p[5], p[6]);
+                }
+                int bc = shade(ribbon, inX ? 1.08f : 0.82f);
+                quad(vc, m, p[0] + q[0][0] * sc, p[1] + q[0][1] * sc, bc, p[0] + q[1][0] * sc, p[1] + q[1][1] * sc, bc,
+                        p[0] + q[2][0] * sc, p[1] + q[2][1] * sc, bc, p[0] + q[3][0] * sc, p[1] + q[3][1] * sc, bc);
+            }
+        }
+    }
+
+    private static float[] bilerp(float[] a, float[] b, float[] c, float[] d, float u, float v) {
+        float[] out = new float[3];
+        for (int i = 0; i < 3; i++) {
+            float ab = a[i] + (b[i] - a[i]) * u;
+            float dc = d[i] + (c[i] - d[i]) * u;
+            out[i] = ab + (dc - ab) * v;
+        }
+        return out;
     }
 }
