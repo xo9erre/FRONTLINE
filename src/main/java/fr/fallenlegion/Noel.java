@@ -296,7 +296,7 @@ public final class Noel {
         data.parkourPoints.add(key);
         addPoints(p, config.pointsParkour);
         Chat.send(p, Chat.Tag.NOEL, Chat.text("Parcours de Noël terminé ! ").append(Chat.hl(Chat.Tag.NOEL, "+" + config.parkourXp + " XP"))
-                .append(Chat.text(" et ").append(Chat.hl(Chat.Tag.NOEL, "+" + config.pointsParkour + " pts")).append(Chat.text(" (une fois par jour)")));
+                .append(Chat.text(" et ")).append(Chat.hl(Chat.Tag.NOEL, "+" + config.pointsParkour + " pts")).append(Chat.text(" (une fois par jour)")));
         if (config.parkourXp > 0) {
             Grants.xp(p, config.parkourXp);
         }
