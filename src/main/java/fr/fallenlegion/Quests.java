@@ -122,6 +122,8 @@ public final class Quests {
         public String flavor = "";
         /** Quete difficile (bandeau rouge dans le menu). */
         public boolean hard;
+        /** Visible des le depart dans le menu (verrouillee + conditions) au lieu d'etre secrete. */
+        public boolean visible;
         /** Quetes a avoir terminees avant de pouvoir decouvrir celle-ci. */
         public List<String> requires = new ArrayList<>();
         /** Declencheurs caches, tous necessaires. */
@@ -148,6 +150,11 @@ public final class Quests {
             this.name = name;
             this.icon = icon;
             this.flavor = flavor;
+        }
+
+        Def shown() {
+            visible = true;
+            return this;
         }
 
         Def after(String... ids) {
@@ -209,10 +216,11 @@ public final class Quests {
         public boolean enabled = true;
         public String timezone = "Europe/Paris";
         /**
-         * Niveaux du catalogue codmatchmaking imposes au demarrage. Par defaut, la SCAR-H TaCZ
-         * (14 degats) remplace au niveau 31 la SCAR-H Daffa's (17 degats), devenue arme de quete.
+         * Niveaux du catalogue codmatchmaking imposes au demarrage. Une arme listee ici redevient
+         * une arme de progression (retiree des recompenses). Par defaut, la SCAR-H Daffa's reste au
+         * niveau 31 ; la SCAR-H TaCZ est l'arme de la quete "Force de frappe".
          */
-        public Map<String, Integer> catalogLevels = new LinkedHashMap<>(Map.of("tacz:scar_h", 31));
+        public Map<String, Integer> catalogLevels = new LinkedHashMap<>(Map.of("daffas_arsenal:scarhahaha", 31));
         public List<Def> quests = new ArrayList<>(List.of(
                 new Def("silence", "Le Silence", "minecraft:silence_armor_trim_smithing_template", "Dix camos... Les armes parlent. Fais-les taire.")
                         .when(g(Trigger.CAMOS, 10)).goal(g(Trigger.KNIFE_KILLS, 100))
@@ -223,19 +231,19 @@ public final class Quests {
                 new Def("increvable", "Increvable", "minecraft:totem_of_undying", "150 morts et tu reviens toujours.")
                         .when(g(Trigger.DEATHS, 150)).goal(g(Trigger.WINS, 40))
                         .armor("lrarmor:medical", "Médic").xp(2500),
-                new Def("survivant", "Patient zéro", "minecraft:rotten_flesh", "Tu as survécu à l'infection. Une fois.")
+                new Def("survivant", "Patient zéro", "minecraft:rotten_flesh", "Tu as survécu à l'infection. Une fois.").shown()
                         .when(g(Trigger.INFECTED_SURVIVE, 1)).goal(g(Trigger.INFECTED_SURVIVE, 20))
                         .armor("lrarmor:chemical_protective", "Protection chimique").xp(2000),
-                new Def("contagion", "Contagion", "minecraft:fermented_spider_eye", "La horde grandit avec toi.")
+                new Def("contagion", "Contagion", "minecraft:fermented_spider_eye", "La horde grandit avec toi.").shown()
                         .after("survivant").when(g(Trigger.INFECTED_KILLS, 10)).goal(g(Trigger.INFECTED_KILLS, 150))
                         .armor("lrarmor:armored_chemical", "Chimique blindée").xp(2000),
-                new Def("federal", "Agent fédéral", "minecraft:iron_bars", "Argent atteint. Le bureau t'a repéré.")
+                new Def("federal", "Agent fédéral", "minecraft:iron_bars", "Argent atteint. Le bureau t'a repéré.").shown()
                         .when(g(Trigger.RANK, 3)).goal(g(Trigger.RANKED_KILLS, 300))
                         .armor("lrarmor:dea_armed", "DEA").xp(3000),
                 new Def("dernier", "Dernier debout", "minecraft:golden_apple", "Un seul survivant. Toi.")
                         .when(g(Trigger.BR_WINS, 1)).goal(g(Trigger.BR_WINS, 5))
                         .armor("lrarmor:atf", "ATF").trim("pattern:shaper").xp(3000),
-                new Def("veteran", "Vétéran", "minecraft:netherite_ingot", "Niveau 50. Il est temps de prouver ta loyauté.")
+                new Def("veteran", "Vétéran", "minecraft:netherite_ingot", "Niveau 50. Il est temps de prouver ta loyauté.").shown()
                         .when(g(Trigger.LEVEL, 50)).goal(g(Trigger.MATCHES, 250))
                         .armor("lrarmor:irs", "IRS").trim("material:netherite").xp(3000),
                 new Def("lynx", "Œil de lynx", "minecraft:spyglass", "Dix cibles abattues de très loin.")
@@ -244,26 +252,26 @@ public final class Quests {
                 new Def("demolition", "Démolisseur", "minecraft:tnt", "Tout ce qui explose t'appartient.")
                         .when(g(Trigger.EXPLOSIVE_KILLS, 25)).goal(g(Trigger.EXPLOSIVE_KILLS, 250))
                         .trim("material:diamond").xp(2500),
-                new Def("collectionneur", "Collectionneur", "minecraft:chest", "25 caisses ouvertes. Tu ne t'arrêteras pas là.")
+                new Def("collectionneur", "Collectionneur", "minecraft:chest", "25 caisses ouvertes. Tu ne t'arrêteras pas là.").shown()
                         .when(g(Trigger.CRATES, 25)).goal(g(Trigger.CRATES, 100))
                         .armor("lrarmor:fbi", "FBI").xp(2000),
                 // ---- Quetes difficiles : armes reservees (plusieurs prerequis, plusieurs objectifs)
-                new Def("tireur_elite", "Tireur d'élite", "minecraft:spyglass", "Œil de lynx ne suffit plus. Prouve-le en ranked.")
+                new Def("tireur_elite", "Tireur d'élite", "minecraft:spyglass", "Œil de lynx ne suffit plus. Prouve-le en ranked.").shown()
                         .after("lynx").when(g(Trigger.LONG_KILLS, 50), g(Trigger.RANK, 3))
                         .goal(g(Trigger.LONG_KILLS, 400), g(Trigger.RANKED_KILLS, 200), g(Trigger.WINS, 40))
                         .weapon("tacz:mrad").xp(5000),
-                new Def("chasseur_primes", "Chasseur de primes", "minecraft:crossbow", "Niveau 40 et des cibles abattues de loin : on a du travail pour toi.")
+                new Def("chasseur_primes", "Chasseur de primes", "minecraft:crossbow", "Niveau 40 et des cibles abattues de loin : on a du travail pour toi.").shown()
                         .when(g(Trigger.LEVEL, 40), g(Trigger.LONG_KILLS, 25))
                         .goal(g(Trigger.LONG_KILLS, 250), g(Trigger.KILLS, 1500), g(Trigger.MATCHES, 100))
                         .weapon("lradd:axmc").xp(5000),
-                new Def("mur_plomb", "Mur de plomb", "minecraft:anvil", "Mille kills. Il te faut plus de munitions.")
+                new Def("mur_plomb", "Mur de plomb", "minecraft:anvil", "Mille kills. Il te faut plus de munitions.").shown()
                         .when(g(Trigger.KILLS, 1000), g(Trigger.MATCHES, 100))
                         .goal(g(Trigger.KILLS, 2500), g(Trigger.WINS, 80), g(Trigger.RANKED_KILLS, 250))
                         .weapon("lradd:mg42").xp(5000),
-                new Def("force_frappe", "Force de frappe", "minecraft:iron_sword", "Agent fédéral et rang Or : l'unité d'élite t'attend.")
+                new Def("force_frappe", "Force de frappe", "minecraft:iron_sword", "Agent fédéral et rang Or : l'unité d'élite t'attend.").shown()
                         .after("federal").when(g(Trigger.RANK, 6))
                         .goal(g(Trigger.RANKED_KILLS, 600), g(Trigger.WINS, 60), g(Trigger.MATCHES, 150))
-                        .weapon("daffas_arsenal:scarhahaha").xp(5000)));
+                        .weapon("tacz:scar_h").xp(5000)));
     }
 
     public static class PlayerData {
@@ -283,7 +291,7 @@ public final class Quests {
     }
 
     /** Ligne de l'onglet DEFIS. */
-    public record Row(String name, String reward, String icon, boolean done, boolean hard, List<Objective> objectives) {
+    public record Row(String name, String reward, String icon, boolean done, boolean hard, boolean locked, boolean secret, List<Objective> objectives) {
     }
 
     private static Config cfg = new Config();
@@ -417,6 +425,11 @@ public final class Quests {
         if (!ids.isEmpty()) {
             UnlockManager.addRewardsForced(ids);
         }
+        for (String id : cfg.catalogLevels.keySet()) {
+            if (!ids.contains(id)) {
+                UnlockManager.removeReward(id);
+            }
+        }
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             refresh(p);
         }
@@ -471,7 +484,7 @@ public final class Quests {
                 int now = Math.min(goal.target, before + amount);
                 counters.put(key, now);
                 dirty = true;
-                if (revealed && now < goal.target && milestone(before, now, goal.target)) {
+                if (revealed && d.visible && now < goal.target && milestone(before, now, goal.target)) {
                     Chat.bar(player, Chat.Tag.QUETE, Chat.text(d.name + " · " + goal.text() + " : ")
                             .append(Chat.hl(Chat.Tag.QUETE, now + "/" + goal.target)));
                 }
@@ -543,13 +556,18 @@ public final class Quests {
             return;
         }
         dirty = true;
-        Chat.send(player, Chat.Tag.QUETE, Chat.text(d.hard ? "Quête difficile découverte : " : "Quête spéciale découverte : ")
+        Chat.send(player, Chat.Tag.QUETE, Chat.text(d.visible ? (d.hard ? "Quête difficile débloquée : " : "Quête spéciale débloquée : ")
+                : d.hard ? "Quête difficile découverte : " : "Quête spéciale découverte : ")
                 .append(Chat.hl(Chat.Tag.QUETE, d.name)));
         if (d.flavor != null && !d.flavor.isBlank()) {
             Chat.send(player, Chat.Tag.QUETE, Chat.muted("« " + d.flavor + " »"));
         }
-        for (Goal goal : d.objectives) {
-            Chat.send(player, Chat.Tag.QUETE, Chat.text(" • " + goal.text()));
+        if (d.visible) {
+            for (Goal goal : d.objectives) {
+                Chat.send(player, Chat.Tag.QUETE, Chat.text(" • " + goal.text()));
+            }
+        } else {
+            Chat.send(player, Chat.Tag.QUETE, Chat.muted("Objectifs secrets : ils ne seront révélés qu'à la fin."));
         }
         Chat.send(player, Chat.Tag.QUETE, Chat.text("Récompense : ").append(Chat.hl(Chat.Tag.QUETE, d.rewardText())));
         Chat.send(player, Chat.Tag.QUETE, Chat.muted("Suivi : menu DÉFIS."));
@@ -604,18 +622,45 @@ public final class Quests {
         List<Row> out = new ArrayList<>();
         for (Def d : cfg.quests) {
             boolean done = pd.done.contains(d.id);
-            if (!done && !pd.revealed.contains(d.id)) {
+            boolean locked = !done && !pd.revealed.contains(d.id);
+            if (locked && !d.visible) {
                 continue;
             }
             List<Objective> objs = new ArrayList<>();
-            for (int i = 0; i < d.objectives.size(); i++) {
-                Goal goal = d.objectives.get(i);
-                int v = done ? goal.target : value(uuid, pd.progress, d.id + "#" + i, goal);
-                objs.add(new Objective(goal.text(), v, goal.target));
+            if (locked) {
+                for (String req : d.requires) {
+                    Def r = def(req);
+                    objs.add(new Objective("Terminer « " + (r == null ? req : r.name) + " »", pd.done.contains(req) ? 1 : 0, 1));
+                }
+                for (int i = 0; i < d.reveal.size(); i++) {
+                    Goal goal = d.reveal.get(i);
+                    objs.add(new Objective(goal.text(), value(uuid, pd.reveal, d.id + "#" + i, goal), goal.target));
+                }
+            } else if (done || d.visible) {
+                for (int i = 0; i < d.objectives.size(); i++) {
+                    Goal goal = d.objectives.get(i);
+                    int v = done ? goal.target : value(uuid, pd.progress, d.id + "#" + i, goal);
+                    objs.add(new Objective(goal.text(), v, goal.target));
+                }
             }
-            out.add(new Row(d.name, d.rewardText(), d.icon == null ? "" : d.icon, done, d.hard, objs));
+            out.add(new Row(d.name, d.rewardText(), d.icon == null ? "" : d.icon, done, d.hard, locked, !done && !d.visible, objs));
         }
         return out;
+    }
+
+    /** Quetes secretes pas encore decouvertes par ce joueur. */
+    public static synchronized int hidden(UUID uuid) {
+        if (!cfg.enabled) {
+            return 0;
+        }
+        PlayerData pd = data(uuid);
+        int n = 0;
+        for (Def d : cfg.quests) {
+            if (!d.visible && !pd.done.contains(d.id) && !pd.revealed.contains(d.id)) {
+                n++;
+            }
+        }
+        return n;
     }
 
     public static int total() {

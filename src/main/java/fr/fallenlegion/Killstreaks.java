@@ -128,6 +128,8 @@ public final class Killstreaks {
 
     private static final String DOG_TAG = "fl_ks_dog";
     private static final String DRONE_TAG = "fl_ks_drone";
+    /** Hauteur d'apparition du drone au-dessus des yeux du joueur (blocs, limitee par le plafond). */
+    private static final double DRONE_SPAWN_HEIGHT = 3.0;
     private static final class Pet {
         final Entity entity;
         final UUID owner;
@@ -455,8 +457,15 @@ public final class Killstreaks {
             radar(p, s);
             return;
         }
-        Vec3 look = p.getLookAngle();
-        d.moveTo(p.getX() + look.x * 2, p.getY() + 1.2, p.getZ() + look.z * 2, p.getYRot(), 0f);
+        // Au-dessus du joueur (et un peu devant), sous un eventuel plafond : avant, il apparaissait
+        // a hauteur de hanche et percutait le sol ou le joueur au premier mouvement.
+        Vec3 look = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z);
+        look = look.lengthSqr() < 1e-4 ? Vec3.ZERO : look.normalize();
+        Vec3 base = new Vec3(p.getX() + look.x * 1.5, p.getEyeY(), p.getZ() + look.z * 1.5);
+        Vec3 top = base.add(0, DRONE_SPAWN_HEIGHT, 0);
+        net.minecraft.world.phys.BlockHitResult ceil = level.clip(new ClipContext(base, top, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        double y = ceil.getType() == HitResult.Type.MISS ? top.y : Math.max(base.y, ceil.getLocation().y - 1.0);
+        d.moveTo(base.x, y, base.z, p.getYRot(), 0f);
         net.minecraft.nbt.CompoundTag tag = d.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         tag.putBoolean("Linked", true);
         tag.putString("Controller", p.getStringUUID());
