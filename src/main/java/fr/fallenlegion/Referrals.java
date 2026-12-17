@@ -519,6 +519,18 @@ public final class Referrals {
         return out;
     }
 
+    /** Nombre de filleuls valides d'un joueur. */
+    public static synchronized int validated(UUID uuid) {
+        String id = uuid.toString();
+        int n = 0;
+        for (Link l : data.links.values()) {
+            if (id.equals(l.by) && l.state == 1) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     /** Retire le parrain d'un joueur (lien non valide uniquement). */
     public static synchronized String unlink(String playerName) {
         for (Map.Entry<String, String> n : data.names.entrySet()) {

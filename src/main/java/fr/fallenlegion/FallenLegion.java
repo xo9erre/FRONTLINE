@@ -21,6 +21,9 @@ public class FallenLegion {
         Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
+        net.minecraftforge.eventbus.api.IEventBus modBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
+        Npcs.init(modBus);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> fr.fallenlegion.client.NpcClient.init(modBus));
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> fr.fallenlegion.client.ClientHooks::init);
         MinecraftForge.EVENT_BUS.addListener(FallenLegion::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(FallenLegion::onServerStarting);
@@ -35,6 +38,7 @@ public class FallenLegion {
         Challenges.load();
         Noel.load();
         Armors.load();
+        Trims.load();
         Crates.load();
         Medals.load();
     }

@@ -228,6 +228,8 @@ public final class Noel {
             UnlockManager.grantForced(p, g.unlock);
             if (g.unlock.startsWith("anim:")) {
                 Cosmetics.sync(p);
+            } else if (g.unlock.startsWith(Trims.PREFIX)) {
+                Trims.sync(p);
             }
         }
         if (g.commands != null && !g.commands.isEmpty()) {

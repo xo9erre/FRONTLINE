@@ -117,6 +117,78 @@ public final class FlCommand {
                 .then(Commands.literal("set").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
                     .executes(FlCommand::modesSet)))))
             .then(Commands.literal("ranked").then(Commands.literal("reset").executes(FlCommand::rankedReset)))
+            .then(Commands.literal("pnj")
+                .then(Commands.literal("add").then(Commands.argument("role", StringArgumentType.string())
+                    .suggests((c, b) -> SharedSuggestionProvider.suggest(NpcEntity.ROLES, b))
+                    .executes(c -> npcAdd(c, null))
+                    .then(Commands.argument("nom", StringArgumentType.greedyString()).executes(c -> npcAdd(c, StringArgumentType.getString(c, "nom"))))))
+                .then(Commands.literal("skin").then(Commands.argument("joueur", StringArgumentType.word()).executes(c -> {
+                    NpcEntity n = nearestNpc(c.getSource());
+                    if (n == null) {
+                        c.getSource().sendFailure(Component.literal("Aucun PNJ a moins de 5 blocs."));
+                        return 0;
+                    }
+                    String who = StringArgumentType.getString(c, "joueur");
+                    if (!n.setSkinFrom(who)) {
+                        c.getSource().sendFailure(Component.literal(who + " n'est jamais venu sur le serveur : skin inconnu."));
+                        return 0;
+                    }
+                    c.getSource().sendSuccess(() -> Component.literal("Skin de " + who + " applique."), false);
+                    return 1;
+                })))
+                .then(Commands.literal("remove").executes(c -> {
+                    NpcEntity n = nearestNpc(c.getSource());
+                    if (n == null) {
+                        c.getSource().sendFailure(Component.literal("Aucun PNJ a moins de 5 blocs."));
+                        return 0;
+                    }
+                    n.discard();
+                    c.getSource().sendSuccess(() -> Component.literal("PNJ retire."), false);
+                    return 1;
+                }))
+                .then(Commands.literal("list").executes(c -> {
+                    int n = 0;
+                    for (net.minecraft.server.level.ServerLevel lvl : c.getSource().getServer().getAllLevels()) {
+                        for (net.minecraft.world.entity.Entity e : lvl.getAllEntities()) {
+                            if (e instanceof NpcEntity npc) {
+                                n++;
+                                String line = npc.role() + " a " + e.blockPosition().toShortString() + " (" + lvl.dimension().location() + ")";
+                                c.getSource().sendSuccess(() -> Component.literal(line), false);
+                            }
+                        }
+                    }
+                    int total = n;
+                    c.getSource().sendSuccess(() -> Component.literal(total + " PNJ charge(s)."), false);
+                    return total;
+                })))
+            .then(Commands.literal("trim")
+                .then(Commands.literal("give").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                    .then(Commands.argument("trim", StringArgumentType.greedyString())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Trims.keys(), b))
+                        .executes(c -> {
+                            var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                            String key = StringArgumentType.getString(c, "trim").trim();
+                            if (Trims.entry(key) == null) {
+                                c.getSource().sendFailure(Component.literal("Trim inconnu : " + key + " (pattern:<id> ou material:<id>, voir trims.json)"));
+                                return 0;
+                            }
+                            boolean given = Trims.give(p, key, true);
+                            c.getSource().sendSuccess(() -> Component.literal(given ? Trims.label(key) + " donné à " + p.getName().getString()
+                                    : p.getName().getString() + " l'a déjà"), false);
+                            return given ? 1 : 0;
+                        }))))
+                .then(Commands.literal("list").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
+                    .executes(c -> {
+                        var p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "joueur");
+                        StringBuilder sb = new StringBuilder("Trims de " + p.getName().getString() + " :");
+                        for (String k : Trims.keys()) {
+                            if (Trims.unlocked(p.getUUID(), k)) {
+                                sb.append(' ').append(k);
+                            }
+                        }
+                        c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                        return 1;
+                    }))))
             .then(Commands.literal("serie").then(Commands.argument("joueur", net.minecraft.commands.arguments.EntityArgument.player())
                 .then(Commands.argument("recompense", StringArgumentType.word())
                     .suggests((c, b) -> SharedSuggestionProvider.suggest(StreakDefs.ALL.stream().map(StreakDefs.Def::id).toList(), b))
@@ -425,5 +497,44 @@ public final class FlCommand {
         Rewards.syncRankAll(c.getSource().getServer());
         line(c, "Classement ranked remis a zero (stats d'armes conservees).", ChatFormatting.GREEN);
         return 1;
+    }
+
+    private static int npcAdd(CommandContext<CommandSourceStack> c, String name) {
+        String role = StringArgumentType.getString(c, "role").toLowerCase(Locale.ROOT);
+        if (!NpcEntity.ROLES.contains(role) && !role.startsWith("cmd:")) {
+            c.getSource().sendFailure(Component.literal("Role inconnu : " + role + " (" + String.join(", ", NpcEntity.ROLES) + ", ou \"cmd:<commande>\")"));
+            return 0;
+        }
+        CommandSourceStack src = c.getSource();
+        NpcEntity n = Npcs.NPC.get().create(src.getLevel());
+        if (n == null) {
+            return 0;
+        }
+        net.minecraft.world.phys.Vec3 pos = src.getPosition();
+        float yaw = src.getRotation().y;
+        n.moveTo(pos.x, pos.y, pos.z, yaw, 0F);
+        n.setYHeadRot(yaw);
+        n.setYBodyRot(yaw);
+        if (src.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+            n.setSkinFrom(p.getGameProfile().getName());
+        }
+        src.getLevel().addFreshEntity(n);
+        n.setRole(role, name);
+        src.sendSuccess(() -> Component.literal("PNJ " + role + " pose. Skin : /fl pnj skin <joueur>"), false);
+        return 1;
+    }
+
+    private static NpcEntity nearestNpc(CommandSourceStack src) {
+        net.minecraft.world.phys.Vec3 pos = src.getPosition();
+        NpcEntity best = null;
+        double bd = 25;
+        for (NpcEntity n : src.getLevel().getEntitiesOfClass(NpcEntity.class, new net.minecraft.world.phys.AABB(pos, pos).inflate(5))) {
+            double d = n.distanceToSqr(pos);
+            if (d < bd) {
+                bd = d;
+                best = n;
+            }
+        }
+        return best;
     }
 }

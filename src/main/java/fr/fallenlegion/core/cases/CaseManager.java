@@ -193,6 +193,16 @@ public final class CaseManager {
                 fr.fallenlegion.Cosmetics.sync(player);
                 return name;
             }
+            case "trim": {
+                String name = l.label != null && !l.label.isBlank() ? l.label : fr.fallenlegion.Trims.label(l.id);
+                if (fr.fallenlegion.Trims.unlocked(id, l.id)) {
+                    int xp = (int) Math.max(1, Math.round(XpSources.xpNeededForNextLevel(player) * CaseConfig.duplicateXpPercent / 100.0));
+                    XpSources.award(player, xp, null, false);
+                    return name + " (doublon : +" + xp + " XP)";
+                }
+                fr.fallenlegion.Trims.give(player, l.id, false);
+                return name;
+            }
             case "weapon":
             case "knife": {
                 String name = l.label != null && !l.label.isBlank() ? l.label : UnlockManager.displayName(l.id);
