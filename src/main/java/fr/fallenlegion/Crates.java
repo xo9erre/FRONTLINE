@@ -312,31 +312,61 @@ public final class Crates {
         CaseBridge.sync(player, false);
     }
 
-    /** Lignes d'infos du menu des caisses. */
+    /**
+     * Sources de caisses pour le menu, une ligne par source :
+     * "@serie|jours d'affilee|record|connecte aujourd'hui (0/1)" puis
+     * "#caseId|titre|comment l'obtenir|actuel|objectif|etat" (objectif 0 = pas de barre).
+     */
     public static List<String> infoLines(UUID uuid) {
         PData d = data(uuid);
         List<String> out = new ArrayList<>();
-        out.add("Serie de connexion : " + d.streak + " j (record " + d.bestStreak + " j)");
-        for (Streak s : config.streaks) {
-            int left = s.days - (d.streak % s.days);
-            out.add("  " + CaseBridge.caseName(s.caseId) + " dans " + left + " j");
+        boolean todayDone = today().toString().equals(d.lastDay);
+        out.add("@serie|" + d.streak + "|" + d.bestStreak + "|" + (todayDone ? 1 : 0));
+        if (config.dailyCase != null && !config.dailyCase.isBlank()) {
+            out.add(src(config.dailyCase, "Connexion du jour", todayDone ? 1 : 0, 1, todayDone ? "Reçue aujourd'hui" : "À la connexion"));
+        }
+        for (Streak st : config.streaks) {
+            int cur = d.streak % st.days;
+            if (cur == 0 && d.streak > 0 && todayDone) {
+                cur = st.days;
+            }
+            out.add(src(st.caseId, st.days + " jours de connexion d'affilée", cur, st.days,
+                    cur >= st.days ? "Reçue aujourd'hui" : "Encore " + (st.days - cur) + " j"));
         }
         if (config.playtimeMinutes > 0) {
             boolean todayRow = today().toString().equals(d.playDay);
             int done = todayRow ? d.playSeconds / 60 : 0;
-            out.add(CaseBridge.caseName(config.playtimeCase) + " : " + (todayRow && d.playClaimed ? "obtenue aujourd'hui"
-                    : formatMinutes(done) + " / " + formatMinutes(config.playtimeMinutes) + " de jeu aujourd'hui"));
+            boolean got = todayRow && d.playClaimed;
+            out.add(src(config.playtimeCase, formatMinutes(config.playtimeMinutes) + " de jeu dans la journée",
+                    got ? config.playtimeMinutes : done, config.playtimeMinutes,
+                    got ? "Reçue aujourd'hui" : formatMinutes(done) + " / " + formatMinutes(config.playtimeMinutes)));
+        }
+        int wDone = 0;
+        int wTotal = 0;
+        for (Challenges.Row r : Challenges.rows(uuid)) {
+            if (r.weekly()) {
+                wTotal++;
+                if (r.progress() >= r.target()) {
+                    wDone++;
+                }
+            }
+        }
+        if (config.firstWeeklyCase != null && !config.firstWeeklyCase.isBlank() && wTotal > 0) {
+            out.add(src(config.firstWeeklyCase, "1er défi de la semaine terminé", Math.min(1, wDone), 1,
+                    wDone >= 1 ? "Reçue cette semaine" : "Menu DÉFIS"));
+        }
+        if (config.allWeeklyCase != null && !config.allWeeklyCase.isBlank() && wTotal > 0) {
+            out.add(src(config.allWeeklyCase, "Tous les défis de la semaine", wDone, wTotal,
+                    wDone >= wTotal ? "Reçue cette semaine" : wDone + " / " + wTotal + " défis"));
         }
         if (config.rankCase != null && !config.rankCase.isBlank()) {
-            out.add(CaseBridge.caseName(config.rankCase) + " : 1 par rang et division (saison " + Seasons.number() + ")");
-        }
-        if (config.firstWeeklyCase != null && !config.firstWeeklyCase.isBlank()) {
-            out.add(CaseBridge.caseName(config.firstWeeklyCase) + " : 1er défi de la semaine terminé");
-        }
-        if (config.allWeeklyCase != null && !config.allWeeklyCase.isBlank()) {
-            out.add(CaseBridge.caseName(config.allWeeklyCase) + " : tous les défis de la semaine terminés");
+            out.add(src(config.rankCase, "Chaque nouveau rang ranked (saison " + Seasons.number() + ")", 0, 0, "Mode RANKED"));
         }
         return out;
+    }
+
+    private static String src(String caseId, String how, int cur, int max, String state) {
+        return "#" + caseId + "|" + CaseBridge.caseName(caseId) + "|" + how + "|" + cur + "|" + max + "|" + state;
     }
 
     public static void markDirty() {

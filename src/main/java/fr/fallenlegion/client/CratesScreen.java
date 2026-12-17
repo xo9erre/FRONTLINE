@@ -1,5 +1,7 @@
 package fr.fallenlegion.client;
 
+import net.minecraft.ChatFormatting;
+
 import fr.fallenlegion.net.C2SCrates;
 import fr.fallenlegion.net.FlNetwork;
 import fr.fallenlegion.net.S2CCrateRoll;
@@ -374,16 +376,84 @@ public class CratesScreen extends Screen {
         g.pose().popPose();
     }
 
+    /** Bas de l'ecran : serie de connexions puis une carte par source de caisses. */
     private void renderInfo(GuiGraphics g, S2CCrates s) {
-        int y = height - 84;
-        g.fill(10, y - 4, 10 + Math.min(width - 160, 330), y - 3, 0x60FFFFFF);
+        int x0 = 10;
+        int w = width - 20;
+        int y = height - 86;
+        g.fill(x0, y - 3, x0 + w, y - 2, 0x40FFFFFF);
+        List<String[]> cards = new ArrayList<>();
         for (String line : s.info) {
-            if (y > height - 10) {
+            if (line.startsWith("@serie|")) {
+                String[] p = line.split("\\|", -1);
+                int streak = parse(p, 1);
+                int best = parse(p, 2);
+                boolean today = parse(p, 3) == 1;
+                g.drawString(font, Component.literal("CONNEXIONS").withStyle(ChatFormatting.BOLD), x0, y, ACCENT, false);
+                String txt = streak + (streak > 1 ? " jours" : " jour") + " d'affilée · record " + best + (today ? " · aujourd'hui OK" : "");
+                g.drawString(font, txt, x0 + 70, y, 0xFFDDDDDD, false);
+                // Les 7 jours de la semaine en cours de serie.
+                int dx = x0 + 70 + font.width(txt) + 10;
+                int inWeek = streak == 0 ? 0 : ((streak - 1) % 7) + 1;
+                for (int i = 0; i < 7; i++) {
+                    int c = i < inWeek ? 0xFF55D66B : 0xFF333333;
+                    g.fill(dx + i * 10, y, dx + i * 10 + 8, y + 8, c);
+                }
+            } else if (line.startsWith("#")) {
+                cards.add(line.substring(1).split("\\|", -1));
+            } else if (!line.isBlank()) {
+                cards.add(new String[]{"", line.trim(), "", "0", "0", ""});
+            }
+        }
+        if (cards.isEmpty()) {
+            return;
+        }
+        int cols = Mth.clamp(w / 150, 2, 4);
+        int gap = 4;
+        int cw = (w - (cols - 1) * gap) / cols;
+        int ch = 24;
+        int top = y + 12;
+        for (int i = 0; i < cards.size(); i++) {
+            String[] c = cards.get(i);
+            int cx = x0 + (i % cols) * (cw + gap);
+            int cy = top + (i / cols) * (ch + 2);
+            if (cy + ch > height) {
                 break;
             }
-            g.drawString(font, font.plainSubstrByWidth(line, width - 170), 10, y, line.startsWith("  ") ? 0xFF999999 : 0xFFDDDDDD, false);
-            y += 11;
+            int rgb = 0xFF000000 | caseRgb(s, c[0]);
+            int cur = parse(c, 3);
+            int max = parse(c, 4);
+            boolean done = max > 0 && cur >= max;
+            g.fill(cx, cy, cx + cw, cy + ch, done ? 0xD0182214 : 0xD0161616);
+            g.fill(cx, cy, cx + 2, cy + ch, rgb);
+            String state = c.length > 5 ? c[5] : "";
+            int sw = font.width(state);
+            g.drawString(font, font.plainSubstrByWidth(c[1], cw - sw - 14), cx + 6, cy + 3, rgb, false);
+            g.drawString(font, state, cx + cw - sw - 4, cy + 3, done ? 0xFF55D66B : 0xFFBBBBBB, false);
+            g.drawString(font, font.plainSubstrByWidth(c.length > 2 ? c[2] : "", cw - 10), cx + 6, cy + 13, 0xFF8A8A8A, false);
+            if (max > 0) {
+                int bw = (int) ((cw - 2) * Math.min(1f, cur / (float) max));
+                g.fill(cx + 2, cy + ch - 2, cx + cw, cy + ch, 0xFF262626);
+                g.fill(cx + 2, cy + ch - 2, cx + 2 + bw, cy + ch, done ? 0xFF55D66B : rgb);
+            }
         }
+    }
+
+    private static int parse(String[] p, int i) {
+        try {
+            return i < p.length ? Integer.parseInt(p[i].trim()) : 0;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private static int caseRgb(S2CCrates s, String id) {
+        for (S2CCrates.Case c : s.cases) {
+            if (c.id().equalsIgnoreCase(id)) {
+                return c.rgb() & 0xFFFFFF;
+            }
+        }
+        return 0xBEF232;
     }
 
     // ------------------------------------------------------------------ roulette
