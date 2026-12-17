@@ -30,6 +30,7 @@ public final class ClientSettings {
         public boolean medals = true;
         public boolean medalSound = true;
         public boolean streakHud = true;
+        public boolean eventHud = true;
         public String pauseAnim = "relief";
     }
 
@@ -40,6 +41,7 @@ public final class ClientSettings {
         DEFAULTS.put("notices", new float[]{0.5f, 0.10f});
         DEFAULTS.put("medals", new float[]{0.5f, 0.60f});
         DEFAULTS.put("streaks", new float[]{0.985f, 0.82f});
+        DEFAULTS.put("event", new float[]{0.01f, 0.32f});
     }
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();

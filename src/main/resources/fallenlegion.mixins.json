@@ -28,6 +28,7 @@
     "client.GlowMixin",
     "client.GlowColorMixin",
     "client.CustomLoadoutScreenMixin",
-    "client.InvisibleLayersMixin"
+    "client.InvisibleLayersMixin",
+    "client.LoadoutSelectionScreenMixin"
   ]
 }

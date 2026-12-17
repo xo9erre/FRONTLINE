@@ -221,6 +221,7 @@ public final class Challenges {
         apply(player, type, amount, activeDaily(), dayKey(), false);
         apply(player, type, amount, activeWeekly(), weekKey(), true);
         Quests.onChallenge(player, type, amount);
+        Noel.onProgress(player, type, amount);
     }
 
     private static void apply(ServerPlayer player, Type type, int amount, List<Def> defs, String period, boolean weekly) {
@@ -237,6 +238,7 @@ public final class Challenges {
             int after = Math.min(d.target, before + amount);
             mine.put(key, after);
             dirty = true;
+            boolean noel = config.noel.contains(d);
             if (after >= d.target) {
                 int done = 0;
                 for (Def o : defs) {
@@ -245,8 +247,14 @@ public final class Challenges {
                     }
                 }
                 complete(player, d, weekly, done, defs.size());
+                if (noel) {
+                    Noel.addPoints(player, Noel.get().pointsChallenge);
+                }
             } else {
                 Chat.bar(player, Chat.Tag.DEFI, Chat.text(d.text() + "  ").append(Chat.hl(Chat.Tag.DEFI, after + "/" + d.target)));
+            }
+            if (noel) {
+                Noel.sendEvent(player, false);
             }
         }
     }
@@ -275,6 +283,21 @@ public final class Challenges {
 
     private static boolean isCase(String id) {
         return id != null && !id.isBlank() && !id.equalsIgnoreCase("aucune");
+    }
+
+    /** Defis de Noel du jour (vide hors event). */
+    public static List<Row> noelRows(UUID uuid) {
+        Map<String, Integer> mine = progress.getOrDefault(uuid.toString(), Map.of());
+        List<Row> out = new ArrayList<>();
+        if (!Noel.active()) {
+            return out;
+        }
+        for (Def d : activeDaily()) {
+            if (config.noel.contains(d)) {
+                out.add(new Row(d.text(), mine.getOrDefault(dayKey() + "|" + d.id, 0), d.target, false, d.xp));
+            }
+        }
+        return out;
     }
 
     public static List<Row> rows(UUID uuid) {

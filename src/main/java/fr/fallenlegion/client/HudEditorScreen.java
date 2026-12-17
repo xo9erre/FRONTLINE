@@ -107,6 +107,7 @@ public class HudEditorScreen extends Screen {
         rows.add(toggle("Son des médailles", () -> d.medalSound, () -> d.medalSound = !d.medalSound));
         rows.add(section("HUD"));
         rows.add(toggle("Barre des séries", () -> d.streakHud, () -> d.streakHud = !d.streakHud));
+        rows.add(toggle("Suivi des défis de Noël", () -> d.eventHud, () -> d.eventHud = !d.eventHud));
         rows.add(external("Kill feed", KF, "layout", "enabled"));
         rows.add(external("Widget de vie", MH, "general", "enabled"));
         rows.add(external("Barre de vie des ennemis", HB, "visibility", "showOnPlayers"));
@@ -246,6 +247,7 @@ public class HudEditorScreen extends Screen {
         boxes.add(own("notices", "ANNONCES", "messages du serveur", NoticeHud.WIDTH, NoticeHud.PREVIEW_H, 0xFFF0A030));
         boxes.add(own("medals", "MÉDAILLES", "double kill, longshot...", MedalHud.BOX_W, MedalHud.BOX_H, 0xFFFFD24A));
         boxes.add(own("streaks", "SÉRIES", "", StreakHud.PREVIEW_W, 25 + StreakHud.TOP, 0xFFFF6A3D));
+        boxes.add(own("event", "NOËL", "défis de Noël", EventHud.W, EventHud.height(2), 0xFFE23B3B));
 
         Box kf = new Box("killfeed", "KILL FEED", "qui a tué qui", 150, 60, 0xFF1FE0B0);
         String a = String.valueOf(TomlEdit.get(KF, "layout", "anchor"));
