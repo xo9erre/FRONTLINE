@@ -247,21 +247,32 @@ public class StatsScreen extends Screen {
         y += 12;
         for (S2CStats.QuestRow q : d.quests) {
             boolean done = q.done();
-            int h = 38;
-            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : 0xA0201A10);
-            g.fill(x, y, x + 2, y + h, done ? 0xFF55E05A : QUEST);
+            int accent = done ? 0xFF55E05A : q.hard() ? 0xFFE5484D : QUEST;
+            int h = 26 + 11 * q.objectives().size();
+            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : q.hard() ? 0xA0221212 : 0xA0201A10);
+            g.fill(x, y, x + 2, y + h, accent);
             g.renderItem(questIcon(q.icon()), x + 6, y + 4);
             int tx = x + 28;
-            g.drawString(font, q.name(), tx, y + 3, done ? 0xFF55E05A : QUEST, false);
-            String obj = font.plainSubstrByWidth(q.objective(), tw - (tx - x) - 70);
-            g.drawString(font, obj, tx + font.width(q.name()) + 8, y + 3, 0xFFCCCCCC, false);
+            g.drawString(font, q.name(), tx, y + 3, accent, false);
+            String tag = done ? "ACCOMPLIE" : q.hard() ? "DIFFICILE" : "";
+            if (!tag.isEmpty()) {
+                g.drawString(font, tag, x + tw - 4 - font.width(tag), y + 3, accent, false);
+            }
             g.drawString(font, font.plainSubstrByWidth("Récompense : " + q.reward(), tw - (tx - x) - 6), tx, y + 14, 0xFFB08CF0, false);
-            int bw = tw - (tx - x) - 70;
-            float p = q.target() <= 0 ? 1F : Math.min(1F, (float) q.progress() / q.target());
-            g.fill(tx, y + 28, tx + bw, y + 32, 0xFF333333);
-            g.fill(tx, y + 28, tx + (int) (bw * p), y + 32, done ? 0xFF55E05A : QUEST);
-            String prog = done ? "ACCOMPLIE" : Math.min(q.progress(), q.target()) + " / " + q.target();
-            g.drawString(font, prog, x + tw - 4 - font.width(prog), y + 26, done ? 0xFF55E05A : 0xFFAAAAAA, false);
+            int oy = y + 26;
+            int bw = 90;
+            for (S2CStats.QuestObjective o : q.objectives()) {
+                boolean ok = o.progress() >= o.target();
+                String prog = Math.min(o.progress(), o.target()) + " / " + o.target();
+                int px = x + tw - 4 - font.width(prog);
+                int bx = px - 6 - bw;
+                g.drawString(font, font.plainSubstrByWidth((ok ? "✔ " : "• ") + o.text(), bx - tx - 6), tx, oy, ok ? 0xFF55E05A : 0xFFCCCCCC, false);
+                float p = o.target() <= 0 ? 1F : Math.min(1F, (float) o.progress() / o.target());
+                g.fill(bx, oy + 2, bx + bw, oy + 6, 0xFF333333);
+                g.fill(bx, oy + 2, bx + (int) (bw * p), oy + 6, ok ? 0xFF55E05A : accent);
+                g.drawString(font, prog, px, oy, ok ? 0xFF55E05A : 0xFFAAAAAA, false);
+                oy += 11;
+            }
             y += h + 3;
         }
         int hidden = Math.max(0, d.questsTotal - d.quests.size());
