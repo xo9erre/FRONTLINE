@@ -19,10 +19,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Armures du catalogue codmatchmaking : valeurs d'armure / solidite fixees piece par piece
  * (remplacent celles du mod d'origine) et niveau de deblocage.
  *
- * <p>Regle de progression : une tenue tous les 10 niveaux, plastron + bottes au niveau rond,
- * casque + pantalon 5 niveaux plus tard (ex. fer : 20 et 25). La protection monte jusqu'au
- * Defender (niveau 70-75) ; ATF (80-85) et Joker (90-95) sont des variantes de meme puissance
- * (look et effet de set du mod lrarmor). Niveau max du serveur : 100.
+ * <p>Progression : 3 tenues avant le niveau 19 (Scout 0-2, Maille 5-7, Fer 10/15), puis une tenue
+ * tous les 10 niveaux, plastron + bottes au niveau rond, casque + pantalon 5 niveaux plus tard.
+ * La protection monte jusqu'au Defender (60-65) ; ATF (70), Joker (80) et FBI (90) sont des
+ * variantes de meme puissance (look et effet de set du mod lrarmor). Niveau max du serveur : 100.
  *
  * <p>Config : config/fallenlegion/armors.json. Les valeurs par defaut sont aussi celles du client
  * (infobulle) : si on change la config serveur, l'infobulle peut differer, pas les degats.
@@ -69,10 +69,16 @@ public final class Armors {
     /** {casque, plastron, pantalon, bottes}. */
     private static void set(Config c, String helmet, String chest, String legs, String boots,
                             int level, double[] armor, double toughness) {
-        c.pieces.put(chest, new Piece(armor[1], toughness, level));
-        c.pieces.put(boots, new Piece(armor[3], toughness, level));
-        c.pieces.put(helmet, new Piece(armor[0], toughness, level + 5));
-        c.pieces.put(legs, new Piece(armor[2], toughness, level + 5));
+        set(c, helmet, chest, legs, boots, new int[]{level + 5, level, level + 5, level}, armor, toughness);
+    }
+
+    /** Niveaux explicites {casque, plastron, pantalon, bottes}. */
+    private static void set(Config c, String helmet, String chest, String legs, String boots,
+                            int[] levels, double[] armor, double toughness) {
+        c.pieces.put(chest, new Piece(armor[1], toughness, levels[1]));
+        c.pieces.put(boots, new Piece(armor[3], toughness, levels[3]));
+        c.pieces.put(helmet, new Piece(armor[0], toughness, levels[0]));
+        c.pieces.put(legs, new Piece(armor[2], toughness, levels[2]));
     }
 
     private static void vanilla(Config c, String mat, int level, double[] armor, double toughness) {
@@ -81,25 +87,33 @@ public final class Armors {
     }
 
     private static void lr(Config c, String suit, int level, double[] armor, double toughness) {
+        lr(c, suit, new int[]{level + 5, level, level + 5, level}, armor, toughness);
+    }
+
+    private static void lr(Config c, String suit, int[] levels, double[] armor, double toughness) {
         String p = "lrarmor:" + suit;
-        set(c, p + "_helmet", p + "_chestplate", p + "_leggings", p + "_boots", level, armor, toughness);
+        set(c, p + "_helmet", p + "_chestplate", p + "_leggings", p + "_boots", levels, armor, toughness);
     }
 
     static Config defaults() {
         Config c = new Config();
         double[] top = {4, 6, 5, 3};
-        // Progression : 8 -> 18 points d'armure.
-        lr(c, "scout", 0, new double[]{2, 3, 2, 1}, 0);
-        vanilla(c, "chainmail", 10, new double[]{2, 4, 3, 2}, 0);
-        vanilla(c, "iron", 20, new double[]{3, 4, 4, 2}, 0);
-        lr(c, "attacker", 30, new double[]{3, 5, 4, 2}, 0.5);
-        vanilla(c, "diamond", 40, new double[]{3, 5, 4, 3}, 1);
-        lr(c, "sniper", 50, new double[]{3, 6, 4, 3}, 1);
-        vanilla(c, "netherite", 60, new double[]{4, 6, 4, 3}, 1.5);
-        lr(c, "defender", 70, top, 2);
-        // Niveau max 100 : deux tenues prestige de meme puissance (look + effet de set).
-        lr(c, "atf_vest", 80, top, 2);
-        lr(c, "joker_armed", 90, top, 2);
+        // Debut dense : 3 tenues avant le niveau 19 ({casque, plastron, pantalon, bottes}).
+        lr(c, "scout", new int[]{1, 2, 0, 0}, new double[]{2, 3, 2, 1}, 0);
+        String ch = "minecraft:chainmail";
+        set(c, ch + "_helmet", ch + "_chestplate", ch + "_leggings", ch + "_boots",
+                new int[]{5, 5, 7, 7}, new double[]{2, 4, 3, 2}, 0);
+        vanilla(c, "iron", 10, new double[]{3, 4, 4, 2}, 0);
+        // Puis une tenue tous les 10 niveaux : plastron + bottes au niveau rond, casque + pantalon a +5.
+        lr(c, "attacker", 20, new double[]{3, 5, 4, 2}, 0.5);
+        vanilla(c, "diamond", 30, new double[]{3, 5, 4, 3}, 1);
+        lr(c, "sniper", 40, new double[]{3, 6, 4, 3}, 1);
+        vanilla(c, "netherite", 50, new double[]{4, 6, 4, 3}, 1.5);
+        lr(c, "defender", 60, top, 2);
+        // Niveau max 100 : tenues prestige de meme puissance (look + effet de set).
+        lr(c, "atf_vest", 70, top, 2);
+        lr(c, "joker_armed", 80, top, 2);
+        lr(c, "fbi_armed", 90, top, 2);
         return c;
     }
 
