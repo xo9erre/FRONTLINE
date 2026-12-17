@@ -95,7 +95,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "0048910a45ac74bb0542b8e62d22b571ae2ba7a0632e5f817132c1e82a3274fb"
+hash = "8288d932b9e4f3422f381a414e165ce66b34840c2402860dc6ee1cbaa6018e29"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -745,6 +745,10 @@ file = "config/yacl.json5"
 hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
 [[files]]
+file = "mods/Arena Breakout Infinite Melee Pack-0.1.0.jar"
+hash = "c82dd0cc8b44822573832698d41e57bb77080460097fb3c17d1d1495b9ff69b3"
+
+[[files]]
 file = "mods/arcadia-admin-pannel.pw.toml"
 hash = "f128dff275db1f7972dd606562546f03aa76083f76b89bc93a2185a7cb06a0d5"
 metafile = true
@@ -893,11 +897,6 @@ metafile = true
 [[files]]
 file = "mods/tacz-tweaks.pw.toml"
 hash = "af2030ed5cd361ea06e4aa24aafe12ccb297d7933d4b3e149de24207d4656593"
-metafile = true
-
-[[files]]
-file = "mods/tacz-x-lr-arena-breakout-infinite-melee-pack.pw.toml"
-hash = "64017152ae1676b6f1d6193ac46f47ad967fcc88d32e8a1300f502942bc9888d"
 metafile = true
 
 [[files]]
