@@ -21,8 +21,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  *
  * <p>Regle de progression : une tenue tous les 10 niveaux, plastron + bottes au niveau rond,
  * casque + pantalon 5 niveaux plus tard (ex. fer : 20 et 25). La protection monte jusqu'au
- * Defender (niveau 70-75), les tenues suivantes sont des variantes de meme puissance (look et
- * effet de set du mod lrarmor).
+ * Defender (niveau 70-75) ; ATF (80-85) et Joker (90-95) sont des variantes de meme puissance
+ * (look et effet de set du mod lrarmor). Niveau max du serveur : 100.
  *
  * <p>Config : config/fallenlegion/armors.json. Les valeurs par defaut sont aussi celles du client
  * (infobulle) : si on change la config serveur, l'infobulle peut differer, pas les degats.
@@ -97,14 +97,9 @@ public final class Armors {
         lr(c, "sniper", 50, new double[]{3, 6, 4, 3}, 1);
         vanilla(c, "netherite", 60, new double[]{4, 6, 4, 3}, 1.5);
         lr(c, "defender", 70, top, 2);
-        // Variantes de meme puissance (prestige).
-        String[] prestige = {"atf_vest", "fbi_armed", "dea_armed", "joker_armed", "medical",
-                "chemical_protective", "armored_chemical", "irs", "atf", "dea", "fbi", "joker"};
-        int level = 80;
-        for (String suit : prestige) {
-            lr(c, suit, level, top, 2);
-            level += 10;
-        }
+        // Niveau max 100 : deux tenues prestige de meme puissance (look + effet de set).
+        lr(c, "atf_vest", 80, top, 2);
+        lr(c, "joker_armed", 90, top, 2);
         return c;
     }
 
