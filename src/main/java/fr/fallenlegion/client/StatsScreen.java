@@ -26,6 +26,12 @@ public class StatsScreen extends Screen {
 
     private int tab;
     private int scroll;
+    /** Onglet DEFIS : defilement en pixels, hauteur du contenu, glisser de la barre. */
+    private int chScroll;
+    private int chContent;
+    private boolean chDrag;
+    private double chDragY;
+    private int chDragStart;
 
     public StatsScreen(int tab) {
         super(Component.literal("Stats"));
@@ -140,14 +146,41 @@ public class StatsScreen extends Screen {
         }
     }
 
+    private int chTop() {
+        return 30;
+    }
+
+    private int chBottom() {
+        return height - 20;
+    }
+
+    private int chMaxScroll() {
+        return Math.max(0, chContent - (chBottom() - chTop()));
+    }
+
+    /** Barre de defilement {x, y, w, h} du pouce, ou null si tout tient. */
+    private int[] chThumb() {
+        int view = chBottom() - chTop();
+        if (chContent <= view) {
+            return null;
+        }
+        int x = (width + tableWidth()) / 2 + 4;
+        int h = Math.max(14, view * view / chContent);
+        int y = chTop() + (int) ((view - h) * (chScroll / (float) chMaxScroll()));
+        return new int[] {x, y, 4, h};
+    }
+
     private void renderChallenges(GuiGraphics g, S2CStats d) {
         int tw = tableWidth();
         int x = (width - tw) / 2;
-        int y = 32;
         if (d.challenges.isEmpty()) {
             g.drawCenteredString(font, "Aucun defi actif.", width / 2, height / 2, 0xFFAAAAAA);
             return;
         }
+        chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+        int top = chTop();
+        int y = top + 2 - chScroll;
+        g.enableScissor(0, top, width, chBottom());
         boolean[] kinds = {false, true};
         for (boolean weekly : kinds) {
             String head = weekly ? "HEBDOMADAIRES" : "QUOTIDIENS";
@@ -177,6 +210,17 @@ public class StatsScreen extends Screen {
                 y += 29;
             }
             y += 6;
+        }
+        g.disableScissor();
+        chContent = y + chScroll - top;
+        int[] th = chThumb();
+        if (th != null) {
+            g.fill(th[0], top, th[0] + th[2], chBottom(), 0x60000000);
+            g.fill(th[0], th[1], th[0] + th[2], th[1] + th[3], chDrag ? 0xFFFFFFFF : ACCENT);
+            // Fondu en bas : il reste des defis plus bas.
+            if (chScroll < chMaxScroll()) {
+                g.fillGradient(x, chBottom() - 10, x + tw, chBottom(), 0x00000000, 0xA0000000);
+            }
         }
     }
 
@@ -357,6 +401,22 @@ public class StatsScreen extends Screen {
                 if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
                     tab = i;
                     scroll = 0;
+                    chScroll = 0;
+                    return true;
+                }
+            }
+            if (tab == TAB_CHALLENGES) {
+                int[] th = chThumb();
+                if (th != null && mx >= th[0] - 2 && mx < th[0] + th[2] + 2 && my >= chTop() && my < chBottom()) {
+                    if (my < th[1] || my >= th[1] + th[3]) {
+                        // Clic sur le rail : le pouce saute sous la souris.
+                        int view = chBottom() - chTop();
+                        chScroll = (int) ((my - chTop() - th[3] / 2.0) / (view - th[3]) * chMaxScroll());
+                        chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+                    }
+                    chDrag = true;
+                    chDragY = my;
+                    chDragStart = chScroll;
                     return true;
                 }
             }
@@ -381,7 +441,39 @@ public class StatsScreen extends Screen {
             scroll -= (int) Math.signum(delta);
             return true;
         }
+        if (tab == TAB_CHALLENGES) {
+            chScroll = Math.max(0, Math.min(chMaxScroll(), chScroll - (int) (delta * 29)));
+            return true;
+        }
         return super.mouseScrolled(mx, my, delta);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        int[] th = chThumb();
+        if (chDrag && th != null) {
+            int view = chBottom() - chTop();
+            chScroll = chDragStart + (int) ((my - chDragY) / Math.max(1, view - th[3]) * chMaxScroll());
+            chScroll = Math.max(0, Math.min(chScroll, chMaxScroll()));
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        chDrag = false;
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (tab == TAB_CHALLENGES && (key == 264 || key == 265 || key == 266 || key == 267)) {
+            int step = key == 264 ? 29 : key == 265 ? -29 : key == 267 ? chBottom() - chTop() : -(chBottom() - chTop());
+            chScroll = Math.max(0, Math.min(chMaxScroll(), chScroll + step));
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
     }
 
     @Override
