@@ -35,8 +35,8 @@ public final class PauseAnims {
     }
 
     public static final String FREE = "relief";
-    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "aucune"};
-    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Aucune"};
+    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "neige", "aucune"};
+    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Chute de neige", "Aucune"};
     private static final Set<String> UNLOCKED = new HashSet<>(Set.of(FREE, "aucune"));
 
     public static void setUnlocked(List<String> ids) {
@@ -47,7 +47,7 @@ public final class PauseAnims {
     }
 
     private static final String[] SOURCES = {"Offerte", "Caisse série 7 jours", "Caisse série 30 jours", "Caisse série 30 jours",
-            "Caisse série 7 jours", "Offerte"};
+            "Caisse série 7 jours", "Event de Noël (calendrier, caisse de Noël)", "Offerte"};
 
     public static boolean unlocked(String id) {
         return UNLOCKED.contains(id);
@@ -131,6 +131,7 @@ public final class PauseAnims {
             case "radar" -> radar(g, w, h, panelW, t, dt);
             case "braises" -> embers(g, w, h, t, dt);
             case "douilles" -> shells(g, w, h, dt);
+            case "neige" -> snow(g, w, h, t, dt);
             case "glitch" -> glitch(g, w, h, t);
             case "aucune" -> {
             }
@@ -390,6 +391,52 @@ public final class PauseAnims {
     // ---------------------------------------------------------- braises (vue tres rapprochee)
 
     // p : 0 x, 1 y, 2 vx, 3 vy, 4 age, 5 vie, 6 taille, 7 profondeur, 8 type (0 braise, 1 cendre, 2 flou), 9 phase, 10 rotation
+    /** Flocon : {x, y, vitesse de chute, taille, phase, plan (0 loin, 1 milieu, 2 flou devant)}. */
+    private static float[] flake(int w, int h, boolean anywhere) {
+        float layer = RNG.nextFloat() < 0.08f ? 2 : RNG.nextFloat() < 0.45f ? 1 : 0;
+        float size = layer == 2 ? 7 + RNG.nextFloat() * 6 : layer == 1 ? 1.6f + RNG.nextFloat() * 1.2f : 0.8f + RNG.nextFloat() * 0.6f;
+        float speed = (layer == 2 ? 60 : layer == 1 ? 32 : 16) * (0.8f + RNG.nextFloat() * 0.4f);
+        return new float[] {RNG.nextFloat() * (w + 80) - 40, anywhere ? RNG.nextFloat() * h : -size * 2 - RNG.nextFloat() * 20,
+                speed, size, RNG.nextFloat() * 6.28f, layer};
+    }
+
+    private static void snow(GuiGraphics g, int w, int h, float t, float dt) {
+        int target = Math.max(120, w * h / 2600);
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < target; i++) {
+                PARTS.add(flake(w, h, true));
+            }
+        }
+        while (PARTS.size() < target) {
+            PARTS.add(flake(w, h, false));
+        }
+        // Nuit froide : bleu nuit en haut, brume claire au sol.
+        g.fillGradient(0, 0, w, h, 0x900A1626, 0x70182A40);
+        g.fillGradient(0, h * 3 / 4, w, h, 0x00C8DCF0, 0x30C8DCF0);
+        float wind = 10 + 8 * Mth.sin(t * 0.21f);
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        Iterator<float[]> it = PARTS.iterator();
+        while (it.hasNext()) {
+            float[] p = it.next();
+            float depth = 0.5f + p[5] * 0.5f;
+            p[1] += p[2] * dt;
+            p[0] += (wind * depth + Mth.sin(t * 1.3f + p[4]) * 9 * depth) * dt;
+            if (p[1] > h + p[3] * 2 || p[0] > w + 60) {
+                it.remove();
+                continue;
+            }
+            if (p[5] == 2) {
+                glow(vc, m, p[0], p[1], p[3], argb(0.22f, 0xEEF6FF), argb(0, 0xEEF6FF));
+            } else {
+                float a = p[5] == 1 ? 0.9f : 0.55f;
+                glow(vc, m, p[0], p[1], p[3] * 1.8f, argb(a * 0.35f, 0xFFFFFF), argb(0, 0xDDEEFF));
+                rotRect(vc, m, p[0], p[1], p[3] * 0.6f, p[3] * 0.6f, p[4] + t * 0.5f, argb(a, 0xFFFFFF));
+            }
+        }
+        end(g);
+    }
+
     private static void embers(GuiGraphics g, int w, int h, float t, float dt) {
         if (PARTS.isEmpty()) {
             for (int i = 0; i < 90; i++) {

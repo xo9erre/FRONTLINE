@@ -28,6 +28,7 @@ public final class Chat {
         DEBLOCAGE("DÉBLOCAGE", 0xC98BF5),
         SERIE("SÉRIE", 0xFF6A3D),
         PARRAINAGE("PARRAINAGE", 0x5FD6C4),
+        NOEL("NOËL", 0xE5484D),
         ERREUR("✖", 0xE5484D);
 
         final String label;

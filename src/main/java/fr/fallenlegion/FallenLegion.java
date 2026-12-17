@@ -32,6 +32,7 @@ public class FallenLegion {
         BrLoot.load();
         Camos.load();
         Challenges.load();
+        Noel.load();
         Crates.load();
         Medals.load();
     }
