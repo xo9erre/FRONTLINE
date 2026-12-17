@@ -13,6 +13,8 @@ public final class GlowState {
 
     public static final int COLOR = 0xFF3B3B;
     private static final Int2IntOpenHashMap UNTIL = new Int2IntOpenHashMap();
+    /** Tick a partir duquel l'entite s'allume (radar pulse : quand l'onde l'atteint). */
+    private static final Int2IntOpenHashMap FROM = new Int2IntOpenHashMap();
 
     private static int now() {
         Minecraft mc = Minecraft.getInstance();
@@ -21,10 +23,25 @@ public final class GlowState {
 
     public static void set(int[] ids, int ticks) {
         UNTIL.clear();
+        FROM.clear();
         int end = now() + ticks;
         for (int id : ids) {
             UNTIL.put(id, end);
         }
+    }
+
+    /** Allume l'entite dans {@code delay} ticks pour {@code ticks} ticks (sans eteindre les autres). */
+    public static void reveal(int id, int delay, int ticks) {
+        int start = now() + delay;
+        int end = start + ticks;
+        int old = UNTIL.getOrDefault(id, Integer.MIN_VALUE);
+        if (old != Integer.MIN_VALUE && old >= now() && old - 400 <= now()) {
+            // Deja allume : on prolonge sans faire clignoter.
+            UNTIL.put(id, Math.max(old, end));
+            return;
+        }
+        FROM.put(id, start);
+        UNTIL.put(id, end);
     }
 
     public static boolean glowing(int id) {
@@ -37,8 +54,9 @@ public final class GlowState {
         }
         if (now() > end || now() < end - 400) {
             UNTIL.remove(id);
+            FROM.remove(id);
             return false;
         }
-        return true;
+        return now() >= FROM.getOrDefault(id, Integer.MIN_VALUE);
     }
 }

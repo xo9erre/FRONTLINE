@@ -82,6 +82,9 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CNoel.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CNoel::encode).decoder(S2CNoel::decode)
                 .consumerMainThread(S2CNoel::handle).add();
+        CHANNEL.messageBuilder(S2CRadarPulse.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CRadarPulse::encode).decoder(S2CRadarPulse::decode)
+                .consumerMainThread(S2CRadarPulse::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {
