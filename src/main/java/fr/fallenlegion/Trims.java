@@ -116,7 +116,7 @@ public final class Trims {
                 Entry.earned("shaper", "Façonneur", "Caisses (légendaire)"),
                 Entry.earned("eye", "Œil", "Caisses (mythique)"),
                 Entry.earned("ward", "Gardien", "Défis hebdomadaires"),
-                Entry.earned("silence", "Silence", "Maîtrise des camos"),
+                Entry.earned("silence", "Silence", "Quête spéciale cachée"),
                 Entry.rank("vex", "Vex", "Or"),
                 Entry.referrals("spire", "Flèche", 1)));
         public List<Entry> materials = new ArrayList<>(List.of(

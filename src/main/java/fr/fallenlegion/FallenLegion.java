@@ -39,6 +39,7 @@ public class FallenLegion {
         Noel.load();
         Armors.load();
         Trims.load();
+        Quests.load();
         Crates.load();
         Medals.load();
     }

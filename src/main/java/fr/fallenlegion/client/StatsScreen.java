@@ -173,7 +173,7 @@ public class StatsScreen extends Screen {
     private void renderChallenges(GuiGraphics g, S2CStats d) {
         int tw = tableWidth();
         int x = (width - tw) / 2;
-        if (d.challenges.isEmpty()) {
+        if (d.challenges.isEmpty() && d.quests.isEmpty() && d.questsTotal == 0) {
             g.drawCenteredString(font, "Aucun defi actif.", width / 2, height / 2, 0xFFAAAAAA);
             return;
         }
@@ -211,6 +211,7 @@ public class StatsScreen extends Screen {
             }
             y += 6;
         }
+        y = renderQuests(g, d, x, tw, y);
         g.disableScissor();
         chContent = y + chScroll - top;
         int[] th = chThumb();
@@ -222,6 +223,55 @@ public class StatsScreen extends Screen {
                 g.fillGradient(x, chBottom() - 10, x + tw, chBottom(), 0x00000000, 0xA0000000);
             }
         }
+    }
+
+    private static final int QUEST = 0xFFE8C15A;
+    private final java.util.Map<String, ItemStack> questIcons = new java.util.HashMap<>();
+
+    private ItemStack questIcon(String id) {
+        return questIcons.computeIfAbsent(id, k -> {
+            ResourceLocation rl = ResourceLocation.tryParse(k);
+            net.minecraft.world.item.Item it = rl == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(rl);
+            return it == null || it == net.minecraft.world.item.Items.AIR ? new ItemStack(net.minecraft.world.item.Items.PAPER) : new ItemStack(it);
+        });
+    }
+
+    /** Quetes speciales : seules les decouvertes sont listees, les autres ne sont qu'un nombre. */
+    private int renderQuests(GuiGraphics g, S2CStats d, int x, int tw, int y) {
+        if (d.questsTotal <= 0 && d.quests.isEmpty()) {
+            return y;
+        }
+        g.drawString(font, "QUÊTES SPÉCIALES", x, y, QUEST, false);
+        String count = d.quests.size() + " / " + d.questsTotal + " découvertes";
+        g.drawString(font, count, x + tw - font.width(count), y, 0xFF888888, false);
+        y += 12;
+        for (S2CStats.QuestRow q : d.quests) {
+            boolean done = q.done();
+            int h = 38;
+            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : 0xA0201A10);
+            g.fill(x, y, x + 2, y + h, done ? 0xFF55E05A : QUEST);
+            g.renderItem(questIcon(q.icon()), x + 6, y + 4);
+            int tx = x + 28;
+            g.drawString(font, q.name(), tx, y + 3, done ? 0xFF55E05A : QUEST, false);
+            String obj = font.plainSubstrByWidth(q.objective(), tw - (tx - x) - 70);
+            g.drawString(font, obj, tx + font.width(q.name()) + 8, y + 3, 0xFFCCCCCC, false);
+            g.drawString(font, font.plainSubstrByWidth("Récompense : " + q.reward(), tw - (tx - x) - 6), tx, y + 14, 0xFFB08CF0, false);
+            int bw = tw - (tx - x) - 70;
+            float p = q.target() <= 0 ? 1F : Math.min(1F, (float) q.progress() / q.target());
+            g.fill(tx, y + 28, tx + bw, y + 32, 0xFF333333);
+            g.fill(tx, y + 28, tx + (int) (bw * p), y + 32, done ? 0xFF55E05A : QUEST);
+            String prog = done ? "ACCOMPLIE" : Math.min(q.progress(), q.target()) + " / " + q.target();
+            g.drawString(font, prog, x + tw - 4 - font.width(prog), y + 26, done ? 0xFF55E05A : 0xFFAAAAAA, false);
+            y += h + 3;
+        }
+        int hidden = Math.max(0, d.questsTotal - d.quests.size());
+        if (hidden > 0) {
+            g.fill(x, y, x + tw, y + 18, 0x80101010);
+            String t = hidden + (hidden > 1 ? " quêtes cachées : à toi de les trouver..." : " quête cachée : à toi de la trouver...");
+            g.drawCenteredString(font, "§o" + t, x + tw / 2, y + 5, 0xFF777777);
+            y += 21;
+        }
+        return y + 6;
     }
 
     private static final ResourceLocation[][] RANK_ICONS = new ResourceLocation[6][3];

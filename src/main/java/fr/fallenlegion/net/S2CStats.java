@@ -53,6 +53,12 @@ public class S2CStats {
     }
 
     public List<ChallengeRow> challenges = new ArrayList<>();
+    /** Quetes speciales decouvertes (les autres restent cachees : seul leur nombre est envoye). */
+    public record QuestRow(String name, String objective, String reward, String icon, int progress, int target, boolean done) {
+    }
+
+    public List<QuestRow> quests = new ArrayList<>();
+    public int questsTotal;
     public String dailyLeft = "";
     public String weeklyLeft = "";
     public String season = "";
@@ -133,6 +139,10 @@ public class S2CStats {
         for (fr.fallenlegion.Challenges.Row r : fr.fallenlegion.Challenges.rows(player.getUUID())) {
             out.challenges.add(new ChallengeRow(r.text(), r.progress(), r.target(), r.weekly(), r.xp()));
         }
+        for (fr.fallenlegion.Quests.Row r : fr.fallenlegion.Quests.rows(player.getUUID())) {
+            out.quests.add(new QuestRow(r.name(), r.objective(), r.reward(), r.icon(), r.progress(), r.target(), r.done()));
+        }
+        out.questsTotal = fr.fallenlegion.Quests.total();
         out.dailyLeft = fr.fallenlegion.Challenges.timeLeft(false);
         out.weeklyLeft = fr.fallenlegion.Challenges.timeLeft(true);
         out.season = fr.fallenlegion.Seasons.enabled() ? fr.fallenlegion.Seasons.label() : "";
@@ -189,6 +199,17 @@ public class S2CStats {
             buf.writeBoolean(c.weekly());
             buf.writeVarInt(c.xp());
         }
+        buf.writeVarInt(quests.size());
+        for (QuestRow q : quests) {
+            buf.writeUtf(q.name());
+            buf.writeUtf(q.objective());
+            buf.writeUtf(q.reward());
+            buf.writeUtf(q.icon());
+            buf.writeVarInt(q.progress());
+            buf.writeVarInt(q.target());
+            buf.writeBoolean(q.done());
+        }
+        buf.writeVarInt(questsTotal);
         buf.writeUtf(dailyLeft);
         buf.writeUtf(weeklyLeft);
         buf.writeUtf(season);
@@ -231,6 +252,11 @@ public class S2CStats {
         for (int i = 0; i < cn; i++) {
             out.challenges.add(new ChallengeRow(buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt()));
         }
+        int qn = buf.readVarInt();
+        for (int i = 0; i < qn; i++) {
+            out.quests.add(new QuestRow(buf.readUtf(), buf.readUtf(), buf.readUtf(), buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
+        }
+        out.questsTotal = buf.readVarInt();
         out.dailyLeft = buf.readUtf();
         out.weeklyLeft = buf.readUtf();
         out.season = buf.readUtf();
