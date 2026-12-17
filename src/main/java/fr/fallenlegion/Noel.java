@@ -68,7 +68,7 @@ public final class Noel {
         // Points d'event (classement de Noel).
         public int pointsCalendar = 50;
         public int pointsChallenge = 30;
-        /** Une seule fois par joueur. */
+        /** A chaque parcours recompense (une fois par jour, comme l'XP). */
         public int pointsParkour = 100;
         public int pointsWin = 10;
         public int pointsMatch = 3;
@@ -293,11 +293,10 @@ public final class Noel {
         }
         data.parkour.put(key, today);
         dirty = true;
-        if (data.parkourPoints.add(key)) {
-            addPoints(p, config.pointsParkour);
-        }
+        data.parkourPoints.add(key);
+        addPoints(p, config.pointsParkour);
         Chat.send(p, Chat.Tag.NOEL, Chat.text("Parcours de Noël terminé ! ").append(Chat.hl(Chat.Tag.NOEL, "+" + config.parkourXp + " XP"))
-                .append(Chat.text(" (une fois par jour)")));
+                .append(Chat.text(" et ").append(Chat.hl(Chat.Tag.NOEL, "+" + config.pointsParkour + " pts")).append(Chat.text(" (une fois par jour)")));
         if (config.parkourXp > 0) {
             Grants.xp(p, config.parkourXp);
         }
@@ -661,7 +660,7 @@ public final class Noel {
                 }
             }
             msg.pointRules = List.of("Case du calendrier : " + config.pointsCalendar, "Défi de Noël : " + config.pointsChallenge,
-                    "Parcours (1 fois) : " + config.pointsParkour, "Victoire : " + config.pointsWin,
+                    "Parcours (1 fois par jour) : " + config.pointsParkour, "Victoire : " + config.pointsWin,
                     "Partie terminée : " + config.pointsMatch, "Kill : " + config.pointsKill);
         }
         fr.fallenlegion.net.FlNetwork.sendTo(p, msg);
