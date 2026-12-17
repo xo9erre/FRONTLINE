@@ -46,6 +46,33 @@ public final class PauseAnims {
         UNLOCKED.addAll(ids);
     }
 
+    private static final String[] SOURCES = {"Offerte", "Caisse série 7 jours", "Caisse série 30 jours", "Caisse série 30 jours",
+            "Caisse série 7 jours", "Offerte"};
+
+    public static boolean unlocked(String id) {
+        return UNLOCKED.contains(id);
+    }
+
+    /** Nom sans mention de verrou. */
+    public static String label(String id) {
+        for (int i = 0; i < IDS.length; i++) {
+            if (IDS[i].equals(id)) {
+                return NAMES[i];
+            }
+        }
+        return id;
+    }
+
+    /** Ou l'obtenir. */
+    public static String source(String id) {
+        for (int i = 0; i < IDS.length; i++) {
+            if (IDS[i].equals(id)) {
+                return SOURCES[i];
+            }
+        }
+        return "";
+    }
+
     public static String name(String id) {
         for (int i = 0; i < IDS.length; i++) {
             if (IDS[i].equals(id)) {
@@ -189,13 +216,31 @@ public final class PauseAnims {
     private static final int ACID = 0xBEF232;
     private static boolean topoLinear;
 
+    private static final ResourceLocation BASE = new ResourceLocation("fallenlegion", "textures/gui/pause_base.png");
+
+    /** Relief recouvre tout l'ecran (fond opaque du menu principal). */
+    public static boolean opaque() {
+        String id = ClientSettings.get().pauseAnim;
+        return !UNLOCKED.contains(id) || FREE.equals(id);
+    }
+
+    /** Copie du fond anime du menu principal : fond fixe + lignes de niveau qui glissent (alpha 38/255). */
     private static void relief(GuiGraphics g, int w, int h, int panelW, float t) {
         if (!topoLinear) {
             Minecraft.getInstance().getTextureManager().getTexture(TOPO).setFilter(true, false);
+            Minecraft.getInstance().getTextureManager().getTexture(BASE).setFilter(true, false);
             topoLinear = true;
         }
-        // Les lignes glissent d'un niveau complet toutes les 4,5 s ; fondu entre deux images.
-        float f = (t / 4.5f % 1f) * TOPO_FRAMES;
+        // Image 16/9 qui couvre l'ecran (rognee si besoin), comme FancyMenu.
+        float scale = Math.max(w / 960f, h / 540f);
+        int bw = (int) Math.ceil(960 * scale);
+        int bh = (int) Math.ceil(540 * scale);
+        int bx = (w - bw) / 2;
+        int by = (h - bh) / 2;
+        g.blit(BASE, bx, by, bw, bh, 0, 0, 960, 540, 960, 540);
+
+        // Le GIF du menu principal fait glisser les lignes d'un niveau en 32 x 140 ms = 4,48 s.
+        float f = (t / 4.48f % 1f) * TOPO_FRAMES;
         int a = (int) f;
         int b = (a + 1) % TOPO_FRAMES;
         float mix = f - a;
@@ -203,44 +248,24 @@ public final class PauseAnims {
         float r = ((ACID >> 16) & 255) / 255f;
         float gg = ((ACID >> 8) & 255) / 255f;
         float bb = (ACID & 255) / 255f;
-        RenderSystem.setShaderColor(r, gg, bb, 0.30f * (1 - mix));
-        g.blit(TOPO, 0, 0, w, h, 0, a * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
-        RenderSystem.setShaderColor(r, gg, bb, 0.30f * mix);
-        g.blit(TOPO, 0, 0, w, h, 0, b * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
+        float alpha = 38f / 255f;
+        RenderSystem.setShaderColor(r, gg, bb, alpha * (1 - mix));
+        g.blit(TOPO, bx, by, bw, bh, 0, a * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
+        RenderSystem.setShaderColor(r, gg, bb, alpha * mix);
+        g.blit(TOPO, bx, by, bw, bh, 0, b * TOPO_H, TOPO_W, TOPO_H, TOPO_W, TOPO_H * TOPO_FRAMES);
         RenderSystem.setShaderColor(1, 1, 1, 1);
 
-        // Grille fine qui respire.
-        int ga = (int) (8 + 5 * (0.5f + 0.5f * Mth.sin(t * 2.8f)));
-        int step = Math.max(16, w / 30);
-        for (int x = 0; x < w; x += step) {
-            g.fill(x, 0, x + 1, h, (ga << 24) | 0xFFFFFF);
+        // La grille du GIF "respire" entre 10 et 16 d'alpha : on ajoute la difference.
+        int extra = (int) (6 * (0.5f + 0.5f * Mth.sin(t * (float) Math.PI * 2 / 2.24f)));
+        if (extra > 0) {
+            int step = Math.max(8, Math.round(64 * scale * 960 / 1920f));
+            for (int x = bx; x < w; x += step) {
+                g.fill(x, 0, x + 1, h, (extra << 24) | 0xFFFFFF);
+            }
+            for (int y = by; y < h; y += step) {
+                g.fill(0, y, w, y + 1, (extra << 24) | 0xFFFFFF);
+            }
         }
-        for (int y = 0; y < h; y += step) {
-            g.fill(0, y, w, y + 1, (ga << 24) | 0xFFFFFF);
-        }
-
-        // Reticule du menu principal, graduations qui tournent lentement.
-        float cx = panelW + (w - panelW) * 0.55f;
-        float cy = h * 0.46f;
-        float rr = h * 0.22f;
-        Matrix4f m = g.pose().last().pose();
-        VertexConsumer vc = begin(g);
-        ring(vc, m, cx, cy, rr, 1.2f, argb(0.28f, ACID));
-        ring(vc, m, cx, cy, rr / 3, 0.8f, argb(0.20f, ACID));
-        float rot = t * 0.12f;
-        for (int i = 0; i < 36; i++) {
-            double ang = rot + i * Math.PI * 2 / 36;
-            float len = i % 3 == 0 ? 7 : 3;
-            float c = (float) Math.cos(ang);
-            float s = (float) Math.sin(ang);
-            rotRect(vc, m, cx + c * (rr - len / 2), cy + s * (rr - len / 2), len / 2, 0.6f, (float) ang, argb(0.35f, ACID));
-        }
-        int col = argb(0.30f, ACID);
-        rotRect(vc, m, cx - rr / 2 - 25, cy, rr / 2 + 13, 0.6f, 0, col);
-        rotRect(vc, m, cx + rr / 2 + 25, cy, rr / 2 + 13, 0.6f, 0, col);
-        rotRect(vc, m, cx, cy - rr / 2 - 25, 0.6f, rr / 2 + 13, 0, col);
-        rotRect(vc, m, cx, cy + rr / 2 + 25, 0.6f, rr / 2 + 13, 0, col);
-        end(g);
     }
 
     // ---------------------------------------------------------- glitch

@@ -15,7 +15,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.OptionsScreen;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -31,16 +34,22 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 public class FlPauseScreen extends Screen {
     private static final int ACCENT = 0xFFFFAA00;
     private static final int DANGER = 0xFFFF5555;
-    private static final int PANEL_W = 200;
-    private static final int BTN_H = 20;
+    private static final int PANEL_W = 214;
+    private static final int BTN_W = 170;
+    private static final int BTN_H = 18;
     private static final int BTN_GAP = 4;
+    private static final int LOGO_W = 170;
+    private static final int LOGO_H = LOGO_W * 241 / 1181;
+    static final ResourceLocation LOGO = new ResourceLocation("fallenlegion", "textures/gui/logo.png");
+    static final ResourceLocation BTN_NORMAL = new ResourceLocation("fallenlegion", "textures/gui/button_normal.png");
+    static final ResourceLocation BTN_HOVER = new ResourceLocation("fallenlegion", "textures/gui/button_hover.png");
     private int btnH = BTN_H;
 
     /** Haut de la colonne de boutons : centree si la place le permet, sous le titre sinon. */
     private int buttonsTop() {
         int count = inMatch() ? 12 : 11;
         int total = count * (BTN_H + BTN_GAP) + 12;
-        return Mth.clamp(height / 2 - total / 2 + 20, 66, 84 + Math.max(0, height / 2 - 180));
+        return Mth.clamp(height / 2 - total / 2 + 24, LOGO_H + 30, 84 + Math.max(0, height / 2 - 180));
     }
 
     public FlPauseScreen() {
@@ -76,7 +85,7 @@ public class FlPauseScreen extends Screen {
     @Override
     protected void init() {
         int x = 22;
-        int w = PANEL_W - 44;
+        int w = BTN_W;
         Minecraft mc = Minecraft.getInstance();
         // Hauteur des boutons adaptee a l'ecran (echelle d'interface 3 ou 4 : ecran de 270 a 360 de haut).
         int count = inMatch() ? 12 : 11;
@@ -133,29 +142,32 @@ public class FlPauseScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
-        // Voile leger sur le jeu, panneau opaque a gauche.
-        g.fillGradient(0, 0, width, height, 0x60000000, 0x90000000);
-        // Animation plein ecran derriere le panneau, puis on vide la profondeur pour que le panneau passe devant.
+        // Meme mise en page que le menu principal : fond, ombre a gauche, logo, boutons.
+        boolean opaque = PauseAnims.opaque();
+        if (!opaque) {
+            g.fillGradient(0, 0, width, height, 0x70000000, 0xA0000000);
+        }
         PauseAnims.render(g, width, height, PANEL_W);
-        g.fill(0, 0, PANEL_W, height, 0xD80C0F12);
-        g.fill(PANEL_W, 0, PANEL_W + 1, height, 0x80FFAA00);
-        g.fill(0, 0, PANEL_W, 3, ACCENT);
+        if (!opaque) {
+            leftShade(g, width, height);
+        }
 
-        int ty = buttonsTop() - 56;
-        g.pose().pushPose();
-        g.pose().translate(22, ty, 0);
-        g.pose().scale(2F, 2F, 1F);
-        g.drawString(font, "FALLEN", 0, 0, 0xFFFFFFFF, true);
-        g.pose().popPose();
-        g.pose().pushPose();
-        g.pose().translate(22, ty + 18, 0);
-        g.pose().scale(2F, 2F, 1F);
-        g.drawString(font, "LEGION", 0, 0, ACCENT, true);
-        g.pose().popPose();
+        int ty = buttonsTop() - LOGO_H - 22;
+        RenderSystem.enableBlend();
+        g.blit(LOGO, 22, ty, LOGO_W, LOGO_H, 0, 0, 1181, 241, 1181, 241);
         String sub = inMatch() ? "EN PARTIE" : "LOBBY";
-        g.drawString(font, sub, 22, ty + 38, 0xFF888888, false);
+        g.drawString(font, Component.literal(sub).withStyle(ChatFormatting.BOLD), 22, ty + LOGO_H + 6, 0xFF8C968F, false);
 
         super.render(g, mouseX, mouseY, partial);
+    }
+
+    /** Ombre gauche du menu principal (noir vers transparent sur 42 % de la largeur). */
+    static void leftShade(GuiGraphics g, int w, int h) {
+        int span = Math.max(1, (int) (w * 0.42f));
+        for (int x = 0; x < span; x += 2) {
+            float a = (float) Math.pow(1 - x / (float) span, 1.4) * 225f;
+            g.fill(x, 0, x + 2, h, ((int) a << 24) | 0x080A0C);
+        }
     }
 
     @Override
@@ -174,15 +186,15 @@ public class FlPauseScreen extends Screen {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partial) {
-            boolean hot = isHoveredOrFocused();
+            boolean hot = isHoveredOrFocused() && active;
             int x = getX();
             int y = getY();
-            g.fill(x, y, x + width, y + height, hot ? 0xE0303030 : 0xC0181818);
-            g.fill(x, y, x + 2, y + height, hot ? accent : (accent & 0x00FFFFFF) | 0x80000000);
-            if (hot) {
-                g.fill(x, y + height - 1, x + width, y + height, accent);
-            }
-            g.drawString(Minecraft.getInstance().font, getMessage(), x + 10, y + (height - 8) / 2, hot ? 0xFFFFFFFF : accent, false);
+            RenderSystem.enableBlend();
+            g.blit(hot ? BTN_HOVER : BTN_NORMAL, x, y, width, height, 0, 0, 800, 88, 800, 88);
+            Component label = getMessage().copy().withStyle(ChatFormatting.BOLD);
+            var font = Minecraft.getInstance().font;
+            int color = hot ? 0xFF000000 : (accent == 0xFFE8ECF0 || accent == 0xFFFFAA00 ? 0xFFFFFFFF : accent);
+            g.drawString(font, label, x + (width - font.width(label)) / 2, y + (height - 8) / 2 + 1, color, false);
         }
     }
 }
