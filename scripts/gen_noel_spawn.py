@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Genere le spawn de Noel 200x200 en datapack (server/datapacks/fl_noel).
+"""Genere le spawn de Noel 200x200 : fonctions embarquees dans le jar (data/noel/functions).
 
-Lancement sur le serveur : /reload puis /function noel:build (construit en plusieurs etapes,
+Lancement sur le serveur (jar installe) : /function noel:build (construit en plusieurs etapes,
 une toutes les 2 s, pour ne pas geler le serveur). /function noel:tp pour y aller.
 Aussi : un apercu vu de dessus (--preview chemin.png).
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 CX, CY, CZ = 3000, 100, 3000
 HALF = 100
-ROOT = Path(__file__).resolve().parent.parent / "server" / "datapacks" / "fl_noel"
+ROOT = Path(__file__).resolve().parent.parent / "src" / "main" / "resources"
 SPAWN = (0, 1, 84)
 PARKOUR_END = None  # rempli par parkour()
 
@@ -652,7 +652,6 @@ def write():
         for f in fn.glob("*.mcfunction"):
             f.unlink()
     fn.mkdir(parents=True, exist_ok=True)
-    (ROOT / "pack.mcmeta").write_text('{"pack":{"pack_format":15,"description":"Fallen Legion : spawn de Noel"}}\n')
     stages = []
     # 1. on degage le volume et on pose le socle
     stages.append(["forceload add %d %d %d %d" % (CX - HALF, CZ - HALF, CX + HALF - 1, CZ + HALF - 1)])
