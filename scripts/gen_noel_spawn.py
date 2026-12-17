@@ -159,29 +159,130 @@ def sign(x, y, z, lines, rot=8, wood="spruce", wall=None):
     put(x, y, z, f"minecraft:{kind}{state}{{front_text:{{color:\"white\",has_glowing_text:1b,messages:[{msgs}]}}}}")
 
 
-def chalet(x0, z0, w=7, d=5, roof="red", facing="south", label=None):
-    """Chalet de marche ouvert vers le sud (z croissant)."""
+def chalet(x0, z0, w=11, d=8, roof="red", label=None, h=4):
+    """Chalet de marche ouvert vers le sud (z croissant), comptoir devant, toit a deux pans raye."""
+    half = (w - 1) // 2
     for x in range(x0, x0 + w):
         for z in range(z0, z0 + d):
             put(x, 0, z, "minecraft:spruce_planks")
             edge_x = x in (x0, x0 + w - 1)
             back = z == z0
+            corner = edge_x and z in (z0, z0 + d - 1)
             if edge_x or back:
-                for y in range(1, 4):
-                    put(x, y, z, "minecraft:stripped_spruce_log" if (edge_x and z in (z0, z0 + d - 1)) else "minecraft:spruce_planks")
-            # toit a deux pans (rayures)
-            rx = min(x - x0, x0 + w - 1 - x)
-            col = roof if (x - x0) % 2 == 0 else "white"
-            put(x, 4 + rx, z, f"minecraft:{col}_wool")
-            if rx == (w - 1) // 2:
-                put(x, 5 + rx, z, "minecraft:snow_block")
-        put(x, 4, z0 + d, "minecraft:lantern[hanging=true]" if x in (x0 + 1, x0 + w - 2) else "minecraft:air")
+                for y in range(1, h + 1):
+                    if corner:
+                        b = "minecraft:stripped_spruce_log"
+                    elif back and y in (2, 3) and (x - x0) % 3 == 1:
+                        b = "minecraft:glass_pane"
+                    else:
+                        b = "minecraft:spruce_planks"
+                    put(x, y, z, b)
+        rx = min(x - x0, x0 + w - 1 - x)
+        col = roof if (x - x0) % 2 == 0 else "white"
+        for z in range(z0 - 1, z0 + d + 1):
+            put(x, h + 1 + rx, z, f"minecraft:{col}_wool")
+            if rx == half:
+                put(x, h + 2 + rx, z, "minecraft:snow_block")
+        # pignons
+        for y in range(h + 1, h + 1 + rx):
+            put(x, y, z0, "minecraft:spruce_planks")
+            put(x, y, z0 + d - 1, "minecraft:spruce_planks" if y > h + 1 else "minecraft:spruce_planks")
+        if x in (x0, x0 + w - 1) or (x - x0) % 4 == 2:
+            put(x, h, z0 + d, "minecraft:lantern[hanging=true]")
+    # ouverture devant, comptoir, deco interieure
     for x in range(x0 + 1, x0 + w - 1):
-        put(x, 1, z0 + d - 1, "minecraft:spruce_slab[type=top]")
-    put(x0 + 3, 1, z0 + 1, "minecraft:barrel[facing=up]")
-    put(x0 + 3, 2, z0 + 1, "minecraft:lantern")
+        for y in range(1, h + 1 + half):
+            if y <= h:
+                V.pop((x, y, z0 + d - 1), None)
+        put(x, 1, z0 + d - 2, "minecraft:spruce_slab[type=top]")
+        put(x, h + 1, z0 + d - 1, "minecraft:spruce_planks")
+    for x in range(x0 + 1, x0 + w - 1, 2):
+        put(x, 1, z0 + 1, "minecraft:barrel[facing=up]")
+        put(x + 1, 1, z0 + 1, rng.choice(["minecraft:red_wool", "minecraft:green_wool", "minecraft:white_wool"]))
+        put(x, 2, z0 + 1, "minecraft:lantern")
     if label:
-        sign(x0 + w // 2, 3, z0 + d, label, wall="south")
+        sign(x0 + w // 2, h + 1, z0 + d, label, wall="south")
+
+
+def cabin(x0, z0, w=9, d=7):
+    """Cabane en rondins avec cheminee qui fume (feu de camp sur le conduit)."""
+    for x in range(x0, x0 + w):
+        for z in range(z0, z0 + d):
+            put(x, 0, z, "minecraft:spruce_planks")
+            if x in (x0, x0 + w - 1) or z in (z0, z0 + d - 1):
+                for y in range(1, 5):
+                    b = "minecraft:spruce_log" if (x in (x0, x0 + w - 1) and z in (z0, z0 + d - 1)) else "minecraft:stripped_spruce_log"
+                    if y in (2, 3) and ((z in (z0, z0 + d - 1) and (x - x0) in (2, w - 3)) or (x in (x0, x0 + w - 1) and z == z0 + d // 2)):
+                        b = "minecraft:glass_pane"
+                    put(x, y, z, b)
+    for y in (1, 2):
+        V.pop((x0 + w // 2, y, z0 + d - 1), None)
+    put(x0 + w // 2, 3, z0 + d, "minecraft:lantern[hanging=true]") if False else None
+    put(x0 + w // 2 + 1, 3, z0 + d, "minecraft:lantern")
+    half = d // 2
+    for z in range(z0 - 1, z0 + d + 1):
+        rz = min(z - z0 + 1, z0 + d - z)
+        for x in range(x0 - 1, x0 + w + 1):
+            put(x, 4 + rz, z, "minecraft:spruce_planks" if rz < half + 1 else "minecraft:dark_oak_planks")
+            put(x, 5 + rz, z, "minecraft:snow[layers=2]")
+    for z in range(z0 + 1, z0 + d - 1):
+        for y in range(5, 5 + min(z - z0, z0 + d - 1 - z)):
+            put(x0, y, z, "minecraft:spruce_planks")
+            put(x0 + w - 1, y, z, "minecraft:spruce_planks")
+    cx = x0 + w - 2
+    for y in range(1, 10):
+        put(cx, y, z0 + 1, "minecraft:cobblestone" if y < 9 else "minecraft:campfire[lit=true]")
+    put(x0 + 2, 1, z0 + 1, "minecraft:crafting_table")
+    put(x0 + 3, 1, z0 + 1, "minecraft:barrel[facing=up]")
+    put(x0 + 1, 1, z0 + d - 2, "minecraft:red_bed[facing=north,part=foot]") if False else None
+
+
+def campfire(cx, cz):
+    disc(cx, cz, 4, lambda: rng.choice(["minecraft:coarse_dirt", "minecraft:gravel", "minecraft:snow_block"]))
+    put(cx, 1, cz, "minecraft:campfire[lit=true]")
+    for (dx, dz, ax) in [(-3, 0, "z"), (3, 0, "z"), (0, -3, "x"), (0, 3, "x")]:
+        for k in (-1, 0, 1):
+            put(cx + dx + (k if ax == "x" else 0), 1, cz + dz + (k if ax == "z" else 0), f"minecraft:stripped_spruce_log[axis={ax}]")
+
+
+def mound(cx, cz, r, h):
+    for x in range(cx - r, cx + r + 1):
+        for z in range(cz - r, cz + r + 1):
+            d = math.hypot(x - cx, z - cz) / r
+            if d <= 1:
+                top = round(h * math.cos(d * math.pi / 2))
+                for y in range(1, top + 1):
+                    put(x, y, z, "minecraft:snow_block")
+
+
+def pond(cx, cz, a, b):
+    for x in range(cx - a - 2, cx + a + 3):
+        for z in range(cz - b - 2, cz + b + 3):
+            e = ((x - cx) / a) ** 2 + ((z - cz) / b) ** 2
+            if e <= 1:
+                put(x, 0, z, "minecraft:packed_ice")
+            elif e <= 1.5 and rng.random() < 0.35:
+                put(x, 1, z, rng.choice(["minecraft:snow_block", "minecraft:cobblestone", "minecraft:mossy_cobblestone"]))
+
+
+def free(x, z, r):
+    return not any((x + dx, y, z + dz) in V for dx in range(-r, r + 1, 2) for dz in range(-r, r + 1, 2) for y in (0, 1, 2))
+
+
+def grove(cx, cz, n, spread):
+    for _ in range(n * 3):
+        if n <= 0:
+            break
+        x, z = cx + rng.randint(-spread, spread), cz + rng.randint(-spread, spread)
+        if abs(x) > 88 or abs(z) > 88 or not free(x, z, 3):
+            continue
+        tree(x, z, rng.randint(8, 16), rng.randint(3, 5), lights=0.04 if rng.random() < 0.3 else 0)
+        n -= 1
+
+
+def gift_pile(cx, cz):
+    for _ in range(7):
+        gift(cx + rng.randint(-3, 2), cz + rng.randint(-3, 2), rng.choice([1, 1, 2, 2, 3]))
 
 
 # ---------------------------------------------------------------- zones
@@ -296,10 +397,13 @@ def market():
               ["SERIES", "Echap > SERIES"]]
     roofs = ["red", "green", "red", "green", "red", "green"]
     for i, lab in enumerate(labels):
-        x0 = -40 + i * 13
-        chalet(x0, -62, 9, 6, roofs[i], label=lab)
-    path(-44, -53, 44, -53, 2)
-    lamps_along(-44, -53, 44, -53, 4, 9)
+        x0 = -41 + i * 14
+        chalet(x0, -67, 11, 9, roofs[i], label=lab)
+    path(-46, -54, 46, -54, 2)
+    lamps_along(-46, -54, 46, -54, 4, 9)
+    # sapins derriere le marche
+    for x in range(-44, 45, 7):
+        tree(x + rng.randint(-1, 1), -76 + rng.randint(-1, 1), rng.randint(10, 15), 4, lights=0.05)
 
 
 def spawn_area():
@@ -321,20 +425,38 @@ def spawn_area():
 
 
 def border():
-    # rangee de sapins le long du bord
-    for t in range(-92, 93, 9):
-        for (x, z) in [(t, -93), (t, 92), (-93, t), (92, t)]:
-            tree(x + rng.randint(-2, 2), z + rng.randint(-2, 2), rng.randint(9, 15), rng.randint(3, 4), lights=0.03 if rng.random() < 0.5 else 0)
-    # quelques sapins et bonshommes disperses
-    for _ in range(26):
-        x, z = rng.randint(-85, 85), rng.randint(-85, 85)
-        if (abs(x) < 30 and abs(z) < 30) or (x > 25 and abs(z) < 24) or (x < -24 and abs(z) < 34) or z < -48 or (abs(x) < 10 and z > 70):
-            continue
-        if any((x + dx, 1, z + dz) in V for dx in (-3, 0, 3) for dz in (-3, 0, 3)):
-            continue
-        if rng.random() < 0.8:
-            tree(x, z, rng.randint(8, 13), 3)
-        else:
+    # double rangee de sapins le long du bord
+    for row, (off, step) in enumerate([(93, 8), (86, 11)]):
+        for t in range(-off + 1, off, step):
+            for (x, z) in [(t, -off), (t, off - 1), (-off, t), (off - 1, t)]:
+                x += rng.randint(-2, 2)
+                z += rng.randint(-2, 2)
+                if row == 1 and not free(x, z, 3):
+                    continue
+                tree(x, z, rng.randint(10, 17) - row * 2, rng.randint(3, 5), lights=0.04 if rng.random() < 0.4 else 0)
+    # coins et espaces exterieurs
+    cabin(55, -84)
+    campfire(66, -66)
+    gift_pile(48, -66)
+    cabin(-76, -84)
+    campfire(-62, -64)
+    cabin(-80, 52)
+    campfire(-62, 62)
+    gift_pile(-48, 74)
+    pond(58, 60, 14, 9)
+    for (x, z) in [(40, 50), (76, 44), (50, 78)]:
+        mound(x, z, rng.randint(4, 6), rng.randint(2, 4))
+    for (x, z) in [(-40, 45), (-76, 30), (30, -36), (-30, -40), (78, -40)]:
+        mound(x, z, rng.randint(3, 5), rng.randint(2, 3))
+    lamp(58 - 16, 60, 3)
+    lamp(58 + 16, 60, 3)
+    sign(58, 1, 71, ["ETANG GELE"], rot=8)
+    for (x, z, n, sp) in [(22, 45, 6, 8), (-22, 45, 6, 8), (28, -32, 4, 6), (-28, -34, 4, 6), (80, 8, 5, 10),
+                          (-82, -10, 0, 0), (40, 80, 5, 8), (-30, 80, 5, 8), (75, -20, 4, 8), (-45, -45, 3, 5),
+                          (45, -42, 3, 5), (20, 66, 3, 5), (-20, 66, 3, 5)]:
+        grove(x, z, n, sp)
+    for (x, z) in [(14, 40), (-14, 52), (36, 24), (-38, 40), (70, -50), (-70, 40), (34, 64), (-12, -40)]:
+        if free(x, z, 1):
             snowman(x, z)
 
 
@@ -516,6 +638,9 @@ COLORS = {
     "spruce_fence": (105, 78, 45), "stripped_spruce_log": (130, 100, 60), "barrel": (120, 90, 50),
     "ochre_froglight": (250, 220, 140), "pearlescent_froglight": (245, 220, 240), "verdant_froglight": (220, 245, 200),
     "shroomlight": (240, 150, 70), "sea_lantern": (200, 230, 230), "carved_pumpkin": (200, 120, 30),
+    "coarse_dirt": (110, 80, 55), "gravel": (130, 125, 120), "cobblestone": (120, 120, 120), "mossy_cobblestone": (105, 120, 100),
+    "campfire": (230, 120, 40), "snow": (245, 248, 252), "glass_pane": (180, 210, 220), "dark_oak_planks": (65, 45, 25),
+    "crafting_table": (130, 90, 55),
 }
 
 if __name__ == "__main__":

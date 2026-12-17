@@ -1,330 +1,435 @@
-fill 2960 100 2938 2968 100 2938 minecraft:spruce_planks
-fill 2973 100 2938 2981 100 2938 minecraft:spruce_planks
-fill 2986 100 2938 2994 100 2938 minecraft:spruce_planks
-fill 2999 100 2938 3007 100 2938 minecraft:spruce_planks
-fill 3012 100 2938 3020 100 2938 minecraft:spruce_planks
-fill 3025 100 2938 3033 100 2938 minecraft:spruce_planks
-fill 2960 100 2939 2968 100 2939 minecraft:spruce_planks
-fill 2973 100 2939 2981 100 2939 minecraft:spruce_planks
-fill 2986 100 2939 2994 100 2939 minecraft:spruce_planks
-fill 2999 100 2939 3007 100 2939 minecraft:spruce_planks
-fill 3012 100 2939 3020 100 2939 minecraft:spruce_planks
-fill 3025 100 2939 3033 100 2939 minecraft:spruce_planks
-fill 2960 100 2940 2968 100 2940 minecraft:spruce_planks
-fill 2973 100 2940 2981 100 2940 minecraft:spruce_planks
-fill 2986 100 2940 2994 100 2940 minecraft:spruce_planks
-fill 2999 100 2940 3007 100 2940 minecraft:spruce_planks
-fill 3012 100 2940 3020 100 2940 minecraft:spruce_planks
-fill 3025 100 2940 3033 100 2940 minecraft:spruce_planks
-fill 2960 100 2941 2968 100 2941 minecraft:spruce_planks
-fill 2973 100 2941 2981 100 2941 minecraft:spruce_planks
-fill 2986 100 2941 2994 100 2941 minecraft:spruce_planks
-fill 2999 100 2941 3007 100 2941 minecraft:spruce_planks
-fill 3012 100 2941 3020 100 2941 minecraft:spruce_planks
-fill 3025 100 2941 3033 100 2941 minecraft:spruce_planks
-fill 2960 100 2942 2968 100 2942 minecraft:spruce_planks
-fill 2973 100 2942 2981 100 2942 minecraft:spruce_planks
-fill 2986 100 2942 2994 100 2942 minecraft:spruce_planks
-fill 2999 100 2942 3007 100 2942 minecraft:spruce_planks
-fill 3012 100 2942 3020 100 2942 minecraft:spruce_planks
-fill 3025 100 2942 3033 100 2942 minecraft:spruce_planks
-fill 2960 100 2943 2968 100 2943 minecraft:spruce_planks
-fill 2973 100 2943 2981 100 2943 minecraft:spruce_planks
-fill 2986 100 2943 2994 100 2943 minecraft:spruce_planks
-fill 2999 100 2943 3007 100 2943 minecraft:spruce_planks
-fill 3012 100 2943 3020 100 2943 minecraft:spruce_planks
-fill 3025 100 2943 3033 100 2943 minecraft:spruce_planks
-setblock 2954 100 2945 minecraft:stone_bricks
-setblock 2955 100 2945 minecraft:cracked_stone_bricks
-setblock 2956 100 2945 minecraft:stone_bricks
-setblock 2957 100 2945 minecraft:polished_andesite
-setblock 2958 100 2945 minecraft:stone_bricks
-fill 2959 100 2945 2960 100 2945 minecraft:polished_andesite
-setblock 2961 100 2945 minecraft:stone_bricks
-setblock 2962 100 2945 minecraft:cracked_stone_bricks
-setblock 2963 100 2945 minecraft:stone_bricks
-setblock 2964 100 2945 minecraft:polished_andesite
-fill 2965 100 2945 2969 100 2945 minecraft:stone_bricks
-setblock 2970 100 2945 minecraft:cracked_stone_bricks
-setblock 2971 100 2945 minecraft:stone_bricks
-setblock 2972 100 2945 minecraft:polished_andesite
-fill 2973 100 2945 2974 100 2945 minecraft:stone_bricks
-setblock 2975 100 2945 minecraft:cracked_stone_bricks
-fill 2976 100 2945 2978 100 2945 minecraft:polished_andesite
-fill 2979 100 2945 2980 100 2945 minecraft:stone_bricks
-fill 2981 100 2945 2982 100 2945 minecraft:polished_andesite
-setblock 2983 100 2945 minecraft:cracked_stone_bricks
-setblock 2984 100 2945 minecraft:stone_bricks
-fill 2985 100 2945 2986 100 2945 minecraft:polished_andesite
-fill 2987 100 2945 2992 100 2945 minecraft:stone_bricks
-setblock 2993 100 2945 minecraft:polished_andesite
-setblock 2994 100 2945 minecraft:stone_bricks
-setblock 2995 100 2945 minecraft:polished_andesite
-fill 2996 100 2945 2999 100 2945 minecraft:stone_bricks
-setblock 3000 100 2945 minecraft:cracked_stone_bricks
-setblock 3001 100 2945 minecraft:polished_andesite
-setblock 3002 100 2945 minecraft:stone_bricks
-setblock 3003 100 2945 minecraft:polished_andesite
-setblock 3004 100 2945 minecraft:cracked_stone_bricks
-fill 3005 100 2945 3006 100 2945 minecraft:stone_bricks
-fill 3007 100 2945 3008 100 2945 minecraft:cracked_stone_bricks
-setblock 3009 100 2945 minecraft:stone_bricks
-setblock 3010 100 2945 minecraft:cracked_stone_bricks
-setblock 3011 100 2945 minecraft:polished_andesite
-setblock 3012 100 2945 minecraft:cracked_stone_bricks
-setblock 3013 100 2945 minecraft:polished_andesite
-setblock 3014 100 2945 minecraft:stone_bricks
-fill 3015 100 2945 3020 100 2945 minecraft:cracked_stone_bricks
-setblock 3021 100 2945 minecraft:polished_andesite
-fill 3022 100 2945 3023 100 2945 minecraft:stone_bricks
-setblock 3024 100 2945 minecraft:cracked_stone_bricks
-setblock 3025 100 2945 minecraft:polished_andesite
-fill 3026 100 2945 3030 100 2945 minecraft:stone_bricks
-setblock 3031 100 2945 minecraft:polished_andesite
-fill 3032 100 2945 3033 100 2945 minecraft:stone_bricks
-setblock 3034 100 2945 minecraft:cracked_stone_bricks
-setblock 3035 100 2945 minecraft:polished_andesite
-fill 3036 100 2945 3038 100 2945 minecraft:stone_bricks
-fill 3039 100 2945 3040 100 2945 minecraft:cracked_stone_bricks
-fill 3041 100 2945 3046 100 2945 minecraft:stone_bricks
-setblock 2954 100 2946 minecraft:cracked_stone_bricks
-setblock 2955 100 2946 minecraft:stone_bricks
-setblock 2956 100 2946 minecraft:polished_andesite
-fill 2957 100 2946 2958 100 2946 minecraft:stone_bricks
-setblock 2959 100 2946 minecraft:polished_andesite
-fill 2960 100 2946 2961 100 2946 minecraft:cracked_stone_bricks
-fill 2962 100 2946 2963 100 2946 minecraft:stone_bricks
-fill 2964 100 2946 2965 100 2946 minecraft:cracked_stone_bricks
-setblock 2966 100 2946 minecraft:polished_andesite
-fill 2967 100 2946 2968 100 2946 minecraft:cracked_stone_bricks
-setblock 2969 100 2946 minecraft:stone_bricks
-fill 2970 100 2946 2971 100 2946 minecraft:cracked_stone_bricks
-setblock 2972 100 2946 minecraft:stone_bricks
-setblock 2973 100 2946 minecraft:cracked_stone_bricks
-setblock 2974 100 2946 minecraft:polished_andesite
-setblock 2975 100 2946 minecraft:stone_bricks
-setblock 2976 100 2946 minecraft:polished_andesite
-setblock 2977 100 2946 minecraft:stone_bricks
-setblock 2978 100 2946 minecraft:cracked_stone_bricks
-setblock 2979 100 2946 minecraft:stone_bricks
-setblock 2980 100 2946 minecraft:polished_andesite
-fill 2981 100 2946 2984 100 2946 minecraft:stone_bricks
-setblock 2985 100 2946 minecraft:cracked_stone_bricks
-setblock 2986 100 2946 minecraft:stone_bricks
-fill 2987 100 2946 2988 100 2946 minecraft:polished_andesite
-setblock 2989 100 2946 minecraft:stone_bricks
+fill 2924 100 2916 2932 100 2916 minecraft:spruce_planks
+fill 3055 100 2916 3063 100 2916 minecraft:spruce_planks
+fill 2924 100 2917 2932 100 2917 minecraft:spruce_planks
+fill 3055 100 2917 3063 100 2917 minecraft:spruce_planks
+fill 2924 100 2918 2932 100 2918 minecraft:spruce_planks
+fill 3055 100 2918 3063 100 2918 minecraft:spruce_planks
+fill 2924 100 2919 2932 100 2919 minecraft:spruce_planks
+fill 3055 100 2919 3063 100 2919 minecraft:spruce_planks
+fill 2924 100 2920 2932 100 2920 minecraft:spruce_planks
+fill 3055 100 2920 3063 100 2920 minecraft:spruce_planks
+fill 2924 100 2921 2932 100 2921 minecraft:spruce_planks
+fill 3055 100 2921 3063 100 2921 minecraft:spruce_planks
+fill 2924 100 2922 2932 100 2922 minecraft:spruce_planks
+fill 3055 100 2922 3063 100 2922 minecraft:spruce_planks
+setblock 3066 100 2930 minecraft:coarse_dirt
+fill 3064 100 2931 3066 100 2931 minecraft:snow_block
+setblock 3067 100 2931 minecraft:coarse_dirt
+setblock 3068 100 2931 minecraft:snow_block
+setblock 2938 100 2932 minecraft:coarse_dirt
+setblock 3063 100 2932 minecraft:snow_block
+setblock 3064 100 2932 minecraft:coarse_dirt
+fill 3065 100 2932 3068 100 2932 minecraft:gravel
+setblock 3069 100 2932 minecraft:coarse_dirt
+fill 2936 100 2933 2937 100 2933 minecraft:coarse_dirt
+setblock 2938 100 2933 minecraft:gravel
+setblock 2939 100 2933 minecraft:snow_block
+setblock 2940 100 2933 minecraft:coarse_dirt
+fill 2959 100 2933 2969 100 2933 minecraft:spruce_planks
+fill 2973 100 2933 2983 100 2933 minecraft:spruce_planks
+fill 2987 100 2933 2997 100 2933 minecraft:spruce_planks
+fill 3001 100 2933 3011 100 2933 minecraft:spruce_planks
+fill 3015 100 2933 3025 100 2933 minecraft:spruce_planks
+fill 3029 100 2933 3039 100 2933 minecraft:spruce_planks
+setblock 3063 100 2933 minecraft:snow_block
+setblock 3064 100 2933 minecraft:coarse_dirt
+setblock 3065 100 2933 minecraft:gravel
+setblock 3066 100 2933 minecraft:snow_block
+fill 3067 100 2933 3069 100 2933 minecraft:coarse_dirt
+setblock 2935 100 2934 minecraft:coarse_dirt
+setblock 2936 100 2934 minecraft:snow_block
+fill 2937 100 2934 2939 100 2934 minecraft:coarse_dirt
+setblock 2940 100 2934 minecraft:snow_block
+setblock 2941 100 2934 minecraft:coarse_dirt
+fill 2959 100 2934 2969 100 2934 minecraft:spruce_planks
+fill 2973 100 2934 2983 100 2934 minecraft:spruce_planks
+fill 2987 100 2934 2997 100 2934 minecraft:spruce_planks
+fill 3001 100 2934 3011 100 2934 minecraft:spruce_planks
+fill 3015 100 2934 3025 100 2934 minecraft:spruce_planks
+fill 3029 100 2934 3039 100 2934 minecraft:spruce_planks
+fill 3062 100 2934 3063 100 2934 minecraft:snow_block
+setblock 3064 100 2934 minecraft:gravel
+setblock 3065 100 2934 minecraft:coarse_dirt
+setblock 3066 100 2934 minecraft:gravel
+setblock 3067 100 2934 minecraft:snow_block
+setblock 3068 100 2934 minecraft:gravel
+fill 3069 100 2934 3070 100 2934 minecraft:snow_block
+setblock 2935 100 2935 minecraft:coarse_dirt
+setblock 2936 100 2935 minecraft:snow_block
+setblock 2937 100 2935 minecraft:gravel
+setblock 2938 100 2935 minecraft:coarse_dirt
+fill 2939 100 2935 2941 100 2935 minecraft:gravel
+fill 2959 100 2935 2969 100 2935 minecraft:spruce_planks
+fill 2973 100 2935 2983 100 2935 minecraft:spruce_planks
+fill 2987 100 2935 2997 100 2935 minecraft:spruce_planks
+fill 3001 100 2935 3011 100 2935 minecraft:spruce_planks
+fill 3015 100 2935 3025 100 2935 minecraft:spruce_planks
+fill 3029 100 2935 3039 100 2935 minecraft:spruce_planks
+setblock 3063 100 2935 minecraft:coarse_dirt
+setblock 3064 100 2935 minecraft:gravel
+fill 3065 100 2935 3066 100 2935 minecraft:coarse_dirt
+setblock 3067 100 2935 minecraft:snow_block
+setblock 3068 100 2935 minecraft:coarse_dirt
+setblock 3069 100 2935 minecraft:gravel
+setblock 2934 100 2936 minecraft:gravel
+setblock 2935 100 2936 minecraft:snow_block
+fill 2936 100 2936 2937 100 2936 minecraft:coarse_dirt
+setblock 2938 100 2936 minecraft:gravel
+setblock 2939 100 2936 minecraft:coarse_dirt
+setblock 2940 100 2936 minecraft:snow_block
+setblock 2941 100 2936 minecraft:coarse_dirt
+setblock 2942 100 2936 minecraft:snow_block
+fill 2959 100 2936 2969 100 2936 minecraft:spruce_planks
+fill 2973 100 2936 2983 100 2936 minecraft:spruce_planks
+fill 2987 100 2936 2997 100 2936 minecraft:spruce_planks
+fill 3001 100 2936 3011 100 2936 minecraft:spruce_planks
+fill 3015 100 2936 3025 100 2936 minecraft:spruce_planks
+fill 3029 100 2936 3039 100 2936 minecraft:spruce_planks
+fill 3063 100 2936 3064 100 2936 minecraft:snow_block
+setblock 3065 100 2936 minecraft:coarse_dirt
+fill 3066 100 2936 3067 100 2936 minecraft:gravel
+fill 3068 100 2936 3069 100 2936 minecraft:coarse_dirt
+setblock 2935 100 2937 minecraft:coarse_dirt
+setblock 2936 100 2937 minecraft:gravel
+setblock 2937 100 2937 minecraft:snow_block
+setblock 2938 100 2937 minecraft:coarse_dirt
+setblock 2939 100 2937 minecraft:gravel
+setblock 2940 100 2937 minecraft:snow_block
+setblock 2941 100 2937 minecraft:coarse_dirt
+fill 2959 100 2937 2969 100 2937 minecraft:spruce_planks
+fill 2973 100 2937 2983 100 2937 minecraft:spruce_planks
+fill 2987 100 2937 2997 100 2937 minecraft:spruce_planks
+fill 3001 100 2937 3011 100 2937 minecraft:spruce_planks
+fill 3015 100 2937 3025 100 2937 minecraft:spruce_planks
+fill 3029 100 2937 3039 100 2937 minecraft:spruce_planks
+setblock 3064 100 2937 minecraft:gravel
+setblock 3065 100 2937 minecraft:snow_block
+setblock 3066 100 2937 minecraft:coarse_dirt
+setblock 3067 100 2937 minecraft:gravel
+setblock 3068 100 2937 minecraft:coarse_dirt
+fill 2935 100 2938 2936 100 2938 minecraft:coarse_dirt
+fill 2937 100 2938 2938 100 2938 minecraft:snow_block
+fill 2939 100 2938 2941 100 2938 minecraft:gravel
+fill 2959 100 2938 2969 100 2938 minecraft:spruce_planks
+fill 2973 100 2938 2983 100 2938 minecraft:spruce_planks
+fill 2987 100 2938 2997 100 2938 minecraft:spruce_planks
+fill 3001 100 2938 3011 100 2938 minecraft:spruce_planks
+fill 3015 100 2938 3025 100 2938 minecraft:spruce_planks
+fill 3029 100 2938 3039 100 2938 minecraft:spruce_planks
+setblock 3066 100 2938 minecraft:snow_block
+setblock 2936 100 2939 minecraft:gravel
+fill 2937 100 2939 2939 100 2939 minecraft:snow_block
+setblock 2940 100 2939 minecraft:gravel
+fill 2959 100 2939 2969 100 2939 minecraft:spruce_planks
+fill 2973 100 2939 2983 100 2939 minecraft:spruce_planks
+fill 2987 100 2939 2997 100 2939 minecraft:spruce_planks
+fill 3001 100 2939 3011 100 2939 minecraft:spruce_planks
+fill 3015 100 2939 3025 100 2939 minecraft:spruce_planks
+fill 3029 100 2939 3039 100 2939 minecraft:spruce_planks
+setblock 2938 100 2940 minecraft:gravel
+fill 2959 100 2940 2969 100 2940 minecraft:spruce_planks
+fill 2973 100 2940 2983 100 2940 minecraft:spruce_planks
+fill 2987 100 2940 2997 100 2940 minecraft:spruce_planks
+fill 3001 100 2940 3011 100 2940 minecraft:spruce_planks
+fill 3015 100 2940 3025 100 2940 minecraft:spruce_planks
+fill 3029 100 2940 3039 100 2940 minecraft:spruce_planks
+fill 2959 100 2941 2969 100 2941 minecraft:spruce_planks
+fill 2973 100 2941 2983 100 2941 minecraft:spruce_planks
+fill 2987 100 2941 2997 100 2941 minecraft:spruce_planks
+fill 3001 100 2941 3011 100 2941 minecraft:spruce_planks
+fill 3015 100 2941 3025 100 2941 minecraft:spruce_planks
+fill 3029 100 2941 3039 100 2941 minecraft:spruce_planks
+setblock 2952 100 2944 minecraft:cracked_stone_bricks
+setblock 2953 100 2944 minecraft:stone_bricks
+fill 2954 100 2944 2956 100 2944 minecraft:cracked_stone_bricks
+fill 2957 100 2944 2959 100 2944 minecraft:stone_bricks
+setblock 2960 100 2944 minecraft:polished_andesite
+setblock 2961 100 2944 minecraft:stone_bricks
+fill 2962 100 2944 2963 100 2944 minecraft:polished_andesite
+setblock 2964 100 2944 minecraft:cracked_stone_bricks
+fill 2965 100 2944 2966 100 2944 minecraft:polished_andesite
+setblock 2967 100 2944 minecraft:cracked_stone_bricks
+fill 2968 100 2944 2970 100 2944 minecraft:stone_bricks
+setblock 2971 100 2944 minecraft:polished_andesite
+setblock 2972 100 2944 minecraft:cracked_stone_bricks
+fill 2973 100 2944 2974 100 2944 minecraft:stone_bricks
+setblock 2975 100 2944 minecraft:polished_andesite
+setblock 2976 100 2944 minecraft:cracked_stone_bricks
+fill 2977 100 2944 2978 100 2944 minecraft:stone_bricks
+fill 2979 100 2944 2980 100 2944 minecraft:polished_andesite
+setblock 2981 100 2944 minecraft:stone_bricks
+fill 2982 100 2944 2983 100 2944 minecraft:cracked_stone_bricks
+fill 2984 100 2944 2985 100 2944 minecraft:polished_andesite
+setblock 2986 100 2944 minecraft:cracked_stone_bricks
+fill 2987 100 2944 2991 100 2944 minecraft:polished_andesite
+fill 2992 100 2944 2993 100 2944 minecraft:stone_bricks
+setblock 2994 100 2944 minecraft:cracked_stone_bricks
+fill 2995 100 2944 2996 100 2944 minecraft:stone_bricks
+setblock 2997 100 2944 minecraft:polished_andesite
+setblock 2998 100 2944 minecraft:stone_bricks
+setblock 2999 100 2944 minecraft:polished_andesite
+fill 3000 100 2944 3001 100 2944 minecraft:stone_bricks
+setblock 3002 100 2944 minecraft:cracked_stone_bricks
+setblock 3003 100 2944 minecraft:polished_andesite
+fill 3004 100 2944 3007 100 2944 minecraft:stone_bricks
+setblock 3008 100 2944 minecraft:polished_andesite
+fill 3009 100 2944 3010 100 2944 minecraft:stone_bricks
+setblock 3011 100 2944 minecraft:cracked_stone_bricks
+setblock 3012 100 2944 minecraft:stone_bricks
+fill 3013 100 2944 3014 100 2944 minecraft:cracked_stone_bricks
+setblock 3015 100 2944 minecraft:stone_bricks
+fill 3016 100 2944 3018 100 2944 minecraft:cracked_stone_bricks
+fill 3019 100 2944 3022 100 2944 minecraft:stone_bricks
+setblock 3023 100 2944 minecraft:polished_andesite
+setblock 3024 100 2944 minecraft:cracked_stone_bricks
+setblock 3025 100 2944 minecraft:stone_bricks
+setblock 3026 100 2944 minecraft:cracked_stone_bricks
+fill 3027 100 2944 3030 100 2944 minecraft:stone_bricks
+setblock 3031 100 2944 minecraft:cracked_stone_bricks
+setblock 3032 100 2944 minecraft:stone_bricks
+setblock 3033 100 2944 minecraft:cracked_stone_bricks
+setblock 3034 100 2944 minecraft:polished_andesite
+setblock 3035 100 2944 minecraft:stone_bricks
+setblock 3036 100 2944 minecraft:cracked_stone_bricks
+setblock 3037 100 2944 minecraft:stone_bricks
+setblock 3038 100 2944 minecraft:polished_andesite
+fill 3039 100 2944 3040 100 2944 minecraft:stone_bricks
+fill 3041 100 2944 3044 100 2944 minecraft:cracked_stone_bricks
+fill 3045 100 2944 3047 100 2944 minecraft:stone_bricks
+setblock 3048 100 2944 minecraft:polished_andesite
+fill 2952 100 2945 2953 100 2945 minecraft:cracked_stone_bricks
+fill 2954 100 2945 2955 100 2945 minecraft:stone_bricks
+fill 2956 100 2945 2957 100 2945 minecraft:cracked_stone_bricks
+fill 2958 100 2945 2967 100 2945 minecraft:stone_bricks
+setblock 2968 100 2945 minecraft:cracked_stone_bricks
+fill 2969 100 2945 2970 100 2945 minecraft:stone_bricks
+setblock 2971 100 2945 minecraft:cracked_stone_bricks
+setblock 2972 100 2945 minecraft:stone_bricks
+fill 2973 100 2945 2974 100 2945 minecraft:cracked_stone_bricks
+setblock 2975 100 2945 minecraft:stone_bricks
+setblock 2976 100 2945 minecraft:polished_andesite
+fill 2977 100 2945 2982 100 2945 minecraft:cracked_stone_bricks
+fill 2983 100 2945 2985 100 2945 minecraft:polished_andesite
+fill 2986 100 2945 2987 100 2945 minecraft:stone_bricks
+fill 2988 100 2945 2989 100 2945 minecraft:polished_andesite
+fill 2990 100 2945 2993 100 2945 minecraft:stone_bricks
+setblock 2994 100 2945 minecraft:cracked_stone_bricks
+fill 2995 100 2945 2996 100 2945 minecraft:stone_bricks
+setblock 2997 100 2945 minecraft:cracked_stone_bricks
+fill 2998 100 2945 3002 100 2945 minecraft:stone_bricks
+setblock 3003 100 2945 minecraft:cracked_stone_bricks
+fill 3004 100 2945 3010 100 2945 minecraft:stone_bricks
+fill 3011 100 2945 3013 100 2945 minecraft:polished_andesite
+fill 3014 100 2945 3015 100 2945 minecraft:stone_bricks
+setblock 3016 100 2945 minecraft:polished_andesite
+setblock 3017 100 2945 minecraft:stone_bricks
+setblock 3018 100 2945 minecraft:polished_andesite
+setblock 3019 100 2945 minecraft:stone_bricks
+setblock 3020 100 2945 minecraft:polished_andesite
+setblock 3021 100 2945 minecraft:stone_bricks
+setblock 3022 100 2945 minecraft:cracked_stone_bricks
+fill 3023 100 2945 3026 100 2945 minecraft:stone_bricks
+setblock 3027 100 2945 minecraft:polished_andesite
+fill 3028 100 2945 3030 100 2945 minecraft:stone_bricks
+setblock 3031 100 2945 minecraft:cracked_stone_bricks
+setblock 3032 100 2945 minecraft:stone_bricks
+setblock 3033 100 2945 minecraft:polished_andesite
+fill 3034 100 2945 3035 100 2945 minecraft:stone_bricks
+fill 3036 100 2945 3037 100 2945 minecraft:polished_andesite
+fill 3038 100 2945 3039 100 2945 minecraft:cracked_stone_bricks
+setblock 3040 100 2945 minecraft:polished_andesite
+setblock 3041 100 2945 minecraft:stone_bricks
+setblock 3042 100 2945 minecraft:cracked_stone_bricks
+setblock 3043 100 2945 minecraft:polished_andesite
+setblock 3044 100 2945 minecraft:cracked_stone_bricks
+fill 3045 100 2945 3046 100 2945 minecraft:stone_bricks
+setblock 3047 100 2945 minecraft:polished_andesite
+setblock 3048 100 2945 minecraft:stone_bricks
+fill 2952 100 2946 2955 100 2946 minecraft:stone_bricks
+setblock 2956 100 2946 minecraft:cracked_stone_bricks
+setblock 2957 100 2946 minecraft:stone_bricks
+setblock 2958 100 2946 minecraft:polished_andesite
+setblock 2959 100 2946 minecraft:stone_bricks
+setblock 2960 100 2946 minecraft:polished_andesite
+fill 2961 100 2946 2962 100 2946 minecraft:cracked_stone_bricks
+setblock 2963 100 2946 minecraft:polished_andesite
+setblock 2964 100 2946 minecraft:stone_bricks
+setblock 2965 100 2946 minecraft:polished_andesite
+setblock 2966 100 2946 minecraft:stone_bricks
+fill 2967 100 2946 2970 100 2946 minecraft:polished_andesite
+setblock 2971 100 2946 minecraft:stone_bricks
+fill 2972 100 2946 2973 100 2946 minecraft:polished_andesite
+setblock 2974 100 2946 minecraft:stone_bricks
+setblock 2975 100 2946 minecraft:polished_andesite
+setblock 2976 100 2946 minecraft:cracked_stone_bricks
+fill 2977 100 2946 2978 100 2946 minecraft:stone_bricks
+setblock 2979 100 2946 minecraft:cracked_stone_bricks
+setblock 2980 100 2946 minecraft:stone_bricks
+fill 2981 100 2946 2983 100 2946 minecraft:polished_andesite
+fill 2984 100 2946 2985 100 2946 minecraft:stone_bricks
+setblock 2986 100 2946 minecraft:polished_andesite
+fill 2987 100 2946 2989 100 2946 minecraft:stone_bricks
 setblock 2990 100 2946 minecraft:cracked_stone_bricks
-fill 2991 100 2946 2995 100 2946 minecraft:polished_andesite
-setblock 2996 100 2946 minecraft:stone_bricks
-setblock 2997 100 2946 minecraft:cracked_stone_bricks
-fill 2998 100 2946 3000 100 2946 minecraft:stone_bricks
+setblock 2991 100 2946 minecraft:stone_bricks
+setblock 2992 100 2946 minecraft:polished_andesite
+fill 2993 100 2946 2995 100 2946 minecraft:stone_bricks
+setblock 2996 100 2946 minecraft:cracked_stone_bricks
+setblock 2997 100 2946 minecraft:stone_bricks
+fill 2998 100 2946 3000 100 2946 minecraft:cracked_stone_bricks
 setblock 3001 100 2946 minecraft:polished_andesite
-fill 3002 100 2946 3005 100 2946 minecraft:stone_bricks
-fill 3006 100 2946 3007 100 2946 minecraft:cracked_stone_bricks
-setblock 3008 100 2946 minecraft:polished_andesite
-setblock 3009 100 2946 minecraft:stone_bricks
-setblock 3010 100 2946 minecraft:cracked_stone_bricks
-fill 3011 100 2946 3014 100 2946 minecraft:stone_bricks
-setblock 3015 100 2946 minecraft:polished_andesite
-setblock 3016 100 2946 minecraft:stone_bricks
-setblock 3017 100 2946 minecraft:cracked_stone_bricks
+setblock 3002 100 2946 minecraft:cracked_stone_bricks
+fill 3003 100 2946 3004 100 2946 minecraft:stone_bricks
+setblock 3005 100 2946 minecraft:polished_andesite
+fill 3006 100 2946 3007 100 2946 minecraft:stone_bricks
+setblock 3008 100 2946 minecraft:cracked_stone_bricks
+fill 3009 100 2946 3010 100 2946 minecraft:stone_bricks
+fill 3011 100 2946 3012 100 2946 minecraft:polished_andesite
+fill 3013 100 2946 3015 100 2946 minecraft:stone_bricks
+setblock 3016 100 2946 minecraft:polished_andesite
+setblock 3017 100 2946 minecraft:stone_bricks
 setblock 3018 100 2946 minecraft:polished_andesite
-fill 3019 100 2946 3020 100 2946 minecraft:cracked_stone_bricks
-fill 3021 100 2946 3022 100 2946 minecraft:stone_bricks
-setblock 3023 100 2946 minecraft:polished_andesite
-setblock 3024 100 2946 minecraft:stone_bricks
-fill 3025 100 2946 3026 100 2946 minecraft:polished_andesite
-setblock 3027 100 2946 minecraft:stone_bricks
-setblock 3028 100 2946 minecraft:cracked_stone_bricks
-setblock 3029 100 2946 minecraft:polished_andesite
-fill 3030 100 2946 3032 100 2946 minecraft:stone_bricks
-setblock 3033 100 2946 minecraft:cracked_stone_bricks
-fill 3034 100 2946 3035 100 2946 minecraft:stone_bricks
-setblock 3036 100 2946 minecraft:polished_andesite
-setblock 3037 100 2946 minecraft:stone_bricks
-setblock 3038 100 2946 minecraft:polished_andesite
-setblock 3039 100 2946 minecraft:cracked_stone_bricks
-setblock 3040 100 2946 minecraft:polished_andesite
-setblock 3041 100 2946 minecraft:cracked_stone_bricks
-setblock 3042 100 2946 minecraft:polished_andesite
-fill 3043 100 2946 3044 100 2946 minecraft:cracked_stone_bricks
+setblock 3019 100 2946 minecraft:cracked_stone_bricks
+fill 3020 100 2946 3021 100 2946 minecraft:polished_andesite
+fill 3022 100 2946 3025 100 2946 minecraft:cracked_stone_bricks
+fill 3026 100 2946 3029 100 2946 minecraft:stone_bricks
+setblock 3030 100 2946 minecraft:polished_andesite
+setblock 3031 100 2946 minecraft:cracked_stone_bricks
+fill 3032 100 2946 3033 100 2946 minecraft:stone_bricks
+fill 3034 100 2946 3035 100 2946 minecraft:polished_andesite
+setblock 3036 100 2946 minecraft:stone_bricks
+fill 3037 100 2946 3038 100 2946 minecraft:polished_andesite
+setblock 3039 100 2946 minecraft:stone_bricks
+setblock 3040 100 2946 minecraft:cracked_stone_bricks
+setblock 3041 100 2946 minecraft:stone_bricks
+fill 3042 100 2946 3043 100 2946 minecraft:polished_andesite
+setblock 3044 100 2946 minecraft:stone_bricks
 setblock 3045 100 2946 minecraft:polished_andesite
-setblock 3046 100 2946 minecraft:stone_bricks
+setblock 3046 100 2946 minecraft:cracked_stone_bricks
+fill 3047 100 2946 3048 100 2946 minecraft:polished_andesite
+setblock 2952 100 2947 minecraft:cracked_stone_bricks
+setblock 2953 100 2947 minecraft:stone_bricks
 setblock 2954 100 2947 minecraft:polished_andesite
 setblock 2955 100 2947 minecraft:stone_bricks
 fill 2956 100 2947 2957 100 2947 minecraft:polished_andesite
-fill 2958 100 2947 2963 100 2947 minecraft:stone_bricks
-setblock 2964 100 2947 minecraft:cracked_stone_bricks
-setblock 2965 100 2947 minecraft:stone_bricks
-setblock 2966 100 2947 minecraft:cracked_stone_bricks
-setblock 2967 100 2947 minecraft:polished_andesite
-setblock 2968 100 2947 minecraft:cracked_stone_bricks
-fill 2969 100 2947 2970 100 2947 minecraft:stone_bricks
-setblock 2971 100 2947 minecraft:polished_andesite
-fill 2972 100 2947 2973 100 2947 minecraft:stone_bricks
-fill 2974 100 2947 2975 100 2947 minecraft:polished_andesite
-fill 2976 100 2947 2978 100 2947 minecraft:stone_bricks
-setblock 2979 100 2947 minecraft:polished_andesite
-setblock 2980 100 2947 minecraft:stone_bricks
-setblock 2981 100 2947 minecraft:polished_andesite
-fill 2982 100 2947 2983 100 2947 minecraft:stone_bricks
-setblock 2984 100 2947 minecraft:cracked_stone_bricks
-fill 2985 100 2947 2986 100 2947 minecraft:stone_bricks
-setblock 2987 100 2947 minecraft:cracked_stone_bricks
-fill 2988 100 2947 2989 100 2947 minecraft:stone_bricks
+setblock 2958 100 2947 minecraft:stone_bricks
+setblock 2959 100 2947 minecraft:cracked_stone_bricks
+setblock 2960 100 2947 minecraft:stone_bricks
+setblock 2961 100 2947 minecraft:polished_andesite
+fill 2962 100 2947 2966 100 2947 minecraft:stone_bricks
+setblock 2967 100 2947 minecraft:cracked_stone_bricks
+setblock 2968 100 2947 minecraft:stone_bricks
+setblock 2969 100 2947 minecraft:polished_andesite
+fill 2970 100 2947 2971 100 2947 minecraft:stone_bricks
+setblock 2972 100 2947 minecraft:cracked_stone_bricks
+fill 2973 100 2947 2975 100 2947 minecraft:polished_andesite
+fill 2976 100 2947 2977 100 2947 minecraft:stone_bricks
+fill 2978 100 2947 2979 100 2947 minecraft:polished_andesite
+setblock 2980 100 2947 minecraft:cracked_stone_bricks
+setblock 2981 100 2947 minecraft:stone_bricks
+fill 2982 100 2947 2983 100 2947 minecraft:polished_andesite
+fill 2984 100 2947 2989 100 2947 minecraft:stone_bricks
 setblock 2990 100 2947 minecraft:polished_andesite
 setblock 2991 100 2947 minecraft:stone_bricks
 setblock 2992 100 2947 minecraft:polished_andesite
-setblock 2993 100 2947 minecraft:cracked_stone_bricks
-setblock 2994 100 2947 minecraft:polished_andesite
-setblock 2995 100 2947 minecraft:stone_bricks
-setblock 2996 100 2947 minecraft:cracked_stone_bricks
-setblock 2997 100 2947 minecraft:stone_bricks
-fill 2998 100 2947 2999 100 2947 minecraft:cracked_stone_bricks
-fill 3000 100 2947 3002 100 2947 minecraft:stone_bricks
-setblock 3003 100 2947 minecraft:cracked_stone_bricks
-fill 3004 100 2947 3005 100 2947 minecraft:stone_bricks
-setblock 3006 100 2947 minecraft:cracked_stone_bricks
-setblock 3007 100 2947 minecraft:stone_bricks
+fill 2993 100 2947 2996 100 2947 minecraft:stone_bricks
+setblock 2997 100 2947 minecraft:cracked_stone_bricks
+setblock 2998 100 2947 minecraft:polished_andesite
+setblock 2999 100 2947 minecraft:stone_bricks
+setblock 3000 100 2947 minecraft:polished_andesite
+setblock 3001 100 2947 minecraft:cracked_stone_bricks
+fill 3002 100 2947 3003 100 2947 minecraft:stone_bricks
+fill 3004 100 2947 3005 100 2947 minecraft:cracked_stone_bricks
+setblock 3006 100 2947 minecraft:stone_bricks
+setblock 3007 100 2947 minecraft:cracked_stone_bricks
 setblock 3008 100 2947 minecraft:polished_andesite
 setblock 3009 100 2947 minecraft:cracked_stone_bricks
 setblock 3010 100 2947 minecraft:polished_andesite
-setblock 3011 100 2947 minecraft:cracked_stone_bricks
-setblock 3012 100 2947 minecraft:polished_andesite
-fill 3013 100 2947 3014 100 2947 minecraft:cracked_stone_bricks
-fill 3015 100 2947 3016 100 2947 minecraft:stone_bricks
-setblock 3017 100 2947 minecraft:polished_andesite
-setblock 3018 100 2947 minecraft:cracked_stone_bricks
+setblock 3011 100 2947 minecraft:stone_bricks
+fill 3012 100 2947 3017 100 2947 minecraft:cracked_stone_bricks
+setblock 3018 100 2947 minecraft:polished_andesite
 fill 3019 100 2947 3020 100 2947 minecraft:stone_bricks
-setblock 3021 100 2947 minecraft:polished_andesite
-fill 3022 100 2947 3023 100 2947 minecraft:stone_bricks
-setblock 3024 100 2947 minecraft:polished_andesite
-setblock 3025 100 2947 minecraft:stone_bricks
-setblock 3026 100 2947 minecraft:polished_andesite
-fill 3027 100 2947 3029 100 2947 minecraft:stone_bricks
-setblock 3030 100 2947 minecraft:polished_andesite
-fill 3031 100 2947 3032 100 2947 minecraft:stone_bricks
-setblock 3033 100 2947 minecraft:polished_andesite
-setblock 3034 100 2947 minecraft:stone_bricks
-fill 3035 100 2947 3036 100 2947 minecraft:polished_andesite
-setblock 3037 100 2947 minecraft:stone_bricks
-fill 3038 100 2947 3039 100 2947 minecraft:cracked_stone_bricks
-setblock 3040 100 2947 minecraft:stone_bricks
-setblock 3041 100 2947 minecraft:polished_andesite
-setblock 3042 100 2947 minecraft:cracked_stone_bricks
-setblock 3043 100 2947 minecraft:stone_bricks
+setblock 3021 100 2947 minecraft:cracked_stone_bricks
+setblock 3022 100 2947 minecraft:polished_andesite
+fill 3023 100 2947 3027 100 2947 minecraft:stone_bricks
+setblock 3028 100 2947 minecraft:polished_andesite
+fill 3029 100 2947 3030 100 2947 minecraft:stone_bricks
+setblock 3031 100 2947 minecraft:cracked_stone_bricks
+setblock 3032 100 2947 minecraft:polished_andesite
+fill 3033 100 2947 3035 100 2947 minecraft:stone_bricks
+fill 3036 100 2947 3037 100 2947 minecraft:cracked_stone_bricks
+fill 3038 100 2947 3039 100 2947 minecraft:stone_bricks
+setblock 3040 100 2947 minecraft:cracked_stone_bricks
+fill 3041 100 2947 3042 100 2947 minecraft:stone_bricks
+setblock 3043 100 2947 minecraft:polished_andesite
 setblock 3044 100 2947 minecraft:cracked_stone_bricks
-setblock 3045 100 2947 minecraft:polished_andesite
-setblock 3046 100 2947 minecraft:stone_bricks
-setblock 2954 100 2948 minecraft:polished_andesite
-fill 2955 100 2948 2956 100 2948 minecraft:cracked_stone_bricks
-setblock 2957 100 2948 minecraft:stone_bricks
-fill 2958 100 2948 2960 100 2948 minecraft:cracked_stone_bricks
-fill 2961 100 2948 2969 100 2948 minecraft:stone_bricks
-setblock 2970 100 2948 minecraft:polished_andesite
-setblock 2971 100 2948 minecraft:stone_bricks
-setblock 2972 100 2948 minecraft:cracked_stone_bricks
-fill 2973 100 2948 2976 100 2948 minecraft:stone_bricks
+fill 3045 100 2947 3048 100 2947 minecraft:stone_bricks
+setblock 2952 100 2948 minecraft:stone_bricks
+setblock 2953 100 2948 minecraft:polished_andesite
+fill 2954 100 2948 2955 100 2948 minecraft:stone_bricks
+setblock 2956 100 2948 minecraft:polished_andesite
+fill 2957 100 2948 2958 100 2948 minecraft:cracked_stone_bricks
+fill 2959 100 2948 2960 100 2948 minecraft:stone_bricks
+fill 2961 100 2948 2962 100 2948 minecraft:cracked_stone_bricks
+setblock 2963 100 2948 minecraft:polished_andesite
+fill 2964 100 2948 2965 100 2948 minecraft:cracked_stone_bricks
+setblock 2966 100 2948 minecraft:stone_bricks
+fill 2967 100 2948 2968 100 2948 minecraft:cracked_stone_bricks
+setblock 2969 100 2948 minecraft:stone_bricks
+setblock 2970 100 2948 minecraft:cracked_stone_bricks
+setblock 2971 100 2948 minecraft:polished_andesite
+setblock 2972 100 2948 minecraft:stone_bricks
+setblock 2973 100 2948 minecraft:polished_andesite
+setblock 2974 100 2948 minecraft:stone_bricks
+setblock 2975 100 2948 minecraft:cracked_stone_bricks
+setblock 2976 100 2948 minecraft:stone_bricks
 setblock 2977 100 2948 minecraft:polished_andesite
-fill 2978 100 2948 2979 100 2948 minecraft:stone_bricks
-setblock 2980 100 2948 minecraft:polished_andesite
-setblock 2981 100 2948 minecraft:stone_bricks
-setblock 2982 100 2948 minecraft:polished_andesite
+fill 2978 100 2948 2981 100 2948 minecraft:stone_bricks
+setblock 2982 100 2948 minecraft:cracked_stone_bricks
 setblock 2983 100 2948 minecraft:stone_bricks
-setblock 2984 100 2948 minecraft:cracked_stone_bricks
-fill 2985 100 2948 2995 100 2948 minecraft:stone_bricks
-fill 2996 100 2948 2998 100 2948 minecraft:polished_andesite
-setblock 2999 100 2948 minecraft:stone_bricks
-setblock 3000 100 2948 minecraft:polished_andesite
-fill 3001 100 2948 3002 100 2948 minecraft:stone_bricks
-setblock 3003 100 2948 minecraft:cracked_stone_bricks
-setblock 3004 100 2948 minecraft:polished_andesite
-fill 3005 100 2948 3009 100 2948 minecraft:stone_bricks
-setblock 3010 100 2948 minecraft:cracked_stone_bricks
-fill 3011 100 2948 3013 100 2948 minecraft:polished_andesite
-setblock 3014 100 2948 minecraft:stone_bricks
+fill 2984 100 2948 2985 100 2948 minecraft:polished_andesite
+setblock 2986 100 2948 minecraft:stone_bricks
+setblock 2987 100 2948 minecraft:cracked_stone_bricks
+fill 2988 100 2948 2992 100 2948 minecraft:polished_andesite
+setblock 2993 100 2948 minecraft:stone_bricks
+setblock 2994 100 2948 minecraft:cracked_stone_bricks
+fill 2995 100 2948 2997 100 2948 minecraft:stone_bricks
+setblock 2998 100 2948 minecraft:polished_andesite
+fill 2999 100 2948 3002 100 2948 minecraft:stone_bricks
+fill 3003 100 2948 3004 100 2948 minecraft:cracked_stone_bricks
+setblock 3005 100 2948 minecraft:polished_andesite
+setblock 3006 100 2948 minecraft:stone_bricks
+setblock 3007 100 2948 minecraft:cracked_stone_bricks
+fill 3008 100 2948 3011 100 2948 minecraft:stone_bricks
+setblock 3012 100 2948 minecraft:polished_andesite
+setblock 3013 100 2948 minecraft:stone_bricks
+setblock 3014 100 2948 minecraft:cracked_stone_bricks
 setblock 3015 100 2948 minecraft:polished_andesite
-fill 3016 100 2948 3018 100 2948 minecraft:cracked_stone_bricks
-setblock 3019 100 2948 minecraft:polished_andesite
-setblock 3020 100 2948 minecraft:stone_bricks
-fill 3021 100 2948 3023 100 2948 minecraft:polished_andesite
+fill 3016 100 2948 3017 100 2948 minecraft:cracked_stone_bricks
+fill 3018 100 2948 3019 100 2948 minecraft:stone_bricks
+setblock 3020 100 2948 minecraft:polished_andesite
+setblock 3021 100 2948 minecraft:stone_bricks
+fill 3022 100 2948 3023 100 2948 minecraft:polished_andesite
 setblock 3024 100 2948 minecraft:stone_bricks
-setblock 3025 100 2948 minecraft:polished_andesite
-setblock 3026 100 2948 minecraft:cracked_stone_bricks
-fill 3027 100 2948 3028 100 2948 minecraft:polished_andesite
-setblock 3029 100 2948 minecraft:cracked_stone_bricks
-fill 3030 100 2948 3031 100 2948 minecraft:stone_bricks
-setblock 3032 100 2948 minecraft:cracked_stone_bricks
+setblock 3025 100 2948 minecraft:cracked_stone_bricks
+setblock 3026 100 2948 minecraft:polished_andesite
+fill 3027 100 2948 3029 100 2948 minecraft:stone_bricks
+setblock 3030 100 2948 minecraft:cracked_stone_bricks
+fill 3031 100 2948 3032 100 2948 minecraft:stone_bricks
 setblock 3033 100 2948 minecraft:polished_andesite
-setblock 3034 100 2948 minecraft:cracked_stone_bricks
-setblock 3035 100 2948 minecraft:stone_bricks
-fill 3036 100 2948 3037 100 2948 minecraft:cracked_stone_bricks
-fill 3038 100 2948 3039 100 2948 minecraft:polished_andesite
-fill 3040 100 2948 3042 100 2948 minecraft:cracked_stone_bricks
-setblock 3043 100 2948 minecraft:polished_andesite
-fill 3044 100 2948 3045 100 2948 minecraft:stone_bricks
-setblock 3046 100 2948 minecraft:polished_andesite
-setblock 2954 100 2949 minecraft:stone_bricks
-setblock 2955 100 2949 minecraft:cracked_stone_bricks
-setblock 2956 100 2949 minecraft:stone_bricks
-setblock 2957 100 2949 minecraft:polished_andesite
-setblock 2958 100 2949 minecraft:stone_bricks
-fill 2959 100 2949 2960 100 2949 minecraft:cracked_stone_bricks
-setblock 2961 100 2949 minecraft:stone_bricks
-setblock 2962 100 2949 minecraft:cracked_stone_bricks
-fill 2963 100 2949 2964 100 2949 minecraft:polished_andesite
-setblock 2965 100 2949 minecraft:cracked_stone_bricks
-setblock 2966 100 2949 minecraft:stone_bricks
-setblock 2967 100 2949 minecraft:cracked_stone_bricks
-fill 2968 100 2949 2969 100 2949 minecraft:stone_bricks
-setblock 2970 100 2949 minecraft:polished_andesite
-setblock 2971 100 2949 minecraft:cracked_stone_bricks
-fill 2972 100 2949 2973 100 2949 minecraft:stone_bricks
-setblock 2974 100 2949 minecraft:cracked_stone_bricks
-setblock 2975 100 2949 minecraft:polished_andesite
-setblock 2976 100 2949 minecraft:stone_bricks
-setblock 2977 100 2949 minecraft:polished_andesite
-fill 2978 100 2949 2979 100 2949 minecraft:stone_bricks
-setblock 2980 100 2949 minecraft:polished_andesite
-setblock 2981 100 2949 minecraft:stone_bricks
-fill 2982 100 2949 2983 100 2949 minecraft:cracked_stone_bricks
-setblock 2984 100 2949 minecraft:stone_bricks
-fill 2985 100 2949 2987 100 2949 minecraft:cracked_stone_bricks
-setblock 2988 100 2949 minecraft:polished_andesite
-fill 2989 100 2949 2992 100 2949 minecraft:stone_bricks
-setblock 2993 100 2949 minecraft:polished_andesite
-setblock 2994 100 2949 minecraft:cracked_stone_bricks
-setblock 2995 100 2949 minecraft:stone_bricks
-fill 2996 100 2949 2997 100 2949 minecraft:cracked_stone_bricks
-fill 2998 100 2949 2999 100 2949 minecraft:stone_bricks
-setblock 3000 100 2949 minecraft:polished_andesite
+setblock 3034 100 2948 minecraft:stone_bricks
+setblock 3035 100 2948 minecraft:polished_andesite
+setblock 3036 100 2948 minecraft:cracked_stone_bricks
+setblock 3037 100 2948 minecraft:polished_andesite
+setblock 3038 100 2948 minecraft:cracked_stone_bricks
+fill 3039 100 2948 3044 100 2948 minecraft:polished_andesite
+setblock 3045 100 2948 minecraft:stone_bricks
+setblock 3046 100 2948 minecraft:cracked_stone_bricks
+setblock 3047 100 2948 minecraft:polished_andesite
+setblock 3048 100 2948 minecraft:cracked_stone_bricks
+setblock 2998 100 2949 minecraft:cracked_stone_bricks
+fill 2999 100 2949 3000 100 2949 minecraft:polished_andesite
 setblock 3001 100 2949 minecraft:stone_bricks
-fill 3002 100 2949 3003 100 2949 minecraft:cracked_stone_bricks
-setblock 3004 100 2949 minecraft:stone_bricks
-setblock 3005 100 2949 minecraft:cracked_stone_bricks
-fill 3006 100 2949 3012 100 2949 minecraft:stone_bricks
-setblock 3013 100 2949 minecraft:polished_andesite
-setblock 3014 100 2949 minecraft:stone_bricks
-setblock 3015 100 2949 minecraft:cracked_stone_bricks
-setblock 3016 100 2949 minecraft:stone_bricks
-setblock 3017 100 2949 minecraft:polished_andesite
-fill 3018 100 2949 3021 100 2949 minecraft:stone_bricks
-setblock 3022 100 2949 minecraft:polished_andesite
-fill 3023 100 2949 3028 100 2949 minecraft:stone_bricks
-fill 3029 100 2949 3031 100 2949 minecraft:polished_andesite
-setblock 3032 100 2949 minecraft:cracked_stone_bricks
-setblock 3033 100 2949 minecraft:stone_bricks
-fill 3034 100 2949 3035 100 2949 minecraft:cracked_stone_bricks
-setblock 3036 100 2949 minecraft:stone_bricks
-setblock 3037 100 2949 minecraft:polished_andesite
-setblock 3038 100 2949 minecraft:stone_bricks
-setblock 3039 100 2949 minecraft:polished_andesite
-fill 3040 100 2949 3041 100 2949 minecraft:stone_bricks
-setblock 3042 100 2949 minecraft:cracked_stone_bricks
-setblock 3043 100 2949 minecraft:stone_bricks
-setblock 3044 100 2949 minecraft:polished_andesite
-setblock 3045 100 2949 minecraft:stone_bricks
-setblock 3046 100 2949 minecraft:cracked_stone_bricks
+setblock 3002 100 2949 minecraft:cracked_stone_bricks
 setblock 2998 100 2950 minecraft:polished_andesite
 setblock 2999 100 2950 minecraft:cracked_stone_bricks
 setblock 3000 100 2950 minecraft:polished_andesite
@@ -1917,66 +2022,130 @@ setblock 2998 100 3051 minecraft:cracked_stone_bricks
 setblock 2999 100 3051 minecraft:stone_bricks
 setblock 3000 100 3051 minecraft:polished_andesite
 fill 3001 100 3051 3002 100 3051 minecraft:stone_bricks
+setblock 3058 100 3051 minecraft:packed_ice
+fill 2920 100 3052 2928 100 3052 minecraft:spruce_planks
 fill 2998 100 3052 3000 100 3052 minecraft:polished_andesite
 fill 3001 100 3052 3002 100 3052 minecraft:stone_bricks
+fill 3052 100 3052 3064 100 3052 minecraft:packed_ice
+fill 2920 100 3053 2928 100 3053 minecraft:spruce_planks
 fill 2998 100 3053 2999 100 3053 minecraft:cracked_stone_bricks
 setblock 3000 100 3053 minecraft:stone_bricks
 setblock 3001 100 3053 minecraft:cracked_stone_bricks
 setblock 3002 100 3053 minecraft:stone_bricks
+fill 3050 100 3053 3066 100 3053 minecraft:packed_ice
+fill 2920 100 3054 2928 100 3054 minecraft:spruce_planks
 fill 2998 100 3054 2999 100 3054 minecraft:polished_andesite
 setblock 3000 100 3054 minecraft:stone_bricks
 setblock 3001 100 3054 minecraft:cracked_stone_bricks
 setblock 3002 100 3054 minecraft:stone_bricks
+fill 3048 100 3054 3068 100 3054 minecraft:packed_ice
+fill 2920 100 3055 2928 100 3055 minecraft:spruce_planks
 setblock 2998 100 3055 minecraft:stone_bricks
 setblock 2999 100 3055 minecraft:polished_andesite
 setblock 3000 100 3055 minecraft:cracked_stone_bricks
 setblock 3001 100 3055 minecraft:polished_andesite
 setblock 3002 100 3055 minecraft:stone_bricks
+fill 3047 100 3055 3069 100 3055 minecraft:packed_ice
+fill 2920 100 3056 2928 100 3056 minecraft:spruce_planks
 setblock 2998 100 3056 minecraft:cracked_stone_bricks
 fill 2999 100 3056 3002 100 3056 minecraft:stone_bricks
+fill 3046 100 3056 3070 100 3056 minecraft:packed_ice
+fill 2920 100 3057 2928 100 3057 minecraft:spruce_planks
 setblock 2998 100 3057 minecraft:cracked_stone_bricks
 setblock 2999 100 3057 minecraft:polished_andesite
 setblock 3000 100 3057 minecraft:cracked_stone_bricks
 fill 3001 100 3057 3002 100 3057 minecraft:stone_bricks
+fill 3045 100 3057 3071 100 3057 minecraft:packed_ice
+fill 2920 100 3058 2928 100 3058 minecraft:spruce_planks
+setblock 2938 100 3058 minecraft:coarse_dirt
 setblock 2998 100 3058 minecraft:stone_bricks
 setblock 2999 100 3058 minecraft:cracked_stone_bricks
 fill 3000 100 3058 3002 100 3058 minecraft:stone_bricks
+fill 3045 100 3058 3071 100 3058 minecraft:packed_ice
+setblock 2936 100 3059 minecraft:coarse_dirt
+setblock 2937 100 3059 minecraft:snow_block
+fill 2938 100 3059 2939 100 3059 minecraft:gravel
+setblock 2940 100 3059 minecraft:snow_block
 fill 2998 100 3059 2999 100 3059 minecraft:stone_bricks
 setblock 3000 100 3059 minecraft:polished_andesite
 fill 3001 100 3059 3002 100 3059 minecraft:cracked_stone_bricks
+fill 3045 100 3059 3071 100 3059 minecraft:packed_ice
+fill 2935 100 3060 2936 100 3060 minecraft:coarse_dirt
+setblock 2937 100 3060 minecraft:snow_block
+setblock 2938 100 3060 minecraft:gravel
+fill 2939 100 3060 2940 100 3060 minecraft:snow_block
+setblock 2941 100 3060 minecraft:gravel
 setblock 2998 100 3060 minecraft:stone_bricks
 setblock 2999 100 3060 minecraft:cracked_stone_bricks
 fill 3000 100 3060 3001 100 3060 minecraft:stone_bricks
 setblock 3002 100 3060 minecraft:polished_andesite
+fill 3044 100 3060 3072 100 3060 minecraft:packed_ice
+fill 2935 100 3061 2936 100 3061 minecraft:snow_block
+setblock 2937 100 3061 minecraft:coarse_dirt
+fill 2938 100 3061 2939 100 3061 minecraft:gravel
+fill 2940 100 3061 2941 100 3061 minecraft:snow_block
 setblock 2998 100 3061 minecraft:polished_andesite
 setblock 2999 100 3061 minecraft:stone_bricks
 setblock 3000 100 3061 minecraft:cracked_stone_bricks
 setblock 3001 100 3061 minecraft:stone_bricks
 setblock 3002 100 3061 minecraft:polished_andesite
+fill 3045 100 3061 3071 100 3061 minecraft:packed_ice
+setblock 2934 100 3062 minecraft:snow_block
+setblock 2935 100 3062 minecraft:gravel
+setblock 2936 100 3062 minecraft:snow_block
+fill 2937 100 3062 2938 100 3062 minecraft:coarse_dirt
+fill 2939 100 3062 2940 100 3062 minecraft:snow_block
+setblock 2941 100 3062 minecraft:gravel
+setblock 2942 100 3062 minecraft:snow_block
 fill 2998 100 3062 3000 100 3062 minecraft:stone_bricks
 setblock 3001 100 3062 minecraft:polished_andesite
 setblock 3002 100 3062 minecraft:stone_bricks
+fill 3045 100 3062 3071 100 3062 minecraft:packed_ice
+setblock 2935 100 3063 minecraft:coarse_dirt
+fill 2936 100 3063 2937 100 3063 minecraft:snow_block
+fill 2938 100 3063 2940 100 3063 minecraft:coarse_dirt
+setblock 2941 100 3063 minecraft:gravel
 setblock 2998 100 3063 minecraft:stone_bricks
 setblock 2999 100 3063 minecraft:polished_andesite
 fill 3000 100 3063 3001 100 3063 minecraft:stone_bricks
 setblock 3002 100 3063 minecraft:cracked_stone_bricks
+fill 3045 100 3063 3071 100 3063 minecraft:packed_ice
+setblock 2935 100 3064 minecraft:snow_block
+setblock 2936 100 3064 minecraft:gravel
+setblock 2937 100 3064 minecraft:coarse_dirt
+setblock 2938 100 3064 minecraft:gravel
+setblock 2939 100 3064 minecraft:snow_block
+setblock 2940 100 3064 minecraft:coarse_dirt
+setblock 2941 100 3064 minecraft:snow_block
 setblock 2998 100 3064 minecraft:cracked_stone_bricks
 fill 2999 100 3064 3000 100 3064 minecraft:polished_andesite
 setblock 3001 100 3064 minecraft:stone_bricks
 setblock 3002 100 3064 minecraft:cracked_stone_bricks
+fill 3046 100 3064 3070 100 3064 minecraft:packed_ice
+setblock 2936 100 3065 minecraft:snow_block
+setblock 2937 100 3065 minecraft:coarse_dirt
+setblock 2938 100 3065 minecraft:snow_block
+setblock 2939 100 3065 minecraft:coarse_dirt
+setblock 2940 100 3065 minecraft:snow_block
 setblock 2998 100 3065 minecraft:cracked_stone_bricks
 fill 2999 100 3065 3000 100 3065 minecraft:stone_bricks
 fill 3001 100 3065 3002 100 3065 minecraft:cracked_stone_bricks
+fill 3047 100 3065 3069 100 3065 minecraft:packed_ice
+setblock 2938 100 3066 minecraft:gravel
 setblock 2998 100 3066 minecraft:stone_bricks
 fill 2999 100 3066 3001 100 3066 minecraft:polished_andesite
 setblock 3002 100 3066 minecraft:cracked_stone_bricks
+fill 3048 100 3066 3068 100 3066 minecraft:packed_ice
 fill 2998 100 3067 3001 100 3067 minecraft:stone_bricks
 setblock 3002 100 3067 minecraft:cracked_stone_bricks
+fill 3050 100 3067 3066 100 3067 minecraft:packed_ice
 fill 2998 100 3068 3001 100 3068 minecraft:polished_andesite
 setblock 3002 100 3068 minecraft:stone_bricks
+fill 3052 100 3068 3064 100 3068 minecraft:packed_ice
 fill 2998 100 3069 3000 100 3069 minecraft:stone_bricks
 setblock 3001 100 3069 minecraft:polished_andesite
 setblock 3002 100 3069 minecraft:stone_bricks
+setblock 3058 100 3069 minecraft:packed_ice
 setblock 2998 100 3070 minecraft:polished_andesite
 setblock 2999 100 3070 minecraft:stone_bricks
 setblock 3000 100 3070 minecraft:polished_andesite
@@ -2003,498 +2172,329 @@ fill 3001 100 3075 3002 100 3075 minecraft:stone_bricks
 fill 2998 100 3076 3002 100 3076 minecraft:polished_deepslate
 fill 2996 100 3077 2997 100 3077 minecraft:polished_deepslate
 setblock 2998 100 3077 minecraft:stone_bricks
-setblock 2999 100 3077 minecraft:polished_andesite
-fill 3000 100 3077 3002 100 3077 minecraft:stone_bricks
+fill 2999 100 3077 3000 100 3077 minecraft:polished_andesite
+setblock 3001 100 3077 minecraft:stone_bricks
+setblock 3002 100 3077 minecraft:polished_andesite
 fill 3003 100 3077 3004 100 3077 minecraft:polished_deepslate
 fill 2994 100 3078 2995 100 3078 minecraft:polished_deepslate
-fill 2996 100 3078 2997 100 3078 minecraft:polished_andesite
-setblock 2998 100 3078 minecraft:stone_bricks
-setblock 2999 100 3078 minecraft:polished_andesite
-setblock 3000 100 3078 minecraft:cracked_stone_bricks
-setblock 3001 100 3078 minecraft:stone_bricks
-setblock 3002 100 3078 minecraft:polished_andesite
-setblock 3003 100 3078 minecraft:cracked_stone_bricks
-setblock 3004 100 3078 minecraft:stone_bricks
+fill 2996 100 3078 2997 100 3078 minecraft:stone_bricks
+setblock 2998 100 3078 minecraft:cracked_stone_bricks
+fill 2999 100 3078 3000 100 3078 minecraft:stone_bricks
+fill 3001 100 3078 3004 100 3078 minecraft:cracked_stone_bricks
 fill 3005 100 3078 3006 100 3078 minecraft:polished_deepslate
 setblock 2994 100 3079 minecraft:polished_deepslate
-setblock 2995 100 3079 minecraft:polished_andesite
-fill 2996 100 3079 3001 100 3079 minecraft:cracked_stone_bricks
-fill 3002 100 3079 3005 100 3079 minecraft:stone_bricks
+setblock 2995 100 3079 minecraft:stone_bricks
+fill 2996 100 3079 2997 100 3079 minecraft:cracked_stone_bricks
+fill 2998 100 3079 2999 100 3079 minecraft:polished_andesite
+setblock 3000 100 3079 minecraft:stone_bricks
+setblock 3001 100 3079 minecraft:cracked_stone_bricks
+fill 3002 100 3079 3004 100 3079 minecraft:stone_bricks
+setblock 3005 100 3079 minecraft:polished_andesite
 setblock 3006 100 3079 minecraft:polished_deepslate
 setblock 2993 100 3080 minecraft:polished_deepslate
-fill 2994 100 3080 2998 100 3080 minecraft:cracked_stone_bricks
-setblock 2999 100 3080 minecraft:polished_andesite
-fill 3000 100 3080 3001 100 3080 minecraft:stone_bricks
-setblock 3002 100 3080 minecraft:cracked_stone_bricks
-setblock 3003 100 3080 minecraft:stone_bricks
-setblock 3004 100 3080 minecraft:cracked_stone_bricks
-setblock 3005 100 3080 minecraft:polished_andesite
-setblock 3006 100 3080 minecraft:cracked_stone_bricks
+setblock 2994 100 3080 minecraft:stone_bricks
+setblock 2995 100 3080 minecraft:cracked_stone_bricks
+setblock 2996 100 3080 minecraft:stone_bricks
+fill 2997 100 3080 2999 100 3080 minecraft:polished_andesite
+setblock 3000 100 3080 minecraft:cracked_stone_bricks
+setblock 3001 100 3080 minecraft:polished_andesite
+setblock 3002 100 3080 minecraft:stone_bricks
+fill 3003 100 3080 3004 100 3080 minecraft:polished_andesite
+setblock 3005 100 3080 minecraft:stone_bricks
+setblock 3006 100 3080 minecraft:polished_andesite
 setblock 3007 100 3080 minecraft:polished_deepslate
 fill 2992 100 3081 2993 100 3081 minecraft:polished_deepslate
-setblock 2994 100 3081 minecraft:stone_bricks
-fill 2995 100 3081 2996 100 3081 minecraft:cracked_stone_bricks
-setblock 2997 100 3081 minecraft:polished_andesite
-fill 2998 100 3081 2999 100 3081 minecraft:stone_bricks
-setblock 3000 100 3081 minecraft:polished_andesite
-fill 3001 100 3081 3002 100 3081 minecraft:cracked_stone_bricks
-setblock 3003 100 3081 minecraft:stone_bricks
-fill 3004 100 3081 3005 100 3081 minecraft:polished_andesite
-setblock 3006 100 3081 minecraft:cracked_stone_bricks
+fill 2994 100 3081 2995 100 3081 minecraft:stone_bricks
+setblock 2996 100 3081 minecraft:cracked_stone_bricks
+fill 2997 100 3081 2998 100 3081 minecraft:stone_bricks
+setblock 2999 100 3081 minecraft:polished_andesite
+fill 3000 100 3081 3001 100 3081 minecraft:stone_bricks
+setblock 3002 100 3081 minecraft:polished_andesite
+fill 3003 100 3081 3006 100 3081 minecraft:stone_bricks
 fill 3007 100 3081 3008 100 3081 minecraft:polished_deepslate
 setblock 2992 100 3082 minecraft:polished_deepslate
-setblock 2993 100 3082 minecraft:stone_bricks
-setblock 2994 100 3082 minecraft:cracked_stone_bricks
-fill 2995 100 3082 2998 100 3082 minecraft:stone_bricks
-setblock 2999 100 3082 minecraft:polished_andesite
-fill 3000 100 3082 3001 100 3082 minecraft:stone_bricks
-setblock 3002 100 3082 minecraft:polished_andesite
-setblock 3003 100 3082 minecraft:stone_bricks
-setblock 3004 100 3082 minecraft:polished_andesite
-fill 3005 100 3082 3006 100 3082 minecraft:stone_bricks
-setblock 3007 100 3082 minecraft:cracked_stone_bricks
+fill 2993 100 3082 2994 100 3082 minecraft:stone_bricks
+setblock 2995 100 3082 minecraft:cracked_stone_bricks
+fill 2996 100 3082 2998 100 3082 minecraft:stone_bricks
+setblock 2999 100 3082 minecraft:cracked_stone_bricks
+setblock 3000 100 3082 minecraft:polished_andesite
+fill 3001 100 3082 3002 100 3082 minecraft:stone_bricks
+setblock 3003 100 3082 minecraft:cracked_stone_bricks
+setblock 3004 100 3082 minecraft:stone_bricks
+setblock 3005 100 3082 minecraft:cracked_stone_bricks
+setblock 3006 100 3082 minecraft:polished_andesite
+setblock 3007 100 3082 minecraft:stone_bricks
 setblock 3008 100 3082 minecraft:polished_deepslate
 setblock 2992 100 3083 minecraft:polished_deepslate
 setblock 2993 100 3083 minecraft:stone_bricks
 setblock 2994 100 3083 minecraft:polished_andesite
-fill 2995 100 3083 2996 100 3083 minecraft:stone_bricks
-fill 2997 100 3083 2999 100 3083 minecraft:polished_andesite
+fill 2995 100 3083 2998 100 3083 minecraft:stone_bricks
+setblock 2999 100 3083 minecraft:polished_andesite
 setblock 3000 100 3083 minecraft:cracked_stone_bricks
-setblock 3001 100 3083 minecraft:polished_andesite
-fill 3002 100 3083 3003 100 3083 minecraft:cracked_stone_bricks
-fill 3004 100 3083 3005 100 3083 minecraft:stone_bricks
-setblock 3006 100 3083 minecraft:polished_andesite
+setblock 3001 100 3083 minecraft:stone_bricks
+setblock 3002 100 3083 minecraft:polished_andesite
+fill 3003 100 3083 3006 100 3083 minecraft:cracked_stone_bricks
 setblock 3007 100 3083 minecraft:stone_bricks
 setblock 3008 100 3083 minecraft:polished_deepslate
 setblock 2992 100 3084 minecraft:polished_deepslate
-setblock 2993 100 3084 minecraft:cracked_stone_bricks
-fill 2994 100 3084 2996 100 3084 minecraft:stone_bricks
-fill 2997 100 3084 2999 100 3084 minecraft:polished_andesite
-setblock 3000 100 3084 minecraft:cracked_stone_bricks
-fill 3001 100 3084 3002 100 3084 minecraft:polished_andesite
-fill 3003 100 3084 3005 100 3084 minecraft:stone_bricks
+fill 2993 100 3084 2994 100 3084 minecraft:polished_andesite
+setblock 2995 100 3084 minecraft:cracked_stone_bricks
+setblock 2996 100 3084 minecraft:stone_bricks
+setblock 2997 100 3084 minecraft:cracked_stone_bricks
+setblock 2998 100 3084 minecraft:polished_andesite
+setblock 2999 100 3084 minecraft:stone_bricks
+setblock 3000 100 3084 minecraft:polished_andesite
+fill 3001 100 3084 3002 100 3084 minecraft:stone_bricks
+fill 3003 100 3084 3005 100 3084 minecraft:polished_andesite
 setblock 3006 100 3084 minecraft:cracked_stone_bricks
-setblock 3007 100 3084 minecraft:polished_andesite
+setblock 3007 100 3084 minecraft:stone_bricks
 setblock 3008 100 3084 minecraft:polished_deepslate
 setblock 2992 100 3085 minecraft:polished_deepslate
-setblock 2993 100 3085 minecraft:polished_andesite
+setblock 2993 100 3085 minecraft:cracked_stone_bricks
 setblock 2994 100 3085 minecraft:stone_bricks
-setblock 2995 100 3085 minecraft:polished_andesite
-fill 2996 100 3085 2998 100 3085 minecraft:stone_bricks
-setblock 2999 100 3085 minecraft:cracked_stone_bricks
-fill 3000 100 3085 3001 100 3085 minecraft:stone_bricks
-fill 3002 100 3085 3005 100 3085 minecraft:polished_andesite
-setblock 3006 100 3085 minecraft:stone_bricks
-setblock 3007 100 3085 minecraft:polished_andesite
+setblock 2995 100 3085 minecraft:cracked_stone_bricks
+setblock 2996 100 3085 minecraft:polished_andesite
+fill 2997 100 3085 2998 100 3085 minecraft:stone_bricks
+fill 2999 100 3085 3000 100 3085 minecraft:cracked_stone_bricks
+fill 3001 100 3085 3002 100 3085 minecraft:stone_bricks
+setblock 3003 100 3085 minecraft:cracked_stone_bricks
+fill 3004 100 3085 3006 100 3085 minecraft:polished_andesite
+setblock 3007 100 3085 minecraft:stone_bricks
 setblock 3008 100 3085 minecraft:polished_deepslate
 setblock 2992 100 3086 minecraft:polished_deepslate
-setblock 2993 100 3086 minecraft:polished_andesite
-setblock 2994 100 3086 minecraft:stone_bricks
-setblock 2995 100 3086 minecraft:cracked_stone_bricks
-fill 2996 100 3086 2999 100 3086 minecraft:stone_bricks
-setblock 3000 100 3086 minecraft:cracked_stone_bricks
-setblock 3001 100 3086 minecraft:polished_andesite
-setblock 3002 100 3086 minecraft:cracked_stone_bricks
-fill 3003 100 3086 3005 100 3086 minecraft:stone_bricks
-setblock 3006 100 3086 minecraft:polished_andesite
-setblock 3007 100 3086 minecraft:cracked_stone_bricks
+setblock 2993 100 3086 minecraft:stone_bricks
+setblock 2994 100 3086 minecraft:cracked_stone_bricks
+fill 2995 100 3086 2996 100 3086 minecraft:polished_andesite
+setblock 2997 100 3086 minecraft:stone_bricks
+fill 2998 100 3086 2999 100 3086 minecraft:cracked_stone_bricks
+fill 3000 100 3086 3002 100 3086 minecraft:polished_andesite
+setblock 3003 100 3086 minecraft:stone_bricks
+fill 3004 100 3086 3005 100 3086 minecraft:polished_andesite
+setblock 3006 100 3086 minecraft:stone_bricks
+setblock 3007 100 3086 minecraft:polished_andesite
 setblock 3008 100 3086 minecraft:polished_deepslate
 fill 2992 100 3087 2993 100 3087 minecraft:polished_deepslate
-fill 2994 100 3087 2997 100 3087 minecraft:stone_bricks
-setblock 2998 100 3087 minecraft:polished_andesite
-setblock 2999 100 3087 minecraft:cracked_stone_bricks
-fill 3000 100 3087 3001 100 3087 minecraft:polished_andesite
-fill 3002 100 3087 3003 100 3087 minecraft:stone_bricks
-setblock 3004 100 3087 minecraft:polished_andesite
-setblock 3005 100 3087 minecraft:stone_bricks
-setblock 3006 100 3087 minecraft:polished_andesite
+setblock 2994 100 3087 minecraft:stone_bricks
+fill 2995 100 3087 2996 100 3087 minecraft:polished_andesite
+setblock 2997 100 3087 minecraft:stone_bricks
+setblock 2998 100 3087 minecraft:cracked_stone_bricks
+setblock 2999 100 3087 minecraft:stone_bricks
+setblock 3000 100 3087 minecraft:cracked_stone_bricks
+fill 3001 100 3087 3002 100 3087 minecraft:stone_bricks
+setblock 3003 100 3087 minecraft:polished_andesite
+setblock 3004 100 3087 minecraft:cracked_stone_bricks
+setblock 3005 100 3087 minecraft:polished_andesite
+setblock 3006 100 3087 minecraft:cracked_stone_bricks
 fill 3007 100 3087 3008 100 3087 minecraft:polished_deepslate
 setblock 2993 100 3088 minecraft:polished_deepslate
-fill 2994 100 3088 3003 100 3088 minecraft:stone_bricks
-setblock 3004 100 3088 minecraft:cracked_stone_bricks
-setblock 3005 100 3088 minecraft:stone_bricks
-setblock 3006 100 3088 minecraft:polished_andesite
+setblock 2994 100 3088 minecraft:stone_bricks
+fill 2995 100 3088 2998 100 3088 minecraft:polished_andesite
+setblock 2999 100 3088 minecraft:stone_bricks
+setblock 3000 100 3088 minecraft:polished_andesite
+fill 3001 100 3088 3002 100 3088 minecraft:cracked_stone_bricks
+fill 3003 100 3088 3006 100 3088 minecraft:stone_bricks
 setblock 3007 100 3088 minecraft:polished_deepslate
 setblock 2994 100 3089 minecraft:polished_deepslate
-fill 2995 100 3089 2996 100 3089 minecraft:stone_bricks
-setblock 2997 100 3089 minecraft:polished_andesite
-setblock 2998 100 3089 minecraft:cracked_stone_bricks
-setblock 2999 100 3089 minecraft:polished_andesite
-setblock 3000 100 3089 minecraft:stone_bricks
-setblock 3001 100 3089 minecraft:polished_andesite
-fill 3002 100 3089 3003 100 3089 minecraft:cracked_stone_bricks
-setblock 3004 100 3089 minecraft:polished_andesite
-setblock 3005 100 3089 minecraft:stone_bricks
+setblock 2995 100 3089 minecraft:stone_bricks
+setblock 2996 100 3089 minecraft:polished_andesite
+fill 2997 100 3089 2998 100 3089 minecraft:stone_bricks
+setblock 2999 100 3089 minecraft:cracked_stone_bricks
+setblock 3000 100 3089 minecraft:polished_andesite
+fill 3001 100 3089 3002 100 3089 minecraft:stone_bricks
+fill 3003 100 3089 3005 100 3089 minecraft:cracked_stone_bricks
 setblock 3006 100 3089 minecraft:polished_deepslate
 fill 2994 100 3090 2995 100 3090 minecraft:polished_deepslate
-fill 2996 100 3090 2997 100 3090 minecraft:stone_bricks
-fill 2998 100 3090 3000 100 3090 minecraft:polished_andesite
-setblock 3001 100 3090 minecraft:stone_bricks
-setblock 3002 100 3090 minecraft:cracked_stone_bricks
-fill 3003 100 3090 3004 100 3090 minecraft:stone_bricks
+fill 2996 100 3090 2997 100 3090 minecraft:cracked_stone_bricks
+setblock 2998 100 3090 minecraft:stone_bricks
+fill 2999 100 3090 3000 100 3090 minecraft:cracked_stone_bricks
+setblock 3001 100 3090 minecraft:polished_andesite
+setblock 3002 100 3090 minecraft:stone_bricks
+fill 3003 100 3090 3004 100 3090 minecraft:polished_andesite
 fill 3005 100 3090 3006 100 3090 minecraft:polished_deepslate
 fill 2996 100 3091 2997 100 3091 minecraft:polished_deepslate
-setblock 2998 100 3091 minecraft:polished_andesite
-fill 2999 100 3091 3000 100 3091 minecraft:stone_bricks
-fill 3001 100 3091 3002 100 3091 minecraft:cracked_stone_bricks
+fill 2998 100 3091 2999 100 3091 minecraft:cracked_stone_bricks
+setblock 3000 100 3091 minecraft:polished_andesite
+setblock 3001 100 3091 minecraft:stone_bricks
+setblock 3002 100 3091 minecraft:cracked_stone_bricks
 fill 3003 100 3091 3004 100 3091 minecraft:polished_deepslate
 fill 2998 100 3092 3002 100 3092 minecraft:polished_deepslate
-setblock 2945 101 2905 minecraft:spruce_log
-setblock 2999 101 2905 minecraft:spruce_log
-setblock 3044 101 2905 minecraft:spruce_log
-setblock 3053 101 2905 minecraft:spruce_log
-setblock 3059 101 2905 minecraft:spruce_log
-setblock 2919 101 2906 minecraft:spruce_log
-setblock 3023 101 2906 minecraft:spruce_log
-setblock 3034 101 2906 minecraft:spruce_log
-setblock 3079 101 2906 minecraft:spruce_log
-setblock 3092 101 2906 minecraft:spruce_log
-setblock 2907 101 2907 minecraft:spruce_log
-setblock 2935 101 2907 minecraft:spruce_log
-setblock 2971 101 2907 minecraft:spruce_log
-setblock 2979 101 2907 minecraft:spruce_log
-setblock 3088 101 2907 minecraft:spruce_log
-setblock 2928 101 2908 minecraft:spruce_log
-setblock 2953 101 2908 minecraft:spruce_log
-setblock 3009 101 2908 minecraft:spruce_log
-setblock 3018 101 2908 minecraft:spruce_log
-setblock 3068 101 2908 minecraft:spruce_log
-setblock 2906 101 2909 minecraft:spruce_log
-setblock 2960 101 2909 minecraft:spruce_log
-setblock 2990 101 2909 minecraft:spruce_log
-setblock 2908 101 2915 minecraft:spruce_log
-setblock 3092 101 2916 minecraft:spruce_log
-setblock 2907 101 2924 minecraft:spruce_log
-setblock 3094 101 2927 minecraft:spruce_log
-setblock 2907 101 2935 minecraft:spruce_log
-setblock 3094 101 2935 minecraft:spruce_log
-setblock 2960 101 2938 minecraft:stripped_spruce_log
-fill 2961 101 2938 2967 101 2938 minecraft:spruce_planks
-setblock 2968 101 2938 minecraft:stripped_spruce_log
-setblock 2973 101 2938 minecraft:stripped_spruce_log
-fill 2974 101 2938 2980 101 2938 minecraft:spruce_planks
-setblock 2981 101 2938 minecraft:stripped_spruce_log
-setblock 2986 101 2938 minecraft:stripped_spruce_log
-fill 2987 101 2938 2993 101 2938 minecraft:spruce_planks
-setblock 2994 101 2938 minecraft:stripped_spruce_log
-setblock 2999 101 2938 minecraft:stripped_spruce_log
-fill 3000 101 2938 3006 101 2938 minecraft:spruce_planks
-setblock 3007 101 2938 minecraft:stripped_spruce_log
-setblock 3012 101 2938 minecraft:stripped_spruce_log
-fill 3013 101 2938 3019 101 2938 minecraft:spruce_planks
-setblock 3020 101 2938 minecraft:stripped_spruce_log
-setblock 3025 101 2938 minecraft:stripped_spruce_log
-fill 3026 101 2938 3032 101 2938 minecraft:spruce_planks
-setblock 3033 101 2938 minecraft:stripped_spruce_log
-setblock 2960 101 2939 minecraft:spruce_planks
-setblock 2963 101 2939 minecraft:barrel[facing=up]
-setblock 2968 101 2939 minecraft:spruce_planks
-setblock 2973 101 2939 minecraft:spruce_planks
-setblock 2976 101 2939 minecraft:barrel[facing=up]
-setblock 2981 101 2939 minecraft:spruce_planks
-setblock 2986 101 2939 minecraft:spruce_planks
-setblock 2989 101 2939 minecraft:barrel[facing=up]
-setblock 2994 101 2939 minecraft:spruce_planks
-setblock 2999 101 2939 minecraft:spruce_planks
-setblock 3002 101 2939 minecraft:barrel[facing=up]
-setblock 3007 101 2939 minecraft:spruce_planks
-setblock 3012 101 2939 minecraft:spruce_planks
-setblock 3015 101 2939 minecraft:barrel[facing=up]
-setblock 3020 101 2939 minecraft:spruce_planks
-setblock 3025 101 2939 minecraft:spruce_planks
-setblock 3028 101 2939 minecraft:barrel[facing=up]
-setblock 3033 101 2939 minecraft:spruce_planks
-setblock 2960 101 2940 minecraft:spruce_planks
-setblock 2968 101 2940 minecraft:spruce_planks
-setblock 2973 101 2940 minecraft:spruce_planks
-setblock 2981 101 2940 minecraft:spruce_planks
-setblock 2986 101 2940 minecraft:spruce_planks
-setblock 2994 101 2940 minecraft:spruce_planks
-setblock 2999 101 2940 minecraft:spruce_planks
-setblock 3007 101 2940 minecraft:spruce_planks
-setblock 3012 101 2940 minecraft:spruce_planks
-setblock 3020 101 2940 minecraft:spruce_planks
-setblock 3025 101 2940 minecraft:spruce_planks
-setblock 3033 101 2940 minecraft:spruce_planks
-setblock 2960 101 2941 minecraft:spruce_planks
-setblock 2968 101 2941 minecraft:spruce_planks
-setblock 2973 101 2941 minecraft:spruce_planks
-setblock 2981 101 2941 minecraft:spruce_planks
-setblock 2986 101 2941 minecraft:spruce_planks
-setblock 2994 101 2941 minecraft:spruce_planks
-setblock 2999 101 2941 minecraft:spruce_planks
-setblock 3007 101 2941 minecraft:spruce_planks
-setblock 3012 101 2941 minecraft:spruce_planks
-setblock 3020 101 2941 minecraft:spruce_planks
-setblock 3025 101 2941 minecraft:spruce_planks
-setblock 3033 101 2941 minecraft:spruce_planks
-setblock 2960 101 2942 minecraft:spruce_planks
-setblock 2968 101 2942 minecraft:spruce_planks
-setblock 2973 101 2942 minecraft:spruce_planks
-setblock 2981 101 2942 minecraft:spruce_planks
-setblock 2986 101 2942 minecraft:spruce_planks
-setblock 2994 101 2942 minecraft:spruce_planks
-setblock 2999 101 2942 minecraft:spruce_planks
-setblock 3007 101 2942 minecraft:spruce_planks
-setblock 3012 101 2942 minecraft:spruce_planks
-setblock 3020 101 2942 minecraft:spruce_planks
-setblock 3025 101 2942 minecraft:spruce_planks
-setblock 3033 101 2942 minecraft:spruce_planks
-setblock 2960 101 2943 minecraft:spruce_fence
-fill 2961 101 2943 2967 101 2943 minecraft:spruce_slab[type=top]
-setblock 2968 101 2943 minecraft:stripped_spruce_log
-setblock 2969 101 2943 minecraft:spruce_fence
-setblock 2973 101 2943 minecraft:stripped_spruce_log
-fill 2974 101 2943 2977 101 2943 minecraft:spruce_slab[type=top]
-setblock 2978 101 2943 minecraft:spruce_fence
-fill 2979 101 2943 2980 101 2943 minecraft:spruce_slab[type=top]
-setblock 2981 101 2943 minecraft:stripped_spruce_log
-setblock 2986 101 2943 minecraft:stripped_spruce_log
-setblock 2987 101 2943 minecraft:spruce_fence
-fill 2988 101 2943 2993 101 2943 minecraft:spruce_slab[type=top]
-setblock 2994 101 2943 minecraft:stripped_spruce_log
-setblock 2996 101 2943 minecraft:spruce_fence
-setblock 2999 101 2943 minecraft:stripped_spruce_log
-fill 3000 101 2943 3004 101 2943 minecraft:spruce_slab[type=top]
-setblock 3005 101 2943 minecraft:spruce_fence
-setblock 3006 101 2943 minecraft:spruce_slab[type=top]
-setblock 3007 101 2943 minecraft:stripped_spruce_log
-setblock 3012 101 2943 minecraft:stripped_spruce_log
-setblock 3013 101 2943 minecraft:spruce_slab[type=top]
-setblock 3014 101 2943 minecraft:spruce_fence
-fill 3015 101 2943 3019 101 2943 minecraft:spruce_slab[type=top]
-setblock 3020 101 2943 minecraft:stripped_spruce_log
-setblock 3023 101 2943 minecraft:spruce_fence
-setblock 3025 101 2943 minecraft:stripped_spruce_log
-fill 3026 101 2943 3031 101 2943 minecraft:spruce_slab[type=top]
-setblock 3032 101 2943 minecraft:spruce_fence
-setblock 3033 101 2943 minecraft:stripped_spruce_log
-setblock 3041 101 2943 minecraft:spruce_fence
-setblock 2906 101 2945 minecraft:spruce_log
-setblock 3091 101 2945 minecraft:spruce_log
-setblock 2996 101 2948 minecraft:spruce_fence
-setblock 3004 101 2948 minecraft:spruce_fence
-setblock 2960 101 2951 minecraft:spruce_fence
-setblock 2969 101 2951 minecraft:spruce_fence
-setblock 2978 101 2951 minecraft:spruce_fence
-setblock 2987 101 2951 minecraft:spruce_fence
-setblock 2996 101 2951 minecraft:spruce_fence
-setblock 3005 101 2951 minecraft:spruce_fence
-setblock 3014 101 2951 minecraft:spruce_fence
-setblock 3023 101 2951 minecraft:spruce_fence
-setblock 3032 101 2951 minecraft:spruce_fence
-setblock 3041 101 2951 minecraft:spruce_fence
-setblock 3092 101 2951 minecraft:spruce_log
-setblock 3016 101 2952 minecraft:snow_block
-setblock 2908 101 2955 minecraft:spruce_log
-setblock 2996 101 2956 minecraft:spruce_fence
-setblock 3004 101 2956 minecraft:spruce_fence
-setblock 3022 101 2958 minecraft:spruce_log
-setblock 2932 101 2960 minecraft:snow_block
-setblock 2976 101 2962 minecraft:spruce_log
-setblock 3092 101 2962 minecraft:spruce_log
-setblock 2908 101 2963 minecraft:spruce_log
-setblock 2996 101 2964 minecraft:spruce_fence
-setblock 3004 101 2964 minecraft:spruce_fence
-setblock 3079 101 2965 minecraft:spruce_log
-setblock 2905 101 2971 minecraft:spruce_log
-setblock 2996 101 2972 minecraft:spruce_fence
-setblock 3004 101 2972 minecraft:spruce_fence
-setblock 3092 101 2972 minecraft:spruce_log
-setblock 3040 101 2975 minecraft:spruce_log
-setblock 2907 101 2978 minecraft:spruce_log
-setblock 2994 101 2979 minecraft:spruce_fence
-setblock 3006 101 2979 minecraft:spruce_fence
-setblock 3053 101 2981 minecraft:spruce_fence
-setblock 3063 101 2981 minecraft:spruce_fence
-setblock 3090 101 2982 minecraft:spruce_log
-fill 3052 101 2983 3064 101 2983 minecraft:spruce_fence
-setblock 2939 101 2984 minecraft:white_concrete
-setblock 2942 101 2984 minecraft:white_concrete
-setblock 2984 101 2984 minecraft:spruce_fence
-setblock 3016 101 2984 minecraft:spruce_fence
-setblock 3043 101 2984 minecraft:spruce_fence
-fill 3047 101 2984 3051 101 2984 minecraft:spruce_fence
-fill 3065 101 2984 3069 101 2984 minecraft:spruce_fence
-setblock 3072 101 2984 minecraft:spruce_fence
-setblock 2936 101 2985 minecraft:white_concrete
-setblock 2945 101 2985 minecraft:white_concrete
-fill 3044 101 2985 3047 101 2985 minecraft:spruce_fence
-fill 3069 101 2985 3072 101 2985 minecraft:spruce_fence
-setblock 2933 101 2986 minecraft:white_concrete
-setblock 2948 101 2986 minecraft:white_concrete
-fill 3042 101 2986 3044 101 2986 minecraft:spruce_fence
-fill 3072 101 2986 3074 101 2986 minecraft:spruce_fence
-setblock 2993 101 2987 minecraft:green_wool
-fill 2999 101 2987 3001 101 2987 minecraft:light_blue_wool
-setblock 3005 101 2987 minecraft:purple_wool
-fill 3040 101 2987 3042 101 2987 minecraft:spruce_fence
-fill 3074 101 2987 3076 101 2987 minecraft:spruce_fence
-setblock 3090 101 2987 minecraft:spruce_log
-setblock 2931 101 2988 minecraft:white_concrete
-setblock 2951 101 2988 minecraft:white_concrete
-fill 2999 101 2988 3001 101 2988 minecraft:light_blue_wool
-setblock 3036 101 2988 minecraft:spruce_fence
-fill 3038 101 2988 3040 101 2988 minecraft:spruce_fence
-fill 3076 101 2988 3078 101 2988 minecraft:spruce_fence
-setblock 3080 101 2988 minecraft:spruce_fence
-setblock 2906 101 2989 minecraft:spruce_log
-fill 2999 101 2989 3001 101 2989 minecraft:light_blue_wool
-fill 3010 101 2989 3011 101 2989 minecraft:light_blue_wool
-fill 3037 101 2989 3038 101 2989 minecraft:spruce_fence
-fill 3078 101 2989 3079 101 2989 minecraft:spruce_fence
-setblock 2928 101 2990 minecraft:white_concrete
-setblock 2953 101 2990 minecraft:white_concrete
-fill 3010 101 2990 3011 101 2990 minecraft:light_blue_wool
-fill 3036 101 2990 3037 101 2990 minecraft:spruce_fence
-fill 3079 101 2990 3080 101 2990 minecraft:spruce_fence
-setblock 3035 101 2991 minecraft:spruce_fence
-setblock 3081 101 2991 minecraft:spruce_fence
-setblock 2927 101 2992 minecraft:white_concrete
-fill 2988 101 2992 2990 101 2992 minecraft:light_blue_wool
-fill 3034 101 2992 3035 101 2992 minecraft:spruce_fence
-fill 3081 101 2992 3082 101 2992 minecraft:spruce_fence
-setblock 2954 101 2993 minecraft:white_concrete
-fill 2988 101 2993 2990 101 2993 minecraft:light_blue_wool
-fill 3033 101 2993 3034 101 2993 minecraft:spruce_fence
-fill 3082 101 2993 3083 101 2993 minecraft:spruce_fence
-setblock 2979 101 2994 minecraft:spruce_fence
-fill 2988 101 2994 2990 101 2994 minecraft:light_blue_wool
-setblock 3021 101 2994 minecraft:spruce_fence
-fill 3031 101 2994 3033 101 2994 minecraft:spruce_fence
-fill 3083 101 2994 3085 101 2994 minecraft:spruce_fence
-setblock 2925 101 2995 minecraft:white_concrete
-setblock 3032 101 2995 minecraft:spruce_fence
-setblock 3084 101 2995 minecraft:spruce_fence
-setblock 2955 101 2996 minecraft:white_concrete
-fill 3013 101 2996 3014 101 2996 minecraft:yellow_wool
-setblock 3028 101 2996 minecraft:spruce_fence
-setblock 3032 101 2996 minecraft:spruce_fence
-setblock 3084 101 2996 minecraft:spruce_fence
-setblock 2909 101 2997 minecraft:spruce_log
-fill 3013 101 2997 3014 101 2997 minecraft:yellow_wool
-fill 3031 101 2997 3032 101 2997 minecraft:spruce_fence
-fill 3084 101 2997 3085 101 2997 minecraft:spruce_fence
-setblock 2924 101 2998 minecraft:white_concrete
-fill 2987 101 2998 2989 101 2998 minecraft:yellow_wool
-setblock 3085 101 2998 minecraft:spruce_fence
-setblock 2956 101 2999 minecraft:white_concrete
-fill 2987 101 2999 2989 101 2999 minecraft:yellow_wool
-fill 2999 101 2999 3001 101 2999 minecraft:spruce_log
-setblock 3085 101 2999 minecraft:spruce_fence
-setblock 2942 101 3000 minecraft:spruce_log
-setblock 2966 101 3000 minecraft:spruce_planks
-fill 2987 101 3000 2989 101 3000 minecraft:yellow_wool
-fill 2999 101 3000 3001 101 3000 minecraft:spruce_log
-setblock 3058 101 3000 minecraft:spruce_log
-setblock 3085 101 3000 minecraft:spruce_fence
-setblock 3087 101 3000 minecraft:spruce_fence
-setblock 3093 101 3000 minecraft:spruce_log
-setblock 2924 101 3001 minecraft:white_concrete
-fill 2999 101 3001 3001 101 3001 minecraft:spruce_log
-fill 3015 101 3001 3017 101 3001 minecraft:yellow_wool
-setblock 3085 101 3001 minecraft:spruce_fence
-setblock 2955 101 3002 minecraft:white_concrete
-fill 3015 101 3002 3017 101 3002 minecraft:yellow_wool
-setblock 3085 101 3002 minecraft:spruce_fence
-fill 2966 101 3003 2967 101 3003 minecraft:snow_block
-fill 3015 101 3003 3017 101 3003 minecraft:yellow_wool
-fill 3031 101 3003 3032 101 3003 minecraft:spruce_fence
-fill 3084 101 3003 3085 101 3003 minecraft:spruce_fence
-setblock 2924 101 3004 minecraft:white_concrete
-fill 2966 101 3004 2967 101 3004 minecraft:snow_block
-setblock 3028 101 3004 minecraft:spruce_fence
-setblock 3032 101 3004 minecraft:spruce_fence
-setblock 3084 101 3004 minecraft:spruce_fence
-setblock 2954 101 3005 minecraft:white_concrete
-setblock 3032 101 3005 minecraft:spruce_fence
-setblock 3084 101 3005 minecraft:spruce_fence
-setblock 3091 101 3005 minecraft:spruce_log
-setblock 2965 101 3006 minecraft:white_concrete
-setblock 2979 101 3006 minecraft:spruce_fence
-setblock 3021 101 3006 minecraft:spruce_fence
-fill 3031 101 3006 3033 101 3006 minecraft:spruce_fence
-fill 3083 101 3006 3085 101 3006 minecraft:spruce_fence
-setblock 2925 101 3007 minecraft:white_concrete
-setblock 2952 101 3007 minecraft:white_concrete
-fill 2986 101 3007 2988 101 3007 minecraft:light_blue_wool
-fill 3012 101 3007 3013 101 3007 minecraft:purple_wool
-fill 3033 101 3007 3034 101 3007 minecraft:spruce_fence
-fill 3082 101 3007 3083 101 3007 minecraft:spruce_fence
-fill 2986 101 3008 2988 101 3008 minecraft:light_blue_wool
-fill 3012 101 3008 3013 101 3008 minecraft:purple_wool
-fill 3034 101 3008 3035 101 3008 minecraft:spruce_fence
-fill 3081 101 3008 3082 101 3008 minecraft:spruce_fence
-setblock 2907 101 3009 minecraft:spruce_log
-setblock 2963 101 3009 minecraft:white_concrete
-fill 2986 101 3009 2988 101 3009 minecraft:light_blue_wool
-setblock 3035 101 3009 minecraft:spruce_fence
-setblock 3081 101 3009 minecraft:spruce_fence
-setblock 2926 101 3010 minecraft:white_concrete
-setblock 2937 101 3010 minecraft:magenta_wool
-setblock 2950 101 3010 minecraft:white_concrete
-setblock 2989 101 3010 minecraft:blue_wool
-fill 3036 101 3010 3037 101 3010 minecraft:spruce_fence
-fill 3079 101 3010 3080 101 3010 minecraft:spruce_fence
-setblock 2938 101 3011 minecraft:white_concrete
-setblock 2947 101 3011 minecraft:white_concrete
-setblock 2962 101 3011 minecraft:white_concrete
-setblock 3009 101 3011 minecraft:orange_wool
-fill 3037 101 3011 3038 101 3011 minecraft:spruce_fence
-fill 3078 101 3011 3079 101 3011 minecraft:spruce_fence
-setblock 2941 101 3012 minecraft:white_concrete
-setblock 2944 101 3012 minecraft:white_concrete
-setblock 3036 101 3012 minecraft:spruce_fence
-fill 3038 101 3012 3040 101 3012 minecraft:spruce_fence
-fill 3076 101 3012 3078 101 3012 minecraft:spruce_fence
-setblock 3080 101 3012 minecraft:spruce_fence
-setblock 2927 101 3013 minecraft:white_concrete
-fill 3040 101 3013 3042 101 3013 minecraft:spruce_fence
-fill 3074 101 3013 3076 101 3013 minecraft:spruce_fence
-setblock 2960 101 3014 minecraft:white_concrete
-fill 2994 101 3014 2995 101 3014 minecraft:purple_wool
-fill 3042 101 3014 3044 101 3014 minecraft:spruce_fence
-fill 3072 101 3014 3074 101 3014 minecraft:spruce_fence
-setblock 2906 101 3015 minecraft:spruce_log
-setblock 2929 101 3015 minecraft:white_concrete
-fill 2994 101 3015 2995 101 3015 minecraft:purple_wool
-fill 3002 101 3015 3004 101 3015 minecraft:red_wool
-fill 3044 101 3015 3047 101 3015 minecraft:spruce_fence
-fill 3069 101 3015 3072 101 3015 minecraft:spruce_fence
-setblock 3093 101 3015 minecraft:spruce_log
-setblock 2958 101 3016 minecraft:white_concrete
-setblock 2984 101 3016 minecraft:spruce_fence
-fill 3002 101 3016 3004 101 3016 minecraft:red_wool
-setblock 3016 101 3016 minecraft:spruce_fence
-setblock 3044 101 3016 minecraft:spruce_fence
-fill 3047 101 3016 3051 101 3016 minecraft:spruce_fence
-fill 3065 101 3016 3069 101 3016 minecraft:spruce_fence
-setblock 3072 101 3016 minecraft:spruce_fence
-setblock 2932 101 3017 minecraft:white_concrete
-fill 3002 101 3017 3004 101 3017 minecraft:red_wool
-fill 3052 101 3017 3064 101 3017 minecraft:spruce_fence
-setblock 2955 101 3018 minecraft:white_concrete
-setblock 2934 101 3019 minecraft:white_concrete
-setblock 2952 101 3019 minecraft:white_concrete
-setblock 3053 101 3019 minecraft:spruce_fence
-setblock 3063 101 3019 minecraft:spruce_fence
-setblock 2937 101 3020 minecraft:white_concrete
-setblock 2949 101 3020 minecraft:white_concrete
-setblock 2940 101 3021 minecraft:white_concrete
-setblock 2943 101 3021 minecraft:white_concrete
-setblock 2946 101 3021 minecraft:white_concrete
-setblock 2994 101 3021 minecraft:spruce_fence
-setblock 3006 101 3021 minecraft:spruce_fence
-setblock 2907 101 3025 minecraft:spruce_log
-setblock 3091 101 3026 minecraft:spruce_log
-setblock 2996 101 3028 minecraft:spruce_fence
-setblock 3004 101 3028 minecraft:spruce_fence
-setblock 2907 101 3033 minecraft:spruce_log
-setblock 3020 101 3033 minecraft:spruce_log
-setblock 3090 101 3033 minecraft:spruce_log
-setblock 3012 101 3034 minecraft:spruce_log
-setblock 2996 101 3036 minecraft:spruce_fence
-setblock 3004 101 3036 minecraft:spruce_fence
-setblock 2906 101 3041 minecraft:spruce_log
-setblock 3094 101 3042 minecraft:spruce_log
-setblock 2996 101 3044 minecraft:spruce_fence
+setblock 2906 101 2905 minecraft:spruce_log
+setblock 2988 101 2905 minecraft:spruce_log
+setblock 2998 101 2905 minecraft:spruce_log
+setblock 3038 101 2905 minecraft:spruce_log
+setblock 3058 101 2905 minecraft:spruce_log
+setblock 3090 101 2905 minecraft:spruce_log
+setblock 2949 101 2906 minecraft:spruce_log
+setblock 2971 101 2906 minecraft:spruce_log
+setblock 3003 101 2906 minecraft:spruce_log
+setblock 3029 101 2906 minecraft:spruce_log
+setblock 2915 101 2907 minecraft:spruce_log
+setblock 2933 101 2907 minecraft:spruce_log
+setblock 3014 101 2907 minecraft:spruce_log
+setblock 3077 101 2907 minecraft:spruce_log
+setblock 3086 101 2907 minecraft:spruce_log
+setblock 2922 101 2908 minecraft:spruce_log
+setblock 2955 101 2908 minecraft:spruce_log
+setblock 2962 101 2908 minecraft:spruce_log
+setblock 3020 101 2908 minecraft:spruce_log
+setblock 3051 101 2908 minecraft:spruce_log
+setblock 3066 101 2908 minecraft:spruce_log
+setblock 2940 101 2909 minecraft:spruce_log
+setblock 2978 101 2909 minecraft:spruce_log
+setblock 3042 101 2909 minecraft:spruce_log
+setblock 2908 101 2910 minecraft:spruce_log
+setblock 3090 101 2910 minecraft:spruce_log
+setblock 3004 101 2915 minecraft:spruce_log
+setblock 3034 101 2915 minecraft:spruce_log
+setblock 2908 101 2916 minecraft:spruce_log
+setblock 2924 101 2916 minecraft:spruce_log
+fill 2925 101 2916 2931 101 2916 minecraft:stripped_spruce_log
+setblock 2932 101 2916 minecraft:spruce_log
+setblock 3055 101 2916 minecraft:spruce_log
+fill 3056 101 2916 3062 101 2916 minecraft:stripped_spruce_log
+setblock 3063 101 2916 minecraft:spruce_log
+setblock 3078 101 2916 minecraft:spruce_log
+setblock 3094 101 2916 minecraft:spruce_log
+setblock 2924 101 2917 minecraft:stripped_spruce_log
+setblock 2926 101 2917 minecraft:crafting_table
+setblock 2927 101 2917 minecraft:barrel[facing=up]
+setblock 2931 101 2917 minecraft:cobblestone
+setblock 2932 101 2917 minecraft:stripped_spruce_log
+setblock 3055 101 2917 minecraft:stripped_spruce_log
+setblock 3057 101 2917 minecraft:crafting_table
+setblock 3058 101 2917 minecraft:barrel[facing=up]
+setblock 3062 101 2917 minecraft:cobblestone
+setblock 3063 101 2917 minecraft:stripped_spruce_log
+setblock 3086 101 2917 minecraft:spruce_log
+setblock 2924 101 2918 minecraft:stripped_spruce_log
+setblock 2932 101 2918 minecraft:stripped_spruce_log
+setblock 3055 101 2918 minecraft:stripped_spruce_log
+setblock 3063 101 2918 minecraft:stripped_spruce_log
+setblock 2924 101 2919 minecraft:stripped_spruce_log
+setblock 2932 101 2919 minecraft:stripped_spruce_log
+setblock 3055 101 2919 minecraft:stripped_spruce_log
+setblock 3063 101 2919 minecraft:stripped_spruce_log
+setblock 2924 101 2920 minecraft:stripped_spruce_log
+setblock 2932 101 2920 minecraft:stripped_spruce_log
+setblock 3055 101 2920 minecraft:stripped_spruce_log
+setblock 3063 101 2920 minecraft:stripped_spruce_log
+setblock 2924 101 2921 minecraft:stripped_spruce_log
+setblock 2932 101 2921 minecraft:stripped_spruce_log
+setblock 3055 101 2921 minecraft:stripped_spruce_log
+setblock 3063 101 2921 minecraft:stripped_spruce_log
+setblock 2924 101 2922 minecraft:spruce_log
+fill 2925 101 2922 2927 101 2922 minecraft:stripped_spruce_log
+fill 2929 101 2922 2931 101 2922 minecraft:stripped_spruce_log
+setblock 2932 101 2922 minecraft:spruce_log
+setblock 3055 101 2922 minecraft:spruce_log
+fill 3056 101 2922 3058 101 2922 minecraft:stripped_spruce_log
+fill 3060 101 2922 3062 101 2922 minecraft:stripped_spruce_log
+setblock 3063 101 2922 minecraft:spruce_log
+setblock 2971 101 2923 minecraft:spruce_log
+setblock 3011 101 2923 minecraft:spruce_log
+setblock 3027 101 2923 minecraft:spruce_log
+setblock 3093 101 2923 minecraft:spruce_log
+setblock 2955 101 2924 minecraft:spruce_log
+setblock 2962 101 2924 minecraft:spruce_log
+setblock 2983 101 2924 minecraft:spruce_log
+setblock 2990 101 2924 minecraft:spruce_log
+setblock 2997 101 2924 minecraft:spruce_log
+setblock 3005 101 2924 minecraft:spruce_log
+setblock 3041 101 2924 minecraft:spruce_log
+setblock 2976 101 2925 minecraft:spruce_log
+setblock 3019 101 2925 minecraft:spruce_log
+setblock 3034 101 2925 minecraft:spruce_log
+setblock 2905 101 2926 minecraft:spruce_log
+setblock 3047 101 2931 minecraft:blue_wool
+fill 3065 101 2931 3067 101 2931 minecraft:stripped_spruce_log[axis=x]
+setblock 2906 101 2932 minecraft:spruce_log
+fill 3049 101 2932 3050 101 2932 minecraft:red_wool
+fill 2937 101 2933 2939 101 2933 minecraft:stripped_spruce_log[axis=x]
+setblock 2959 101 2933 minecraft:stripped_spruce_log
+fill 2960 101 2933 2968 101 2933 minecraft:spruce_planks
+setblock 2969 101 2933 minecraft:stripped_spruce_log
+setblock 2973 101 2933 minecraft:stripped_spruce_log
+fill 2974 101 2933 2982 101 2933 minecraft:spruce_planks
+setblock 2983 101 2933 minecraft:stripped_spruce_log
+setblock 2987 101 2933 minecraft:stripped_spruce_log
+fill 2988 101 2933 2996 101 2933 minecraft:spruce_planks
+setblock 2997 101 2933 minecraft:stripped_spruce_log
+setblock 3001 101 2933 minecraft:stripped_spruce_log
+fill 3002 101 2933 3010 101 2933 minecraft:spruce_planks
+setblock 3011 101 2933 minecraft:stripped_spruce_log
+setblock 3015 101 2933 minecraft:stripped_spruce_log
+fill 3016 101 2933 3024 101 2933 minecraft:spruce_planks
+setblock 3025 101 2933 minecraft:stripped_spruce_log
+setblock 3029 101 2933 minecraft:stripped_spruce_log
+fill 3030 101 2933 3038 101 2933 minecraft:spruce_planks
+setblock 3039 101 2933 minecraft:stripped_spruce_log
+fill 3045 101 2933 3046 101 2933 minecraft:blue_wool
+fill 3049 101 2933 3050 101 2933 minecraft:red_wool
+setblock 3063 101 2933 minecraft:stripped_spruce_log[axis=z]
+setblock 3069 101 2933 minecraft:stripped_spruce_log[axis=z]
+setblock 3093 101 2933 minecraft:spruce_log
+setblock 2959 101 2934 minecraft:spruce_planks
+setblock 2960 101 2934 minecraft:barrel[facing=up]
+setblock 2961 101 2934 minecraft:red_wool
+setblock 2962 101 2934 minecraft:barrel[facing=up]
+setblock 2963 101 2934 minecraft:white_wool
+setblock 2964 101 2934 minecraft:barrel[facing=up]
+setblock 2965 101 2934 minecraft:white_wool
+setblock 2966 101 2934 minecraft:barrel[facing=up]
+setblock 2967 101 2934 minecraft:green_wool
+setblock 2968 101 2934 minecraft:barrel[facing=up]
+setblock 2969 101 2934 minecraft:green_wool
+setblock 2973 101 2934 minecraft:spruce_planks
+setblock 2974 101 2934 minecraft:barrel[facing=up]
+setblock 2975 101 2934 minecraft:white_wool
+setblock 2976 101 2934 minecraft:barrel[facing=up]
+setblock 2977 101 2934 minecraft:white_wool
+setblock 2978 101 2934 minecraft:barrel[facing=up]
+setblock 2979 101 2934 minecraft:green_wool
+setblock 2980 101 2934 minecraft:barrel[facing=up]
+setblock 2981 101 2934 minecraft:red_wool
+setblock 2982 101 2934 minecraft:barrel[facing=up]
+setblock 2983 101 2934 minecraft:green_wool
+setblock 2987 101 2934 minecraft:spruce_planks
+setblock 2988 101 2934 minecraft:barrel[facing=up]
+setblock 2989 101 2934 minecraft:white_wool
+setblock 2990 101 2934 minecraft:barrel[facing=up]
+setblock 2991 101 2934 minecraft:red_wool
+setblock 2992 101 2934 minecraft:barrel[facing=up]
+setblock 2993 101 2934 minecraft:red_wool
+setblock 2994 101 2934 minecraft:barrel[facing=up]
+setblock 2995 101 2934 minecraft:green_wool
+setblock 2996 101 2934 minecraft:barrel[facing=up]
+setblock 2997 101 2934 minecraft:red_wool
+setblock 3001 101 2934 minecraft:spruce_planks
+setblock 3002 101 2934 minecraft:barrel[facing=up]
+setblock 3003 101 2934 minecraft:white_wool
+setblock 3004 101 2934 minecraft:barrel[facing=up]
+setblock 3005 101 2934 minecraft:green_wool
+setblock 3006 101 2934 minecraft:barrel[facing=up]
+setblock 3007 101 2934 minecraft:red_wool
+setblock 3008 101 2934 minecraft:barrel[facing=up]
+setblock 3009 101 2934 minecraft:red_wool
+setblock 3010 101 2934 minecraft:barrel[facing=up]
+setblock 3011 101 2934 minecraft:red_wool
+setblock 3015 101 2934 minecraft:spruce_planks
+setblock 3016 101 2934 minecraft:barrel[facing=up]
+setblock 3017 101 2934 minecraft:red_wool
+setblock 3018 101 2934 minecraft:barrel[facing=up]
+setblock 3019 101 2934 minecraft:green_wool
+setblock 3020 101 2934 minecraft:barrel[facing=up]
+setblock 3021 101 2934 minecraft:green_wool
+setblock 3022 101 2934 minecraft:barrel[facing=up]
+setblock 3023 101 2934 minecraft:red_wool
+setblock 3024 101 2934 minecraft:barrel[facing=up]
+setblock 3025 101 2934 minecraft:white_wool
+setblock 3029 101 2934 minecraft:spruce_planks
+setblock 3030 101 2934 minecraft:barrel[facing=up]
+setblock 3031 101 2934 minecraft:white_wool
+setblock 3032 101 2934 minecraft:barrel[facing=up]
+setblock 3033 101 2934 minecraft:green_wool
+setblock 3034 101 2934 minecraft:barrel[facing=up]
+setblock 3035 101 2934 minecraft:green_wool
+setblock 3036 101 2934 minecraft:barrel[facing=up]
+setblock 3037 101 2934 minecraft:red_wool
+setblock 3038 101 2934 minecraft:barrel[facing=up]

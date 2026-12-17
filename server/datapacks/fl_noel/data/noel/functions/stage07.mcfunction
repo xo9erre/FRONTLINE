@@ -1,2500 +1,2500 @@
-setblock 2964 108 2940 minecraft:red_wool
-setblock 2977 108 2940 minecraft:green_wool
-setblock 2990 108 2940 minecraft:red_wool
-setblock 3003 108 2940 minecraft:green_wool
-setblock 3016 108 2940 minecraft:red_wool
-setblock 3029 108 2940 minecraft:green_wool
-setblock 2964 108 2941 minecraft:red_wool
-setblock 2977 108 2941 minecraft:green_wool
-setblock 2990 108 2941 minecraft:red_wool
-setblock 3003 108 2941 minecraft:green_wool
-setblock 3016 108 2941 minecraft:red_wool
-setblock 3029 108 2941 minecraft:green_wool
-setblock 2964 108 2942 minecraft:red_wool
-setblock 2977 108 2942 minecraft:green_wool
-setblock 2990 108 2942 minecraft:red_wool
-setblock 3003 108 2942 minecraft:green_wool
-setblock 3016 108 2942 minecraft:red_wool
-setblock 3029 108 2942 minecraft:green_wool
-setblock 2964 108 2943 minecraft:red_wool
-setblock 2977 108 2943 minecraft:green_wool
-setblock 2990 108 2943 minecraft:red_wool
-setblock 3003 108 2943 minecraft:green_wool
-setblock 3016 108 2943 minecraft:red_wool
-setblock 3029 108 2943 minecraft:green_wool
-fill 2905 108 2944 2907 108 2944 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 2944 3092 108 2944 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 2945 2907 108 2945 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 2945 3092 108 2945 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 2946 2907 108 2946 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 2946 3092 108 2946 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2950 3093 108 2950 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2951 3093 108 2951 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2952 3093 108 2952 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2954 2909 108 2954 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2955 2909 108 2955 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2956 2909 108 2956 minecraft:spruce_leaves[persistent=true]
-fill 3021 108 2957 3023 108 2957 minecraft:spruce_leaves[persistent=true]
-fill 3021 108 2958 3023 108 2958 minecraft:spruce_leaves[persistent=true]
-fill 3021 108 2959 3023 108 2959 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2961 2909 108 2961 minecraft:spruce_leaves[persistent=true]
-setblock 3092 108 2961 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2962 2910 108 2962 minecraft:spruce_leaves[persistent=true]
-setblock 2976 108 2962 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2962 3093 108 2962 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2963 2910 108 2963 minecraft:spruce_leaves[persistent=true]
-setblock 3092 108 2963 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2964 2910 108 2964 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2965 2909 108 2965 minecraft:spruce_leaves[persistent=true]
-setblock 3079 108 2965 minecraft:spruce_leaves[persistent=true]
-setblock 2905 108 2971 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2971 3093 108 2971 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2972 3093 108 2972 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 2973 3093 108 2973 minecraft:spruce_leaves[persistent=true]
-fill 3039 108 2974 3041 108 2974 minecraft:spruce_leaves[persistent=true]
-fill 3039 108 2975 3041 108 2975 minecraft:spruce_leaves[persistent=true]
-fill 3039 108 2976 3041 108 2976 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2977 2908 108 2977 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2978 2908 108 2978 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 2979 2908 108 2979 minecraft:spruce_leaves[persistent=true]
-setblock 3090 108 2981 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 2982 3091 108 2982 minecraft:spruce_leaves[persistent=true]
-setblock 3090 108 2983 minecraft:spruce_leaves[persistent=true]
-setblock 2939 108 2984 minecraft:white_concrete
-setblock 2942 108 2984 minecraft:white_concrete
-setblock 2936 108 2985 minecraft:white_concrete
-setblock 2945 108 2985 minecraft:white_concrete
-setblock 2933 108 2986 minecraft:white_concrete
-setblock 2948 108 2986 minecraft:white_concrete
-fill 3089 108 2986 3091 108 2986 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 2987 3091 108 2987 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 2988 2907 108 2988 minecraft:spruce_leaves[persistent=true]
-setblock 2931 108 2988 minecraft:white_concrete
-setblock 2951 108 2988 minecraft:white_concrete
-setblock 3000 108 2988 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 2988 3091 108 2988 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 2989 2907 108 2989 minecraft:spruce_leaves[persistent=true]
-fill 2996 108 2989 3004 108 2989 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 2990 2907 108 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2928 108 2990 minecraft:white_concrete
-setblock 2953 108 2990 minecraft:white_concrete
-fill 2994 108 2990 3006 108 2990 minecraft:spruce_leaves[persistent=true]
-fill 2993 108 2991 2994 108 2991 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2991 3003 108 2991 minecraft:spruce_leaves[persistent=true]
-fill 3006 108 2991 3007 108 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2927 108 2992 minecraft:white_concrete
-fill 2992 108 2992 2993 108 2992 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2992 3003 108 2992 minecraft:spruce_leaves[persistent=true]
-fill 3007 108 2992 3008 108 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 108 2993 minecraft:white_concrete
-fill 2991 108 2993 2992 108 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2993 3003 108 2993 minecraft:spruce_leaves[persistent=true]
-fill 3008 108 2993 3009 108 2993 minecraft:spruce_leaves[persistent=true]
-fill 2990 108 2994 2991 108 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2994 3003 108 2994 minecraft:spruce_leaves[persistent=true]
-fill 3009 108 2994 3010 108 2994 minecraft:spruce_leaves[persistent=true]
-fill 2908 108 2995 2910 108 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2925 108 2995 minecraft:white_concrete
-setblock 2941 108 2995 minecraft:shroomlight
-fill 2942 108 2995 2943 108 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2990 108 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2995 3003 108 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3010 108 2995 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2996 2911 108 2996 minecraft:spruce_leaves[persistent=true]
-fill 2939 108 2996 2945 108 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 108 2996 minecraft:white_concrete
-fill 2989 108 2996 2990 108 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 2996 3003 108 2996 minecraft:spruce_leaves[persistent=true]
-fill 3010 108 2996 3011 108 2996 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2997 2911 108 2997 minecraft:spruce_leaves[persistent=true]
-fill 2938 108 2997 2939 108 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 108 2997 2943 108 2997 minecraft:spruce_leaves[persistent=true]
-fill 2945 108 2997 2946 108 2997 minecraft:spruce_leaves[persistent=true]
-fill 2989 108 2997 3011 108 2997 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 2998 2911 108 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2924 108 2998 minecraft:white_concrete
-setblock 2938 108 2998 minecraft:verdant_froglight
-fill 2941 108 2998 2943 108 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2946 108 2998 minecraft:spruce_leaves[persistent=true]
-fill 2989 108 2998 3011 108 2998 minecraft:spruce_leaves[persistent=true]
-fill 2908 108 2999 2910 108 2999 minecraft:spruce_leaves[persistent=true]
-fill 2937 108 2999 2947 108 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 108 2999 minecraft:white_concrete
-fill 2989 108 2999 3011 108 2999 minecraft:spruce_leaves[persistent=true]
-fill 3057 108 2999 3059 108 2999 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 2999 3094 108 2999 minecraft:spruce_leaves[persistent=true]
-fill 2937 108 3000 2947 108 3000 minecraft:spruce_leaves[persistent=true]
-fill 2988 108 3000 3012 108 3000 minecraft:spruce_leaves[persistent=true]
-fill 3057 108 3000 3059 108 3000 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3000 3094 108 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2924 108 3001 minecraft:white_concrete
-fill 2937 108 3001 2947 108 3001 minecraft:spruce_leaves[persistent=true]
-fill 2989 108 3001 3011 108 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3057 108 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3058 108 3001 minecraft:glowstone
-setblock 3059 108 3001 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3001 3094 108 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2938 108 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 108 3002 2943 108 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2946 108 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 108 3002 minecraft:white_concrete
-fill 2989 108 3002 3011 108 3002 minecraft:spruce_leaves[persistent=true]
-fill 2938 108 3003 2939 108 3003 minecraft:spruce_leaves[persistent=true]
-fill 2941 108 3003 2943 108 3003 minecraft:spruce_leaves[persistent=true]
-fill 2945 108 3003 2946 108 3003 minecraft:spruce_leaves[persistent=true]
-fill 2989 108 3003 3011 108 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2924 108 3004 minecraft:white_concrete
-fill 2939 108 3004 2940 108 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2941 108 3004 minecraft:glowstone
-setblock 2942 108 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2943 108 3004 minecraft:pearlescent_froglight
-setblock 2945 108 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2989 108 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2990 108 3004 minecraft:pearlescent_froglight
-fill 2997 108 3004 3003 108 3004 minecraft:spruce_leaves[persistent=true]
-fill 3010 108 3004 3011 108 3004 minecraft:spruce_leaves[persistent=true]
-fill 2941 108 3005 2943 108 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2954 108 3005 minecraft:white_concrete
-setblock 2990 108 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 3005 3003 108 3005 minecraft:spruce_leaves[persistent=true]
-setblock 3010 108 3005 minecraft:glowstone
-setblock 3091 108 3005 minecraft:spruce_leaves[persistent=true]
-fill 2990 108 3006 2991 108 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 3006 3003 108 3006 minecraft:spruce_leaves[persistent=true]
-fill 3009 108 3006 3010 108 3006 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3007 2908 108 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2925 108 3007 minecraft:white_concrete
-setblock 2952 108 3007 minecraft:white_concrete
-fill 2991 108 3007 2992 108 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 3007 3003 108 3007 minecraft:spruce_leaves[persistent=true]
-fill 3008 108 3007 3009 108 3007 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3008 2909 108 3008 minecraft:spruce_leaves[persistent=true]
-fill 2992 108 3008 2993 108 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 3008 3003 108 3008 minecraft:spruce_leaves[persistent=true]
-setblock 3007 108 3008 minecraft:spruce_leaves[persistent=true]
-setblock 3008 108 3008 minecraft:gold_block
-fill 2905 108 3009 2909 108 3009 minecraft:spruce_leaves[persistent=true]
-fill 2993 108 3009 2994 108 3009 minecraft:spruce_leaves[persistent=true]
-fill 2997 108 3009 3003 108 3009 minecraft:spruce_leaves[persistent=true]
-setblock 3006 108 3009 minecraft:spruce_leaves[persistent=true]
-setblock 3007 108 3009 minecraft:gold_block
-fill 2905 108 3010 2909 108 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2926 108 3010 minecraft:white_concrete
-setblock 2950 108 3010 minecraft:white_concrete
-fill 2994 108 3010 3002 108 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3003 108 3010 minecraft:verdant_froglight
-fill 3004 108 3010 3005 108 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3006 108 3010 minecraft:gold_block
-fill 2906 108 3011 2908 108 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2938 108 3011 minecraft:white_concrete
-setblock 2947 108 3011 minecraft:white_concrete
-fill 2996 108 3011 3004 108 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2941 108 3012 minecraft:white_concrete
-setblock 2944 108 3012 minecraft:white_concrete
-setblock 3000 108 3012 minecraft:ochre_froglight
-setblock 2927 108 3013 minecraft:white_concrete
-setblock 3093 108 3013 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3014 2907 108 3014 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3014 3094 108 3014 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3015 2907 108 3015 minecraft:spruce_leaves[persistent=true]
-setblock 2929 108 3015 minecraft:white_concrete
-fill 3091 108 3015 3095 108 3015 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3016 2907 108 3016 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3016 3094 108 3016 minecraft:spruce_leaves[persistent=true]
-setblock 2932 108 3017 minecraft:red_concrete
-setblock 3093 108 3017 minecraft:spruce_leaves[persistent=true]
-fill 2934 108 3019 2935 108 3019 minecraft:packed_ice
-fill 2934 108 3020 2935 108 3020 minecraft:packed_ice
-fill 2906 108 3024 2908 108 3024 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3025 2908 108 3025 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 3025 3092 108 3025 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3026 2908 108 3026 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 3026 3092 108 3026 minecraft:spruce_leaves[persistent=true]
-fill 3090 108 3027 3092 108 3027 minecraft:spruce_leaves[persistent=true]
-setblock 2907 108 3031 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3032 2908 108 3032 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3032 3091 108 3032 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3033 2909 108 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3012 108 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3020 108 3033 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3033 3091 108 3033 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3034 2908 108 3034 minecraft:spruce_leaves[persistent=true]
-fill 3011 108 3034 3013 108 3034 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3034 3091 108 3034 minecraft:spruce_leaves[persistent=true]
-setblock 2907 108 3035 minecraft:spruce_leaves[persistent=true]
-setblock 3012 108 3035 minecraft:spruce_leaves[persistent=true]
-setblock 2906 108 3040 minecraft:spruce_leaves[persistent=true]
-fill 2905 108 3041 2907 108 3041 minecraft:spruce_leaves[persistent=true]
-setblock 2906 108 3042 minecraft:spruce_leaves[persistent=true]
-setblock 3094 108 3042 minecraft:spruce_leaves[persistent=true]
-fill 3076 108 3049 3078 108 3049 minecraft:spruce_leaves[persistent=true]
-fill 3051 108 3050 3053 108 3050 minecraft:spruce_leaves[persistent=true]
-fill 3076 108 3050 3078 108 3050 minecraft:spruce_leaves[persistent=true]
-setblock 2909 108 3051 minecraft:spruce_leaves[persistent=true]
-fill 3051 108 3051 3053 108 3051 minecraft:spruce_leaves[persistent=true]
-fill 3076 108 3051 3078 108 3051 minecraft:spruce_leaves[persistent=true]
-fill 2908 108 3052 2910 108 3052 minecraft:spruce_leaves[persistent=true]
-fill 3051 108 3052 3053 108 3052 minecraft:spruce_leaves[persistent=true]
-setblock 3090 108 3052 minecraft:spruce_leaves[persistent=true]
-setblock 2909 108 3053 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3053 3091 108 3053 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3054 3092 108 3054 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3055 3091 108 3055 minecraft:spruce_leaves[persistent=true]
-setblock 3090 108 3056 minecraft:spruce_leaves[persistent=true]
-setblock 3078 108 3058 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3059 2909 108 3059 minecraft:spruce_leaves[persistent=true]
-fill 3077 108 3059 3079 108 3059 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3060 2909 108 3060 minecraft:spruce_leaves[persistent=true]
-setblock 3078 108 3060 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 3060 3093 108 3060 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3061 2909 108 3061 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 3061 3093 108 3061 minecraft:spruce_leaves[persistent=true]
-fill 3091 108 3062 3093 108 3062 minecraft:spruce_leaves[persistent=true]
-setblock 2954 108 3067 minecraft:spruce_leaves[persistent=true]
-fill 2953 108 3068 2955 108 3068 minecraft:spruce_leaves[persistent=true]
-fill 2960 108 3068 2962 108 3068 minecraft:spruce_leaves[persistent=true]
-setblock 2954 108 3069 minecraft:spruce_leaves[persistent=true]
-fill 2960 108 3069 2962 108 3069 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3069 3091 108 3069 minecraft:spruce_leaves[persistent=true]
-fill 2960 108 3070 2962 108 3070 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3070 3089 108 3070 minecraft:spruce_leaves[persistent=true]
-setblock 3090 108 3070 minecraft:pearlescent_froglight
-fill 3091 108 3070 3092 108 3070 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3071 2909 108 3071 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3071 3092 108 3071 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3072 2909 108 3072 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3072 3092 108 3072 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3073 2909 108 3073 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3073 3091 108 3073 minecraft:spruce_leaves[persistent=true]
-fill 2995 108 3076 3005 108 3076 minecraft:spruce_planks
-fill 2908 108 3078 2910 108 3078 minecraft:spruce_leaves[persistent=true]
-fill 3016 108 3078 3018 108 3078 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3078 3091 108 3078 minecraft:spruce_leaves[persistent=true]
-fill 2908 108 3079 2910 108 3079 minecraft:spruce_leaves[persistent=true]
-fill 3016 108 3079 3018 108 3079 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3079 3092 108 3079 minecraft:spruce_leaves[persistent=true]
-fill 2908 108 3080 2910 108 3080 minecraft:spruce_leaves[persistent=true]
-fill 3016 108 3080 3018 108 3080 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3080 3092 108 3080 minecraft:spruce_leaves[persistent=true]
-fill 3088 108 3081 3092 108 3081 minecraft:spruce_leaves[persistent=true]
-fill 3089 108 3082 3091 108 3082 minecraft:spruce_leaves[persistent=true]
-fill 2904 108 3085 2906 108 3085 minecraft:spruce_leaves[persistent=true]
-fill 2904 108 3086 2906 108 3086 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3086 3094 108 3086 minecraft:spruce_leaves[persistent=true]
-fill 2904 108 3087 2906 108 3087 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3087 3094 108 3087 minecraft:spruce_leaves[persistent=true]
-setblock 2908 108 3088 minecraft:spruce_leaves[persistent=true]
-setblock 3050 108 3088 minecraft:spruce_leaves[persistent=true]
-fill 3092 108 3088 3094 108 3088 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3089 2909 108 3089 minecraft:spruce_leaves[persistent=true]
-fill 2961 108 3089 2963 108 3089 minecraft:spruce_leaves[persistent=true]
-setblock 2972 108 3089 minecraft:spruce_leaves[persistent=true]
-fill 3034 108 3089 3036 108 3089 minecraft:spruce_leaves[persistent=true]
-fill 3042 108 3089 3044 108 3089 minecraft:spruce_leaves[persistent=true]
-fill 3049 108 3089 3051 108 3089 minecraft:spruce_leaves[persistent=true]
-fill 2906 108 3090 2910 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 2924 108 3090 2926 108 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2936 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 2961 108 3090 2963 108 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2971 108 3090 minecraft:glowstone
-fill 2972 108 3090 2973 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 3034 108 3090 3036 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 3042 108 3090 3044 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 3048 108 3090 3052 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 3067 108 3090 3069 108 3090 minecraft:spruce_leaves[persistent=true]
-fill 2907 108 3091 2909 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 108 3091 2926 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 2935 108 3091 2937 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 2961 108 3091 2963 108 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2972 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 2981 108 3091 2983 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 2988 108 3091 2990 108 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3005 108 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3024 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 3034 108 3091 3036 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 3042 108 3091 3044 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 3049 108 3091 3051 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 3067 108 3091 3069 108 3091 minecraft:spruce_leaves[persistent=true]
-fill 3076 108 3091 3078 108 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2908 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 2924 108 3092 2926 108 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2936 108 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2944 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 2981 108 3092 2983 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 2988 108 3092 2990 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 3004 108 3092 3006 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 3013 108 3092 3015 108 3092 minecraft:spruce_leaves[persistent=true]
-setblock 3050 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 3058 108 3092 3060 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 3067 108 3092 3069 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 3075 108 3092 3079 108 3092 minecraft:spruce_leaves[persistent=true]
-fill 2918 108 3093 2920 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 2954 108 3093 2956 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 2981 108 3093 2983 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 2988 108 3093 2990 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 2998 108 3093 3000 108 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3005 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 3013 108 3093 3015 108 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3058 108 3093 minecraft:glowstone
-fill 3059 108 3093 3060 108 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3075 108 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3076 108 3093 minecraft:shroomlight
-fill 3077 108 3093 3079 108 3093 minecraft:spruce_leaves[persistent=true]
-fill 2918 108 3094 2920 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 2954 108 3094 2956 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 2998 108 3094 3000 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 3013 108 3094 3015 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 3058 108 3094 3060 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 3075 108 3094 3079 108 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3087 108 3094 minecraft:spruce_leaves[persistent=true]
-fill 2918 108 3095 2920 108 3095 minecraft:spruce_leaves[persistent=true]
-fill 2954 108 3095 2956 108 3095 minecraft:spruce_leaves[persistent=true]
-fill 2998 108 3095 3000 108 3095 minecraft:spruce_leaves[persistent=true]
-fill 3076 108 3095 3078 108 3095 minecraft:spruce_leaves[persistent=true]
-fill 2944 109 2904 2946 109 2904 minecraft:spruce_leaves[persistent=true]
-setblock 3034 109 2904 minecraft:spruce_leaves[persistent=true]
-setblock 3053 109 2904 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 2904 3060 109 2904 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 2904 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 2905 2920 109 2905 minecraft:spruce_leaves[persistent=true]
-fill 2944 109 2905 2946 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2979 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2999 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3023 109 2905 minecraft:spruce_leaves[persistent=true]
-fill 3033 109 2905 3035 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3044 109 2905 minecraft:spruce_leaves[persistent=true]
-fill 3052 109 2905 3054 109 2905 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 2905 3060 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3079 109 2905 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2905 3093 109 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2907 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 2906 2920 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 2934 109 2906 2936 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 2944 109 2906 2946 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 2978 109 2906 2980 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 3022 109 2906 3024 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 3032 109 2906 3036 109 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3053 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 2906 3060 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 3078 109 2906 3080 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 3090 109 2906 3094 109 2906 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2907 2908 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 2907 2920 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2927 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2928 109 2907 minecraft:verdant_froglight
-setblock 2929 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 2934 109 2907 2936 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2953 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2971 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 2977 109 2907 2981 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 2907 3010 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 3017 109 2907 3019 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3023 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 3033 109 2907 3035 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 3067 109 2907 3069 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3079 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3088 109 2907 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2907 3093 109 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2907 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 2927 109 2908 2929 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 2934 109 2908 2936 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 2952 109 2908 2953 109 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2954 109 2908 minecraft:pearlescent_froglight
-setblock 2959 109 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 109 2908 minecraft:ochre_froglight
-setblock 2961 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 2978 109 2908 2980 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 2989 109 2908 2991 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 2908 3010 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 3017 109 2908 3019 109 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3034 109 2908 minecraft:spruce_leaves[persistent=true]
-fill 3067 109 2908 3069 109 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2906 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 2927 109 2909 2929 109 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2953 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 2959 109 2909 2961 109 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2979 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 2989 109 2909 2991 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 2909 3010 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 3017 109 2909 3019 109 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3067 109 2909 minecraft:verdant_froglight
-fill 3068 109 2909 3069 109 2909 minecraft:spruce_leaves[persistent=true]
-fill 2959 109 2910 2961 109 2910 minecraft:spruce_leaves[persistent=true]
-fill 2989 109 2910 2991 109 2910 minecraft:spruce_leaves[persistent=true]
-setblock 2908 109 2915 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2915 3093 109 2915 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2916 3093 109 2916 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2917 3093 109 2917 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2923 2908 109 2923 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2924 2908 109 2924 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2925 2908 109 2925 minecraft:spruce_leaves[persistent=true]
-setblock 3094 109 2927 minecraft:spruce_leaves[persistent=true]
-fill 3093 109 2934 3095 109 2934 minecraft:spruce_leaves[persistent=true]
-setblock 2907 109 2935 minecraft:spruce_leaves[persistent=true]
-fill 3093 109 2935 3095 109 2935 minecraft:spruce_leaves[persistent=true]
-fill 3093 109 2936 3095 109 2936 minecraft:spruce_leaves[persistent=true]
-setblock 2964 109 2938 minecraft:snow_block
-setblock 2977 109 2938 minecraft:snow_block
-setblock 2990 109 2938 minecraft:snow_block
-setblock 3003 109 2938 minecraft:snow_block
-setblock 3016 109 2938 minecraft:snow_block
-setblock 3029 109 2938 minecraft:snow_block
-setblock 2964 109 2939 minecraft:snow_block
-setblock 2977 109 2939 minecraft:snow_block
-setblock 2990 109 2939 minecraft:snow_block
-setblock 3003 109 2939 minecraft:snow_block
-setblock 3016 109 2939 minecraft:snow_block
-setblock 3029 109 2939 minecraft:snow_block
-setblock 2964 109 2940 minecraft:snow_block
-setblock 2977 109 2940 minecraft:snow_block
-setblock 2990 109 2940 minecraft:snow_block
-setblock 3003 109 2940 minecraft:snow_block
-setblock 3016 109 2940 minecraft:snow_block
-setblock 3029 109 2940 minecraft:snow_block
-setblock 2964 109 2941 minecraft:snow_block
-setblock 2977 109 2941 minecraft:snow_block
-setblock 2990 109 2941 minecraft:snow_block
-setblock 3003 109 2941 minecraft:snow_block
-setblock 3016 109 2941 minecraft:snow_block
-setblock 3029 109 2941 minecraft:snow_block
-setblock 2964 109 2942 minecraft:snow_block
-setblock 2977 109 2942 minecraft:snow_block
-setblock 2990 109 2942 minecraft:snow_block
-setblock 3003 109 2942 minecraft:snow_block
-setblock 3016 109 2942 minecraft:snow_block
-setblock 3029 109 2942 minecraft:snow_block
-setblock 2964 109 2943 minecraft:snow_block
-setblock 2977 109 2943 minecraft:snow_block
-setblock 2990 109 2943 minecraft:snow_block
-setblock 3003 109 2943 minecraft:snow_block
-setblock 3016 109 2943 minecraft:snow_block
-setblock 3029 109 2943 minecraft:snow_block
-fill 2905 109 2944 2907 109 2944 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 2945 2907 109 2945 minecraft:spruce_leaves[persistent=true]
-setblock 3091 109 2945 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 2946 2907 109 2946 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 2950 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2951 3093 109 2951 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 2952 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 2954 2909 109 2954 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 2955 2909 109 2955 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 2956 2909 109 2956 minecraft:spruce_leaves[persistent=true]
-fill 3021 109 2957 3023 109 2957 minecraft:spruce_leaves[persistent=true]
-fill 3021 109 2958 3023 109 2958 minecraft:spruce_leaves[persistent=true]
-fill 3021 109 2959 3023 109 2959 minecraft:spruce_leaves[persistent=true]
-setblock 2908 109 2961 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 2962 2909 109 2962 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 2962 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2963 2910 109 2963 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 2964 2909 109 2964 minecraft:spruce_leaves[persistent=true]
-setblock 2908 109 2965 minecraft:spruce_leaves[persistent=true]
-setblock 2905 109 2971 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2971 3093 109 2971 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2972 3093 109 2972 minecraft:spruce_leaves[persistent=true]
-fill 3091 109 2973 3093 109 2973 minecraft:spruce_leaves[persistent=true]
-setblock 3040 109 2974 minecraft:spruce_leaves[persistent=true]
-fill 3039 109 2975 3041 109 2975 minecraft:spruce_leaves[persistent=true]
-setblock 3040 109 2976 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2977 2908 109 2977 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2978 2908 109 2978 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 2979 2908 109 2979 minecraft:spruce_leaves[persistent=true]
-setblock 3090 109 2982 minecraft:spruce_leaves[persistent=true]
-setblock 2939 109 2984 minecraft:white_concrete
-setblock 2942 109 2984 minecraft:white_concrete
-setblock 2936 109 2985 minecraft:white_concrete
-setblock 2945 109 2985 minecraft:white_concrete
-setblock 2933 109 2986 minecraft:white_concrete
-setblock 2948 109 2986 minecraft:white_concrete
-fill 3089 109 2986 3091 109 2986 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 2987 3091 109 2987 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 2988 2907 109 2988 minecraft:spruce_leaves[persistent=true]
-setblock 2931 109 2988 minecraft:white_concrete
-setblock 2951 109 2988 minecraft:white_concrete
-fill 3089 109 2988 3091 109 2988 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 2989 2907 109 2989 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 2990 2907 109 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2928 109 2990 minecraft:white_concrete
-setblock 2953 109 2990 minecraft:white_concrete
-fill 2996 109 2990 2997 109 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2998 109 2990 minecraft:pearlescent_froglight
-fill 2999 109 2990 3004 109 2990 minecraft:spruce_leaves[persistent=true]
-fill 2994 109 2991 3006 109 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2927 109 2992 minecraft:white_concrete
-setblock 2993 109 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2994 109 2992 minecraft:pearlescent_froglight
-setblock 2995 109 2992 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 2992 3003 109 2992 minecraft:spruce_leaves[persistent=true]
-fill 3005 109 2992 3007 109 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 109 2993 minecraft:white_concrete
-fill 2992 109 2993 2993 109 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 2993 3003 109 2993 minecraft:spruce_leaves[persistent=true]
-fill 3007 109 2993 3008 109 2993 minecraft:spruce_leaves[persistent=true]
-fill 2991 109 2994 2992 109 2994 minecraft:shroomlight
-fill 2997 109 2994 3003 109 2994 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 2994 3009 109 2994 minecraft:spruce_leaves[persistent=true]
-setblock 2909 109 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2925 109 2995 minecraft:white_concrete
-fill 2991 109 2995 2992 109 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 2995 3003 109 2995 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 2995 3009 109 2995 minecraft:spruce_leaves[persistent=true]
-fill 2908 109 2996 2910 109 2996 minecraft:spruce_leaves[persistent=true]
-fill 2940 109 2996 2944 109 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 109 2996 minecraft:white_concrete
-fill 2990 109 2996 2991 109 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 2996 3003 109 2996 minecraft:spruce_leaves[persistent=true]
-fill 3009 109 2996 3010 109 2996 minecraft:spruce_leaves[persistent=true]
-fill 2908 109 2997 2911 109 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2939 109 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2940 109 2997 minecraft:ochre_froglight
-fill 2941 109 2997 2945 109 2997 minecraft:spruce_leaves[persistent=true]
-fill 2990 109 2997 3010 109 2997 minecraft:spruce_leaves[persistent=true]
-fill 2909 109 2998 2910 109 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2924 109 2998 minecraft:white_concrete
-setblock 2939 109 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 109 2998 2943 109 2998 minecraft:spruce_leaves[persistent=true]
-fill 2945 109 2998 2946 109 2998 minecraft:spruce_leaves[persistent=true]
-fill 2990 109 2998 3010 109 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2909 109 2999 minecraft:spruce_leaves[persistent=true]
-fill 2938 109 2999 2946 109 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 109 2999 minecraft:white_concrete
-fill 2990 109 2999 3010 109 2999 minecraft:spruce_leaves[persistent=true]
-fill 3057 109 2999 3059 109 2999 minecraft:spruce_leaves[persistent=true]
-setblock 3093 109 2999 minecraft:spruce_leaves[persistent=true]
-fill 2938 109 3000 2946 109 3000 minecraft:spruce_leaves[persistent=true]
-fill 2990 109 3000 3009 109 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3010 109 3000 minecraft:gold_block
-fill 3057 109 3000 3059 109 3000 minecraft:spruce_leaves[persistent=true]
-fill 3092 109 3000 3094 109 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2924 109 3001 minecraft:white_concrete
-fill 2938 109 3001 2946 109 3001 minecraft:spruce_leaves[persistent=true]
-fill 2990 109 3001 3009 109 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3010 109 3001 minecraft:gold_block
-fill 3057 109 3001 3059 109 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3093 109 3001 minecraft:spruce_leaves[persistent=true]
-fill 2938 109 3002 2939 109 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 109 3002 2943 109 3002 minecraft:spruce_leaves[persistent=true]
-fill 2945 109 3002 2946 109 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 109 3002 minecraft:white_concrete
-fill 2990 109 3002 3009 109 3002 minecraft:spruce_leaves[persistent=true]
-setblock 3010 109 3002 minecraft:gold_block
-fill 2939 109 3003 2945 109 3003 minecraft:spruce_leaves[persistent=true]
-fill 2990 109 3003 3009 109 3003 minecraft:spruce_leaves[persistent=true]
-setblock 3010 109 3003 minecraft:gold_block
-setblock 2924 109 3004 minecraft:white_concrete
-fill 2940 109 3004 2943 109 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2944 109 3004 minecraft:shroomlight
-fill 2990 109 3004 2991 109 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 3004 3003 109 3004 minecraft:spruce_leaves[persistent=true]
-fill 3009 109 3004 3010 109 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 109 3005 minecraft:white_concrete
-fill 2991 109 3005 2992 109 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 3005 3003 109 3005 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 3005 3009 109 3005 minecraft:spruce_leaves[persistent=true]
-setblock 3091 109 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2991 109 3006 minecraft:glowstone
-setblock 2992 109 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 3006 3003 109 3006 minecraft:spruce_leaves[persistent=true]
-fill 3008 109 3006 3009 109 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2907 109 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2925 109 3007 minecraft:white_concrete
-setblock 2952 109 3007 minecraft:white_concrete
-fill 2992 109 3007 2993 109 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 3007 3003 109 3007 minecraft:spruce_leaves[persistent=true]
-fill 3007 109 3007 3008 109 3007 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3008 2908 109 3008 minecraft:spruce_leaves[persistent=true]
-fill 2993 109 3008 2995 109 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 109 3008 3003 109 3008 minecraft:spruce_leaves[persistent=true]
-fill 3005 109 3008 3007 109 3008 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 3009 2908 109 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2909 109 3009 minecraft:ochre_froglight
-fill 2994 109 3009 3006 109 3009 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3010 2908 109 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2926 109 3010 minecraft:white_concrete
-setblock 2950 109 3010 minecraft:white_concrete
-fill 2996 109 3010 3001 109 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3002 109 3010 minecraft:shroomlight
-fill 3003 109 3010 3004 109 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2907 109 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2938 109 3011 minecraft:white_concrete
-setblock 2947 109 3011 minecraft:white_concrete
-setblock 2941 109 3012 minecraft:white_concrete
-setblock 2944 109 3012 minecraft:white_concrete
-fill 2927 109 3013 2928 109 3013 minecraft:spruce_planks
-setblock 2906 109 3014 minecraft:spruce_leaves[persistent=true]
-fill 2927 109 3014 2928 109 3014 minecraft:spruce_planks
-fill 3092 109 3014 3094 109 3014 minecraft:spruce_leaves[persistent=true]
-fill 2905 109 3015 2907 109 3015 minecraft:spruce_leaves[persistent=true]
-fill 2929 109 3015 2930 109 3015 minecraft:white_concrete
-fill 3092 109 3015 3094 109 3015 minecraft:spruce_leaves[persistent=true]
-setblock 2906 109 3016 minecraft:spruce_leaves[persistent=true]
-fill 2929 109 3016 2930 109 3016 minecraft:white_concrete
-fill 3092 109 3016 3094 109 3016 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3024 2908 109 3024 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3025 2908 109 3025 minecraft:spruce_leaves[persistent=true]
-setblock 3091 109 3025 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3026 2908 109 3026 minecraft:spruce_leaves[persistent=true]
-fill 3090 109 3026 3092 109 3026 minecraft:spruce_leaves[persistent=true]
-setblock 3091 109 3027 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3032 2908 109 3032 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3032 3091 109 3032 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3033 2908 109 3033 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3033 3091 109 3033 minecraft:spruce_leaves[persistent=true]
-fill 2906 109 3034 2908 109 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3012 109 3034 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3034 3091 109 3034 minecraft:spruce_leaves[persistent=true]
-setblock 2906 109 3041 minecraft:spruce_leaves[persistent=true]
-setblock 3094 109 3042 minecraft:spruce_leaves[persistent=true]
-setblock 3077 109 3049 minecraft:spruce_leaves[persistent=true]
-setblock 3052 109 3050 minecraft:spruce_leaves[persistent=true]
-fill 3076 109 3050 3078 109 3050 minecraft:spruce_leaves[persistent=true]
-fill 3051 109 3051 3053 109 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3077 109 3051 minecraft:spruce_leaves[persistent=true]
-setblock 2909 109 3052 minecraft:spruce_leaves[persistent=true]
-setblock 3052 109 3052 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3053 3091 109 3053 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3054 3091 109 3054 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3055 3091 109 3055 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3059 2909 109 3059 minecraft:spruce_leaves[persistent=true]
-setblock 3078 109 3059 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3060 2909 109 3060 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3061 2909 109 3061 minecraft:spruce_leaves[persistent=true]
-setblock 3092 109 3061 minecraft:spruce_leaves[persistent=true]
-setblock 2954 109 3068 minecraft:spruce_leaves[persistent=true]
-fill 2960 109 3068 2962 109 3068 minecraft:spruce_leaves[persistent=true]
-fill 2960 109 3069 2962 109 3069 minecraft:spruce_leaves[persistent=true]
-setblock 3090 109 3069 minecraft:spruce_leaves[persistent=true]
-fill 2960 109 3070 2962 109 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3070 3091 109 3070 minecraft:spruce_leaves[persistent=true]
-setblock 2908 109 3071 minecraft:spruce_leaves[persistent=true]
-fill 3088 109 3071 3092 109 3071 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3072 2909 109 3072 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3072 3091 109 3072 minecraft:spruce_leaves[persistent=true]
-setblock 2908 109 3073 minecraft:spruce_leaves[persistent=true]
-setblock 3090 109 3073 minecraft:spruce_leaves[persistent=true]
-fill 2995 109 3076 3005 109 3076 minecraft:snow_block
-fill 2908 109 3078 2910 109 3078 minecraft:spruce_leaves[persistent=true]
-fill 3016 109 3078 3018 109 3078 minecraft:spruce_leaves[persistent=true]
-setblock 3090 109 3078 minecraft:spruce_leaves[persistent=true]
-fill 2908 109 3079 2910 109 3079 minecraft:spruce_leaves[persistent=true]
-fill 3016 109 3079 3018 109 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3079 3091 109 3079 minecraft:spruce_leaves[persistent=true]
-fill 2908 109 3080 2910 109 3080 minecraft:spruce_leaves[persistent=true]
-fill 3016 109 3080 3018 109 3080 minecraft:spruce_leaves[persistent=true]
-fill 3088 109 3080 3092 109 3080 minecraft:spruce_leaves[persistent=true]
-fill 3089 109 3081 3091 109 3081 minecraft:spruce_leaves[persistent=true]
-setblock 3090 109 3082 minecraft:spruce_leaves[persistent=true]
-fill 2904 109 3085 2906 109 3085 minecraft:spruce_leaves[persistent=true]
-fill 2904 109 3086 2906 109 3086 minecraft:spruce_leaves[persistent=true]
-setblock 3093 109 3086 minecraft:spruce_leaves[persistent=true]
-fill 2904 109 3087 2906 109 3087 minecraft:spruce_leaves[persistent=true]
-fill 3092 109 3087 3094 109 3087 minecraft:spruce_leaves[persistent=true]
-setblock 3093 109 3088 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3089 2909 109 3089 minecraft:spruce_leaves[persistent=true]
-setblock 2962 109 3089 minecraft:spruce_leaves[persistent=true]
-fill 3034 109 3089 3036 109 3089 minecraft:spruce_leaves[persistent=true]
-setblock 3049 109 3089 minecraft:glowstone
-fill 3050 109 3089 3051 109 3089 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3090 2909 109 3090 minecraft:spruce_leaves[persistent=true]
-fill 2924 109 3090 2926 109 3090 minecraft:spruce_leaves[persistent=true]
-fill 2961 109 3090 2963 109 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2972 109 3090 minecraft:spruce_leaves[persistent=true]
-fill 3034 109 3090 3036 109 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3043 109 3090 minecraft:spruce_leaves[persistent=true]
-fill 3049 109 3090 3051 109 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3068 109 3090 minecraft:spruce_leaves[persistent=true]
-fill 2907 109 3091 2909 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 109 3091 2926 109 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2936 109 3091 minecraft:pearlescent_froglight
-setblock 2962 109 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2982 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 2988 109 3091 2990 109 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3024 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 3034 109 3091 3036 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 3049 109 3091 3051 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 3067 109 3091 3069 109 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3077 109 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 109 3092 2926 109 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2944 109 3092 minecraft:spruce_leaves[persistent=true]
-fill 2981 109 3092 2983 109 3092 minecraft:spruce_leaves[persistent=true]
-fill 2988 109 3092 2990 109 3092 minecraft:spruce_leaves[persistent=true]
-setblock 3005 109 3092 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 3092 3060 109 3092 minecraft:spruce_leaves[persistent=true]
-setblock 3068 109 3092 minecraft:spruce_leaves[persistent=true]
-fill 3076 109 3092 3078 109 3092 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 3093 2920 109 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2955 109 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2982 109 3093 minecraft:spruce_leaves[persistent=true]
-fill 2988 109 3093 2990 109 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3014 109 3093 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 3093 3060 109 3093 minecraft:spruce_leaves[persistent=true]
-fill 3075 109 3093 3079 109 3093 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 3094 2920 109 3094 minecraft:spruce_leaves[persistent=true]
-fill 2954 109 3094 2956 109 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2999 109 3094 minecraft:spruce_leaves[persistent=true]
-fill 3058 109 3094 3060 109 3094 minecraft:spruce_leaves[persistent=true]
-fill 3076 109 3094 3078 109 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3087 109 3094 minecraft:spruce_leaves[persistent=true]
-fill 2918 109 3095 2920 109 3095 minecraft:spruce_leaves[persistent=true]
-setblock 2955 109 3095 minecraft:spruce_leaves[persistent=true]
-setblock 3077 109 3095 minecraft:spruce_leaves[persistent=true]
-setblock 2945 110 2904 minecraft:spruce_leaves[persistent=true]
-setblock 3058 110 2904 minecraft:spruce_leaves[persistent=true]
-setblock 3059 110 2904 minecraft:pearlescent_froglight
-setblock 3060 110 2904 minecraft:spruce_leaves[persistent=true]
-setblock 2919 110 2905 minecraft:spruce_leaves[persistent=true]
-fill 2944 110 2905 2946 110 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2999 110 2905 minecraft:spruce_leaves[persistent=true]
-fill 3033 110 2905 3035 110 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3053 110 2905 minecraft:spruce_leaves[persistent=true]
-fill 3058 110 2905 3060 110 2905 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2905 3093 110 2905 minecraft:spruce_leaves[persistent=true]
-fill 2918 110 2906 2920 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2935 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2945 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2978 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2979 110 2906 minecraft:verdant_froglight
-setblock 2980 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3023 110 2906 minecraft:spruce_leaves[persistent=true]
-fill 3033 110 2906 3035 110 2906 minecraft:spruce_leaves[persistent=true]
-fill 3058 110 2906 3060 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3079 110 2906 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2906 3093 110 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2919 110 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2928 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 2934 110 2907 2936 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 2978 110 2907 2980 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 3008 110 2907 3010 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 3017 110 2907 3019 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 3033 110 2907 3035 110 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3068 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2907 3093 110 2907 minecraft:spruce_leaves[persistent=true]
-fill 2927 110 2908 2929 110 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2935 110 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2953 110 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 110 2908 minecraft:spruce_leaves[persistent=true]
-fill 2978 110 2908 2980 110 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2990 110 2908 minecraft:spruce_leaves[persistent=true]
-fill 3008 110 2908 3010 110 2908 minecraft:spruce_leaves[persistent=true]
-fill 3017 110 2908 3019 110 2908 minecraft:spruce_leaves[persistent=true]
-fill 3067 110 2908 3069 110 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2928 110 2909 minecraft:spruce_leaves[persistent=true]
-fill 2959 110 2909 2961 110 2909 minecraft:spruce_leaves[persistent=true]
-fill 2989 110 2909 2991 110 2909 minecraft:spruce_leaves[persistent=true]
-fill 3008 110 2909 3010 110 2909 minecraft:spruce_leaves[persistent=true]
-fill 3017 110 2909 3019 110 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3068 110 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2960 110 2910 minecraft:spruce_leaves[persistent=true]
-setblock 2990 110 2910 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2915 3093 110 2915 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2916 3093 110 2916 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2917 3093 110 2917 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 2923 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 2924 2908 110 2924 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 2925 minecraft:spruce_leaves[persistent=true]
-setblock 3094 110 2934 minecraft:spruce_leaves[persistent=true]
-fill 3093 110 2935 3095 110 2935 minecraft:spruce_leaves[persistent=true]
-setblock 3094 110 2936 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 2944 minecraft:spruce_leaves[persistent=true]
-fill 2905 110 2945 2907 110 2945 minecraft:spruce_leaves[persistent=true]
-setblock 3091 110 2945 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 2946 minecraft:spruce_leaves[persistent=true]
-setblock 3092 110 2951 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 2954 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 2955 2909 110 2955 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 2956 minecraft:spruce_leaves[persistent=true]
-setblock 3022 110 2957 minecraft:spruce_leaves[persistent=true]
-fill 3021 110 2958 3023 110 2958 minecraft:spruce_leaves[persistent=true]
-setblock 3022 110 2959 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 2962 2909 110 2962 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 2963 2909 110 2963 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 2964 2909 110 2964 minecraft:spruce_leaves[persistent=true]
-setblock 3092 110 2971 minecraft:spruce_leaves[persistent=true]
-fill 3091 110 2972 3093 110 2972 minecraft:spruce_leaves[persistent=true]
-setblock 3092 110 2973 minecraft:spruce_leaves[persistent=true]
-setblock 3040 110 2975 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 2977 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 2978 2908 110 2978 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 2979 minecraft:spruce_leaves[persistent=true]
-setblock 3090 110 2982 minecraft:spruce_leaves[persistent=true]
-setblock 2939 110 2984 minecraft:red_concrete
-setblock 2942 110 2984 minecraft:red_concrete
-setblock 2936 110 2985 minecraft:red_concrete
-setblock 2945 110 2985 minecraft:red_concrete
-setblock 2933 110 2986 minecraft:red_concrete
-setblock 2948 110 2986 minecraft:red_concrete
-fill 3089 110 2986 3091 110 2986 minecraft:spruce_leaves[persistent=true]
-setblock 3089 110 2987 minecraft:spruce_leaves[persistent=true]
-setblock 3090 110 2987 minecraft:shroomlight
-setblock 3091 110 2987 minecraft:spruce_leaves[persistent=true]
-fill 2905 110 2988 2907 110 2988 minecraft:spruce_leaves[persistent=true]
-setblock 2931 110 2988 minecraft:red_concrete
-setblock 2951 110 2988 minecraft:red_concrete
-fill 3089 110 2988 3091 110 2988 minecraft:spruce_leaves[persistent=true]
-fill 2905 110 2989 2907 110 2989 minecraft:spruce_leaves[persistent=true]
-fill 2905 110 2990 2907 110 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2928 110 2990 minecraft:red_concrete
-setblock 2953 110 2990 minecraft:red_concrete
-fill 2996 110 2991 3004 110 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2927 110 2992 minecraft:red_concrete
-setblock 2995 110 2992 minecraft:ochre_froglight
-setblock 2996 110 2992 minecraft:spruce_leaves[persistent=true]
-fill 2998 110 2992 3004 110 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 110 2993 minecraft:red_concrete
-setblock 2994 110 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2995 110 2993 minecraft:pearlescent_froglight
-fill 2997 110 2993 3003 110 2993 minecraft:spruce_leaves[persistent=true]
-fill 3005 110 2993 3006 110 2993 minecraft:spruce_leaves[persistent=true]
-fill 2940 110 2994 2944 110 2994 minecraft:spruce_leaves[persistent=true]
-fill 2993 110 2994 2994 110 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 2994 3003 110 2994 minecraft:spruce_leaves[persistent=true]
-fill 3006 110 2994 3007 110 2994 minecraft:spruce_leaves[persistent=true]
-setblock 2925 110 2995 minecraft:red_concrete
-setblock 2938 110 2995 minecraft:shroomlight
-setblock 2939 110 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2940 110 2995 minecraft:glowstone
-setblock 2941 110 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2942 110 2995 minecraft:ochre_froglight
-fill 2943 110 2995 2946 110 2995 minecraft:spruce_leaves[persistent=true]
-fill 2992 110 2995 2993 110 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 2995 3003 110 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3007 110 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3008 110 2995 minecraft:red_wool
-fill 2908 110 2996 2910 110 2996 minecraft:spruce_leaves[persistent=true]
-fill 2937 110 2996 2939 110 2996 minecraft:spruce_leaves[persistent=true]
-fill 2941 110 2996 2943 110 2996 minecraft:spruce_leaves[persistent=true]
-fill 2945 110 2996 2947 110 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 110 2996 minecraft:red_concrete
-fill 2991 110 2996 2992 110 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 2996 3003 110 2996 minecraft:spruce_leaves[persistent=true]
-fill 3008 110 2996 3009 110 2996 minecraft:red_wool
-fill 2908 110 2997 2910 110 2997 minecraft:spruce_leaves[persistent=true]
-fill 2937 110 2997 2938 110 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 110 2997 2943 110 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2947 110 2997 minecraft:spruce_leaves[persistent=true]
-fill 2991 110 2997 3008 110 2997 minecraft:spruce_leaves[persistent=true]
-setblock 3009 110 2997 minecraft:red_wool
-fill 2908 110 2998 2910 110 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2924 110 2998 minecraft:red_concrete
-setblock 2936 110 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2937 110 2998 minecraft:pearlescent_froglight
-fill 2941 110 2998 2943 110 2998 minecraft:spruce_leaves[persistent=true]
-fill 2947 110 2998 2948 110 2998 minecraft:spruce_leaves[persistent=true]
-fill 2991 110 2998 3009 110 2998 minecraft:spruce_leaves[persistent=true]
-fill 2936 110 2999 2948 110 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 110 2999 minecraft:red_concrete
-fill 2991 110 2999 3009 110 2999 minecraft:spruce_leaves[persistent=true]
-setblock 3058 110 2999 minecraft:spruce_leaves[persistent=true]
-fill 2936 110 3000 2948 110 3000 minecraft:spruce_leaves[persistent=true]
-fill 2991 110 3000 3009 110 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3057 110 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3058 110 3000 minecraft:shroomlight
-setblock 3059 110 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3093 110 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2924 110 3001 minecraft:red_concrete
-fill 2936 110 3001 2946 110 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2947 110 3001 minecraft:pearlescent_froglight
-setblock 2948 110 3001 minecraft:spruce_leaves[persistent=true]
-fill 2991 110 3001 3009 110 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3058 110 3001 minecraft:spruce_leaves[persistent=true]
-fill 2936 110 3002 2937 110 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 110 3002 2943 110 3002 minecraft:spruce_leaves[persistent=true]
-fill 2947 110 3002 2948 110 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 110 3002 minecraft:red_concrete
-fill 2991 110 3002 3009 110 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2937 110 3003 minecraft:ochre_froglight
-setblock 2938 110 3003 minecraft:spruce_leaves[persistent=true]
-fill 2941 110 3003 2943 110 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2946 110 3003 minecraft:ochre_froglight
-setblock 2947 110 3003 minecraft:spruce_leaves[persistent=true]
-fill 2991 110 3003 3007 110 3003 minecraft:spruce_leaves[persistent=true]
-setblock 3008 110 3003 minecraft:verdant_froglight
-setblock 3009 110 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2924 110 3004 minecraft:red_concrete
-fill 2937 110 3004 2939 110 3004 minecraft:spruce_leaves[persistent=true]
-fill 2941 110 3004 2943 110 3004 minecraft:spruce_leaves[persistent=true]
-fill 2945 110 3004 2946 110 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2947 110 3004 minecraft:glowstone
-fill 2991 110 3004 2992 110 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 3004 3003 110 3004 minecraft:spruce_leaves[persistent=true]
-fill 3008 110 3004 3009 110 3004 minecraft:spruce_leaves[persistent=true]
-fill 2938 110 3005 2946 110 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2954 110 3005 minecraft:red_concrete
-fill 2992 110 3005 2993 110 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 3005 3003 110 3005 minecraft:spruce_leaves[persistent=true]
-fill 3007 110 3005 3008 110 3005 minecraft:spruce_leaves[persistent=true]
-fill 2940 110 3006 2944 110 3006 minecraft:spruce_leaves[persistent=true]
-fill 2993 110 3006 2994 110 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 3006 3003 110 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3006 110 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3007 110 3006 minecraft:shroomlight
-fill 2925 110 3007 2926 110 3007 minecraft:snow_block
-setblock 2952 110 3007 minecraft:red_concrete
-fill 2994 110 3007 2995 110 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 3007 3003 110 3007 minecraft:spruce_leaves[persistent=true]
-fill 3005 110 3007 3006 110 3007 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3008 2907 110 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 3008 minecraft:shroomlight
-fill 2925 110 3008 2926 110 3008 minecraft:snow_block
-fill 2995 110 3008 3005 110 3008 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3009 2908 110 3009 minecraft:spruce_leaves[persistent=true]
-fill 2997 110 3009 2998 110 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2999 110 3009 minecraft:glowstone
-fill 3000 110 3009 3004 110 3009 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3010 2908 110 3010 minecraft:spruce_leaves[persistent=true]
-fill 2926 110 3010 2927 110 3010 minecraft:spruce_planks
-setblock 2950 110 3010 minecraft:red_concrete
-fill 2926 110 3011 2927 110 3011 minecraft:spruce_planks
-setblock 2938 110 3011 minecraft:red_concrete
-setblock 2947 110 3011 minecraft:red_concrete
-setblock 2941 110 3012 minecraft:red_concrete
-setblock 2944 110 3012 minecraft:red_concrete
-fill 3092 110 3014 3094 110 3014 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 3015 minecraft:spruce_leaves[persistent=true]
-fill 3092 110 3015 3094 110 3015 minecraft:spruce_leaves[persistent=true]
-fill 3092 110 3016 3094 110 3016 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 3024 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3025 2908 110 3025 minecraft:spruce_leaves[persistent=true]
-setblock 2907 110 3026 minecraft:spruce_leaves[persistent=true]
-setblock 3091 110 3026 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3032 2908 110 3032 minecraft:spruce_leaves[persistent=true]
-setblock 3090 110 3032 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 3033 minecraft:ochre_froglight
-fill 2907 110 3033 2908 110 3033 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3033 3091 110 3033 minecraft:spruce_leaves[persistent=true]
-fill 2906 110 3034 2908 110 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3012 110 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3090 110 3034 minecraft:spruce_leaves[persistent=true]
-setblock 2906 110 3041 minecraft:spruce_leaves[persistent=true]
-setblock 3077 110 3049 minecraft:spruce_leaves[persistent=true]
-setblock 3052 110 3050 minecraft:spruce_leaves[persistent=true]
-fill 3076 110 3050 3078 110 3050 minecraft:spruce_leaves[persistent=true]
-fill 3051 110 3051 3053 110 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3077 110 3051 minecraft:spruce_leaves[persistent=true]
-setblock 2909 110 3052 minecraft:spruce_leaves[persistent=true]
-setblock 3052 110 3052 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3053 3091 110 3053 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3054 3091 110 3054 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3055 3091 110 3055 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 3059 minecraft:spruce_leaves[persistent=true]
-setblock 3078 110 3059 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 3060 2909 110 3060 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 3061 minecraft:spruce_leaves[persistent=true]
-setblock 3092 110 3061 minecraft:spruce_leaves[persistent=true]
-setblock 2954 110 3068 minecraft:spruce_leaves[persistent=true]
-setblock 2961 110 3068 minecraft:spruce_leaves[persistent=true]
-fill 2960 110 3069 2962 110 3069 minecraft:spruce_leaves[persistent=true]
-setblock 2961 110 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3070 3091 110 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3071 3091 110 3071 minecraft:spruce_leaves[persistent=true]
-setblock 2908 110 3072 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3072 3091 110 3072 minecraft:spruce_leaves[persistent=true]
-setblock 2909 110 3078 minecraft:spruce_leaves[persistent=true]
-setblock 3017 110 3078 minecraft:spruce_leaves[persistent=true]
-fill 2908 110 3079 2910 110 3079 minecraft:spruce_leaves[persistent=true]
-fill 3016 110 3079 3018 110 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3079 3091 110 3079 minecraft:spruce_leaves[persistent=true]
-setblock 2909 110 3080 minecraft:spruce_leaves[persistent=true]
-setblock 3017 110 3080 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3080 3091 110 3080 minecraft:spruce_leaves[persistent=true]
-fill 3089 110 3081 3091 110 3081 minecraft:spruce_leaves[persistent=true]
-fill 2904 110 3085 2906 110 3085 minecraft:spruce_leaves[persistent=true]
-fill 2904 110 3086 2906 110 3086 minecraft:spruce_leaves[persistent=true]
-fill 2904 110 3087 2906 110 3087 minecraft:spruce_leaves[persistent=true]
-setblock 3093 110 3087 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 3089 2909 110 3089 minecraft:spruce_leaves[persistent=true]
-setblock 2962 110 3089 minecraft:spruce_leaves[persistent=true]
-setblock 3035 110 3089 minecraft:spruce_leaves[persistent=true]
-fill 3049 110 3089 3051 110 3089 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 3090 2909 110 3090 minecraft:spruce_leaves[persistent=true]
-fill 2924 110 3090 2926 110 3090 minecraft:spruce_leaves[persistent=true]
-fill 2961 110 3090 2963 110 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2972 110 3090 minecraft:spruce_leaves[persistent=true]
-fill 3034 110 3090 3036 110 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3043 110 3090 minecraft:spruce_leaves[persistent=true]
-fill 3049 110 3090 3051 110 3090 minecraft:spruce_leaves[persistent=true]
-fill 2907 110 3091 2909 110 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 110 3091 2926 110 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2962 110 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2989 110 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3035 110 3091 minecraft:spruce_leaves[persistent=true]
-fill 3049 110 3091 3051 110 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3068 110 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 110 3092 2925 110 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2926 110 3092 minecraft:shroomlight
-setblock 2982 110 3092 minecraft:spruce_leaves[persistent=true]
-fill 2988 110 3092 2990 110 3092 minecraft:spruce_leaves[persistent=true]
-setblock 3005 110 3092 minecraft:spruce_leaves[persistent=true]
-setblock 3059 110 3092 minecraft:spruce_leaves[persistent=true]
-fill 3076 110 3092 3078 110 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2919 110 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2955 110 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2989 110 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3014 110 3093 minecraft:spruce_leaves[persistent=true]
-fill 3058 110 3093 3060 110 3093 minecraft:spruce_leaves[persistent=true]
-fill 3076 110 3093 3078 110 3093 minecraft:spruce_leaves[persistent=true]
-fill 2918 110 3094 2920 110 3094 minecraft:spruce_leaves[persistent=true]
-fill 2954 110 3094 2956 110 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2999 110 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3059 110 3094 minecraft:spruce_leaves[persistent=true]
-fill 3076 110 3094 3078 110 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2919 110 3095 minecraft:spruce_leaves[persistent=true]
-setblock 2955 110 3095 minecraft:spruce_leaves[persistent=true]
-setblock 3059 111 2904 minecraft:spruce_leaves[persistent=true]
-setblock 2945 111 2905 minecraft:spruce_leaves[persistent=true]
-fill 3033 111 2905 3035 111 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3053 111 2905 minecraft:spruce_leaves[persistent=true]
-fill 3058 111 2905 3060 111 2905 minecraft:spruce_leaves[persistent=true]
-fill 3091 111 2905 3093 111 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2919 111 2906 minecraft:spruce_leaves[persistent=true]
-fill 2934 111 2906 2935 111 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2936 111 2906 minecraft:glowstone
-fill 2978 111 2906 2980 111 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3023 111 2906 minecraft:spruce_leaves[persistent=true]
-fill 3033 111 2906 3035 111 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3059 111 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3079 111 2906 minecraft:spruce_leaves[persistent=true]
-fill 3091 111 2906 3093 111 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2907 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 2927 111 2907 2929 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 2934 111 2907 2936 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 2978 111 2907 2980 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 3008 111 2907 3010 111 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3018 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 3033 111 2907 3035 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 3091 111 2907 3093 111 2907 minecraft:spruce_leaves[persistent=true]
-fill 2927 111 2908 2929 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 2934 111 2908 2936 111 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2953 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 2959 111 2908 2961 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 2978 111 2908 2980 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 2989 111 2908 2991 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 3008 111 2908 3010 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 3017 111 2908 3019 111 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3068 111 2908 minecraft:spruce_leaves[persistent=true]
-fill 2927 111 2909 2929 111 2909 minecraft:spruce_leaves[persistent=true]
-fill 2959 111 2909 2961 111 2909 minecraft:spruce_leaves[persistent=true]
-fill 2989 111 2909 2991 111 2909 minecraft:spruce_leaves[persistent=true]
-fill 3008 111 2909 3010 111 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3018 111 2909 minecraft:pearlescent_froglight
-fill 2959 111 2910 2961 111 2910 minecraft:spruce_leaves[persistent=true]
-fill 2989 111 2910 2991 111 2910 minecraft:spruce_leaves[persistent=true]
-fill 3091 111 2915 3093 111 2915 minecraft:spruce_leaves[persistent=true]
-setblock 3091 111 2916 minecraft:spruce_leaves[persistent=true]
-setblock 3092 111 2916 minecraft:glowstone
-setblock 3093 111 2916 minecraft:spruce_leaves[persistent=true]
-fill 3091 111 2917 3093 111 2917 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 2923 2908 111 2923 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 2924 2908 111 2924 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 2925 2908 111 2925 minecraft:spruce_leaves[persistent=true]
-fill 3093 111 2934 3095 111 2934 minecraft:spruce_leaves[persistent=true]
-fill 3093 111 2935 3095 111 2935 minecraft:spruce_leaves[persistent=true]
-fill 3093 111 2936 3095 111 2936 minecraft:spruce_leaves[persistent=true]
-setblock 2906 111 2945 minecraft:spruce_leaves[persistent=true]
-setblock 3092 111 2951 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2954 2909 111 2954 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2955 2909 111 2955 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2956 2909 111 2956 minecraft:spruce_leaves[persistent=true]
-setblock 3022 111 2958 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2962 2909 111 2962 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2963 2909 111 2963 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 2964 2909 111 2964 minecraft:spruce_leaves[persistent=true]
-setblock 3092 111 2972 minecraft:spruce_leaves[persistent=true]
-setblock 3040 111 2975 minecraft:spruce_leaves[persistent=true]
-setblock 2907 111 2978 minecraft:spruce_leaves[persistent=true]
-setblock 2939 111 2984 minecraft:red_concrete
-setblock 2942 111 2984 minecraft:red_concrete
-setblock 2936 111 2985 minecraft:red_concrete
-setblock 2945 111 2985 minecraft:red_concrete
-setblock 2933 111 2986 minecraft:red_concrete
-setblock 2948 111 2986 minecraft:red_concrete
-setblock 3090 111 2986 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 2987 3091 111 2987 minecraft:spruce_leaves[persistent=true]
-setblock 2906 111 2988 minecraft:spruce_leaves[persistent=true]
-setblock 2931 111 2988 minecraft:red_concrete
-setblock 2951 111 2988 minecraft:red_concrete
-setblock 3090 111 2988 minecraft:spruce_leaves[persistent=true]
-fill 2905 111 2989 2907 111 2989 minecraft:spruce_leaves[persistent=true]
-setblock 2906 111 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2928 111 2990 minecraft:red_concrete
-setblock 2953 111 2990 minecraft:red_concrete
-setblock 2927 111 2992 minecraft:red_concrete
-fill 2997 111 2992 3001 111 2992 minecraft:spruce_leaves[persistent=true]
-fill 3002 111 2992 3003 111 2992 minecraft:red_wool
-setblock 2954 111 2993 minecraft:red_concrete
-fill 2995 111 2993 3003 111 2993 minecraft:spruce_leaves[persistent=true]
-setblock 3004 111 2993 minecraft:red_wool
-setblock 3005 111 2993 minecraft:spruce_leaves[persistent=true]
-fill 2994 111 2994 2995 111 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 2994 3003 111 2994 minecraft:spruce_leaves[persistent=true]
-fill 3005 111 2994 3006 111 2994 minecraft:spruce_leaves[persistent=true]
-setblock 2925 111 2995 minecraft:red_concrete
-setblock 2939 111 2995 minecraft:spruce_leaves[persistent=true]
-fill 2941 111 2995 2945 111 2995 minecraft:spruce_leaves[persistent=true]
-fill 2993 111 2995 2994 111 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 2995 3003 111 2995 minecraft:spruce_leaves[persistent=true]
-fill 3006 111 2995 3007 111 2995 minecraft:spruce_leaves[persistent=true]
-fill 2909 111 2996 2910 111 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2938 111 2996 minecraft:verdant_froglight
-fill 2939 111 2996 2946 111 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 111 2996 minecraft:red_concrete
-setblock 2993 111 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 2996 3003 111 2996 minecraft:spruce_leaves[persistent=true]
-setblock 3007 111 2996 minecraft:spruce_leaves[persistent=true]
-fill 2908 111 2997 2910 111 2997 minecraft:spruce_leaves[persistent=true]
-fill 2937 111 2997 2939 111 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 111 2997 2943 111 2997 minecraft:spruce_leaves[persistent=true]
-fill 2945 111 2997 2946 111 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2947 111 2997 minecraft:glowstone
-fill 2992 111 2997 3008 111 2997 minecraft:spruce_leaves[persistent=true]
-fill 2908 111 2998 2910 111 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2924 111 2998 minecraft:red_concrete
-fill 2937 111 2998 2938 111 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 111 2998 2943 111 2998 minecraft:spruce_leaves[persistent=true]
-fill 2946 111 2998 2947 111 2998 minecraft:spruce_leaves[persistent=true]
-fill 2992 111 2998 3008 111 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2937 111 2999 minecraft:shroomlight
-fill 2938 111 2999 2947 111 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 111 2999 minecraft:red_concrete
-fill 2992 111 2999 3008 111 2999 minecraft:spruce_leaves[persistent=true]
-fill 2937 111 3000 2947 111 3000 minecraft:spruce_leaves[persistent=true]
-fill 2992 111 3000 3008 111 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3058 111 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3093 111 3000 minecraft:spruce_leaves[persistent=true]
-fill 2924 111 3001 2925 111 3001 minecraft:red_concrete
-fill 2937 111 3001 2947 111 3001 minecraft:spruce_leaves[persistent=true]
-fill 2992 111 3001 3008 111 3001 minecraft:spruce_leaves[persistent=true]
-fill 2924 111 3002 2925 111 3002 minecraft:red_concrete
-setblock 2937 111 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2938 111 3002 minecraft:pearlescent_froglight
-fill 2941 111 3002 2943 111 3002 minecraft:spruce_leaves[persistent=true]
-fill 2946 111 3002 2947 111 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 111 3002 minecraft:red_concrete
-fill 2992 111 3002 3008 111 3002 minecraft:spruce_leaves[persistent=true]
-fill 2937 111 3003 2939 111 3003 minecraft:spruce_leaves[persistent=true]
-fill 2941 111 3003 2943 111 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2945 111 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2947 111 3003 minecraft:spruce_leaves[persistent=true]
-fill 2992 111 3003 3008 111 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2924 111 3004 minecraft:packed_ice
-fill 2938 111 3004 2946 111 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2993 111 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 3004 3003 111 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3007 111 3004 minecraft:spruce_leaves[persistent=true]
-fill 2939 111 3005 2944 111 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2945 111 3005 minecraft:shroomlight
-setblock 2954 111 3005 minecraft:red_concrete
-fill 2993 111 3005 2994 111 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 3005 3003 111 3005 minecraft:spruce_leaves[persistent=true]
-fill 3006 111 3005 3007 111 3005 minecraft:spruce_leaves[persistent=true]
-fill 2994 111 3006 2995 111 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 3006 3003 111 3006 minecraft:spruce_leaves[persistent=true]
-fill 3005 111 3006 3006 111 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 111 3007 minecraft:red_concrete
-fill 2995 111 3007 3005 111 3007 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 3008 2908 111 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 111 3008 3003 111 3008 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 3009 2908 111 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2906 111 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2907 111 3010 minecraft:glowstone
-setblock 2908 111 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2950 111 3010 minecraft:red_concrete
-setblock 2938 111 3011 minecraft:red_concrete
-setblock 2947 111 3011 minecraft:red_concrete
-setblock 2941 111 3012 minecraft:red_concrete
-setblock 2944 111 3012 minecraft:red_concrete
-fill 3092 111 3014 3094 111 3014 minecraft:spruce_leaves[persistent=true]
-setblock 2906 111 3015 minecraft:spruce_leaves[persistent=true]
-fill 3092 111 3015 3094 111 3015 minecraft:spruce_leaves[persistent=true]
-fill 3092 111 3016 3094 111 3016 minecraft:spruce_leaves[persistent=true]
-setblock 2907 111 3025 minecraft:spruce_leaves[persistent=true]
-setblock 3091 111 3026 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 3032 2908 111 3032 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3032 3091 111 3032 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 3033 2908 111 3033 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3033 3091 111 3033 minecraft:spruce_leaves[persistent=true]
-fill 2906 111 3034 2908 111 3034 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3034 3091 111 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3077 111 3049 minecraft:spruce_leaves[persistent=true]
-setblock 3052 111 3050 minecraft:spruce_leaves[persistent=true]
-fill 3076 111 3050 3078 111 3050 minecraft:spruce_leaves[persistent=true]
-fill 3051 111 3051 3053 111 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3077 111 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3052 111 3052 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3053 3091 111 3053 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3054 3091 111 3054 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3055 3091 111 3055 minecraft:spruce_leaves[persistent=true]
-setblock 2908 111 3060 minecraft:spruce_leaves[persistent=true]
-setblock 2961 111 3069 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3070 3091 111 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3071 3091 111 3071 minecraft:spruce_leaves[persistent=true]
-setblock 2908 111 3072 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3072 3091 111 3072 minecraft:spruce_leaves[persistent=true]
-setblock 2909 111 3079 minecraft:spruce_leaves[persistent=true]
-setblock 3017 111 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3079 3091 111 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3080 3091 111 3080 minecraft:spruce_leaves[persistent=true]
-fill 3089 111 3081 3091 111 3081 minecraft:spruce_leaves[persistent=true]
-setblock 2905 111 3085 minecraft:spruce_leaves[persistent=true]
-fill 2904 111 3086 2906 111 3086 minecraft:spruce_leaves[persistent=true]
-setblock 2905 111 3087 minecraft:spruce_leaves[persistent=true]
-setblock 3093 111 3087 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 3089 2909 111 3089 minecraft:spruce_leaves[persistent=true]
-setblock 2962 111 3089 minecraft:spruce_leaves[persistent=true]
-fill 3049 111 3089 3050 111 3089 minecraft:spruce_leaves[persistent=true]
-setblock 3051 111 3089 minecraft:shroomlight
-fill 2907 111 3090 2909 111 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2925 111 3090 minecraft:spruce_leaves[persistent=true]
-fill 2961 111 3090 2963 111 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3035 111 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3049 111 3090 minecraft:verdant_froglight
-fill 3050 111 3090 3051 111 3090 minecraft:spruce_leaves[persistent=true]
-fill 2907 111 3091 2909 111 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 111 3091 2926 111 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2962 111 3091 minecraft:spruce_leaves[persistent=true]
-fill 3049 111 3091 3051 111 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3068 111 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2925 111 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2982 111 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2989 111 3092 minecraft:spruce_leaves[persistent=true]
-fill 3076 111 3092 3078 111 3092 minecraft:spruce_leaves[persistent=true]
-fill 2918 111 3093 2920 111 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2955 111 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3059 111 3093 minecraft:spruce_leaves[persistent=true]
-fill 3076 111 3093 3078 111 3093 minecraft:spruce_leaves[persistent=true]
-fill 2918 111 3094 2920 111 3094 minecraft:spruce_leaves[persistent=true]
-fill 2954 111 3094 2956 111 3094 minecraft:spruce_leaves[persistent=true]
-fill 3076 111 3094 3078 111 3094 minecraft:spruce_leaves[persistent=true]
-fill 2918 111 3095 2920 111 3095 minecraft:spruce_leaves[persistent=true]
-setblock 2955 111 3095 minecraft:spruce_leaves[persistent=true]
-setblock 3059 112 2904 minecraft:spruce_leaves[persistent=true]
-setblock 2945 112 2905 minecraft:spruce_leaves[persistent=true]
-fill 3033 112 2905 3035 112 2905 minecraft:spruce_leaves[persistent=true]
-fill 3058 112 2905 3060 112 2905 minecraft:spruce_leaves[persistent=true]
-fill 3091 112 2905 3093 112 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2919 112 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2935 112 2906 minecraft:spruce_leaves[persistent=true]
-fill 2978 112 2906 2980 112 2906 minecraft:spruce_leaves[persistent=true]
-fill 3033 112 2906 3035 112 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3059 112 2906 minecraft:spruce_leaves[persistent=true]
-fill 3091 112 2906 3093 112 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2928 112 2907 minecraft:spruce_leaves[persistent=true]
-fill 2934 112 2907 2936 112 2907 minecraft:spruce_leaves[persistent=true]
-fill 2978 112 2907 2980 112 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3009 112 2907 minecraft:spruce_leaves[persistent=true]
-fill 3033 112 2907 3035 112 2907 minecraft:spruce_leaves[persistent=true]
-fill 3091 112 2907 3093 112 2907 minecraft:spruce_leaves[persistent=true]
-fill 2927 112 2908 2929 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2935 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 112 2908 minecraft:spruce_leaves[persistent=true]
-fill 2978 112 2908 2980 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2990 112 2908 minecraft:spruce_leaves[persistent=true]
-fill 3008 112 2908 3010 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3018 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3068 112 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2928 112 2909 minecraft:spruce_leaves[persistent=true]
-fill 2959 112 2909 2961 112 2909 minecraft:spruce_leaves[persistent=true]
-fill 2989 112 2909 2991 112 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3009 112 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2960 112 2910 minecraft:spruce_leaves[persistent=true]
-setblock 2990 112 2910 minecraft:spruce_leaves[persistent=true]
-setblock 3092 112 2915 minecraft:spruce_leaves[persistent=true]
-fill 3091 112 2916 3092 112 2916 minecraft:spruce_leaves[persistent=true]
-setblock 3093 112 2916 minecraft:pearlescent_froglight
-setblock 3092 112 2917 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 2923 minecraft:spruce_leaves[persistent=true]
-fill 2906 112 2924 2908 112 2924 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 2925 minecraft:spruce_leaves[persistent=true]
-setblock 3094 112 2934 minecraft:spruce_leaves[persistent=true]
-fill 3093 112 2935 3095 112 2935 minecraft:spruce_leaves[persistent=true]
-setblock 3094 112 2936 minecraft:spruce_leaves[persistent=true]
-setblock 2906 112 2945 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 2954 minecraft:spruce_leaves[persistent=true]
-fill 2907 112 2955 2909 112 2955 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 2956 minecraft:spruce_leaves[persistent=true]
-setblock 3022 112 2958 minecraft:spruce_leaves[persistent=true]
-fill 2907 112 2962 2909 112 2962 minecraft:spruce_leaves[persistent=true]
-fill 2907 112 2963 2909 112 2963 minecraft:spruce_leaves[persistent=true]
-fill 2907 112 2964 2909 112 2964 minecraft:spruce_leaves[persistent=true]
-setblock 3092 112 2972 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 2978 minecraft:spruce_leaves[persistent=true]
-setblock 2939 112 2984 minecraft:white_concrete
-setblock 2942 112 2984 minecraft:white_concrete
-setblock 2936 112 2985 minecraft:white_concrete
-setblock 2945 112 2985 minecraft:white_concrete
-setblock 2933 112 2986 minecraft:white_concrete
-setblock 2948 112 2986 minecraft:white_concrete
-setblock 3090 112 2986 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 2987 3091 112 2987 minecraft:spruce_leaves[persistent=true]
-setblock 2931 112 2988 minecraft:white_concrete
-setblock 2951 112 2988 minecraft:white_concrete
-fill 2997 112 2988 2998 112 2988 minecraft:gold_block
-fill 2999 112 2988 3003 112 2988 minecraft:spruce_leaves[persistent=true]
-setblock 3090 112 2988 minecraft:spruce_leaves[persistent=true]
-setblock 2906 112 2989 minecraft:spruce_leaves[persistent=true]
-fill 2994 112 2989 2997 112 2989 minecraft:gold_block
-setblock 2998 112 2989 minecraft:ochre_froglight
-fill 2999 112 2989 3001 112 2989 minecraft:spruce_leaves[persistent=true]
-setblock 3002 112 2989 minecraft:glowstone
-fill 3003 112 2989 3006 112 2989 minecraft:spruce_leaves[persistent=true]
-setblock 2928 112 2990 minecraft:white_concrete
-setblock 2953 112 2990 minecraft:white_concrete
-fill 2993 112 2990 2995 112 2990 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2990 3003 112 2990 minecraft:spruce_leaves[persistent=true]
-fill 3005 112 2990 3007 112 2990 minecraft:spruce_leaves[persistent=true]
-setblock 2992 112 2991 minecraft:ochre_froglight
-setblock 2993 112 2991 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2991 3003 112 2991 minecraft:spruce_leaves[persistent=true]
-fill 3007 112 2991 3008 112 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2927 112 2992 minecraft:white_concrete
-fill 2991 112 2992 2992 112 2992 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2992 3003 112 2992 minecraft:spruce_leaves[persistent=true]
-fill 3008 112 2992 3009 112 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 112 2993 minecraft:white_concrete
-fill 2990 112 2993 2991 112 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2993 3003 112 2993 minecraft:spruce_leaves[persistent=true]
-fill 3009 112 2993 3010 112 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2989 112 2994 minecraft:glowstone
-setblock 2990 112 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2994 3003 112 2994 minecraft:spruce_leaves[persistent=true]
-setblock 3010 112 2994 minecraft:ochre_froglight
-setblock 3011 112 2994 minecraft:spruce_leaves[persistent=true]
-fill 2925 112 2995 2926 112 2995 minecraft:spruce_planks
-fill 2941 112 2995 2943 112 2995 minecraft:spruce_leaves[persistent=true]
-fill 2989 112 2995 2990 112 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2995 3003 112 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3010 112 2995 minecraft:ochre_froglight
-setblock 3011 112 2995 minecraft:spruce_leaves[persistent=true]
-fill 2908 112 2996 2910 112 2996 minecraft:spruce_leaves[persistent=true]
-fill 2925 112 2996 2926 112 2996 minecraft:spruce_planks
-fill 2939 112 2996 2945 112 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 112 2996 minecraft:white_concrete
-setblock 2989 112 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 2996 3003 112 2996 minecraft:spruce_leaves[persistent=true]
-setblock 3011 112 2996 minecraft:spruce_leaves[persistent=true]
-fill 2908 112 2997 2910 112 2997 minecraft:spruce_leaves[persistent=true]
-fill 2938 112 2997 2939 112 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 112 2997 2943 112 2997 minecraft:spruce_leaves[persistent=true]
-fill 2945 112 2997 2946 112 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2988 112 2997 minecraft:verdant_froglight
-fill 2989 112 2997 3011 112 2997 minecraft:spruce_leaves[persistent=true]
-setblock 3012 112 2997 minecraft:pearlescent_froglight
-fill 2908 112 2998 2910 112 2998 minecraft:spruce_leaves[persistent=true]
-fill 2924 112 2998 2925 112 2998 minecraft:white_concrete
-setblock 2938 112 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 112 2998 2943 112 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2946 112 2998 minecraft:spruce_leaves[persistent=true]
-fill 2988 112 2998 3012 112 2998 minecraft:spruce_leaves[persistent=true]
-fill 2924 112 2999 2925 112 2999 minecraft:white_concrete
-fill 2937 112 2999 2947 112 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 112 2999 minecraft:white_concrete
-fill 2988 112 2999 3012 112 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2937 112 3000 minecraft:verdant_froglight
-fill 2938 112 3000 2947 112 3000 minecraft:spruce_leaves[persistent=true]
-fill 2988 112 3000 3012 112 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3058 112 3000 minecraft:spruce_leaves[persistent=true]
-fill 2937 112 3001 2947 112 3001 minecraft:spruce_leaves[persistent=true]
-fill 2988 112 3001 3011 112 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3012 112 3001 minecraft:glowstone
-setblock 2938 112 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 112 3002 2943 112 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2946 112 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 112 3002 minecraft:white_concrete
-fill 2988 112 3002 3012 112 3002 minecraft:spruce_leaves[persistent=true]
-fill 2938 112 3003 2939 112 3003 minecraft:spruce_leaves[persistent=true]
-fill 2941 112 3003 2943 112 3003 minecraft:spruce_leaves[persistent=true]
-fill 2945 112 3003 2946 112 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2988 112 3003 minecraft:shroomlight
-fill 2989 112 3003 3012 112 3003 minecraft:spruce_leaves[persistent=true]
-fill 2939 112 3004 2942 112 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2943 112 3004 minecraft:shroomlight
-setblock 2944 112 3004 minecraft:pearlescent_froglight
-setblock 2945 112 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2989 112 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3004 3003 112 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3011 112 3004 minecraft:spruce_leaves[persistent=true]
-fill 2941 112 3005 2943 112 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2954 112 3005 minecraft:white_concrete
-fill 2989 112 3005 2990 112 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3005 3003 112 3005 minecraft:spruce_leaves[persistent=true]
-fill 3010 112 3005 3011 112 3005 minecraft:spruce_leaves[persistent=true]
-fill 2989 112 3006 2990 112 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3006 3003 112 3006 minecraft:spruce_leaves[persistent=true]
-fill 3010 112 3006 3011 112 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 112 3007 minecraft:white_concrete
-fill 2990 112 3007 2991 112 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3007 3003 112 3007 minecraft:spruce_leaves[persistent=true]
-fill 3009 112 3007 3010 112 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2906 112 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 3008 minecraft:spruce_leaves[persistent=true]
-fill 2991 112 3008 2992 112 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3008 3003 112 3008 minecraft:spruce_leaves[persistent=true]
-fill 3008 112 3008 3009 112 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2906 112 3009 minecraft:verdant_froglight
-fill 2907 112 3009 2908 112 3009 minecraft:spruce_leaves[persistent=true]
-fill 2992 112 3009 2993 112 3009 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3009 3003 112 3009 minecraft:spruce_leaves[persistent=true]
-fill 3007 112 3009 3008 112 3009 minecraft:spruce_leaves[persistent=true]
-fill 2906 112 3010 2908 112 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2950 112 3010 minecraft:white_concrete
-fill 2993 112 3010 2995 112 3010 minecraft:spruce_leaves[persistent=true]
-fill 2997 112 3010 3003 112 3010 minecraft:spruce_leaves[persistent=true]
-fill 3005 112 3010 3007 112 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2938 112 3011 minecraft:white_concrete
-setblock 2947 112 3011 minecraft:white_concrete
-fill 2994 112 3011 3006 112 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2941 112 3012 minecraft:white_concrete
-setblock 2944 112 3012 minecraft:white_concrete
-fill 2997 112 3012 3003 112 3012 minecraft:spruce_leaves[persistent=true]
-setblock 3093 112 3014 minecraft:spruce_leaves[persistent=true]
-fill 3092 112 3015 3094 112 3015 minecraft:spruce_leaves[persistent=true]
-setblock 3093 112 3016 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 3025 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 3032 minecraft:spruce_leaves[persistent=true]
-setblock 3090 112 3032 minecraft:spruce_leaves[persistent=true]
-fill 2906 112 3033 2908 112 3033 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3033 3091 112 3033 minecraft:spruce_leaves[persistent=true]
-setblock 2907 112 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3090 112 3034 minecraft:spruce_leaves[persistent=true]
-setblock 3077 112 3050 minecraft:spruce_leaves[persistent=true]
-setblock 3052 112 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3090 112 3053 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3054 3091 112 3054 minecraft:spruce_leaves[persistent=true]
-setblock 3090 112 3055 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 3060 minecraft:spruce_leaves[persistent=true]
-setblock 2961 112 3069 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3070 3091 112 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3071 3091 112 3071 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3072 3091 112 3072 minecraft:spruce_leaves[persistent=true]
-setblock 2909 112 3079 minecraft:spruce_leaves[persistent=true]
-setblock 3017 112 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3079 3091 112 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3080 3091 112 3080 minecraft:spruce_leaves[persistent=true]
-fill 3089 112 3081 3091 112 3081 minecraft:spruce_leaves[persistent=true]
-setblock 2905 112 3086 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 3089 minecraft:spruce_leaves[persistent=true]
-setblock 3050 112 3089 minecraft:spruce_leaves[persistent=true]
-fill 2907 112 3090 2909 112 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2925 112 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2962 112 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3035 112 3090 minecraft:spruce_leaves[persistent=true]
-fill 3049 112 3090 3051 112 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2908 112 3091 minecraft:spruce_leaves[persistent=true]
-fill 2924 112 3091 2926 112 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3050 112 3091 minecraft:spruce_leaves[persistent=true]
-setblock 2925 112 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2989 112 3092 minecraft:spruce_leaves[persistent=true]
-fill 3076 112 3092 3078 112 3092 minecraft:spruce_leaves[persistent=true]
-setblock 2919 112 3093 minecraft:spruce_leaves[persistent=true]
-setblock 3059 112 3093 minecraft:spruce_leaves[persistent=true]
-fill 3076 112 3093 3078 112 3093 minecraft:spruce_leaves[persistent=true]
-fill 2918 112 3094 2920 112 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2955 112 3094 minecraft:spruce_leaves[persistent=true]
-fill 3076 112 3094 3078 112 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2919 112 3095 minecraft:spruce_leaves[persistent=true]
-setblock 3034 113 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3059 113 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3092 113 2905 minecraft:spruce_leaves[persistent=true]
-setblock 2979 113 2906 minecraft:spruce_leaves[persistent=true]
-fill 3033 113 2906 3035 113 2906 minecraft:spruce_leaves[persistent=true]
-fill 3091 113 2906 3093 113 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2935 113 2907 minecraft:spruce_leaves[persistent=true]
-fill 2978 113 2907 2980 113 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3034 113 2907 minecraft:spruce_leaves[persistent=true]
-setblock 3092 113 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2928 113 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2979 113 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3009 113 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3018 113 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 113 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2990 113 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3092 113 2916 minecraft:spruce_leaves[persistent=true]
-setblock 2907 113 2924 minecraft:spruce_leaves[persistent=true]
-setblock 3094 113 2935 minecraft:spruce_leaves[persistent=true]
-setblock 2908 113 2955 minecraft:spruce_leaves[persistent=true]
-setblock 2908 113 2962 minecraft:spruce_leaves[persistent=true]
-fill 2907 113 2963 2909 113 2963 minecraft:spruce_leaves[persistent=true]
-setblock 2908 113 2964 minecraft:spruce_leaves[persistent=true]
-setblock 2939 113 2984 minecraft:white_concrete
-setblock 2942 113 2984 minecraft:white_concrete
-setblock 2936 113 2985 minecraft:white_concrete
-setblock 2945 113 2985 minecraft:white_concrete
-setblock 2933 113 2986 minecraft:white_concrete
-setblock 2948 113 2986 minecraft:white_concrete
-setblock 3090 113 2987 minecraft:spruce_leaves[persistent=true]
-setblock 2931 113 2988 minecraft:white_concrete
-setblock 2951 113 2988 minecraft:white_concrete
-setblock 2906 113 2989 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 2989 3003 113 2989 minecraft:spruce_leaves[persistent=true]
-setblock 2928 113 2990 minecraft:snow_block
-setblock 2953 113 2990 minecraft:white_concrete
-fill 2995 113 2990 3005 113 2990 minecraft:spruce_leaves[persistent=true]
-fill 2993 113 2991 2994 113 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2995 113 2991 minecraft:ochre_froglight
-fill 2997 113 2991 3003 113 2991 minecraft:spruce_leaves[persistent=true]
-fill 3005 113 2991 3007 113 2991 minecraft:spruce_leaves[persistent=true]
-fill 2927 113 2992 2928 113 2992 minecraft:spruce_planks
-fill 2992 113 2992 2994 113 2992 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 2992 3003 113 2992 minecraft:spruce_leaves[persistent=true]
-fill 3006 113 2992 3008 113 2992 minecraft:spruce_leaves[persistent=true]
-fill 2927 113 2993 2928 113 2993 minecraft:spruce_planks
-setblock 2954 113 2993 minecraft:white_concrete
-fill 2991 113 2993 2992 113 2993 minecraft:gold_block
-setblock 2993 113 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 2993 3003 113 2993 minecraft:spruce_leaves[persistent=true]
-fill 3007 113 2993 3009 113 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2991 113 2994 minecraft:gold_block
-setblock 2992 113 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 2994 3003 113 2994 minecraft:spruce_leaves[persistent=true]
-setblock 3008 113 2994 minecraft:verdant_froglight
-setblock 3009 113 2994 minecraft:spruce_leaves[persistent=true]
-fill 2990 113 2995 2991 113 2995 minecraft:gold_block
-fill 2997 113 2995 3003 113 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3009 113 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3010 113 2995 minecraft:shroomlight
-setblock 2909 113 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2940 113 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2941 113 2996 minecraft:verdant_froglight
-fill 2942 113 2996 2944 113 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 113 2996 minecraft:white_concrete
-setblock 2990 113 2996 minecraft:gold_block
-fill 2997 113 2996 3003 113 2996 minecraft:spruce_leaves[persistent=true]
-setblock 3010 113 2996 minecraft:spruce_leaves[persistent=true]
-fill 2908 113 2997 2910 113 2997 minecraft:spruce_leaves[persistent=true]
-fill 2939 113 2997 2945 113 2997 minecraft:spruce_leaves[persistent=true]
-fill 2989 113 2997 3011 113 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2909 113 2998 minecraft:spruce_leaves[persistent=true]
-fill 2938 113 2998 2939 113 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 113 2998 2943 113 2998 minecraft:spruce_leaves[persistent=true]
-fill 2945 113 2998 2946 113 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2989 113 2998 minecraft:glowstone
-fill 2990 113 2998 3011 113 2998 minecraft:spruce_leaves[persistent=true]
-fill 2938 113 2999 2946 113 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 113 2999 minecraft:white_concrete
-setblock 2989 113 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2990 113 2999 minecraft:verdant_froglight
-fill 2991 113 2999 3011 113 2999 minecraft:spruce_leaves[persistent=true]
-fill 2938 113 3000 2946 113 3000 minecraft:spruce_leaves[persistent=true]
-fill 2989 113 3000 3011 113 3000 minecraft:spruce_leaves[persistent=true]
-fill 2938 113 3001 2944 113 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2945 113 3001 minecraft:glowstone
-setblock 2946 113 3001 minecraft:spruce_leaves[persistent=true]
-fill 2989 113 3001 3011 113 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2938 113 3002 minecraft:verdant_froglight
-setblock 2939 113 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 113 3002 2943 113 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2945 113 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2946 113 3002 minecraft:verdant_froglight
-setblock 2955 113 3002 minecraft:white_concrete
-fill 2989 113 3002 3011 113 3002 minecraft:spruce_leaves[persistent=true]
-fill 2939 113 3003 2942 113 3003 minecraft:spruce_leaves[persistent=true]
-fill 2944 113 3003 2945 113 3003 minecraft:spruce_leaves[persistent=true]
-fill 2989 113 3003 3011 113 3003 minecraft:spruce_leaves[persistent=true]
-fill 2940 113 3004 2944 113 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2990 113 3004 minecraft:verdant_froglight
-fill 2997 113 3004 3003 113 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3010 113 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 113 3005 minecraft:white_concrete
-fill 2990 113 3005 2991 113 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 3005 3003 113 3005 minecraft:spruce_leaves[persistent=true]
-fill 3009 113 3005 3010 113 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2991 113 3006 minecraft:verdant_froglight
-setblock 2992 113 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 3006 3003 113 3006 minecraft:spruce_leaves[persistent=true]
-fill 3008 113 3006 3009 113 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 113 3007 minecraft:white_concrete
-fill 2991 113 3007 2993 113 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 3007 3003 113 3007 minecraft:spruce_leaves[persistent=true]
-setblock 3007 113 3007 minecraft:spruce_leaves[persistent=true]
-setblock 3008 113 3007 minecraft:ochre_froglight
-setblock 3009 113 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2907 113 3008 minecraft:spruce_leaves[persistent=true]
-fill 2992 113 3008 2994 113 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 3008 3003 113 3008 minecraft:spruce_leaves[persistent=true]
-fill 3006 113 3008 3008 113 3008 minecraft:spruce_leaves[persistent=true]
-fill 2906 113 3009 2908 113 3009 minecraft:spruce_leaves[persistent=true]
-fill 2993 113 3009 2995 113 3009 minecraft:spruce_leaves[persistent=true]
-fill 2997 113 3009 3003 113 3009 minecraft:spruce_leaves[persistent=true]
-fill 3005 113 3009 3007 113 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2907 113 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2950 113 3010 minecraft:white_concrete
-fill 2995 113 3010 2996 113 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2997 113 3010 minecraft:glowstone
-fill 2999 113 3010 3002 113 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3003 113 3010 minecraft:shroomlight
-fill 3004 113 3010 3005 113 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2938 113 3011 minecraft:white_concrete
-setblock 2947 113 3011 minecraft:white_concrete
-setblock 2997 113 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2998 113 3011 minecraft:pearlescent_froglight
-fill 2999 113 3011 3003 113 3011 minecraft:spruce_leaves[persistent=true]
-setblock 2941 113 3012 minecraft:white_concrete
-setblock 2944 113 3012 minecraft:white_concrete
-setblock 3093 113 3015 minecraft:spruce_leaves[persistent=true]
-setblock 2907 113 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3077 113 3050 minecraft:spruce_leaves[persistent=true]
-setblock 3052 113 3051 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3054 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3070 minecraft:spruce_leaves[persistent=true]
-fill 3089 113 3071 3091 113 3071 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3072 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3079 minecraft:spruce_leaves[persistent=true]
-fill 3089 113 3080 3091 113 3080 minecraft:spruce_leaves[persistent=true]
-setblock 3090 113 3081 minecraft:spruce_leaves[persistent=true]
-setblock 2905 113 3086 minecraft:spruce_leaves[persistent=true]
-setblock 2908 113 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2962 113 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3050 113 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2925 113 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3077 113 3092 minecraft:spruce_leaves[persistent=true]
-fill 3076 113 3093 3078 113 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2919 113 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2955 113 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3077 113 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3059 114 2905 minecraft:spruce_leaves[persistent=true]
-setblock 3034 114 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3092 114 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2935 114 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2979 114 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2928 114 2908 minecraft:spruce_leaves[persistent=true]
-setblock 3009 114 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 114 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2990 114 2909 minecraft:spruce_leaves[persistent=true]
-setblock 3092 114 2916 minecraft:spruce_leaves[persistent=true]
-setblock 2907 114 2924 minecraft:spruce_leaves[persistent=true]
-setblock 3094 114 2935 minecraft:spruce_leaves[persistent=true]
-setblock 2908 114 2955 minecraft:spruce_leaves[persistent=true]
-setblock 2908 114 2963 minecraft:spruce_leaves[persistent=true]
-setblock 2939 114 2984 minecraft:red_concrete
-setblock 2942 114 2984 minecraft:red_concrete
-setblock 2936 114 2985 minecraft:red_concrete
-setblock 2945 114 2985 minecraft:red_concrete
-fill 2933 114 2986 2934 114 2986 minecraft:red_concrete
-setblock 2948 114 2986 minecraft:red_concrete
-fill 2933 114 2987 2934 114 2987 minecraft:red_concrete
-setblock 3090 114 2987 minecraft:spruce_leaves[persistent=true]
-fill 2931 114 2988 2932 114 2988 minecraft:packed_ice
-setblock 2951 114 2988 minecraft:red_concrete
-fill 2931 114 2989 2932 114 2989 minecraft:packed_ice
-setblock 2953 114 2990 minecraft:red_concrete
-fill 2997 114 2990 3003 114 2990 minecraft:spruce_leaves[persistent=true]
-fill 2995 114 2991 2998 114 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2999 114 2991 minecraft:shroomlight
-setblock 3000 114 2991 minecraft:glowstone
-fill 3001 114 2991 3005 114 2991 minecraft:spruce_leaves[persistent=true]
-fill 2994 114 2992 3006 114 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 114 2993 minecraft:red_concrete
-fill 2993 114 2993 2994 114 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 2993 3003 114 2993 minecraft:spruce_leaves[persistent=true]
-fill 3006 114 2993 3007 114 2993 minecraft:spruce_leaves[persistent=true]
-fill 2992 114 2994 2993 114 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 2994 3003 114 2994 minecraft:spruce_leaves[persistent=true]
-fill 3007 114 2994 3008 114 2994 minecraft:spruce_leaves[persistent=true]
-fill 2991 114 2995 2992 114 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 2995 3003 114 2995 minecraft:spruce_leaves[persistent=true]
-fill 3008 114 2995 3009 114 2995 minecraft:spruce_leaves[persistent=true]
-fill 2941 114 2996 2943 114 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 114 2996 minecraft:red_concrete
-fill 2991 114 2996 2992 114 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 2996 3003 114 2996 minecraft:spruce_leaves[persistent=true]
-fill 3008 114 2996 3009 114 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2909 114 2997 minecraft:spruce_leaves[persistent=true]
-fill 2940 114 2997 2943 114 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2944 114 2997 minecraft:pearlescent_froglight
-fill 2990 114 2997 3010 114 2997 minecraft:spruce_leaves[persistent=true]
-fill 2939 114 2998 2945 114 2998 minecraft:spruce_leaves[persistent=true]
-fill 2990 114 2998 3008 114 2998 minecraft:spruce_leaves[persistent=true]
-setblock 3010 114 2998 minecraft:spruce_leaves[persistent=true]
-fill 2938 114 2999 2946 114 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 114 2999 minecraft:red_concrete
-setblock 2990 114 2999 minecraft:glowstone
-fill 2991 114 2999 3010 114 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2938 114 3000 minecraft:pearlescent_froglight
-fill 2939 114 3000 2946 114 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2990 114 3000 minecraft:red_wool
-fill 2991 114 3000 3008 114 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3009 114 3000 minecraft:verdant_froglight
-setblock 3010 114 3000 minecraft:spruce_leaves[persistent=true]
-fill 2938 114 3001 2944 114 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2945 114 3001 minecraft:glowstone
-setblock 2946 114 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2990 114 3001 minecraft:red_wool
-fill 2991 114 3001 3010 114 3001 minecraft:spruce_leaves[persistent=true]
-fill 2939 114 3002 2945 114 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 114 3002 minecraft:red_concrete
-setblock 2990 114 3002 minecraft:red_wool
-fill 2991 114 3002 3010 114 3002 minecraft:spruce_leaves[persistent=true]
-fill 2940 114 3003 2944 114 3003 minecraft:spruce_leaves[persistent=true]
-fill 2990 114 3003 2991 114 3003 minecraft:red_wool
-fill 2992 114 3003 3010 114 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2941 114 3004 minecraft:glowstone
-fill 2942 114 3004 2943 114 3004 minecraft:spruce_leaves[persistent=true]
-fill 2991 114 3004 2992 114 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 3004 3003 114 3004 minecraft:spruce_leaves[persistent=true]
-fill 3008 114 3004 3009 114 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 114 3005 minecraft:red_concrete
-fill 2991 114 3005 2992 114 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 3005 3003 114 3005 minecraft:spruce_leaves[persistent=true]
-fill 3008 114 3005 3009 114 3005 minecraft:spruce_leaves[persistent=true]
-fill 2992 114 3006 2993 114 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 114 3006 3003 114 3006 minecraft:spruce_leaves[persistent=true]
-fill 3007 114 3006 3008 114 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 114 3007 minecraft:red_concrete
-setblock 2993 114 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2994 114 3007 minecraft:glowstone
-fill 2997 114 3007 3003 114 3007 minecraft:spruce_leaves[persistent=true]
-fill 3006 114 3007 3007 114 3007 minecraft:spruce_leaves[persistent=true]
-fill 2994 114 3008 3006 114 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2907 114 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2995 114 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2996 114 3009 minecraft:pearlescent_froglight
-fill 2997 114 3009 3002 114 3009 minecraft:spruce_leaves[persistent=true]
-fill 3004 114 3009 3005 114 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2950 114 3010 minecraft:red_concrete
-fill 2997 114 3010 2999 114 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3000 114 3010 minecraft:pearlescent_froglight
-fill 3001 114 3010 3002 114 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3003 114 3010 minecraft:ochre_froglight
-setblock 2938 114 3011 minecraft:red_concrete
-setblock 2947 114 3011 minecraft:red_concrete
-setblock 2941 114 3012 minecraft:red_concrete
-setblock 2944 114 3012 minecraft:red_concrete
-setblock 3093 114 3015 minecraft:spruce_leaves[persistent=true]
-setblock 2907 114 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3090 114 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3090 114 3054 minecraft:spruce_leaves[persistent=true]
-setblock 3090 114 3071 minecraft:spruce_leaves[persistent=true]
-setblock 3090 114 3080 minecraft:spruce_leaves[persistent=true]
-setblock 2908 114 3090 minecraft:spruce_leaves[persistent=true]
-setblock 3050 114 3090 minecraft:spruce_leaves[persistent=true]
-setblock 2925 114 3091 minecraft:spruce_leaves[persistent=true]
-setblock 3077 114 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2919 114 3094 minecraft:spruce_leaves[persistent=true]
-setblock 3034 115 2906 minecraft:spruce_leaves[persistent=true]
-setblock 3092 115 2906 minecraft:spruce_leaves[persistent=true]
-setblock 2935 115 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2979 115 2907 minecraft:spruce_leaves[persistent=true]
-setblock 2928 115 2908 minecraft:spruce_leaves[persistent=true]
-setblock 2960 115 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2990 115 2909 minecraft:spruce_leaves[persistent=true]
-setblock 2907 115 2924 minecraft:spruce_leaves[persistent=true]
-setblock 3094 115 2935 minecraft:spruce_leaves[persistent=true]
-setblock 2908 115 2955 minecraft:spruce_leaves[persistent=true]
-setblock 2908 115 2963 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 2984 2940 115 2984 minecraft:spruce_planks
-setblock 2942 115 2984 minecraft:red_concrete
-fill 2936 115 2985 2937 115 2985 minecraft:white_concrete
-fill 2939 115 2985 2940 115 2985 minecraft:spruce_planks
-setblock 2945 115 2985 minecraft:red_concrete
-fill 2936 115 2986 2937 115 2986 minecraft:white_concrete
-setblock 2948 115 2986 minecraft:red_concrete
-setblock 2951 115 2988 minecraft:red_concrete
-setblock 2953 115 2990 minecraft:red_concrete
-fill 2998 115 2991 3002 115 2991 minecraft:spruce_leaves[persistent=true]
-fill 2995 115 2992 3001 115 2992 minecraft:spruce_leaves[persistent=true]
-setblock 3002 115 2992 minecraft:glowstone
-fill 3003 115 2992 3004 115 2992 minecraft:spruce_leaves[persistent=true]
-setblock 3005 115 2992 minecraft:verdant_froglight
-setblock 2954 115 2993 minecraft:red_concrete
-fill 2994 115 2993 3006 115 2993 minecraft:spruce_leaves[persistent=true]
-fill 2993 115 2994 2994 115 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 115 2994 3003 115 2994 minecraft:spruce_leaves[persistent=true]
-fill 3006 115 2994 3007 115 2994 minecraft:spruce_leaves[persistent=true]
-fill 2992 115 2995 2993 115 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 115 2995 3003 115 2995 minecraft:spruce_leaves[persistent=true]
-fill 3007 115 2995 3008 115 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2955 115 2996 minecraft:red_concrete
-fill 2992 115 2996 2993 115 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 115 2996 3003 115 2996 minecraft:spruce_leaves[persistent=true]
-fill 3007 115 2996 3008 115 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2909 115 2997 minecraft:spruce_leaves[persistent=true]
-fill 2940 115 2997 2942 115 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2943 115 2997 minecraft:ochre_froglight
-setblock 2944 115 2997 minecraft:spruce_leaves[persistent=true]
-fill 2992 115 2997 3008 115 2997 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 2998 2945 115 2998 minecraft:spruce_leaves[persistent=true]
-fill 2991 115 2998 3009 115 2998 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 2999 2943 115 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2944 115 2999 minecraft:verdant_froglight
-setblock 2945 115 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 115 2999 minecraft:red_concrete
-setblock 2991 115 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2992 115 2999 minecraft:glowstone
-fill 2993 115 2999 3009 115 2999 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 3000 2944 115 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2945 115 3000 minecraft:pearlescent_froglight
-fill 2991 115 3000 3009 115 3000 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 3001 2945 115 3001 minecraft:spruce_leaves[persistent=true]
-fill 2991 115 3001 3009 115 3001 minecraft:spruce_leaves[persistent=true]
-fill 2939 115 3002 2945 115 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 115 3002 minecraft:red_concrete
-fill 2991 115 3002 3009 115 3002 minecraft:spruce_leaves[persistent=true]
-fill 2940 115 3003 2944 115 3003 minecraft:spruce_leaves[persistent=true]
-fill 2992 115 3003 3008 115 3003 minecraft:spruce_leaves[persistent=true]
-fill 2992 115 3004 2993 115 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 115 3004 3003 115 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3007 115 3004 minecraft:verdant_froglight
-setblock 3008 115 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 115 3005 minecraft:red_concrete
-setblock 2992 115 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2993 115 3005 minecraft:glowstone
-fill 2997 115 3005 3003 115 3005 minecraft:spruce_leaves[persistent=true]
-fill 3007 115 3005 3008 115 3005 minecraft:spruce_leaves[persistent=true]
-fill 2993 115 3006 2994 115 3006 minecraft:red_wool
-fill 2997 115 3006 3003 115 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3006 115 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3007 115 3006 minecraft:shroomlight
-setblock 2952 115 3007 minecraft:red_concrete
-fill 2994 115 3007 2995 115 3007 minecraft:red_wool
-fill 2996 115 3007 3006 115 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2995 115 3008 minecraft:red_wool
-fill 2996 115 3008 2998 115 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2999 115 3008 minecraft:glowstone
-fill 3000 115 3008 3005 115 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2907 115 3009 minecraft:spruce_leaves[persistent=true]
-fill 2998 115 3009 3001 115 3009 minecraft:spruce_leaves[persistent=true]
-setblock 3002 115 3009 minecraft:verdant_froglight
-setblock 2950 115 3010 minecraft:red_concrete
-setblock 2938 115 3011 minecraft:red_concrete
-setblock 2947 115 3011 minecraft:red_concrete
-setblock 2941 115 3012 minecraft:red_concrete
-setblock 2944 115 3012 minecraft:red_concrete
-setblock 3090 115 3033 minecraft:spruce_leaves[persistent=true]
-setblock 3090 115 3071 minecraft:spruce_leaves[persistent=true]
-setblock 3090 115 3080 minecraft:spruce_leaves[persistent=true]
-setblock 3077 115 3093 minecraft:spruce_leaves[persistent=true]
-setblock 2919 115 3094 minecraft:spruce_leaves[persistent=true]
-setblock 2942 116 2984 minecraft:spruce_planks
-fill 2945 116 2985 2946 116 2985 minecraft:snow_block
-fill 2945 116 2986 2946 116 2986 minecraft:snow_block
-setblock 2948 116 2986 minecraft:white_concrete
-setblock 2951 116 2988 minecraft:white_concrete
-setblock 2953 116 2990 minecraft:white_concrete
-fill 2998 116 2992 3002 116 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 116 2993 minecraft:white_concrete
-fill 2996 116 2993 2997 116 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2998 116 2993 minecraft:verdant_froglight
-fill 2999 116 2993 3004 116 2993 minecraft:spruce_leaves[persistent=true]
-fill 2994 116 2994 2995 116 2994 minecraft:spruce_leaves[persistent=true]
-setblock 2996 116 2994 minecraft:verdant_froglight
-fill 2997 116 2994 3006 116 2994 minecraft:spruce_leaves[persistent=true]
-fill 2994 116 2995 2995 116 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 116 2995 3003 116 2995 minecraft:spruce_leaves[persistent=true]
-fill 3005 116 2995 3006 116 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2955 116 2996 minecraft:white_concrete
-fill 2993 116 2996 2994 116 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 116 2996 3003 116 2996 minecraft:spruce_leaves[persistent=true]
-fill 3006 116 2996 3007 116 2996 minecraft:spruce_leaves[persistent=true]
-fill 2941 116 2997 2943 116 2997 minecraft:spruce_leaves[persistent=true]
-fill 2993 116 2997 3007 116 2997 minecraft:spruce_leaves[persistent=true]
-fill 2940 116 2998 2942 116 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2943 116 2998 minecraft:ochre_froglight
-setblock 2944 116 2998 minecraft:spruce_leaves[persistent=true]
-fill 2992 116 2998 3008 116 2998 minecraft:spruce_leaves[persistent=true]
-fill 2939 116 2999 2945 116 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 116 2999 minecraft:white_concrete
-fill 2992 116 2999 3008 116 2999 minecraft:spruce_leaves[persistent=true]
-fill 2939 116 3000 2945 116 3000 minecraft:spruce_leaves[persistent=true]
-fill 2992 116 3000 3008 116 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2939 116 3001 minecraft:pearlescent_froglight
-fill 2940 116 3001 2945 116 3001 minecraft:spruce_leaves[persistent=true]
-fill 2992 116 3001 3008 116 3001 minecraft:spruce_leaves[persistent=true]
-fill 2940 116 3002 2944 116 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 116 3002 minecraft:white_concrete
-fill 2992 116 3002 3008 116 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 116 3003 2943 116 3003 minecraft:spruce_leaves[persistent=true]
-fill 2993 116 3003 3007 116 3003 minecraft:spruce_leaves[persistent=true]
-fill 2993 116 3004 2994 116 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 116 3004 3003 116 3004 minecraft:spruce_leaves[persistent=true]
-fill 3006 116 3004 3007 116 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 116 3005 minecraft:white_concrete
-fill 2994 116 3005 2995 116 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 116 3005 3003 116 3005 minecraft:spruce_leaves[persistent=true]
-fill 3005 116 3005 3006 116 3005 minecraft:spruce_leaves[persistent=true]
-fill 2994 116 3006 3004 116 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3006 116 3006 minecraft:shroomlight
-setblock 2952 116 3007 minecraft:white_concrete
-fill 2996 116 3007 2997 116 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2998 116 3007 minecraft:ochre_froglight
-fill 2999 116 3007 3004 116 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2998 116 3008 minecraft:spruce_leaves[persistent=true]
-fill 2999 116 3008 3001 116 3008 minecraft:gold_block
-setblock 3002 116 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2950 116 3010 minecraft:white_concrete
-setblock 2938 116 3011 minecraft:white_concrete
-setblock 2947 116 3011 minecraft:white_concrete
-setblock 2941 116 3012 minecraft:white_concrete
-setblock 2944 116 3012 minecraft:white_concrete
-fill 2948 117 2986 2949 117 2986 minecraft:packed_ice
-fill 2948 117 2987 2949 117 2987 minecraft:packed_ice
-fill 2951 117 2988 2952 117 2988 minecraft:red_concrete
-fill 2951 117 2989 2952 117 2989 minecraft:red_concrete
-setblock 2953 117 2990 minecraft:white_concrete
-setblock 2954 117 2993 minecraft:white_concrete
-fill 2997 117 2993 3003 117 2993 minecraft:spruce_leaves[persistent=true]
-fill 2996 117 2994 3001 117 2994 minecraft:spruce_leaves[persistent=true]
-setblock 3002 117 2994 minecraft:glowstone
-fill 3003 117 2994 3004 117 2994 minecraft:spruce_leaves[persistent=true]
-fill 2995 117 2995 3005 117 2995 minecraft:spruce_leaves[persistent=true]
-fill 2941 117 2996 2943 117 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2955 117 2996 minecraft:white_concrete
-setblock 2994 117 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 117 2996 3003 117 2996 minecraft:spruce_leaves[persistent=true]
-fill 3005 117 2996 3006 117 2996 minecraft:spruce_leaves[persistent=true]
-fill 2939 117 2997 2945 117 2997 minecraft:spruce_leaves[persistent=true]
-fill 2993 117 2997 3007 117 2997 minecraft:spruce_leaves[persistent=true]
-fill 2939 117 2998 2945 117 2998 minecraft:spruce_leaves[persistent=true]
-fill 2993 117 2998 3007 117 2998 minecraft:spruce_leaves[persistent=true]
-fill 2938 117 2999 2944 117 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2945 117 2999 minecraft:glowstone
-setblock 2946 117 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 117 2999 minecraft:white_concrete
-fill 2993 117 2999 3007 117 2999 minecraft:spruce_leaves[persistent=true]
-fill 2938 117 3000 2946 117 3000 minecraft:spruce_leaves[persistent=true]
-fill 2993 117 3000 3007 117 3000 minecraft:spruce_leaves[persistent=true]
-fill 2938 117 3001 2946 117 3001 minecraft:spruce_leaves[persistent=true]
-fill 2993 117 3001 3007 117 3001 minecraft:spruce_leaves[persistent=true]
-fill 2939 117 3002 2945 117 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 117 3002 minecraft:white_concrete
-fill 2993 117 3002 3007 117 3002 minecraft:spruce_leaves[persistent=true]
-fill 2939 117 3003 2945 117 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2993 117 3003 minecraft:ochre_froglight
-fill 2994 117 3003 3007 117 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2941 117 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2942 117 3004 minecraft:verdant_froglight
-setblock 2943 117 3004 minecraft:spruce_leaves[persistent=true]
-fill 2994 117 3004 2995 117 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 117 3004 3003 117 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3005 117 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 117 3005 minecraft:white_concrete
-fill 2995 117 3005 3004 117 3005 minecraft:spruce_leaves[persistent=true]
-setblock 3005 117 3005 minecraft:gold_block
-fill 2996 117 3006 3000 117 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3001 117 3006 minecraft:shroomlight
-fill 3002 117 3006 3003 117 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3004 117 3006 minecraft:gold_block
-setblock 2952 117 3007 minecraft:white_concrete
-fill 2997 117 3007 3003 117 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2950 117 3010 minecraft:white_concrete
-setblock 2938 117 3011 minecraft:white_concrete
-setblock 2947 117 3011 minecraft:white_concrete
-setblock 2941 117 3012 minecraft:white_concrete
-setblock 2944 117 3012 minecraft:white_concrete
-fill 2953 118 2990 2954 118 2990 minecraft:white_concrete
-fill 2997 118 2990 3003 118 2990 minecraft:spruce_leaves[persistent=true]
-fill 2953 118 2991 2954 118 2991 minecraft:white_concrete
-fill 2995 118 2991 3005 118 2991 minecraft:spruce_leaves[persistent=true]
-fill 2994 118 2992 2995 118 2992 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 2992 3003 118 2992 minecraft:spruce_leaves[persistent=true]
-fill 3005 118 2992 3006 118 2992 minecraft:spruce_leaves[persistent=true]
-setblock 2954 118 2993 minecraft:spruce_planks
-fill 2993 118 2993 2994 118 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 2993 3003 118 2993 minecraft:spruce_leaves[persistent=true]
-fill 3006 118 2993 3007 118 2993 minecraft:spruce_leaves[persistent=true]
-fill 2992 118 2994 2993 118 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 2994 3003 118 2994 minecraft:spruce_leaves[persistent=true]
-fill 3007 118 2994 3008 118 2994 minecraft:spruce_leaves[persistent=true]
-fill 2991 118 2995 2992 118 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 2995 3003 118 2995 minecraft:spruce_leaves[persistent=true]
-fill 3008 118 2995 3009 118 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2955 118 2996 minecraft:red_concrete
-setblock 2991 118 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 2996 3003 118 2996 minecraft:spruce_leaves[persistent=true]
-setblock 3009 118 2996 minecraft:spruce_leaves[persistent=true]
-fill 2940 118 2997 2944 118 2997 minecraft:spruce_leaves[persistent=true]
-fill 2990 118 2997 3010 118 2997 minecraft:spruce_leaves[persistent=true]
-fill 2939 118 2998 2945 118 2998 minecraft:spruce_leaves[persistent=true]
-fill 2990 118 2998 3010 118 2998 minecraft:spruce_leaves[persistent=true]
-fill 2939 118 2999 2945 118 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2956 118 2999 minecraft:red_concrete
-fill 2990 118 2999 3010 118 2999 minecraft:spruce_leaves[persistent=true]
-fill 2939 118 3000 2945 118 3000 minecraft:spruce_leaves[persistent=true]
-fill 2990 118 3000 3009 118 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3010 118 3000 minecraft:red_wool
-fill 2939 118 3001 2945 118 3001 minecraft:spruce_leaves[persistent=true]
-fill 2990 118 3001 3009 118 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3010 118 3001 minecraft:red_wool
-setblock 2939 118 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2940 118 3002 minecraft:ochre_froglight
-fill 2941 118 3002 2945 118 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 118 3002 minecraft:red_concrete
-setblock 2990 118 3002 minecraft:glowstone
-fill 2991 118 3002 3009 118 3002 minecraft:spruce_leaves[persistent=true]
-setblock 3010 118 3002 minecraft:red_wool
-fill 2940 118 3003 2944 118 3003 minecraft:spruce_leaves[persistent=true]
-fill 2990 118 3003 3008 118 3003 minecraft:spruce_leaves[persistent=true]
-fill 3009 118 3003 3010 118 3003 minecraft:red_wool
-setblock 2991 118 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 3004 3003 118 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3009 118 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 118 3005 minecraft:red_concrete
-fill 2991 118 3005 2992 118 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 3005 3003 118 3005 minecraft:spruce_leaves[persistent=true]
-fill 3008 118 3005 3009 118 3005 minecraft:spruce_leaves[persistent=true]
-fill 2992 118 3006 2993 118 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 3006 3003 118 3006 minecraft:spruce_leaves[persistent=true]
-fill 3007 118 3006 3008 118 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 118 3007 minecraft:red_concrete
-fill 2993 118 3007 2994 118 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 3007 3003 118 3007 minecraft:spruce_leaves[persistent=true]
-fill 3006 118 3007 3007 118 3007 minecraft:spruce_leaves[persistent=true]
-fill 2994 118 3008 2995 118 3008 minecraft:spruce_leaves[persistent=true]
-fill 2997 118 3008 3003 118 3008 minecraft:spruce_leaves[persistent=true]
-setblock 3005 118 3008 minecraft:glowstone
-setblock 3006 118 3008 minecraft:spruce_leaves[persistent=true]
-fill 2995 118 3009 3005 118 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2950 118 3010 minecraft:red_concrete
-fill 2997 118 3010 3001 118 3010 minecraft:spruce_leaves[persistent=true]
-setblock 3002 118 3010 minecraft:pearlescent_froglight
-setblock 3003 118 3010 minecraft:spruce_leaves[persistent=true]
-setblock 2938 118 3011 minecraft:red_concrete
-setblock 2947 118 3011 minecraft:red_concrete
-setblock 2941 118 3012 minecraft:red_concrete
-setblock 2944 118 3012 minecraft:red_concrete
-setblock 2997 119 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2998 119 2991 minecraft:shroomlight
-fill 2999 119 2991 3001 119 2991 minecraft:spruce_leaves[persistent=true]
-setblock 3002 119 2991 minecraft:pearlescent_froglight
-setblock 3003 119 2991 minecraft:spruce_leaves[persistent=true]
-setblock 2995 119 2992 minecraft:pearlescent_froglight
-fill 2996 119 2992 3000 119 2992 minecraft:spruce_leaves[persistent=true]
-setblock 3001 119 2992 minecraft:glowstone
-fill 3002 119 2992 3005 119 2992 minecraft:spruce_leaves[persistent=true]
-fill 2994 119 2993 3006 119 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2993 119 2994 minecraft:verdant_froglight
-setblock 2994 119 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 119 2994 3003 119 2994 minecraft:spruce_leaves[persistent=true]
-setblock 3006 119 2994 minecraft:glowstone
-setblock 3007 119 2994 minecraft:spruce_leaves[persistent=true]
-fill 2992 119 2995 2993 119 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 119 2995 3003 119 2995 minecraft:spruce_leaves[persistent=true]
-fill 3007 119 2995 3008 119 2995 minecraft:red_wool
-fill 2955 119 2996 2956 119 2996 minecraft:spruce_planks
-fill 2992 119 2996 2993 119 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 119 2996 3003 119 2996 minecraft:spruce_leaves[persistent=true]
-setblock 3007 119 2996 minecraft:verdant_froglight
-setblock 3008 119 2996 minecraft:red_wool
-fill 2941 119 2997 2943 119 2997 minecraft:spruce_leaves[persistent=true]
-fill 2955 119 2997 2956 119 2997 minecraft:spruce_planks
-fill 2991 119 2997 3007 119 2997 minecraft:spruce_leaves[persistent=true]
-fill 3008 119 2997 3009 119 2997 minecraft:red_wool
-fill 2940 119 2998 2942 119 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2943 119 2998 minecraft:verdant_froglight
-setblock 2944 119 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2991 119 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2992 119 2998 minecraft:pearlescent_froglight
-fill 2993 119 2998 3009 119 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2939 119 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2940 119 2999 minecraft:shroomlight
-fill 2941 119 2999 2945 119 2999 minecraft:spruce_leaves[persistent=true]
-fill 2956 119 2999 2957 119 2999 minecraft:snow_block
-fill 2991 119 2999 3009 119 2999 minecraft:spruce_leaves[persistent=true]
-fill 2939 119 3000 2945 119 3000 minecraft:spruce_leaves[persistent=true]
-fill 2956 119 3000 2957 119 3000 minecraft:snow_block
-fill 2991 119 3000 3009 119 3000 minecraft:spruce_leaves[persistent=true]
-fill 2939 119 3001 2943 119 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2944 119 3001 minecraft:pearlescent_froglight
-setblock 2945 119 3001 minecraft:spruce_leaves[persistent=true]
-fill 2991 119 3001 3009 119 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2940 119 3002 minecraft:shroomlight
-fill 2941 119 3002 2943 119 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2955 119 3002 minecraft:red_concrete
-fill 2991 119 3002 3009 119 3002 minecraft:spruce_leaves[persistent=true]
-fill 2941 119 3003 2943 119 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2991 119 3003 minecraft:spruce_leaves[persistent=true]
-fill 2993 119 3003 3009 119 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2992 119 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2993 119 3004 minecraft:glowstone
-fill 2997 119 3004 3003 119 3004 minecraft:spruce_leaves[persistent=true]
-fill 3007 119 3004 3008 119 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2954 119 3005 minecraft:red_concrete
-fill 2992 119 3005 2993 119 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 119 3005 3003 119 3005 minecraft:spruce_leaves[persistent=true]
-fill 3007 119 3005 3008 119 3005 minecraft:spruce_leaves[persistent=true]
-fill 2993 119 3006 2994 119 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 119 3006 3003 119 3006 minecraft:spruce_leaves[persistent=true]
-fill 3006 119 3006 3007 119 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 119 3007 minecraft:red_concrete
-fill 2994 119 3007 3006 119 3007 minecraft:spruce_leaves[persistent=true]
-fill 2995 119 3008 3005 119 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2997 119 3009 minecraft:spruce_leaves[persistent=true]
-setblock 2998 119 3009 minecraft:ochre_froglight
-fill 2999 119 3009 3001 119 3009 minecraft:spruce_leaves[persistent=true]
-setblock 3002 119 3009 minecraft:pearlescent_froglight
-setblock 2950 119 3010 minecraft:red_concrete
-setblock 2938 119 3011 minecraft:red_concrete
-setblock 2947 119 3011 minecraft:red_concrete
-setblock 2941 119 3012 minecraft:red_concrete
-setblock 2944 119 3012 minecraft:red_concrete
-fill 2997 120 2992 2999 120 2992 minecraft:spruce_leaves[persistent=true]
-setblock 3000 120 2992 minecraft:glowstone
-setblock 3001 120 2992 minecraft:spruce_leaves[persistent=true]
-fill 3002 120 2992 3003 120 2992 minecraft:gold_block
-fill 2995 120 2993 3002 120 2993 minecraft:spruce_leaves[persistent=true]
-fill 3003 120 2993 3004 120 2993 minecraft:gold_block
-setblock 3005 120 2993 minecraft:glowstone
-fill 2994 120 2994 3003 120 2994 minecraft:spruce_leaves[persistent=true]
-setblock 3004 120 2994 minecraft:verdant_froglight
-fill 3005 120 2994 3006 120 2994 minecraft:spruce_leaves[persistent=true]
-fill 2993 120 2995 2994 120 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 120 2995 3003 120 2995 minecraft:spruce_leaves[persistent=true]
-fill 3006 120 2995 3007 120 2995 minecraft:spruce_leaves[persistent=true]
-setblock 2993 120 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2994 120 2996 minecraft:verdant_froglight
-fill 2997 120 2996 3003 120 2996 minecraft:spruce_leaves[persistent=true]
-fill 3006 120 2996 3007 120 2996 minecraft:spruce_leaves[persistent=true]
-fill 2992 120 2997 3008 120 2997 minecraft:spruce_leaves[persistent=true]
-fill 2940 120 2998 2944 120 2998 minecraft:spruce_leaves[persistent=true]
-fill 2992 120 2998 3008 120 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2940 120 2999 minecraft:pearlescent_froglight
-fill 2941 120 2999 2942 120 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2943 120 2999 minecraft:ochre_froglight
-setblock 2944 120 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2992 120 2999 minecraft:shroomlight
-fill 2993 120 2999 3008 120 2999 minecraft:spruce_leaves[persistent=true]
-fill 2940 120 3000 2944 120 3000 minecraft:spruce_leaves[persistent=true]
-fill 2992 120 3000 3008 120 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2940 120 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2941 120 3001 minecraft:ochre_froglight
-fill 2942 120 3001 2944 120 3001 minecraft:spruce_leaves[persistent=true]
-fill 2992 120 3001 3008 120 3001 minecraft:spruce_leaves[persistent=true]
-fill 2940 120 3002 2944 120 3002 minecraft:spruce_leaves[persistent=true]
-fill 2955 120 3002 2956 120 3002 minecraft:packed_ice
-fill 2992 120 3002 3008 120 3002 minecraft:spruce_leaves[persistent=true]
-fill 2955 120 3003 2956 120 3003 minecraft:packed_ice
-fill 2992 120 3003 3008 120 3003 minecraft:spruce_leaves[persistent=true]
-fill 2993 120 3004 2994 120 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 120 3004 3003 120 3004 minecraft:spruce_leaves[persistent=true]
-fill 3006 120 3004 3007 120 3004 minecraft:spruce_leaves[persistent=true]
-fill 2954 120 3005 2955 120 3005 minecraft:red_concrete
-fill 2993 120 3005 2994 120 3005 minecraft:spruce_leaves[persistent=true]
-fill 2997 120 3005 3003 120 3005 minecraft:spruce_leaves[persistent=true]
-fill 3006 120 3005 3007 120 3005 minecraft:spruce_leaves[persistent=true]
-fill 2954 120 3006 2955 120 3006 minecraft:red_concrete
-fill 2994 120 3006 2995 120 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 120 3006 3006 120 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 120 3007 minecraft:white_concrete
-fill 2995 120 3007 3005 120 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 120 3008 3000 120 3008 minecraft:spruce_leaves[persistent=true]
-setblock 3001 120 3008 minecraft:glowstone
-fill 3002 120 3008 3003 120 3008 minecraft:spruce_leaves[persistent=true]
-setblock 2950 120 3010 minecraft:white_concrete
-setblock 2938 120 3011 minecraft:white_concrete
-setblock 2947 120 3011 minecraft:white_concrete
-setblock 2941 120 3012 minecraft:white_concrete
-setblock 2944 120 3012 minecraft:white_concrete
-fill 2997 121 2993 2998 121 2993 minecraft:gold_block
-fill 2999 121 2993 3003 121 2993 minecraft:spruce_leaves[persistent=true]
-fill 2995 121 2994 2996 121 2994 minecraft:spruce_leaves[persistent=true]
-setblock 2997 121 2994 minecraft:gold_block
-fill 2998 121 2994 3005 121 2994 minecraft:spruce_leaves[persistent=true]
-fill 2994 121 2995 3006 121 2995 minecraft:spruce_leaves[persistent=true]
-fill 2994 121 2996 2995 121 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 121 2996 3003 121 2996 minecraft:spruce_leaves[persistent=true]
-fill 3005 121 2996 3006 121 2996 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 2997 3007 121 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 121 2998 2943 121 2998 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 2998 3007 121 2998 minecraft:spruce_leaves[persistent=true]
-fill 2940 121 2999 2944 121 2999 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 2999 3007 121 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2940 121 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2941 121 3000 minecraft:ochre_froglight
-fill 2942 121 3000 2944 121 3000 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 3000 3007 121 3000 minecraft:spruce_leaves[persistent=true]
-fill 2940 121 3001 2944 121 3001 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 3001 3007 121 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2941 121 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2942 121 3002 minecraft:verdant_froglight
-setblock 2943 121 3002 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 3002 3007 121 3002 minecraft:spruce_leaves[persistent=true]
-fill 2993 121 3003 3007 121 3003 minecraft:spruce_leaves[persistent=true]
-fill 2994 121 3004 2995 121 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 121 3004 3003 121 3004 minecraft:spruce_leaves[persistent=true]
-fill 3005 121 3004 3006 121 3004 minecraft:spruce_leaves[persistent=true]
-fill 2994 121 3005 3006 121 3005 minecraft:spruce_leaves[persistent=true]
-fill 2995 121 3006 3005 121 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2952 121 3007 minecraft:white_concrete
-fill 2997 121 3007 2999 121 3007 minecraft:spruce_leaves[persistent=true]
-fill 3001 121 3007 3003 121 3007 minecraft:spruce_leaves[persistent=true]
-fill 2950 121 3010 2951 121 3010 minecraft:spruce_planks
-setblock 2938 121 3011 minecraft:white_concrete
-setblock 2947 121 3011 minecraft:white_concrete
-fill 2950 121 3011 2951 121 3011 minecraft:spruce_planks
-setblock 2941 121 3012 minecraft:white_concrete
-setblock 2944 121 3012 minecraft:white_concrete
-fill 2999 122 2993 3001 122 2993 minecraft:spruce_leaves[persistent=true]
-fill 2997 122 2994 3003 122 2994 minecraft:spruce_leaves[persistent=true]
-fill 2995 122 2995 3004 122 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3005 122 2995 minecraft:glowstone
-setblock 2995 122 2996 minecraft:red_wool
-fill 2996 122 2996 3005 122 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2994 122 2997 minecraft:red_wool
-fill 2995 122 2997 3006 122 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 122 2998 2943 122 2998 minecraft:spruce_leaves[persistent=true]
-fill 2994 122 2998 3006 122 2998 minecraft:spruce_leaves[persistent=true]
-fill 2940 122 2999 2944 122 2999 minecraft:spruce_leaves[persistent=true]
-fill 2993 122 2999 3007 122 2999 minecraft:spruce_leaves[persistent=true]
-fill 2940 122 3000 2943 122 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2944 122 3000 minecraft:verdant_froglight
-fill 2993 122 3000 3007 122 3000 minecraft:spruce_leaves[persistent=true]
-fill 2940 122 3001 2944 122 3001 minecraft:spruce_leaves[persistent=true]
-fill 2993 122 3001 3005 122 3001 minecraft:spruce_leaves[persistent=true]
-setblock 3007 122 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2941 122 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2942 122 3002 minecraft:ochre_froglight
-setblock 2943 122 3002 minecraft:spruce_leaves[persistent=true]
-fill 2994 122 3002 3006 122 3002 minecraft:spruce_leaves[persistent=true]
-fill 2994 122 3003 3006 122 3003 minecraft:spruce_leaves[persistent=true]
-fill 2995 122 3004 3005 122 3004 minecraft:spruce_leaves[persistent=true]
-fill 2995 122 3005 3005 122 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2997 122 3006 minecraft:verdant_froglight
-fill 2998 122 3006 2999 122 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3000 122 3006 minecraft:shroomlight
-fill 3001 122 3006 3003 122 3006 minecraft:spruce_leaves[persistent=true]
-fill 2999 122 3007 3001 122 3007 minecraft:spruce_leaves[persistent=true]
-setblock 2938 122 3011 minecraft:red_concrete
-fill 2947 122 3011 2948 122 3011 minecraft:spruce_planks
-setblock 2941 122 3012 minecraft:red_concrete
-fill 2944 122 3012 2945 122 3012 minecraft:snow_block
-fill 2947 122 3012 2948 122 3012 minecraft:spruce_planks
-fill 2944 122 3013 2945 122 3013 minecraft:snow_block
-fill 2999 123 2994 3001 123 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 123 2995 2999 123 2995 minecraft:spruce_leaves[persistent=true]
-setblock 3000 123 2995 minecraft:glowstone
-fill 3001 123 2995 3003 123 2995 minecraft:spruce_leaves[persistent=true]
-fill 2996 123 2996 3004 123 2996 minecraft:spruce_leaves[persistent=true]
-fill 2995 123 2997 3005 123 2997 minecraft:spruce_leaves[persistent=true]
-fill 2995 123 2998 3005 123 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 123 2999 2943 123 2999 minecraft:spruce_leaves[persistent=true]
-fill 2994 123 2999 3006 123 2999 minecraft:spruce_leaves[persistent=true]
-fill 2941 123 3000 2942 123 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2943 123 3000 minecraft:shroomlight
-setblock 2994 123 3000 minecraft:red_wool
-fill 2995 123 3000 3006 123 3000 minecraft:spruce_leaves[persistent=true]
-fill 2941 123 3001 2943 123 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2994 123 3001 minecraft:red_wool
-fill 2995 123 3001 3006 123 3001 minecraft:spruce_leaves[persistent=true]
-fill 2995 123 3002 3005 123 3002 minecraft:spruce_leaves[persistent=true]
-fill 2995 123 3003 3005 123 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2996 123 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2997 123 3004 minecraft:glowstone
-fill 2998 123 3004 3004 123 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 123 3005 3003 123 3005 minecraft:spruce_leaves[persistent=true]
-fill 2999 123 3006 3001 123 3006 minecraft:spruce_leaves[persistent=true]
-setblock 2936 123 3009 minecraft:gold_block
-setblock 2937 123 3009 minecraft:red_concrete
-setblock 2938 123 3009 minecraft:gold_block
-setblock 2939 123 3009 minecraft:red_concrete
-setblock 2940 123 3009 minecraft:gold_block
-setblock 2936 123 3010 minecraft:red_concrete
-setblock 2937 123 3010 minecraft:gold_block
-setblock 2938 123 3010 minecraft:red_concrete
-setblock 2939 123 3010 minecraft:gold_block
-setblock 2940 123 3010 minecraft:red_concrete
-setblock 2936 123 3011 minecraft:gold_block
-setblock 2937 123 3011 minecraft:red_concrete
-setblock 2938 123 3011 minecraft:gold_block
-setblock 2939 123 3011 minecraft:red_concrete
-setblock 2940 123 3011 minecraft:gold_block
-setblock 2936 123 3012 minecraft:red_concrete
-setblock 2937 123 3012 minecraft:gold_block
-setblock 2938 123 3012 minecraft:red_concrete
-setblock 2939 123 3012 minecraft:gold_block
-setblock 2940 123 3012 minecraft:red_concrete
-fill 2941 123 3012 2942 123 3012 minecraft:packed_ice
-setblock 2936 123 3013 minecraft:gold_block
-setblock 2937 123 3013 minecraft:red_concrete
-setblock 2938 123 3013 minecraft:gold_block
-setblock 2939 123 3013 minecraft:red_concrete
-setblock 2940 123 3013 minecraft:gold_block
-fill 2941 123 3013 2942 123 3013 minecraft:packed_ice
-fill 2998 124 2995 3002 124 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 124 2996 3003 124 2996 minecraft:spruce_leaves[persistent=true]
-fill 2996 124 2997 3003 124 2997 minecraft:spruce_leaves[persistent=true]
-fill 2941 124 2998 2943 124 2998 minecraft:spruce_leaves[persistent=true]
-fill 2995 124 2998 3005 124 2998 minecraft:spruce_leaves[persistent=true]
-fill 2940 124 2999 2942 124 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2943 124 2999 minecraft:glowstone
-setblock 2944 124 2999 minecraft:spruce_leaves[persistent=true]
-fill 2995 124 2999 3003 124 2999 minecraft:spruce_leaves[persistent=true]
-setblock 3005 124 2999 minecraft:spruce_leaves[persistent=true]
-fill 2940 124 3000 2944 124 3000 minecraft:spruce_leaves[persistent=true]
-fill 2995 124 3000 3005 124 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2940 124 3001 minecraft:shroomlight
-fill 2941 124 3001 2944 124 3001 minecraft:spruce_leaves[persistent=true]
-fill 2995 124 3001 3005 124 3001 minecraft:spruce_leaves[persistent=true]
-fill 2941 124 3002 2943 124 3002 minecraft:spruce_leaves[persistent=true]
-fill 2995 124 3002 3005 124 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2996 124 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2997 124 3003 minecraft:pearlescent_froglight
-fill 2998 124 3003 3004 124 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2997 124 3004 minecraft:gold_block
-fill 2998 124 3004 3000 124 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3002 124 3004 minecraft:spruce_leaves[persistent=true]
-setblock 3003 124 3004 minecraft:glowstone
-setblock 2998 124 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2999 124 3005 minecraft:glowstone
-fill 3000 124 3005 3001 124 3005 minecraft:spruce_leaves[persistent=true]
-setblock 3002 124 3005 minecraft:shroomlight
-fill 2997 125 2993 2998 125 2993 minecraft:spruce_leaves[persistent=true]
-setblock 2999 125 2993 minecraft:ochre_froglight
-fill 3000 125 2993 3002 125 2993 minecraft:spruce_leaves[persistent=true]
-setblock 3003 125 2993 minecraft:pearlescent_froglight
-fill 2996 125 2994 3004 125 2994 minecraft:spruce_leaves[persistent=true]
-fill 2995 125 2995 3005 125 2995 minecraft:spruce_leaves[persistent=true]
-fill 2994 125 2996 2995 125 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 125 2996 3003 125 2996 minecraft:spruce_leaves[persistent=true]
-fill 3005 125 2996 3006 125 2996 minecraft:spruce_leaves[persistent=true]
-fill 2993 125 2997 3007 125 2997 minecraft:spruce_leaves[persistent=true]
-fill 2993 125 2998 3007 125 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 125 2999 2943 125 2999 minecraft:spruce_leaves[persistent=true]
-fill 2993 125 2999 3007 125 2999 minecraft:spruce_leaves[persistent=true]
-fill 2942 125 3000 2943 125 3000 minecraft:spruce_leaves[persistent=true]
-fill 2993 125 3000 3007 125 3000 minecraft:spruce_leaves[persistent=true]
-fill 2941 125 3001 2943 125 3001 minecraft:spruce_leaves[persistent=true]
-fill 2994 125 3001 3007 125 3001 minecraft:spruce_leaves[persistent=true]
-setblock 2993 125 3002 minecraft:shroomlight
-fill 2994 125 3002 3007 125 3002 minecraft:spruce_leaves[persistent=true]
-setblock 2993 125 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2994 125 3003 minecraft:ochre_froglight
-fill 2995 125 3003 3007 125 3003 minecraft:spruce_leaves[persistent=true]
-fill 2994 125 3004 2995 125 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 125 3004 3003 125 3004 minecraft:spruce_leaves[persistent=true]
-fill 3005 125 3004 3006 125 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2995 125 3005 minecraft:ochre_froglight
-fill 2996 125 3005 3005 125 3005 minecraft:spruce_leaves[persistent=true]
-fill 2996 125 3006 3004 125 3006 minecraft:spruce_leaves[persistent=true]
-fill 2997 125 3007 2998 125 3007 minecraft:spruce_leaves[persistent=true]
-fill 2999 125 3007 3001 125 3007 minecraft:gold_block
-fill 3002 125 3007 3003 125 3007 minecraft:spruce_leaves[persistent=true]
-fill 2997 126 2994 3003 126 2994 minecraft:spruce_leaves[persistent=true]
-fill 2996 126 2995 3004 126 2995 minecraft:spruce_leaves[persistent=true]
-fill 2995 126 2996 3005 126 2996 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 2997 3006 126 2997 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 2998 3004 126 2998 minecraft:spruce_leaves[persistent=true]
-setblock 3005 126 2998 minecraft:glowstone
-setblock 3006 126 2998 minecraft:spruce_leaves[persistent=true]
-fill 2941 126 2999 2943 126 2999 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 2999 3006 126 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2941 126 3000 minecraft:ochre_froglight
-fill 2942 126 3000 2943 126 3000 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 3000 3006 126 3000 minecraft:spruce_leaves[persistent=true]
-fill 2941 126 3001 2943 126 3001 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 3001 3006 126 3001 minecraft:spruce_leaves[persistent=true]
-fill 2994 126 3002 3004 126 3002 minecraft:spruce_leaves[persistent=true]
-setblock 3005 126 3002 minecraft:glowstone
-fill 2994 126 3003 3005 126 3003 minecraft:spruce_leaves[persistent=true]
-fill 2996 126 3004 3005 126 3004 minecraft:spruce_leaves[persistent=true]
-fill 2996 126 3005 3002 126 3005 minecraft:spruce_leaves[persistent=true]
-fill 3003 126 3005 3004 126 3005 minecraft:red_wool
-fill 2997 126 3006 2999 126 3006 minecraft:spruce_leaves[persistent=true]
-setblock 3000 126 3006 minecraft:shroomlight
-fill 3001 126 3006 3003 126 3006 minecraft:spruce_leaves[persistent=true]
-fill 2999 127 2994 3001 127 2994 minecraft:spruce_leaves[persistent=true]
-fill 2997 127 2995 3003 127 2995 minecraft:spruce_leaves[persistent=true]
-fill 2996 127 2996 3004 127 2996 minecraft:spruce_leaves[persistent=true]
-fill 2995 127 2997 3005 127 2997 minecraft:spruce_leaves[persistent=true]
-fill 2995 127 2998 3005 127 2998 minecraft:spruce_leaves[persistent=true]
-setblock 2942 127 2999 minecraft:spruce_leaves[persistent=true]
-fill 2994 127 2999 3006 127 2999 minecraft:spruce_leaves[persistent=true]
-fill 2941 127 3000 2943 127 3000 minecraft:spruce_leaves[persistent=true]
-fill 2994 127 3000 3004 127 3000 minecraft:spruce_leaves[persistent=true]
-fill 3005 127 3000 3006 127 3000 minecraft:red_wool
-fill 2994 127 3001 3004 127 3001 minecraft:spruce_leaves[persistent=true]
-fill 3005 127 3001 3006 127 3001 minecraft:red_wool
-fill 2995 127 3002 3005 127 3002 minecraft:spruce_leaves[persistent=true]
-fill 2995 127 3003 3005 127 3003 minecraft:spruce_leaves[persistent=true]
-fill 2996 127 3004 3004 127 3004 minecraft:spruce_leaves[persistent=true]
-fill 2997 127 3005 3003 127 3005 minecraft:spruce_leaves[persistent=true]
-fill 2999 127 3006 3001 127 3006 minecraft:spruce_leaves[persistent=true]
-fill 2998 128 2995 3002 128 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 128 2996 3003 128 2996 minecraft:spruce_leaves[persistent=true]
-fill 2996 128 2997 3003 128 2997 minecraft:spruce_leaves[persistent=true]
-setblock 3004 128 2997 minecraft:gold_block
-fill 2995 128 2998 3003 128 2998 minecraft:spruce_leaves[persistent=true]
-fill 3004 128 2998 3005 128 2998 minecraft:gold_block
-setblock 2942 128 2999 minecraft:spruce_leaves[persistent=true]
-fill 2995 128 2999 3005 128 2999 minecraft:spruce_leaves[persistent=true]
-fill 2941 128 3000 2943 128 3000 minecraft:spruce_leaves[persistent=true]
-fill 2995 128 3000 3004 128 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3005 128 3000 minecraft:ochre_froglight
-setblock 2942 128 3001 minecraft:spruce_leaves[persistent=true]
-fill 2995 128 3001 3005 128 3001 minecraft:spruce_leaves[persistent=true]
-fill 2995 128 3002 3005 128 3002 minecraft:spruce_leaves[persistent=true]
-fill 2996 128 3003 3004 128 3003 minecraft:spruce_leaves[persistent=true]
-fill 2997 128 3004 3003 128 3004 minecraft:spruce_leaves[persistent=true]
-fill 2998 128 3005 3002 128 3005 minecraft:spruce_leaves[persistent=true]
-setblock 2998 129 2996 minecraft:verdant_froglight
-fill 2999 129 2996 3000 129 2996 minecraft:spruce_leaves[persistent=true]
-fill 3001 129 2996 3002 129 2996 minecraft:gold_block
-fill 2997 129 2997 3003 129 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2996 129 2998 minecraft:ochre_froglight
-fill 2997 129 2998 3004 129 2998 minecraft:spruce_leaves[persistent=true]
-fill 2996 129 2999 3004 129 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2942 129 3000 minecraft:spruce_leaves[persistent=true]
-fill 2996 129 3000 3004 129 3000 minecraft:spruce_leaves[persistent=true]
-fill 2996 129 3001 3004 129 3001 minecraft:spruce_leaves[persistent=true]
-fill 2996 129 3002 3004 129 3002 minecraft:spruce_leaves[persistent=true]
-fill 2997 129 3003 3003 129 3003 minecraft:spruce_leaves[persistent=true]
-fill 2998 129 3004 3002 129 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2999 130 2996 minecraft:red_wool
-fill 3000 130 2996 3001 130 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 130 2997 2998 130 2997 minecraft:spruce_leaves[persistent=true]
-setblock 2999 130 2997 minecraft:red_wool
-fill 3000 130 2997 3001 130 2997 minecraft:spruce_leaves[persistent=true]
-setblock 3002 130 2997 minecraft:verdant_froglight
-setblock 3003 130 2997 minecraft:spruce_leaves[persistent=true]
-fill 2997 130 2998 3003 130 2998 minecraft:spruce_leaves[persistent=true]
-fill 2996 130 2999 3004 130 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2942 130 3000 minecraft:spruce_leaves[persistent=true]
-fill 2996 130 3000 3004 130 3000 minecraft:spruce_leaves[persistent=true]
-fill 2996 130 3001 3004 130 3001 minecraft:spruce_leaves[persistent=true]
-fill 2997 130 3002 3003 130 3002 minecraft:spruce_leaves[persistent=true]
-fill 2997 130 3003 3003 130 3003 minecraft:spruce_leaves[persistent=true]
-setblock 2999 130 3004 minecraft:shroomlight
-fill 3000 130 3004 3001 130 3004 minecraft:spruce_leaves[persistent=true]
-fill 2998 131 2995 3002 131 2995 minecraft:spruce_leaves[persistent=true]
-fill 2997 131 2996 2998 131 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2999 131 2996 minecraft:pearlescent_froglight
-fill 3000 131 2996 3003 131 2996 minecraft:spruce_leaves[persistent=true]
-setblock 2996 131 2997 minecraft:red_wool
-fill 2997 131 2997 3004 131 2997 minecraft:spruce_leaves[persistent=true]
-fill 2995 131 2998 2996 131 2998 minecraft:red_wool
-fill 2997 131 2998 3005 131 2998 minecraft:spruce_leaves[persistent=true]
-fill 2995 131 2999 3005 131 2999 minecraft:spruce_leaves[persistent=true]
-fill 2995 131 3000 3005 131 3000 minecraft:spruce_leaves[persistent=true]
-fill 2995 131 3001 3005 131 3001 minecraft:spruce_leaves[persistent=true]
-fill 2995 131 3002 3005 131 3002 minecraft:spruce_leaves[persistent=true]
-fill 2996 131 3003 3004 131 3003 minecraft:spruce_leaves[persistent=true]
-fill 2997 131 3004 3003 131 3004 minecraft:spruce_leaves[persistent=true]
-fill 2998 131 3005 3002 131 3005 minecraft:spruce_leaves[persistent=true]
-fill 2998 132 2996 3002 132 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 132 2997 3003 132 2997 minecraft:spruce_leaves[persistent=true]
-fill 2996 132 2998 3004 132 2998 minecraft:spruce_leaves[persistent=true]
-fill 2996 132 2999 3004 132 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2996 132 3000 minecraft:gold_block
-fill 2997 132 3000 3003 132 3000 minecraft:spruce_leaves[persistent=true]
-setblock 2996 132 3001 minecraft:gold_block
-fill 2997 132 3001 3004 132 3001 minecraft:spruce_leaves[persistent=true]
-fill 2996 132 3002 3004 132 3002 minecraft:spruce_leaves[persistent=true]
-fill 2997 132 3003 3003 132 3003 minecraft:spruce_leaves[persistent=true]
-fill 2998 132 3004 3002 132 3004 minecraft:spruce_leaves[persistent=true]
-setblock 2999 133 2996 minecraft:glowstone
-setblock 3000 133 2996 minecraft:spruce_leaves[persistent=true]
-fill 2997 133 2997 3003 133 2997 minecraft:spruce_leaves[persistent=true]
-fill 2997 133 2998 3001 133 2998 minecraft:spruce_leaves[persistent=true]
-setblock 3003 133 2998 minecraft:spruce_leaves[persistent=true]
-fill 2996 133 2999 3002 133 2999 minecraft:spruce_leaves[persistent=true]
-setblock 3003 133 2999 minecraft:glowstone
-setblock 3004 133 2999 minecraft:spruce_leaves[persistent=true]
-setblock 2996 133 3000 minecraft:spruce_leaves[persistent=true]
-fill 2998 133 3000 3002 133 3000 minecraft:spruce_leaves[persistent=true]
-setblock 3003 133 3000 minecraft:pearlescent_froglight
-setblock 3004 133 3000 minecraft:spruce_leaves[persistent=true]
-fill 2996 133 3001 3004 133 3001 minecraft:spruce_leaves[persistent=true]
-fill 2997 133 3002 3003 133 3002 minecraft:spruce_leaves[persistent=true]
-fill 2997 133 3003 2998 133 3003 minecraft:gold_block
-fill 2999 133 3003 3003 133 3003 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 2986 3094 104 2986 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 2987 2908 104 2987 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 2987 3095 104 2987 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 2988 2909 104 2988 minecraft:spruce_leaves[persistent=true]
+setblock 2931 104 2988 minecraft:white_concrete
+setblock 2951 104 2988 minecraft:white_concrete
+fill 3088 104 2988 3096 104 2988 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 2989 2909 104 2989 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 2989 3096 104 2989 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 2990 2909 104 2990 minecraft:spruce_leaves[persistent=true]
+setblock 2928 104 2990 minecraft:white_concrete
+setblock 2953 104 2990 minecraft:white_concrete
+fill 3088 104 2990 3096 104 2990 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 2991 2908 104 2991 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 2991 3095 104 2991 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 2992 2907 104 2992 minecraft:spruce_leaves[persistent=true]
+setblock 2927 104 2992 minecraft:white_concrete
+fill 3089 104 2992 3094 104 2992 minecraft:spruce_leaves[persistent=true]
+fill 2939 104 2993 2941 104 2993 minecraft:spruce_leaves[persistent=true]
+setblock 2942 104 2993 minecraft:verdant_froglight
+fill 2943 104 2993 2945 104 2993 minecraft:spruce_leaves[persistent=true]
+setblock 2954 104 2993 minecraft:white_concrete
+setblock 3088 104 2993 minecraft:ochre_froglight
+fill 3090 104 2993 3094 104 2993 minecraft:spruce_leaves[persistent=true]
+fill 2908 104 2994 2910 104 2994 minecraft:spruce_leaves[persistent=true]
+fill 2937 104 2994 2947 104 2994 minecraft:spruce_leaves[persistent=true]
+setblock 2979 104 2994 minecraft:spruce_fence
+setblock 3021 104 2994 minecraft:spruce_fence
+fill 3088 104 2994 3094 104 2994 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 2995 2911 104 2995 minecraft:spruce_leaves[persistent=true]
+setblock 2925 104 2995 minecraft:white_concrete
+fill 2936 104 2995 2937 104 2995 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 2995 2943 104 2995 minecraft:spruce_leaves[persistent=true]
+fill 2946 104 2995 2948 104 2995 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 2995 3094 104 2995 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 2996 2911 104 2996 minecraft:spruce_leaves[persistent=true]
+fill 2936 104 2996 2937 104 2996 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 2996 2943 104 2996 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 2996 2948 104 2996 minecraft:spruce_leaves[persistent=true]
+setblock 2955 104 2996 minecraft:white_concrete
+fill 3089 104 2996 3093 104 2996 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 2997 2911 104 2997 minecraft:spruce_leaves[persistent=true]
+fill 2935 104 2997 2936 104 2997 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 2997 2943 104 2997 minecraft:spruce_leaves[persistent=true]
+setblock 2948 104 2997 minecraft:pearlescent_froglight
+setblock 2949 104 2997 minecraft:spruce_leaves[persistent=true]
+setblock 3058 104 2997 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 2997 3092 104 2997 minecraft:spruce_leaves[persistent=true]
+fill 2908 104 2998 2910 104 2998 minecraft:spruce_leaves[persistent=true]
+setblock 2924 104 2998 minecraft:white_concrete
+fill 2935 104 2998 2936 104 2998 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 2998 2943 104 2998 minecraft:spruce_leaves[persistent=true]
+fill 2948 104 2998 2949 104 2998 minecraft:spruce_leaves[persistent=true]
+setblock 3056 104 2998 minecraft:spruce_leaves[persistent=true]
+setblock 3057 104 2998 minecraft:shroomlight
+setblock 3058 104 2998 minecraft:spruce_leaves[persistent=true]
+setblock 3060 104 2998 minecraft:spruce_leaves[persistent=true]
+fill 2935 104 2999 2949 104 2999 minecraft:spruce_leaves[persistent=true]
+setblock 2956 104 2999 minecraft:white_concrete
+fill 2999 104 2999 3001 104 2999 minecraft:spruce_log
+fill 3056 104 2999 3060 104 2999 minecraft:spruce_leaves[persistent=true]
+fill 2935 104 3000 2949 104 3000 minecraft:spruce_leaves[persistent=true]
+fill 2999 104 3000 3001 104 3000 minecraft:spruce_log
+fill 3055 104 3000 3061 104 3000 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3001 2908 104 3001 minecraft:spruce_leaves[persistent=true]
+setblock 2924 104 3001 minecraft:white_concrete
+fill 2935 104 3001 2949 104 3001 minecraft:spruce_leaves[persistent=true]
+fill 2999 104 3001 3001 104 3001 minecraft:spruce_log
+fill 3056 104 3001 3060 104 3001 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3002 2910 104 3002 minecraft:spruce_leaves[persistent=true]
+fill 2935 104 3002 2936 104 3002 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 3002 2943 104 3002 minecraft:spruce_leaves[persistent=true]
+fill 2948 104 3002 2949 104 3002 minecraft:spruce_leaves[persistent=true]
+setblock 2955 104 3002 minecraft:white_concrete
+fill 3056 104 3002 3060 104 3002 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3003 2910 104 3003 minecraft:spruce_leaves[persistent=true]
+fill 2935 104 3003 2936 104 3003 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 3003 2943 104 3003 minecraft:spruce_leaves[persistent=true]
+fill 2948 104 3003 2949 104 3003 minecraft:spruce_leaves[persistent=true]
+setblock 3058 104 3003 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3003 3092 104 3003 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3004 2911 104 3004 minecraft:spruce_leaves[persistent=true]
+setblock 2924 104 3004 minecraft:white_concrete
+fill 2936 104 3004 2937 104 3004 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 3004 2943 104 3004 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3004 2948 104 3004 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3004 3093 104 3004 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3005 2911 104 3005 minecraft:spruce_leaves[persistent=true]
+fill 2936 104 3005 2938 104 3005 minecraft:spruce_leaves[persistent=true]
+fill 2941 104 3005 2943 104 3005 minecraft:spruce_leaves[persistent=true]
+fill 2946 104 3005 2948 104 3005 minecraft:spruce_leaves[persistent=true]
+setblock 2954 104 3005 minecraft:white_concrete
+fill 3089 104 3005 3093 104 3005 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3006 2911 104 3006 minecraft:spruce_leaves[persistent=true]
+fill 2937 104 3006 2947 104 3006 minecraft:spruce_leaves[persistent=true]
+setblock 2979 104 3006 minecraft:spruce_fence
+setblock 3021 104 3006 minecraft:spruce_fence
+fill 3089 104 3006 3093 104 3006 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3007 2910 104 3007 minecraft:spruce_leaves[persistent=true]
+setblock 2925 104 3007 minecraft:white_concrete
+fill 2939 104 3007 2942 104 3007 minecraft:spruce_leaves[persistent=true]
+fill 2944 104 3007 2945 104 3007 minecraft:spruce_leaves[persistent=true]
+setblock 2952 104 3007 minecraft:white_concrete
+fill 3088 104 3007 3092 104 3007 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3008 2910 104 3008 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3008 3093 104 3008 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3009 2910 104 3009 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3009 3093 104 3009 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3010 2911 104 3010 minecraft:spruce_leaves[persistent=true]
+setblock 2926 104 3010 minecraft:white_concrete
+setblock 2950 104 3010 minecraft:white_concrete
+fill 3087 104 3010 3093 104 3010 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3011 2912 104 3011 minecraft:spruce_leaves[persistent=true]
+setblock 2938 104 3011 minecraft:white_concrete
+setblock 2947 104 3011 minecraft:white_concrete
+fill 3087 104 3011 3093 104 3011 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3012 2912 104 3012 minecraft:spruce_leaves[persistent=true]
+setblock 2941 104 3012 minecraft:white_concrete
+setblock 2944 104 3012 minecraft:white_concrete
+fill 3087 104 3012 3093 104 3012 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3013 2912 104 3013 minecraft:spruce_leaves[persistent=true]
+setblock 2927 104 3013 minecraft:white_concrete
+fill 3088 104 3013 3092 104 3013 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3014 2911 104 3014 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3015 2910 104 3015 minecraft:spruce_leaves[persistent=true]
+setblock 2929 104 3015 minecraft:white_concrete
+fill 2903 104 3016 2909 104 3016 minecraft:spruce_leaves[persistent=true]
+fill 2958 104 3016 2959 104 3016 minecraft:spruce_planks
+setblock 2984 104 3016 minecraft:spruce_fence
+setblock 3016 104 3016 minecraft:spruce_fence
+fill 3092 104 3016 3096 104 3016 minecraft:spruce_leaves[persistent=true]
+fill 2902 104 3017 2910 104 3017 minecraft:spruce_leaves[persistent=true]
+setblock 2932 104 3017 minecraft:white_concrete
+fill 2958 104 3017 2959 104 3017 minecraft:spruce_planks
+fill 3091 104 3017 3097 104 3017 minecraft:spruce_leaves[persistent=true]
+fill 2902 104 3018 2910 104 3018 minecraft:spruce_leaves[persistent=true]
+fill 2955 104 3018 2956 104 3018 minecraft:snow_block
+fill 3091 104 3018 3097 104 3018 minecraft:spruce_leaves[persistent=true]
+fill 2902 104 3019 2910 104 3019 minecraft:spruce_leaves[persistent=true]
+setblock 2934 104 3019 minecraft:white_concrete
+setblock 2952 104 3019 minecraft:white_concrete
+fill 2955 104 3019 2956 104 3019 minecraft:snow_block
+fill 3091 104 3019 3097 104 3019 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3020 2909 104 3020 minecraft:spruce_leaves[persistent=true]
+setblock 2937 104 3020 minecraft:white_concrete
+setblock 2949 104 3020 minecraft:white_concrete
+fill 3091 104 3020 3097 104 3020 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3021 2909 104 3021 minecraft:spruce_leaves[persistent=true]
+setblock 2940 104 3021 minecraft:white_concrete
+setblock 2943 104 3021 minecraft:white_concrete
+setblock 2946 104 3021 minecraft:white_concrete
+setblock 2994 104 3021 minecraft:spruce_fence
+setblock 3006 104 3021 minecraft:spruce_fence
+fill 3091 104 3021 3097 104 3021 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3022 2907 104 3022 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 3022 3096 104 3022 minecraft:spruce_leaves[persistent=true]
+fill 3082 104 3023 3084 104 3023 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3024 2909 104 3024 minecraft:spruce_leaves[persistent=true]
+fill 3081 104 3024 3085 104 3024 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3025 2910 104 3025 minecraft:spruce_leaves[persistent=true]
+fill 3081 104 3025 3085 104 3025 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 3025 3096 104 3025 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3026 2910 104 3026 minecraft:spruce_leaves[persistent=true]
+fill 3081 104 3026 3085 104 3026 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3026 3097 104 3026 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3027 2910 104 3027 minecraft:spruce_leaves[persistent=true]
+fill 3082 104 3027 3084 104 3027 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3027 3097 104 3027 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3028 2909 104 3028 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3028 3097 104 3028 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3029 3097 104 3029 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3030 3097 104 3030 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 3031 3096 104 3031 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3033 2917 104 3033 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3034 2918 104 3034 minecraft:spruce_leaves[persistent=true]
+fill 2908 104 3035 2910 104 3035 minecraft:spruce_leaves[persistent=true]
+fill 2913 104 3035 2919 104 3035 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3035 3091 104 3035 minecraft:spruce_leaves[persistent=true]
+setblock 3092 104 3035 minecraft:shroomlight
+fill 2907 104 3036 2911 104 3036 minecraft:spruce_leaves[persistent=true]
+setblock 2913 104 3036 minecraft:ochre_froglight
+fill 2914 104 3036 2919 104 3036 minecraft:spruce_leaves[persistent=true]
+fill 2981 104 3036 2983 104 3036 minecraft:spruce_leaves[persistent=true]
+fill 3012 104 3036 3016 104 3036 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3036 3091 104 3036 minecraft:spruce_leaves[persistent=true]
+setblock 3092 104 3036 minecraft:ochre_froglight
+setblock 3093 104 3036 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3037 2911 104 3037 minecraft:spruce_leaves[persistent=true]
+fill 2913 104 3037 2919 104 3037 minecraft:spruce_leaves[persistent=true]
+fill 2980 104 3037 2984 104 3037 minecraft:spruce_leaves[persistent=true]
+fill 3011 104 3037 3017 104 3037 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3037 3093 104 3037 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3038 2911 104 3038 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3038 2918 104 3038 minecraft:spruce_leaves[persistent=true]
+fill 2980 104 3038 2984 104 3038 minecraft:spruce_leaves[persistent=true]
+fill 3011 104 3038 3017 104 3038 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3038 3093 104 3038 minecraft:spruce_leaves[persistent=true]
+fill 2908 104 3039 2910 104 3039 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3039 2917 104 3039 minecraft:spruce_leaves[persistent=true]
+fill 2980 104 3039 2984 104 3039 minecraft:spruce_leaves[persistent=true]
+fill 3011 104 3039 3017 104 3039 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3039 3093 104 3039 minecraft:spruce_leaves[persistent=true]
+setblock 2970 104 3040 minecraft:spruce_leaves[persistent=true]
+fill 2981 104 3040 2983 104 3040 minecraft:spruce_leaves[persistent=true]
+fill 3011 104 3040 3017 104 3040 minecraft:spruce_leaves[persistent=true]
+fill 3087 104 3040 3093 104 3040 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3041 2909 104 3041 minecraft:spruce_leaves[persistent=true]
+fill 2969 104 3041 2971 104 3041 minecraft:spruce_leaves[persistent=true]
+fill 3011 104 3041 3017 104 3041 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3041 3092 104 3041 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3042 2910 104 3042 minecraft:spruce_leaves[persistent=true]
+fill 2968 104 3042 2972 104 3042 minecraft:spruce_leaves[persistent=true]
+fill 3012 104 3042 3016 104 3042 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3042 3093 104 3042 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3043 2911 104 3043 minecraft:spruce_leaves[persistent=true]
+fill 2969 104 3043 2971 104 3043 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3043 3094 104 3043 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3044 2911 104 3044 minecraft:spruce_leaves[persistent=true]
+setblock 2970 104 3044 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3044 3094 104 3044 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3045 2911 104 3045 minecraft:spruce_leaves[persistent=true]
+setblock 2985 104 3045 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3045 3094 104 3045 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3046 2910 104 3046 minecraft:spruce_leaves[persistent=true]
+fill 2984 104 3046 2986 104 3046 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3046 3094 104 3046 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3047 2909 104 3047 minecraft:spruce_leaves[persistent=true]
+fill 2983 104 3047 2987 104 3047 minecraft:spruce_leaves[persistent=true]
+setblock 3025 104 3047 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3047 3094 104 3047 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3048 2908 104 3048 minecraft:spruce_leaves[persistent=true]
+setblock 2975 104 3048 minecraft:spruce_leaves[persistent=true]
+fill 2984 104 3048 2986 104 3048 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3048 3027 104 3048 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3048 3093 104 3048 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3049 2909 104 3049 minecraft:spruce_leaves[persistent=true]
+fill 2974 104 3049 2976 104 3049 minecraft:spruce_leaves[persistent=true]
+setblock 2985 104 3049 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3049 3027 104 3049 minecraft:spruce_leaves[persistent=true]
+fill 3039 104 3049 3041 104 3049 minecraft:snow_block
+setblock 3091 104 3049 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3050 2909 104 3050 minecraft:spruce_leaves[persistent=true]
+fill 2973 104 3050 2977 104 3050 minecraft:spruce_leaves[persistent=true]
+fill 3013 104 3050 3017 104 3050 minecraft:spruce_leaves[persistent=true]
+fill 3022 104 3050 3028 104 3050 minecraft:spruce_leaves[persistent=true]
+fill 3039 104 3050 3041 104 3050 minecraft:snow_block
+fill 3089 104 3050 3090 104 3050 minecraft:spruce_leaves[persistent=true]
+setblock 3091 104 3050 minecraft:shroomlight
+fill 3092 104 3050 3093 104 3050 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3051 2909 104 3051 minecraft:spruce_leaves[persistent=true]
+fill 2919 104 3051 2929 104 3051 minecraft:spruce_planks
+fill 2974 104 3051 2976 104 3051 minecraft:spruce_leaves[persistent=true]
+fill 3012 104 3051 3018 104 3051 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3051 3027 104 3051 minecraft:spruce_leaves[persistent=true]
+fill 3039 104 3051 3041 104 3051 minecraft:snow_block
+fill 3089 104 3051 3093 104 3051 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3052 2908 104 3052 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3052 minecraft:spruce_log
+fill 2921 104 3052 2927 104 3052 minecraft:stripped_spruce_log
+setblock 2928 104 3052 minecraft:spruce_log
+setblock 2975 104 3052 minecraft:spruce_leaves[persistent=true]
+fill 3012 104 3052 3018 104 3052 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3052 3027 104 3052 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3052 3092 104 3052 minecraft:spruce_leaves[persistent=true]
+setblock 3093 104 3052 minecraft:ochre_froglight
+setblock 3094 104 3052 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3053 minecraft:stripped_spruce_log
+setblock 2927 104 3053 minecraft:cobblestone
+setblock 2928 104 3053 minecraft:stripped_spruce_log
+fill 3012 104 3053 3018 104 3053 minecraft:spruce_leaves[persistent=true]
+setblock 3025 104 3053 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3053 3093 104 3053 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3054 minecraft:stripped_spruce_log
+setblock 2928 104 3054 minecraft:stripped_spruce_log
+fill 3012 104 3054 3018 104 3054 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3054 3093 104 3054 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3055 minecraft:stripped_spruce_log
+setblock 2928 104 3055 minecraft:stripped_spruce_log
+fill 3012 104 3055 3018 104 3055 minecraft:spruce_leaves[persistent=true]
+setblock 3091 104 3055 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3056 minecraft:stripped_spruce_log
+setblock 2928 104 3056 minecraft:stripped_spruce_log
+fill 3013 104 3056 3017 104 3056 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3057 2909 104 3057 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3057 minecraft:stripped_spruce_log
+setblock 2928 104 3057 minecraft:stripped_spruce_log
+fill 3092 104 3057 3094 104 3057 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3058 2910 104 3058 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3058 2917 104 3058 minecraft:spruce_leaves[persistent=true]
+setblock 2920 104 3058 minecraft:spruce_log
+fill 2921 104 3058 2927 104 3058 minecraft:stripped_spruce_log
+setblock 2928 104 3058 minecraft:spruce_log
+fill 3091 104 3058 3095 104 3058 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3059 2911 104 3059 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3059 2918 104 3059 minecraft:spruce_leaves[persistent=true]
+fill 2919 104 3059 2929 104 3059 minecraft:spruce_planks
+fill 3015 104 3059 3017 104 3059 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3059 3096 104 3059 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3060 2911 104 3060 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3060 2918 104 3060 minecraft:spruce_leaves[persistent=true]
+fill 2982 104 3060 2984 104 3060 minecraft:spruce_leaves[persistent=true]
+fill 3014 104 3060 3018 104 3060 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3060 3096 104 3060 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3061 2911 104 3061 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3061 2918 104 3061 minecraft:spruce_leaves[persistent=true]
+fill 2981 104 3061 2985 104 3061 minecraft:spruce_leaves[persistent=true]
+fill 3013 104 3061 3019 104 3061 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3061 3096 104 3061 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3062 2910 104 3062 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3062 2917 104 3062 minecraft:spruce_leaves[persistent=true]
+fill 2981 104 3062 2985 104 3062 minecraft:spruce_leaves[persistent=true]
+fill 3013 104 3062 3019 104 3062 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3062 3095 104 3062 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3063 2909 104 3063 minecraft:spruce_leaves[persistent=true]
+fill 2981 104 3063 2985 104 3063 minecraft:spruce_leaves[persistent=true]
+fill 3013 104 3063 3019 104 3063 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 3063 3094 104 3063 minecraft:spruce_leaves[persistent=true]
+fill 2982 104 3064 2984 104 3064 minecraft:spruce_leaves[persistent=true]
+fill 3014 104 3064 3018 104 3064 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3065 3017 104 3065 minecraft:spruce_leaves[persistent=true]
+fill 3024 104 3065 3026 104 3065 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3066 3027 104 3066 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3066 3095 104 3066 minecraft:spruce_leaves[persistent=true]
+setblock 2915 104 3067 minecraft:shroomlight
+fill 3016 104 3067 3018 104 3067 minecraft:spruce_leaves[persistent=true]
+fill 3022 104 3067 3028 104 3067 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3067 3095 104 3067 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3068 2909 104 3068 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3068 2916 104 3068 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3068 3019 104 3068 minecraft:spruce_leaves[persistent=true]
+fill 3022 104 3068 3028 104 3068 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3068 3095 104 3068 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3069 2910 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 2913 104 3069 2917 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 2961 104 3069 2963 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 2976 104 3069 2978 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3069 3019 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 3022 104 3069 3028 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3069 3095 104 3069 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3070 2910 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 2914 104 3070 2916 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 2960 104 3070 2964 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 2975 104 3070 2979 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3070 3019 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3070 3027 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3070 3095 104 3070 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3071 2910 104 3071 minecraft:spruce_leaves[persistent=true]
+setblock 2915 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 2959 104 3071 2965 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 2974 104 3071 2980 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 3016 104 3071 3018 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 3024 104 3071 3026 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3071 3093 104 3071 minecraft:spruce_leaves[persistent=true]
+fill 2907 104 3072 2909 104 3072 minecraft:spruce_leaves[persistent=true]
+fill 2959 104 3072 2965 104 3072 minecraft:spruce_leaves[persistent=true]
+fill 2974 104 3072 2980 104 3072 minecraft:spruce_leaves[persistent=true]
+fill 3039 104 3072 3041 104 3072 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3072 3094 104 3072 minecraft:spruce_leaves[persistent=true]
+fill 2959 104 3073 2965 104 3073 minecraft:spruce_leaves[persistent=true]
+fill 2974 104 3073 2980 104 3073 minecraft:spruce_leaves[persistent=true]
+fill 3038 104 3073 3042 104 3073 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3073 3095 104 3073 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3074 2908 104 3074 minecraft:spruce_leaves[persistent=true]
+fill 2960 104 3074 2964 104 3074 minecraft:spruce_leaves[persistent=true]
+fill 2975 104 3074 2979 104 3074 minecraft:spruce_leaves[persistent=true]
+fill 3037 104 3074 3043 104 3074 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3074 3095 104 3074 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3075 2909 104 3075 minecraft:spruce_leaves[persistent=true]
+fill 2961 104 3075 2963 104 3075 minecraft:spruce_leaves[persistent=true]
+fill 2976 104 3075 2978 104 3075 minecraft:spruce_leaves[persistent=true]
+fill 3037 104 3075 3043 104 3075 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3075 3095 104 3075 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3076 2910 104 3076 minecraft:spruce_leaves[persistent=true]
+setblock 2995 104 3076 minecraft:white_concrete
+setblock 3005 104 3076 minecraft:white_concrete
+fill 3037 104 3076 3043 104 3076 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3076 3094 104 3076 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3077 2910 104 3077 minecraft:spruce_leaves[persistent=true]
+fill 3038 104 3077 3042 104 3077 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3077 3093 104 3077 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3078 2910 104 3078 minecraft:spruce_leaves[persistent=true]
+fill 2966 104 3078 2970 104 3078 minecraft:spruce_leaves[persistent=true]
+fill 3039 104 3078 3041 104 3078 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3079 2909 104 3079 minecraft:spruce_leaves[persistent=true]
+fill 2965 104 3079 2971 104 3079 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3080 2908 104 3080 minecraft:spruce_leaves[persistent=true]
+fill 2965 104 3080 2971 104 3080 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3080 3093 104 3080 minecraft:spruce_leaves[persistent=true]
+fill 2946 104 3081 2948 104 3081 minecraft:spruce_leaves[persistent=true]
+fill 2965 104 3081 2971 104 3081 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3081 3094 104 3081 minecraft:spruce_leaves[persistent=true]
+fill 2945 104 3082 2949 104 3082 minecraft:spruce_leaves[persistent=true]
+fill 2965 104 3082 2971 104 3082 minecraft:spruce_leaves[persistent=true]
+fill 3033 104 3082 3035 104 3082 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3082 3094 104 3082 minecraft:spruce_leaves[persistent=true]
+fill 2944 104 3083 2950 104 3083 minecraft:spruce_leaves[persistent=true]
+fill 2965 104 3083 2971 104 3083 minecraft:spruce_leaves[persistent=true]
+fill 3032 104 3083 3036 104 3083 minecraft:spruce_leaves[persistent=true]
+fill 3077 104 3083 3079 104 3083 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3083 3094 104 3083 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3084 2908 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 2944 104 3084 2950 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 2966 104 3084 2970 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 3031 104 3084 3037 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 3076 104 3084 3080 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3084 3094 104 3084 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3085 2908 104 3085 minecraft:spruce_leaves[persistent=true]
+fill 2944 104 3085 2950 104 3085 minecraft:spruce_leaves[persistent=true]
+fill 3031 104 3085 3037 104 3085 minecraft:spruce_leaves[persistent=true]
+fill 3075 104 3085 3081 104 3085 minecraft:spruce_leaves[persistent=true]
+fill 3088 104 3085 3094 104 3085 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3086 2908 104 3086 minecraft:spruce_leaves[persistent=true]
+fill 2945 104 3086 2949 104 3086 minecraft:spruce_leaves[persistent=true]
+fill 3031 104 3086 3037 104 3086 minecraft:spruce_leaves[persistent=true]
+fill 3075 104 3086 3081 104 3086 minecraft:spruce_leaves[persistent=true]
+fill 3089 104 3086 3093 104 3086 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3087 2908 104 3087 minecraft:spruce_leaves[persistent=true]
+fill 2946 104 3087 2948 104 3087 minecraft:spruce_leaves[persistent=true]
+fill 2980 104 3087 2984 104 3087 minecraft:spruce_leaves[persistent=true]
+fill 3032 104 3087 3036 104 3087 minecraft:spruce_leaves[persistent=true]
+setblock 3069 104 3087 minecraft:spruce_leaves[persistent=true]
+setblock 3075 104 3087 minecraft:spruce_leaves[persistent=true]
+setblock 3076 104 3087 minecraft:verdant_froglight
+fill 3077 104 3087 3081 104 3087 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3088 2908 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 2955 104 3088 2957 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 2972 104 3088 2974 104 3088 minecraft:spruce_leaves[persistent=true]
+setblock 2979 104 3088 minecraft:shroomlight
+fill 2980 104 3088 2985 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3017 104 3088 3019 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3033 104 3088 3035 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3043 104 3088 3045 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3053 104 3088 3055 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3058 104 3088 3059 104 3088 minecraft:spruce_leaves[persistent=true]
+setblock 3060 104 3088 minecraft:shroomlight
+fill 3067 104 3088 3071 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3076 104 3088 3080 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 3093 104 3088 3095 104 3088 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3089 2906 104 3089 minecraft:spruce_leaves[persistent=true]
+setblock 2907 104 3089 minecraft:shroomlight
+fill 2923 104 3089 2925 104 3089 minecraft:spruce_leaves[persistent=true]
+setblock 2941 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 2954 104 3089 2958 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 2971 104 3089 2975 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 2979 104 3089 2987 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3089 3021 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3042 104 3089 3046 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3052 104 3089 3061 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3066 104 3089 3072 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3077 104 3089 3079 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 3092 104 3089 3096 104 3089 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3090 2908 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2916 104 3090 2918 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2922 104 3090 2926 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2932 104 3090 2934 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2939 104 3090 2943 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2953 104 3090 2959 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2971 104 3090 2975 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2979 104 3090 2988 104 3090 minecraft:spruce_leaves[persistent=true]
+setblock 3011 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3090 3021 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3041 104 3090 3047 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3051 104 3090 3061 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3066 104 3090 3072 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3082 104 3090 3084 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3090 3097 104 3090 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3091 2909 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3091 2919 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2921 104 3091 2927 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2931 104 3091 2935 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2938 104 3091 2944 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3091 2960 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2971 104 3091 2975 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2979 104 3091 2989 104 3091 minecraft:spruce_leaves[persistent=true]
+setblock 2998 104 3091 minecraft:ochre_froglight
+fill 3005 104 3091 3007 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3009 104 3091 3022 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3025 104 3091 3027 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3033 104 3091 3035 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3041 104 3091 3047 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3051 104 3091 3061 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3065 104 3091 3073 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3081 104 3091 3085 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3091 3097 104 3091 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3092 2909 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3092 2919 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2921 104 3092 2927 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2930 104 3092 2936 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2938 104 3092 2944 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3092 2960 104 3092 minecraft:spruce_leaves[persistent=true]
+setblock 2964 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2972 104 3092 2974 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2979 104 3092 2989 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2996 104 3092 3000 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3004 104 3092 3008 104 3092 minecraft:spruce_leaves[persistent=true]
+setblock 3009 104 3092 minecraft:pearlescent_froglight
+fill 3010 104 3092 3022 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3024 104 3092 3028 104 3092 minecraft:spruce_leaves[persistent=true]
+setblock 3032 104 3092 minecraft:spruce_leaves[persistent=true]
+setblock 3033 104 3092 minecraft:pearlescent_froglight
+fill 3034 104 3092 3036 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3041 104 3092 3047 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3051 104 3092 3060 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3066 104 3092 3072 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3077 104 3092 3079 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3081 104 3092 3085 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3092 3097 104 3092 minecraft:spruce_leaves[persistent=true]
+fill 2903 104 3093 2910 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2915 104 3093 2919 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2921 104 3093 2927 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2930 104 3093 2945 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3093 2960 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2963 104 3093 2965 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2980 104 3093 2989 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2996 104 3093 3000 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3003 104 3093 3029 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3032 104 3093 3036 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3042 104 3093 3046 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3052 104 3093 3056 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3066 104 3093 3072 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3076 104 3093 3085 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3093 3098 104 3093 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3094 2910 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2916 104 3094 2918 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2922 104 3094 2926 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2930 104 3094 2936 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2938 104 3094 2944 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3094 2951 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2953 104 3094 2959 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2962 104 3094 2966 104 3094 minecraft:spruce_leaves[persistent=true]
+setblock 2984 104 3094 minecraft:spruce_leaves[persistent=true]
+setblock 2985 104 3094 minecraft:pearlescent_froglight
+setblock 2986 104 3094 minecraft:shroomlight
+fill 2987 104 3094 2988 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2995 104 3094 3001 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3003 104 3094 3008 104 3094 minecraft:spruce_leaves[persistent=true]
+setblock 3009 104 3094 minecraft:ochre_froglight
+fill 3010 104 3094 3013 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3094 3021 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3094 3029 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3032 104 3094 3036 104 3094 minecraft:spruce_leaves[persistent=true]
+setblock 3043 104 3094 minecraft:verdant_froglight
+fill 3044 104 3094 3045 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3053 104 3094 3055 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3067 104 3094 3071 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3076 104 3094 3080 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3082 104 3094 3084 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3094 3098 104 3094 minecraft:spruce_leaves[persistent=true]
+fill 2904 104 3095 2910 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2923 104 3095 2925 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2931 104 3095 2935 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2938 104 3095 2944 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2947 104 3095 2951 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2954 104 3095 2958 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2963 104 3095 2965 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2985 104 3095 2987 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2996 104 3095 3000 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3003 104 3095 3013 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3015 104 3095 3017 104 3095 minecraft:spruce_leaves[persistent=true]
+setblock 3018 104 3095 minecraft:ochre_froglight
+fill 3019 104 3095 3021 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3023 104 3095 3029 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3033 104 3095 3035 104 3095 minecraft:spruce_leaves[persistent=true]
+setblock 3069 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3076 104 3095 3080 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 3090 104 3095 3098 104 3095 minecraft:spruce_leaves[persistent=true]
+fill 2905 104 3096 2909 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 2932 104 3096 2934 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 2939 104 3096 2943 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 2955 104 3096 2957 104 3096 minecraft:spruce_leaves[persistent=true]
+setblock 2964 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 2996 104 3096 3000 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 3004 104 3096 3008 104 3096 minecraft:spruce_leaves[persistent=true]
+setblock 3011 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 3017 104 3096 3019 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 3024 104 3096 3028 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 3077 104 3096 3079 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3096 3097 104 3096 minecraft:spruce_leaves[persistent=true]
+fill 2906 104 3097 2908 104 3097 minecraft:spruce_leaves[persistent=true]
+setblock 2941 104 3097 minecraft:spruce_leaves[persistent=true]
+setblock 2998 104 3097 minecraft:spruce_leaves[persistent=true]
+fill 3005 104 3097 3007 104 3097 minecraft:spruce_leaves[persistent=true]
+fill 3025 104 3097 3027 104 3097 minecraft:spruce_leaves[persistent=true]
+fill 3091 104 3097 3097 104 3097 minecraft:spruce_leaves[persistent=true]
+fill 3093 104 3098 3095 104 3098 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2902 2999 105 2902 minecraft:spruce_leaves[persistent=true]
+fill 3057 105 2902 3059 105 2902 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2903 2907 105 2903 minecraft:spruce_leaves[persistent=true]
+setblock 2971 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2903 2990 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 2903 3000 105 2903 minecraft:spruce_leaves[persistent=true]
+setblock 3003 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 3037 105 2903 3039 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 3056 105 2903 3060 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 2903 3092 105 2903 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2904 2908 105 2904 minecraft:spruce_leaves[persistent=true]
+setblock 2915 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2932 105 2904 2934 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2948 105 2904 2950 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2904 2973 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2904 2990 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2904 3005 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 2904 3016 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 3028 105 2904 3030 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 3036 105 2904 3040 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 3055 105 2904 3061 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 2904 3092 105 2904 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2905 2908 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 2905 2917 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2931 105 2905 2935 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 2905 2951 105 2905 minecraft:spruce_leaves[persistent=true]
+setblock 2962 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2905 2973 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2905 2990 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2905 3005 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2905 3017 105 2905 minecraft:spruce_leaves[persistent=true]
+setblock 3020 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3027 105 2905 3031 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3036 105 2905 3040 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3049 105 2905 3053 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3055 105 2905 3061 105 2905 minecraft:spruce_leaves[persistent=true]
+setblock 3066 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 2905 3078 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 3085 105 2905 3092 105 2905 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2906 2908 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 2906 2917 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 2906 2923 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 2906 2936 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 2906 2951 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2954 105 2906 2956 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2906 2963 105 2906 minecraft:spruce_leaves[persistent=true]
+setblock 2964 105 2906 minecraft:ochre_froglight
+fill 2968 105 2906 2974 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2906 2990 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2906 3006 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2906 3022 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3027 105 2906 3031 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3036 105 2906 3040 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2906 3061 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3064 105 2906 3068 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3075 105 2906 3079 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2906 3092 105 2906 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2907 2907 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2912 105 2907 2918 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2920 105 2907 2924 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 2907 2936 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 2907 2942 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 2907 2951 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2907 2957 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2907 2964 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2907 2973 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2977 105 2907 2979 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2907 2990 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 2907 3005 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2907 3022 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3027 105 2907 3031 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3037 105 2907 3044 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2907 3054 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3056 105 2907 3060 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3064 105 2907 3068 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3075 105 2907 3079 105 2907 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2907 3092 105 2907 minecraft:spruce_leaves[persistent=true]
+setblock 2908 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 2908 2917 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2920 105 2908 2924 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 2908 2936 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 2908 2942 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2948 105 2908 2950 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2908 2957 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2959 105 2908 2965 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2908 2973 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2908 2980 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2908 2999 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3001 105 2908 3005 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2908 3023 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3028 105 2908 3030 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2908 3044 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2908 3054 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3057 105 2908 3059 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3063 105 2908 3069 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3075 105 2908 3079 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2908 3088 105 2908 minecraft:spruce_leaves[persistent=true]
+setblock 3090 105 2908 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2909 2909 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 2909 2917 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2920 105 2909 2924 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2931 105 2909 2935 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 2909 2942 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2909 2957 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2909 2964 105 2909 minecraft:spruce_leaves[persistent=true]
+setblock 2971 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2909 2980 105 2909 minecraft:spruce_leaves[persistent=true]
+setblock 3003 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2909 3022 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2909 3044 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2909 3054 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3064 105 2909 3068 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 2909 3078 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3085 105 2909 3087 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2909 3091 105 2909 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2910 2910 105 2910 minecraft:spruce_leaves[persistent=true]
+setblock 2915 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 2910 2923 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2932 105 2910 2934 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 2910 2942 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2954 105 2910 2956 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2910 2964 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2910 2980 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 2910 3016 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 3018 105 2910 3022 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2910 3044 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2910 3054 105 2910 minecraft:spruce_leaves[persistent=true]
+setblock 3064 105 2910 minecraft:spruce_leaves[persistent=true]
+setblock 3065 105 2910 minecraft:ochre_froglight
+fill 3066 105 2910 3068 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 2910 3092 105 2910 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2911 2909 105 2911 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 2911 2942 105 2911 minecraft:spruce_leaves[persistent=true]
+setblock 2962 105 2911 minecraft:spruce_leaves[persistent=true]
+fill 2977 105 2911 2979 105 2911 minecraft:spruce_leaves[persistent=true]
+setblock 3020 105 2911 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2911 3044 105 2911 minecraft:spruce_leaves[persistent=true]
+fill 3049 105 2911 3053 105 2911 minecraft:spruce_leaves[persistent=true]
+setblock 3066 105 2911 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2911 3091 105 2911 minecraft:spruce_leaves[persistent=true]
+setblock 2908 105 2912 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 2912 3035 105 2912 minecraft:spruce_leaves[persistent=true]
+setblock 3090 105 2912 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2913 2909 105 2913 minecraft:spruce_leaves[persistent=true]
+fill 3002 105 2913 3006 105 2913 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2913 3036 105 2913 minecraft:spruce_leaves[persistent=true]
+setblock 3078 105 2913 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2914 2910 105 2914 minecraft:spruce_leaves[persistent=true]
+fill 3002 105 2914 3006 105 2914 minecraft:spruce_leaves[persistent=true]
+fill 3031 105 2914 3037 105 2914 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 2914 3080 105 2914 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 2914 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2915 2911 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 2923 105 2915 2933 105 2915 minecraft:snow[layers=2]
+fill 3002 105 2915 3006 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 3031 105 2915 3037 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 3054 105 2915 3064 105 2915 minecraft:snow[layers=2]
+setblock 3076 105 2915 minecraft:glowstone
+fill 3077 105 2915 3080 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 3085 105 2915 3087 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2915 3095 105 2915 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2916 2911 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 2923 105 2916 2933 105 2916 minecraft:spruce_planks
+fill 3002 105 2916 3006 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 3031 105 2916 3037 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 3054 105 2916 3064 105 2916 minecraft:spruce_planks
+fill 3075 105 2916 3081 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2916 3088 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2916 3096 105 2916 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2917 2911 105 2917 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 2917 minecraft:spruce_planks
+setblock 2931 105 2917 minecraft:cobblestone
+setblock 2932 105 2917 minecraft:spruce_planks
+fill 3002 105 2917 3006 105 2917 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2917 3036 105 2917 minecraft:spruce_leaves[persistent=true]
+setblock 3055 105 2917 minecraft:spruce_planks
+setblock 3062 105 2917 minecraft:cobblestone
+setblock 3063 105 2917 minecraft:spruce_planks
+fill 3076 105 2917 3080 105 2917 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2917 3088 105 2917 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2917 3095 105 2917 minecraft:spruce_leaves[persistent=true]
+setblock 2906 105 2918 minecraft:glowstone
+fill 2907 105 2918 2910 105 2918 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 2918 minecraft:spruce_planks
+setblock 2932 105 2918 minecraft:spruce_planks
+fill 3033 105 2918 3035 105 2918 minecraft:spruce_leaves[persistent=true]
+setblock 3055 105 2918 minecraft:spruce_planks
+setblock 3063 105 2918 minecraft:spruce_planks
+fill 3076 105 2918 3080 105 2918 minecraft:spruce_leaves[persistent=true]
+fill 3084 105 2918 3088 105 2918 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 2918 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2919 2908 105 2919 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 2919 minecraft:spruce_planks
+setblock 2932 105 2919 minecraft:spruce_planks
+setblock 3055 105 2919 minecraft:spruce_planks
+setblock 3063 105 2919 minecraft:spruce_planks
+setblock 3078 105 2919 minecraft:spruce_leaves[persistent=true]
+fill 3085 105 2919 3087 105 2919 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 2920 minecraft:spruce_planks
+setblock 2932 105 2920 minecraft:spruce_planks
+setblock 3055 105 2920 minecraft:spruce_planks
+setblock 3063 105 2920 minecraft:spruce_planks
+setblock 2924 105 2921 minecraft:spruce_planks
+setblock 2932 105 2921 minecraft:spruce_planks
+fill 2969 105 2921 2973 105 2921 minecraft:spruce_leaves[persistent=true]
+fill 2989 105 2921 2990 105 2921 minecraft:spruce_leaves[persistent=true]
+setblock 2991 105 2921 minecraft:glowstone
+fill 3010 105 2921 3012 105 2921 minecraft:spruce_leaves[persistent=true]
+fill 3026 105 2921 3028 105 2921 minecraft:spruce_leaves[persistent=true]
+setblock 3055 105 2921 minecraft:spruce_planks
+setblock 3063 105 2921 minecraft:spruce_planks
+fill 3092 105 2921 3094 105 2921 minecraft:spruce_leaves[persistent=true]
+fill 2923 105 2922 2933 105 2922 minecraft:spruce_planks
+fill 2953 105 2922 2957 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2961 105 2922 2963 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2970 105 2922 2973 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2982 105 2922 2984 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2988 105 2922 2992 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 2922 2998 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 2922 3007 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 3009 105 2922 3013 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 3025 105 2922 3029 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2922 3043 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 3054 105 2922 3064 105 2922 minecraft:spruce_planks
+fill 3091 105 2922 3095 105 2922 minecraft:spruce_leaves[persistent=true]
+fill 2923 105 2923 2933 105 2923 minecraft:snow[layers=2]
+fill 2953 105 2923 2957 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2923 2964 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2923 2973 105 2923 minecraft:spruce_leaves[persistent=true]
+setblock 2974 105 2923 minecraft:pearlescent_froglight
+fill 2975 105 2923 2978 105 2923 minecraft:spruce_leaves[persistent=true]
+setblock 2981 105 2923 minecraft:pearlescent_froglight
+fill 2982 105 2923 2985 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 2987 105 2923 2993 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2923 2999 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 2923 3005 105 2923 minecraft:spruce_leaves[persistent=true]
+setblock 3007 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3009 105 2923 3013 105 2923 minecraft:spruce_leaves[persistent=true]
+setblock 3018 105 2923 minecraft:ochre_froglight
+fill 3019 105 2923 3020 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3025 105 2923 3029 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 2923 3035 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2923 3043 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 3054 105 2923 3064 105 2923 minecraft:snow[layers=2]
+fill 3091 105 2923 3095 105 2923 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2924 2907 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2924 2957 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2924 2964 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2924 2974 105 2924 minecraft:spruce_leaves[persistent=true]
+setblock 2975 105 2924 minecraft:glowstone
+fill 2976 105 2924 2978 105 2924 minecraft:spruce_leaves[persistent=true]
+setblock 2981 105 2924 minecraft:spruce_leaves[persistent=true]
+setblock 2982 105 2924 minecraft:shroomlight
+fill 2983 105 2924 2985 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2987 105 2924 2992 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2924 2999 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 2924 3007 105 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3009 105 2924 minecraft:glowstone
+fill 3010 105 2924 3011 105 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3012 105 2924 minecraft:shroomlight
+setblock 3013 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3017 105 2924 3021 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3025 105 2924 3029 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2924 3036 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2924 3043 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2924 3095 105 2924 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2925 2907 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2925 2957 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 2925 2964 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2925 2978 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 2925 2984 105 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2985 105 2925 minecraft:shroomlight
+fill 2987 105 2925 2993 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2995 105 2925 2999 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 2925 3007 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3010 105 2925 3012 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3017 105 2925 3021 105 2925 minecraft:spruce_leaves[persistent=true]
+setblock 3026 105 2925 minecraft:verdant_froglight
+fill 3027 105 2925 3028 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2925 3036 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2925 3042 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2925 3094 105 2925 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2926 2907 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2926 2957 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2961 105 2926 2963 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2974 105 2926 2978 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2982 105 2926 2984 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2988 105 2926 2992 105 2926 minecraft:spruce_leaves[persistent=true]
+setblock 2996 105 2926 minecraft:spruce_leaves[persistent=true]
+setblock 2997 105 2926 minecraft:pearlescent_froglight
+setblock 3003 105 2926 minecraft:spruce_leaves[persistent=true]
+setblock 3004 105 2926 minecraft:ochre_froglight
+fill 3005 105 2926 3007 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 3017 105 2926 3021 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2926 3034 105 2926 minecraft:spruce_leaves[persistent=true]
+setblock 3035 105 2926 minecraft:glowstone
+setblock 3036 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2926 3043 105 2926 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2927 2907 105 2927 minecraft:spruce_leaves[persistent=true]
+fill 2974 105 2927 2978 105 2927 minecraft:spruce_leaves[persistent=true]
+fill 2989 105 2927 2991 105 2927 minecraft:spruce_leaves[persistent=true]
+fill 3018 105 2927 3020 105 2927 minecraft:spruce_leaves[persistent=true]
+setblock 3033 105 2927 minecraft:spruce_leaves[persistent=true]
+setblock 3034 105 2927 minecraft:shroomlight
+setblock 3035 105 2927 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2928 2907 105 2928 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2930 2905 105 2930 minecraft:spruce_leaves[persistent=true]
+setblock 2906 105 2930 minecraft:ochre_froglight
+setblock 2907 105 2930 minecraft:spruce_leaves[persistent=true]
+setblock 2908 105 2930 minecraft:pearlescent_froglight
+fill 3092 105 2930 3094 105 2930 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2931 2908 105 2931 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2931 3095 105 2931 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2932 2908 105 2932 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2932 minecraft:red_wool
+setblock 2969 105 2932 minecraft:red_wool
+setblock 2973 105 2932 minecraft:green_wool
+setblock 2983 105 2932 minecraft:green_wool
+setblock 2987 105 2932 minecraft:red_wool
+setblock 2997 105 2932 minecraft:red_wool
+setblock 3001 105 2932 minecraft:green_wool
+setblock 3011 105 2932 minecraft:green_wool
+setblock 3015 105 2932 minecraft:red_wool
+setblock 3025 105 2932 minecraft:red_wool
+setblock 3029 105 2932 minecraft:green_wool
+setblock 3039 105 2932 minecraft:green_wool
+fill 3090 105 2932 3096 105 2932 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2933 2908 105 2933 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2933 minecraft:red_wool
+fill 2960 105 2933 2968 105 2933 minecraft:spruce_planks
+setblock 2969 105 2933 minecraft:red_wool
+setblock 2973 105 2933 minecraft:green_wool
+fill 2974 105 2933 2982 105 2933 minecraft:spruce_planks
+setblock 2983 105 2933 minecraft:green_wool
+setblock 2987 105 2933 minecraft:red_wool
+fill 2988 105 2933 2996 105 2933 minecraft:spruce_planks
+setblock 2997 105 2933 minecraft:red_wool
+setblock 3001 105 2933 minecraft:green_wool
+fill 3002 105 2933 3010 105 2933 minecraft:spruce_planks
+setblock 3011 105 2933 minecraft:green_wool
+setblock 3015 105 2933 minecraft:red_wool
+fill 3016 105 2933 3024 105 2933 minecraft:spruce_planks
+setblock 3025 105 2933 minecraft:red_wool
+setblock 3029 105 2933 minecraft:green_wool
+fill 3030 105 2933 3038 105 2933 minecraft:spruce_planks
+setblock 3039 105 2933 minecraft:green_wool
+fill 3090 105 2933 3096 105 2933 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2934 2908 105 2934 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2934 minecraft:red_wool
+setblock 2969 105 2934 minecraft:red_wool
+setblock 2973 105 2934 minecraft:green_wool
+setblock 2983 105 2934 minecraft:green_wool
+setblock 2987 105 2934 minecraft:red_wool
+setblock 2997 105 2934 minecraft:red_wool
+setblock 3001 105 2934 minecraft:green_wool
+setblock 3011 105 2934 minecraft:green_wool
+setblock 3015 105 2934 minecraft:red_wool
+setblock 3025 105 2934 minecraft:red_wool
+setblock 3029 105 2934 minecraft:green_wool
+setblock 3039 105 2934 minecraft:green_wool
+fill 3090 105 2934 3096 105 2934 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2935 minecraft:red_wool
+setblock 2969 105 2935 minecraft:red_wool
+setblock 2973 105 2935 minecraft:green_wool
+setblock 2983 105 2935 minecraft:green_wool
+setblock 2987 105 2935 minecraft:red_wool
+setblock 2997 105 2935 minecraft:red_wool
+setblock 3001 105 2935 minecraft:green_wool
+setblock 3011 105 2935 minecraft:green_wool
+setblock 3015 105 2935 minecraft:red_wool
+setblock 3025 105 2935 minecraft:red_wool
+setblock 3029 105 2935 minecraft:green_wool
+setblock 3039 105 2935 minecraft:green_wool
+fill 3091 105 2935 3095 105 2935 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2936 minecraft:red_wool
+setblock 2969 105 2936 minecraft:red_wool
+setblock 2973 105 2936 minecraft:green_wool
+setblock 2983 105 2936 minecraft:green_wool
+setblock 2987 105 2936 minecraft:red_wool
+setblock 2997 105 2936 minecraft:red_wool
+setblock 3001 105 2936 minecraft:green_wool
+setblock 3011 105 2936 minecraft:green_wool
+setblock 3015 105 2936 minecraft:red_wool
+setblock 3025 105 2936 minecraft:red_wool
+setblock 3029 105 2936 minecraft:green_wool
+setblock 3039 105 2936 minecraft:green_wool
+fill 3092 105 2936 3094 105 2936 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2937 minecraft:red_wool
+setblock 2969 105 2937 minecraft:red_wool
+setblock 2973 105 2937 minecraft:green_wool
+setblock 2983 105 2937 minecraft:green_wool
+setblock 2987 105 2937 minecraft:red_wool
+setblock 2997 105 2937 minecraft:red_wool
+setblock 3001 105 2937 minecraft:green_wool
+setblock 3011 105 2937 minecraft:green_wool
+setblock 3015 105 2937 minecraft:red_wool
+setblock 3025 105 2937 minecraft:red_wool
+setblock 3029 105 2937 minecraft:green_wool
+setblock 3039 105 2937 minecraft:green_wool
+fill 3089 105 2937 3091 105 2937 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2938 2911 105 2938 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2938 minecraft:red_wool
+setblock 2969 105 2938 minecraft:red_wool
+setblock 2973 105 2938 minecraft:green_wool
+setblock 2983 105 2938 minecraft:green_wool
+setblock 2987 105 2938 minecraft:red_wool
+setblock 2997 105 2938 minecraft:red_wool
+setblock 3001 105 2938 minecraft:green_wool
+setblock 3011 105 2938 minecraft:green_wool
+setblock 3015 105 2938 minecraft:red_wool
+setblock 3025 105 2938 minecraft:red_wool
+setblock 3029 105 2938 minecraft:green_wool
+setblock 3039 105 2938 minecraft:green_wool
+fill 3088 105 2938 3092 105 2938 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2939 2910 105 2939 minecraft:spruce_leaves[persistent=true]
+setblock 2912 105 2939 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2939 minecraft:red_wool
+setblock 2969 105 2939 minecraft:red_wool
+setblock 2973 105 2939 minecraft:green_wool
+setblock 2983 105 2939 minecraft:green_wool
+setblock 2987 105 2939 minecraft:red_wool
+setblock 2997 105 2939 minecraft:red_wool
+setblock 3001 105 2939 minecraft:green_wool
+setblock 3011 105 2939 minecraft:green_wool
+setblock 3015 105 2939 minecraft:red_wool
+setblock 3025 105 2939 minecraft:red_wool
+setblock 3029 105 2939 minecraft:green_wool
+setblock 3039 105 2939 minecraft:green_wool
+fill 3087 105 2939 3093 105 2939 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2940 2912 105 2940 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2940 minecraft:red_wool
+setblock 2969 105 2940 minecraft:red_wool
+setblock 2973 105 2940 minecraft:green_wool
+setblock 2983 105 2940 minecraft:green_wool
+setblock 2987 105 2940 minecraft:red_wool
+setblock 2997 105 2940 minecraft:red_wool
+setblock 3001 105 2940 minecraft:green_wool
+setblock 3011 105 2940 minecraft:green_wool
+setblock 3015 105 2940 minecraft:red_wool
+setblock 3025 105 2940 minecraft:red_wool
+setblock 3029 105 2940 minecraft:green_wool
+setblock 3039 105 2940 minecraft:green_wool
+fill 3087 105 2940 3093 105 2940 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2941 2912 105 2941 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2941 minecraft:red_wool
+fill 2960 105 2941 2968 105 2941 minecraft:spruce_planks
+setblock 2969 105 2941 minecraft:red_wool
+setblock 2973 105 2941 minecraft:green_wool
+fill 2974 105 2941 2982 105 2941 minecraft:spruce_planks
+setblock 2983 105 2941 minecraft:green_wool
+setblock 2987 105 2941 minecraft:red_wool
+fill 2988 105 2941 2996 105 2941 minecraft:spruce_planks
+setblock 2997 105 2941 minecraft:red_wool
+setblock 3001 105 2941 minecraft:green_wool
+fill 3002 105 2941 3010 105 2941 minecraft:spruce_planks
+setblock 3011 105 2941 minecraft:green_wool
+setblock 3015 105 2941 minecraft:red_wool
+fill 3016 105 2941 3024 105 2941 minecraft:spruce_planks
+setblock 3025 105 2941 minecraft:red_wool
+setblock 3029 105 2941 minecraft:green_wool
+fill 3030 105 2941 3038 105 2941 minecraft:spruce_planks
+setblock 3039 105 2941 minecraft:green_wool
+fill 3087 105 2941 3093 105 2941 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2942 2912 105 2942 minecraft:spruce_leaves[persistent=true]
+setblock 2959 105 2942 minecraft:red_wool
+setblock 2969 105 2942 minecraft:red_wool
+setblock 2973 105 2942 minecraft:green_wool
+setblock 2983 105 2942 minecraft:green_wool
+setblock 2987 105 2942 minecraft:red_wool
+setblock 2997 105 2942 minecraft:red_wool
+setblock 3001 105 2942 minecraft:green_wool
+setblock 3011 105 2942 minecraft:green_wool
+setblock 3015 105 2942 minecraft:red_wool
+setblock 3025 105 2942 minecraft:red_wool
+setblock 3029 105 2942 minecraft:green_wool
+setblock 3039 105 2942 minecraft:green_wool
+fill 3088 105 2942 3092 105 2942 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2943 2912 105 2943 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2943 3091 105 2943 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2944 2911 105 2944 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2945 2908 105 2945 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2946 2909 105 2946 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2946 3095 105 2946 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2947 2910 105 2947 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2947 3096 105 2947 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2948 2910 105 2948 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2948 3097 105 2948 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2949 2910 105 2949 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2949 3097 105 2949 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2950 2909 105 2950 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2950 3097 105 2950 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2951 2908 105 2951 minecraft:spruce_leaves[persistent=true]
+setblock 2954 105 2951 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2951 3096 105 2951 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2952 2955 105 2952 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2952 3050 105 2952 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2952 3095 105 2952 minecraft:spruce_leaves[persistent=true]
+fill 2952 105 2953 2956 105 2953 minecraft:spruce_leaves[persistent=true]
+fill 3047 105 2953 3051 105 2953 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2954 2909 105 2954 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 2954 2955 105 2954 minecraft:spruce_leaves[persistent=true]
+fill 3046 105 2954 3052 105 2954 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2954 3092 105 2954 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2955 2910 105 2955 minecraft:spruce_leaves[persistent=true]
+setblock 2954 105 2955 minecraft:spruce_leaves[persistent=true]
+fill 3046 105 2955 3052 105 2955 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2955 3093 105 2955 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 2956 2910 105 2956 minecraft:spruce_leaves[persistent=true]
+fill 3046 105 2956 3052 105 2956 minecraft:spruce_leaves[persistent=true]
+setblock 3084 105 2956 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2956 3092 105 2956 minecraft:spruce_leaves[persistent=true]
+setblock 3093 105 2956 minecraft:glowstone
+fill 2906 105 2957 2910 105 2957 minecraft:spruce_leaves[persistent=true]
+fill 3047 105 2957 3051 105 2957 minecraft:spruce_leaves[persistent=true]
+fill 3083 105 2957 3085 105 2957 minecraft:spruce_leaves[persistent=true]
+setblock 3089 105 2957 minecraft:verdant_froglight
+fill 3090 105 2957 3093 105 2957 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2958 2909 105 2958 minecraft:spruce_leaves[persistent=true]
+setblock 2952 105 2958 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2958 2980 105 2958 minecraft:spruce_leaves[persistent=true]
+fill 3048 105 2958 3050 105 2958 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2958 3086 105 2958 minecraft:spruce_leaves[persistent=true]
+setblock 3090 105 2958 minecraft:shroomlight
+fill 3091 105 2958 3092 105 2958 minecraft:spruce_leaves[persistent=true]
+fill 2951 105 2959 2953 105 2959 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2959 2980 105 2959 minecraft:spruce_leaves[persistent=true]
+fill 3083 105 2959 3085 105 2959 minecraft:spruce_leaves[persistent=true]
+fill 2950 105 2960 2954 105 2960 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2960 2980 105 2960 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2960 3042 105 2960 minecraft:spruce_leaves[persistent=true]
+setblock 3084 105 2960 minecraft:spruce_leaves[persistent=true]
+fill 2951 105 2961 2953 105 2961 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2961 2980 105 2961 minecraft:spruce_leaves[persistent=true]
+fill 3022 105 2961 3024 105 2961 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2961 3043 105 2961 minecraft:spruce_leaves[persistent=true]
+setblock 2952 105 2962 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 2962 2980 105 2962 minecraft:spruce_leaves[persistent=true]
+fill 3021 105 2962 3025 105 2962 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2962 3043 105 2962 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2963 2908 105 2963 minecraft:spruce_leaves[persistent=true]
+fill 3020 105 2963 3026 105 2963 minecraft:spruce_leaves[persistent=true]
+fill 3039 105 2963 3043 105 2963 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2963 3094 105 2963 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2964 2908 105 2964 minecraft:spruce_leaves[persistent=true]
+fill 3020 105 2964 3026 105 2964 minecraft:spruce_leaves[persistent=true]
+fill 3040 105 2964 3042 105 2964 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2964 3094 105 2964 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2965 2908 105 2965 minecraft:spruce_leaves[persistent=true]
+fill 2970 105 2965 2972 105 2965 minecraft:spruce_leaves[persistent=true]
+fill 3020 105 2965 3026 105 2965 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2965 3094 105 2965 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2966 2908 105 2966 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2966 2973 105 2966 minecraft:spruce_leaves[persistent=true]
+fill 3021 105 2966 3025 105 2966 minecraft:spruce_leaves[persistent=true]
+fill 3083 105 2966 3085 105 2966 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2966 3094 105 2966 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2967 2908 105 2967 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2967 2973 105 2967 minecraft:spruce_leaves[persistent=true]
+fill 3022 105 2967 3024 105 2967 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2967 3086 105 2967 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2967 3094 105 2967 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 2968 2973 105 2968 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2968 3086 105 2968 minecraft:spruce_leaves[persistent=true]
+fill 2970 105 2969 2972 105 2969 minecraft:spruce_leaves[persistent=true]
+fill 3066 105 2969 3070 105 2969 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2969 3086 105 2969 minecraft:spruce_leaves[persistent=true]
+fill 3025 105 2970 3027 105 2970 minecraft:spruce_leaves[persistent=true]
+setblock 3034 105 2970 minecraft:spruce_leaves[persistent=true]
+fill 3065 105 2970 3071 105 2970 minecraft:spruce_leaves[persistent=true]
+fill 3083 105 2970 3085 105 2970 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 2970 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2971 2906 105 2971 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 2971 3028 105 2971 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 2971 3035 105 2971 minecraft:spruce_leaves[persistent=true]
+fill 3065 105 2971 3071 105 2971 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2971 3095 105 2971 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2972 2907 105 2972 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 2972 3028 105 2972 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 2972 3036 105 2972 minecraft:spruce_leaves[persistent=true]
+fill 3065 105 2972 3071 105 2972 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2972 3096 105 2972 minecraft:spruce_leaves[persistent=true]
+fill 2902 105 2973 2908 105 2973 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 2973 3028 105 2973 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 2973 3035 105 2973 minecraft:spruce_leaves[persistent=true]
+fill 3065 105 2973 3071 105 2973 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 2973 3095 105 2973 minecraft:spruce_leaves[persistent=true]
+fill 2902 105 2974 2908 105 2974 minecraft:spruce_leaves[persistent=true]
+fill 3025 105 2974 3027 105 2974 minecraft:spruce_leaves[persistent=true]
+setblock 3034 105 2974 minecraft:spruce_leaves[persistent=true]
+fill 3065 105 2974 3071 105 2974 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 2974 minecraft:spruce_leaves[persistent=true]
+fill 2902 105 2975 2908 105 2975 minecraft:spruce_leaves[persistent=true]
+fill 3066 105 2975 3070 105 2975 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2976 2907 105 2976 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2977 2908 105 2977 minecraft:spruce_leaves[persistent=true]
+setblock 2905 105 2978 minecraft:verdant_froglight
+fill 2906 105 2978 2909 105 2978 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2978 3094 105 2978 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2979 2909 105 2979 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2979 3084 105 2979 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2979 3095 105 2979 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 2980 2909 105 2980 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 2980 3085 105 2980 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2980 3095 105 2980 minecraft:spruce_leaves[persistent=true]
+setblock 2906 105 2981 minecraft:verdant_froglight
+fill 2907 105 2981 2908 105 2981 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 2981 3085 105 2981 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2981 3095 105 2981 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 2982 3085 105 2982 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 2982 3094 105 2982 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 2983 3084 105 2983 minecraft:spruce_leaves[persistent=true]
+setblock 2939 105 2984 minecraft:white_concrete
+setblock 2942 105 2984 minecraft:white_concrete
+setblock 2936 105 2985 minecraft:white_concrete
+setblock 2945 105 2985 minecraft:white_concrete
+setblock 2996 105 2985 minecraft:spruce_leaves[persistent=true]
+setblock 2997 105 2985 minecraft:ochre_froglight
+fill 2998 105 2985 3004 105 2985 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2986 2908 105 2986 minecraft:spruce_leaves[persistent=true]
+setblock 2933 105 2986 minecraft:white_concrete
+setblock 2948 105 2986 minecraft:white_concrete
+fill 2994 105 2986 2997 105 2986 minecraft:spruce_leaves[persistent=true]
+setblock 2998 105 2986 minecraft:shroomlight
+fill 2999 105 2986 3006 105 2986 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 2986 3093 105 2986 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2987 2909 105 2987 minecraft:spruce_leaves[persistent=true]
+fill 2992 105 2987 2994 105 2987 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2987 3003 105 2987 minecraft:spruce_leaves[persistent=true]
+fill 3006 105 2987 3008 105 2987 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2987 3094 105 2987 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2988 2909 105 2988 minecraft:spruce_leaves[persistent=true]
+setblock 2931 105 2988 minecraft:white_concrete
+setblock 2951 105 2988 minecraft:white_concrete
+fill 2991 105 2988 2992 105 2988 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2988 3003 105 2988 minecraft:spruce_leaves[persistent=true]
+setblock 3008 105 2988 minecraft:ochre_froglight
+setblock 3009 105 2988 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2988 3095 105 2988 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2989 2909 105 2989 minecraft:spruce_leaves[persistent=true]
+setblock 2990 105 2989 minecraft:ochre_froglight
+setblock 2991 105 2989 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2989 3003 105 2989 minecraft:spruce_leaves[persistent=true]
+fill 3009 105 2989 3011 105 2989 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2989 3095 105 2989 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2990 2909 105 2990 minecraft:spruce_leaves[persistent=true]
+setblock 2928 105 2990 minecraft:white_concrete
+setblock 2953 105 2990 minecraft:white_concrete
+fill 2989 105 2990 2990 105 2990 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2990 3003 105 2990 minecraft:spruce_leaves[persistent=true]
+fill 3010 105 2990 3011 105 2990 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2990 3095 105 2990 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 2991 2909 105 2991 minecraft:spruce_leaves[persistent=true]
+setblock 2988 105 2991 minecraft:spruce_leaves[persistent=true]
+setblock 2989 105 2991 minecraft:shroomlight
+fill 2997 105 2991 3003 105 2991 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 2991 3012 105 2991 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2991 3094 105 2991 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 2992 2908 105 2992 minecraft:spruce_leaves[persistent=true]
+setblock 2927 105 2992 minecraft:white_concrete
+fill 2987 105 2992 2988 105 2992 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2992 3003 105 2992 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 2992 3013 105 2992 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2992 3093 105 2992 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 2993 2943 105 2993 minecraft:spruce_leaves[persistent=true]
+setblock 2954 105 2993 minecraft:white_concrete
+setblock 2987 105 2993 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2993 3003 105 2993 minecraft:spruce_leaves[persistent=true]
+setblock 3013 105 2993 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2993 3093 105 2993 minecraft:spruce_leaves[persistent=true]
+setblock 2909 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 2939 105 2994 2940 105 2994 minecraft:spruce_leaves[persistent=true]
+setblock 2941 105 2994 minecraft:ochre_froglight
+fill 2942 105 2994 2945 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 2994 2987 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2994 3003 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 3013 105 2994 3014 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2994 3093 105 2994 minecraft:spruce_leaves[persistent=true]
+fill 2908 105 2995 2910 105 2995 minecraft:spruce_leaves[persistent=true]
+setblock 2925 105 2995 minecraft:white_concrete
+fill 2937 105 2995 2939 105 2995 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 2995 2943 105 2995 minecraft:spruce_leaves[persistent=true]
+fill 2945 105 2995 2947 105 2995 minecraft:spruce_leaves[persistent=true]
+setblock 2986 105 2995 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2995 3003 105 2995 minecraft:spruce_leaves[persistent=true]
+setblock 3014 105 2995 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 2995 3093 105 2995 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 2996 2911 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 2937 105 2996 2938 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 2996 2943 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 2996 2947 105 2996 minecraft:spruce_leaves[persistent=true]
+setblock 2955 105 2996 minecraft:white_concrete
+fill 2985 105 2996 2986 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 2996 3003 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 3014 105 2996 3015 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 2996 3092 105 2996 minecraft:spruce_leaves[persistent=true]
+fill 2908 105 2997 2910 105 2997 minecraft:spruce_leaves[persistent=true]
+fill 2936 105 2997 2937 105 2997 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 2997 2943 105 2997 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 2997 2948 105 2997 minecraft:spruce_leaves[persistent=true]
+fill 2985 105 2997 3015 105 2997 minecraft:spruce_leaves[persistent=true]
+setblock 2909 105 2998 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 2998 minecraft:white_concrete
+setblock 2936 105 2998 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 2998 2943 105 2998 minecraft:spruce_leaves[persistent=true]
+setblock 2948 105 2998 minecraft:spruce_leaves[persistent=true]
+fill 2985 105 2998 3015 105 2998 minecraft:spruce_leaves[persistent=true]
+fill 3057 105 2998 3059 105 2998 minecraft:spruce_leaves[persistent=true]
+fill 2935 105 2999 2949 105 2999 minecraft:spruce_leaves[persistent=true]
+setblock 2956 105 2999 minecraft:white_concrete
+fill 2985 105 2999 3015 105 2999 minecraft:spruce_leaves[persistent=true]
+fill 3056 105 2999 3058 105 2999 minecraft:spruce_leaves[persistent=true]
+setblock 3059 105 2999 minecraft:shroomlight
+setblock 3060 105 2999 minecraft:spruce_leaves[persistent=true]
+fill 2935 105 3000 2949 105 3000 minecraft:spruce_leaves[persistent=true]
+setblock 2985 105 3000 minecraft:gold_block
+fill 2986 105 3000 3015 105 3000 minecraft:spruce_leaves[persistent=true]
+fill 3056 105 3000 3060 105 3000 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 3001 minecraft:white_concrete
+fill 2935 105 3001 2948 105 3001 minecraft:spruce_leaves[persistent=true]
+setblock 2949 105 3001 minecraft:glowstone
+setblock 2985 105 3001 minecraft:gold_block
+fill 2986 105 3001 3015 105 3001 minecraft:spruce_leaves[persistent=true]
+fill 3056 105 3001 3060 105 3001 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3002 2909 105 3002 minecraft:spruce_leaves[persistent=true]
+setblock 2936 105 3002 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 3002 2943 105 3002 minecraft:spruce_leaves[persistent=true]
+setblock 2948 105 3002 minecraft:spruce_leaves[persistent=true]
+setblock 2955 105 3002 minecraft:white_concrete
+setblock 2985 105 3002 minecraft:gold_block
+fill 2986 105 3002 3015 105 3002 minecraft:spruce_leaves[persistent=true]
+fill 3057 105 3002 3059 105 3002 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3003 2910 105 3003 minecraft:spruce_leaves[persistent=true]
+fill 2936 105 3003 2937 105 3003 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 3003 2943 105 3003 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 3003 2948 105 3003 minecraft:spruce_leaves[persistent=true]
+setblock 2985 105 3003 minecraft:gold_block
+fill 2986 105 3003 3015 105 3003 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3003 3092 105 3003 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3004 2910 105 3004 minecraft:spruce_leaves[persistent=true]
+setblock 2924 105 3004 minecraft:white_concrete
+fill 2937 105 3004 2938 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 3004 2943 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 3004 2947 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 2985 105 3004 2986 105 3004 minecraft:gold_block
+fill 2997 105 3004 3003 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 3014 105 3004 3015 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3004 3093 105 3004 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3005 2910 105 3005 minecraft:spruce_leaves[persistent=true]
+fill 2937 105 3005 2939 105 3005 minecraft:spruce_leaves[persistent=true]
+fill 2941 105 3005 2943 105 3005 minecraft:spruce_leaves[persistent=true]
+fill 2945 105 3005 2947 105 3005 minecraft:spruce_leaves[persistent=true]
+setblock 2954 105 3005 minecraft:white_concrete
+setblock 2986 105 3005 minecraft:gold_block
+fill 2997 105 3005 3003 105 3005 minecraft:spruce_leaves[persistent=true]
+setblock 3014 105 3005 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3005 3093 105 3005 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3006 2910 105 3006 minecraft:spruce_leaves[persistent=true]
+fill 2939 105 3006 2940 105 3006 minecraft:spruce_leaves[persistent=true]
+setblock 2941 105 3006 minecraft:glowstone
+fill 2942 105 3006 2945 105 3006 minecraft:spruce_leaves[persistent=true]
+fill 2986 105 3006 2987 105 3006 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3006 3003 105 3006 minecraft:spruce_leaves[persistent=true]
+setblock 3013 105 3006 minecraft:spruce_leaves[persistent=true]
+setblock 3014 105 3006 minecraft:pearlescent_froglight
+fill 3089 105 3006 3093 105 3006 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3007 2910 105 3007 minecraft:spruce_leaves[persistent=true]
+setblock 2925 105 3007 minecraft:white_concrete
+fill 2941 105 3007 2943 105 3007 minecraft:spruce_leaves[persistent=true]
+setblock 2952 105 3007 minecraft:white_concrete
+setblock 2987 105 3007 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3007 3003 105 3007 minecraft:spruce_leaves[persistent=true]
+setblock 3013 105 3007 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3007 3092 105 3007 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3008 2909 105 3008 minecraft:spruce_leaves[persistent=true]
+fill 2987 105 3008 2988 105 3008 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3008 3003 105 3008 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 3008 3013 105 3008 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3008 3092 105 3008 minecraft:spruce_leaves[persistent=true]
+setblock 2909 105 3009 minecraft:spruce_leaves[persistent=true]
+fill 2988 105 3009 2989 105 3009 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3009 3003 105 3009 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 3009 3012 105 3009 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3009 3092 105 3009 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3010 2911 105 3010 minecraft:spruce_leaves[persistent=true]
+setblock 2926 105 3010 minecraft:white_concrete
+setblock 2950 105 3010 minecraft:white_concrete
+fill 2989 105 3010 2990 105 3010 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3010 3003 105 3010 minecraft:spruce_leaves[persistent=true]
+fill 3010 105 3010 3011 105 3010 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3010 3092 105 3010 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3011 2911 105 3011 minecraft:spruce_leaves[persistent=true]
+setblock 2938 105 3011 minecraft:white_concrete
+setblock 2947 105 3011 minecraft:white_concrete
+fill 2989 105 3011 2991 105 3011 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3011 3003 105 3011 minecraft:spruce_leaves[persistent=true]
+fill 3009 105 3011 3011 105 3011 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3011 3092 105 3011 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3012 2912 105 3012 minecraft:spruce_leaves[persistent=true]
+setblock 2941 105 3012 minecraft:white_concrete
+setblock 2944 105 3012 minecraft:white_concrete
+fill 2991 105 3012 2992 105 3012 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3012 3003 105 3012 minecraft:spruce_leaves[persistent=true]
+fill 3008 105 3012 3009 105 3012 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3012 3092 105 3012 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3013 2911 105 3013 minecraft:spruce_leaves[persistent=true]
+setblock 2927 105 3013 minecraft:white_concrete
+setblock 2992 105 3013 minecraft:spruce_leaves[persistent=true]
+setblock 2993 105 3013 minecraft:shroomlight
+setblock 2994 105 3013 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3013 3003 105 3013 minecraft:spruce_leaves[persistent=true]
+fill 3006 105 3013 3008 105 3013 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3014 2911 105 3014 minecraft:spruce_leaves[persistent=true]
+fill 2994 105 3014 3002 105 3014 minecraft:spruce_leaves[persistent=true]
+setblock 3003 105 3014 minecraft:shroomlight
+fill 3004 105 3014 3006 105 3014 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3015 2909 105 3015 minecraft:spruce_leaves[persistent=true]
+setblock 2929 105 3015 minecraft:white_concrete
+fill 2996 105 3015 3004 105 3015 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3016 2909 105 3016 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 3016 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3017 2909 105 3017 minecraft:spruce_leaves[persistent=true]
+setblock 2932 105 3017 minecraft:white_concrete
+fill 3092 105 3017 3096 105 3017 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3018 2909 105 3018 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3018 3096 105 3018 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3019 2909 105 3019 minecraft:spruce_leaves[persistent=true]
+setblock 2934 105 3019 minecraft:white_concrete
+fill 2952 105 3019 2953 105 3019 minecraft:packed_ice
+fill 3091 105 3019 3097 105 3019 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3020 2909 105 3020 minecraft:spruce_leaves[persistent=true]
+setblock 2937 105 3020 minecraft:white_concrete
+fill 2949 105 3020 2950 105 3020 minecraft:red_concrete
+fill 2952 105 3020 2953 105 3020 minecraft:packed_ice
+fill 3092 105 3020 3096 105 3020 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3021 2908 105 3021 minecraft:spruce_leaves[persistent=true]
+setblock 2940 105 3021 minecraft:white_concrete
+setblock 2943 105 3021 minecraft:white_concrete
+setblock 2946 105 3021 minecraft:white_concrete
+fill 2949 105 3021 2950 105 3021 minecraft:red_concrete
+fill 3092 105 3021 3096 105 3021 minecraft:spruce_leaves[persistent=true]
+setblock 3094 105 3022 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3024 2909 105 3024 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 3024 3084 105 3024 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3025 2910 105 3025 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 3025 3084 105 3025 minecraft:spruce_leaves[persistent=true]
+setblock 2906 105 3026 minecraft:spruce_leaves[persistent=true]
+setblock 2907 105 3026 minecraft:verdant_froglight
+fill 2908 105 3026 2910 105 3026 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 3026 3084 105 3026 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3026 3096 105 3026 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3027 2910 105 3027 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3027 3096 105 3027 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3028 2909 105 3028 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3028 3096 105 3028 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3029 3096 105 3029 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3030 3096 105 3030 minecraft:spruce_leaves[persistent=true]
+fill 2914 105 3033 2918 105 3033 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3034 2919 105 3034 minecraft:spruce_leaves[persistent=true]
+setblock 2909 105 3035 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3035 2919 105 3035 minecraft:spruce_leaves[persistent=true]
+setblock 3090 105 3035 minecraft:spruce_leaves[persistent=true]
+fill 2908 105 3036 2910 105 3036 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3036 2919 105 3036 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 3036 2983 105 3036 minecraft:spruce_leaves[persistent=true]
+fill 3013 105 3036 3015 105 3036 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3036 3092 105 3036 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3037 2911 105 3037 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3037 2919 105 3037 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3037 2984 105 3037 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 3037 3016 105 3037 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3037 3092 105 3037 minecraft:spruce_leaves[persistent=true]
+fill 2908 105 3038 2910 105 3038 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3038 2919 105 3038 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3038 2984 105 3038 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 3038 3017 105 3038 minecraft:spruce_leaves[persistent=true]
+fill 3087 105 3038 3093 105 3038 minecraft:spruce_leaves[persistent=true]
+setblock 2909 105 3039 minecraft:spruce_leaves[persistent=true]
+fill 2914 105 3039 2918 105 3039 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3039 2984 105 3039 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 3039 3017 105 3039 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3039 3092 105 3039 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 3040 2971 105 3040 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 3040 2983 105 3040 minecraft:spruce_leaves[persistent=true]
+fill 3011 105 3040 3017 105 3040 minecraft:spruce_leaves[persistent=true]
+setblock 3088 105 3040 minecraft:glowstone
+fill 3089 105 3040 3092 105 3040 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3041 2909 105 3041 minecraft:spruce_leaves[persistent=true]
+fill 2968 105 3041 2972 105 3041 minecraft:spruce_leaves[persistent=true]
+fill 3012 105 3041 3014 105 3041 minecraft:spruce_leaves[persistent=true]
+setblock 3015 105 3041 minecraft:glowstone
+setblock 3016 105 3041 minecraft:spruce_leaves[persistent=true]
+setblock 3090 105 3041 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3042 2910 105 3042 minecraft:spruce_leaves[persistent=true]
+fill 2968 105 3042 2972 105 3042 minecraft:spruce_leaves[persistent=true]
+fill 3013 105 3042 3014 105 3042 minecraft:spruce_leaves[persistent=true]
+setblock 3091 105 3042 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3043 2911 105 3043 minecraft:spruce_leaves[persistent=true]
+fill 2968 105 3043 2972 105 3043 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3043 3093 105 3043 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3044 2911 105 3044 minecraft:spruce_leaves[persistent=true]
+fill 2969 105 3044 2971 105 3044 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3044 3093 105 3044 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3045 2911 105 3045 minecraft:spruce_leaves[persistent=true]
+fill 2984 105 3045 2986 105 3045 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3045 3094 105 3045 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3046 2910 105 3046 minecraft:spruce_leaves[persistent=true]
+fill 2983 105 3046 2987 105 3046 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3046 3093 105 3046 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3047 2909 105 3047 minecraft:spruce_leaves[persistent=true]
+fill 2983 105 3047 2987 105 3047 minecraft:spruce_leaves[persistent=true]
+setblock 3025 105 3047 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3047 3093 105 3047 minecraft:spruce_leaves[persistent=true]
+setblock 2907 105 3048 minecraft:spruce_leaves[persistent=true]
+fill 2974 105 3048 2976 105 3048 minecraft:spruce_leaves[persistent=true]
+fill 2983 105 3048 2987 105 3048 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3048 3027 105 3048 minecraft:spruce_leaves[persistent=true]
+setblock 3091 105 3048 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3049 2908 105 3049 minecraft:spruce_leaves[persistent=true]
+fill 2973 105 3049 2975 105 3049 minecraft:spruce_leaves[persistent=true]
+setblock 2976 105 3049 minecraft:verdant_froglight
+setblock 2977 105 3049 minecraft:spruce_leaves[persistent=true]
+fill 2984 105 3049 2986 105 3049 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3049 3027 105 3049 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3050 2909 105 3050 minecraft:spruce_leaves[persistent=true]
+fill 2973 105 3050 2977 105 3050 minecraft:spruce_leaves[persistent=true]
+setblock 3015 105 3050 minecraft:spruce_leaves[persistent=true]
+fill 3022 105 3050 3028 105 3050 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3050 3092 105 3050 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3051 2908 105 3051 minecraft:spruce_leaves[persistent=true]
+fill 2919 105 3051 2929 105 3051 minecraft:snow[layers=2]
+fill 2973 105 3051 2977 105 3051 minecraft:spruce_leaves[persistent=true]
+fill 3013 105 3051 3015 105 3051 minecraft:spruce_leaves[persistent=true]
+setblock 3017 105 3051 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3051 3027 105 3051 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3051 3093 105 3051 minecraft:spruce_leaves[persistent=true]
+setblock 2907 105 3052 minecraft:spruce_leaves[persistent=true]
+fill 2919 105 3052 2929 105 3052 minecraft:spruce_planks
+fill 2974 105 3052 2976 105 3052 minecraft:spruce_leaves[persistent=true]
+fill 3013 105 3052 3017 105 3052 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3052 3027 105 3052 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3052 3093 105 3052 minecraft:spruce_leaves[persistent=true]
+setblock 2920 105 3053 minecraft:spruce_planks
+setblock 2927 105 3053 minecraft:cobblestone
+setblock 2928 105 3053 minecraft:spruce_planks
+setblock 3012 105 3053 minecraft:verdant_froglight
+fill 3013 105 3053 3018 105 3053 minecraft:spruce_leaves[persistent=true]
+setblock 3025 105 3053 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3053 3093 105 3053 minecraft:spruce_leaves[persistent=true]
+setblock 2920 105 3054 minecraft:spruce_planks
+setblock 2928 105 3054 minecraft:spruce_planks
+fill 3013 105 3054 3017 105 3054 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3054 3092 105 3054 minecraft:spruce_leaves[persistent=true]
+setblock 2920 105 3055 minecraft:spruce_planks
+setblock 2928 105 3055 minecraft:spruce_planks
+fill 3013 105 3055 3017 105 3055 minecraft:spruce_leaves[persistent=true]
+setblock 2920 105 3056 minecraft:spruce_planks
+setblock 2928 105 3056 minecraft:spruce_planks
+setblock 3015 105 3056 minecraft:spruce_leaves[persistent=true]
+setblock 2920 105 3057 minecraft:spruce_planks
+setblock 2928 105 3057 minecraft:spruce_planks
+fill 2907 105 3058 2909 105 3058 minecraft:spruce_leaves[persistent=true]
+fill 2919 105 3058 2929 105 3058 minecraft:spruce_planks
+fill 3092 105 3058 3094 105 3058 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3059 2910 105 3059 minecraft:spruce_leaves[persistent=true]
+fill 2915 105 3059 2917 105 3059 minecraft:spruce_leaves[persistent=true]
+fill 2919 105 3059 2929 105 3059 minecraft:snow[layers=2]
+fill 3091 105 3059 3095 105 3059 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3060 2910 105 3060 minecraft:spruce_leaves[persistent=true]
+fill 2915 105 3060 2917 105 3060 minecraft:spruce_leaves[persistent=true]
+fill 2982 105 3060 2983 105 3060 minecraft:spruce_leaves[persistent=true]
+setblock 2984 105 3060 minecraft:glowstone
+setblock 3016 105 3060 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3060 3095 105 3060 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3061 2910 105 3061 minecraft:spruce_leaves[persistent=true]
+fill 2915 105 3061 2917 105 3061 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 3061 2985 105 3061 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3061 3017 105 3061 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3061 3095 105 3061 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3062 2909 105 3062 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 3062 2985 105 3062 minecraft:spruce_leaves[persistent=true]
+fill 3014 105 3062 3018 105 3062 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3062 3094 105 3062 minecraft:spruce_leaves[persistent=true]
+fill 2981 105 3063 2985 105 3063 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3063 3017 105 3063 minecraft:spruce_leaves[persistent=true]
+fill 2982 105 3064 2984 105 3064 minecraft:spruce_leaves[persistent=true]
+setblock 3016 105 3064 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3065 3094 105 3065 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3066 3026 105 3066 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3066 3095 105 3066 minecraft:spruce_leaves[persistent=true]
+fill 2914 105 3067 2916 105 3067 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3067 3027 105 3067 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3067 3096 105 3067 minecraft:spruce_leaves[persistent=true]
+setblock 2908 105 3068 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3068 2917 105 3068 minecraft:spruce_leaves[persistent=true]
+fill 3016 105 3068 3018 105 3068 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3068 3027 105 3068 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3068 3096 105 3068 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3069 2909 105 3069 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3069 2917 105 3069 minecraft:spruce_leaves[persistent=true]
+fill 3016 105 3069 3018 105 3069 minecraft:spruce_leaves[persistent=true]
+fill 3023 105 3069 3027 105 3069 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3069 3096 105 3069 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3070 2910 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 2913 105 3070 2917 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 3070 2964 105 3070 minecraft:spruce_leaves[persistent=true]
+setblock 2977 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 3016 105 3070 3018 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3070 3026 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3070 3095 105 3070 minecraft:spruce_leaves[persistent=true]
+fill 2907 105 3071 2909 105 3071 minecraft:spruce_leaves[persistent=true]
+setblock 2914 105 3071 minecraft:spruce_leaves[persistent=true]
+setblock 2915 105 3071 minecraft:pearlescent_froglight
+setblock 2916 105 3071 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 3071 2964 105 3071 minecraft:spruce_leaves[persistent=true]
+fill 2976 105 3071 2978 105 3071 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3071 3094 105 3071 minecraft:spruce_leaves[persistent=true]
+setblock 2908 105 3072 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 3072 2964 105 3072 minecraft:spruce_leaves[persistent=true]
+fill 2975 105 3072 2979 105 3072 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3072 3093 105 3072 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 3073 2964 105 3073 minecraft:spruce_leaves[persistent=true]
+setblock 2976 105 3073 minecraft:spruce_leaves[persistent=true]
+setblock 2977 105 3073 minecraft:verdant_froglight
+setblock 2978 105 3073 minecraft:spruce_leaves[persistent=true]
+fill 3038 105 3073 3042 105 3073 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3073 3094 105 3073 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3074 2908 105 3074 minecraft:spruce_leaves[persistent=true]
+fill 2960 105 3074 2964 105 3074 minecraft:spruce_leaves[persistent=true]
+setblock 2977 105 3074 minecraft:spruce_leaves[persistent=true]
+fill 3038 105 3074 3042 105 3074 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3074 3094 105 3074 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3075 2909 105 3075 minecraft:spruce_leaves[persistent=true]
+fill 3038 105 3075 3042 105 3075 minecraft:spruce_leaves[persistent=true]
+fill 3090 105 3075 3094 105 3075 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3076 2910 105 3076 minecraft:spruce_leaves[persistent=true]
+setblock 2995 105 3076 minecraft:white_concrete
+setblock 3005 105 3076 minecraft:white_concrete
+fill 3038 105 3076 3042 105 3076 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3076 3093 105 3076 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3077 2910 105 3077 minecraft:spruce_leaves[persistent=true]
+fill 3038 105 3077 3042 105 3077 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3078 2910 105 3078 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3079 2909 105 3079 minecraft:spruce_leaves[persistent=true]
+fill 2967 105 3079 2969 105 3079 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3080 2908 105 3080 minecraft:spruce_leaves[persistent=true]
+fill 2966 105 3080 2970 105 3080 minecraft:spruce_leaves[persistent=true]
+setblock 3091 105 3080 minecraft:verdant_froglight
+fill 2946 105 3081 2948 105 3081 minecraft:spruce_leaves[persistent=true]
+fill 2966 105 3081 2970 105 3081 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3081 3093 105 3081 minecraft:spruce_leaves[persistent=true]
+fill 2945 105 3082 2949 105 3082 minecraft:spruce_leaves[persistent=true]
+fill 2966 105 3082 2970 105 3082 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3082 3093 105 3082 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3083 2907 105 3083 minecraft:spruce_leaves[persistent=true]
+fill 2944 105 3083 2950 105 3083 minecraft:spruce_leaves[persistent=true]
+fill 2967 105 3083 2969 105 3083 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3083 3036 105 3083 minecraft:spruce_leaves[persistent=true]
+fill 3088 105 3083 3094 105 3083 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3084 2908 105 3084 minecraft:spruce_leaves[persistent=true]
+fill 2944 105 3084 2950 105 3084 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3084 3036 105 3084 minecraft:spruce_leaves[persistent=true]
+setblock 3077 105 3084 minecraft:ochre_froglight
+fill 3078 105 3084 3079 105 3084 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3084 3092 105 3084 minecraft:spruce_leaves[persistent=true]
+setblock 3093 105 3084 minecraft:glowstone
+fill 2903 105 3085 2909 105 3085 minecraft:spruce_leaves[persistent=true]
+fill 2944 105 3085 2950 105 3085 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3085 3036 105 3085 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 3085 3080 105 3085 minecraft:spruce_leaves[persistent=true]
+fill 3089 105 3085 3093 105 3085 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3086 2909 105 3086 minecraft:spruce_leaves[persistent=true]
+fill 2945 105 3086 2949 105 3086 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3086 3036 105 3086 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 3086 3079 105 3086 minecraft:spruce_leaves[persistent=true]
+setblock 3080 105 3086 minecraft:shroomlight
+setblock 3091 105 3086 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3087 2909 105 3087 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 3087 2948 105 3087 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3087 3036 105 3087 minecraft:spruce_leaves[persistent=true]
+fill 3076 105 3087 3080 105 3087 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3088 2908 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 2972 105 3088 2974 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3088 2984 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 3053 105 3088 3055 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 3058 105 3088 3060 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 3068 105 3088 3069 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 3077 105 3088 3079 105 3088 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3089 2907 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 2922 105 3089 2926 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 2955 105 3089 2957 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 2971 105 3089 2975 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3089 2984 105 3089 minecraft:spruce_leaves[persistent=true]
+setblock 3016 105 3089 minecraft:spruce_leaves[persistent=true]
+setblock 3017 105 3089 minecraft:shroomlight
+fill 3018 105 3089 3020 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 3042 105 3089 3046 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 3052 105 3089 3061 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 3067 105 3089 3071 105 3089 minecraft:spruce_leaves[persistent=true]
+fill 3093 105 3089 3095 105 3089 minecraft:spruce_leaves[persistent=true]
+setblock 2904 105 3090 minecraft:verdant_froglight
+fill 2905 105 3090 2908 105 3090 minecraft:spruce_leaves[persistent=true]
+setblock 2917 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 3090 2927 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2931 105 3090 2935 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2940 105 3090 2942 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2948 105 3090 2950 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2954 105 3090 2958 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2971 105 3090 2975 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3090 2988 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3090 3021 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 3042 105 3090 3046 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 3051 105 3090 3060 105 3090 minecraft:spruce_leaves[persistent=true]
+setblock 3061 105 3090 minecraft:glowstone
+fill 3066 105 3090 3072 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 3090 3084 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3090 3096 105 3090 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3091 2909 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2916 105 3091 2918 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 3091 2927 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 3091 2936 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2939 105 3091 2941 105 3091 minecraft:spruce_leaves[persistent=true]
+setblock 2942 105 3091 minecraft:ochre_froglight
+setblock 2943 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 3091 2951 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2953 105 3091 2959 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2971 105 3091 2975 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3091 2988 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3004 105 3091 3008 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3010 105 3091 3012 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3091 3021 105 3091 minecraft:spruce_leaves[persistent=true]
+setblock 3034 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3042 105 3091 3046 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3051 105 3091 3061 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3066 105 3091 3072 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 3091 3085 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3091 3096 105 3091 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3092 2909 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2915 105 3092 2919 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 3092 2927 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 3092 2936 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 3092 2944 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 3092 2959 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2963 105 3092 2965 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2972 105 3092 2974 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2980 105 3092 2988 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3092 2999 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 3092 3013 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3092 3021 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3092 3028 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 3092 3035 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3042 105 3092 3046 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3051 105 3092 3060 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3066 105 3092 3072 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 3092 3085 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3092 3097 105 3092 minecraft:spruce_leaves[persistent=true]
+fill 2903 105 3093 2909 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2916 105 3093 2918 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 3093 2927 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 3093 2936 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 3093 2944 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 3093 2959 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2962 105 3093 2966 105 3093 minecraft:spruce_leaves[persistent=true]
+setblock 2984 105 3093 minecraft:spruce_leaves[persistent=true]
+setblock 2985 105 3093 minecraft:glowstone
+fill 2986 105 3093 2988 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 3093 3000 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 3093 3013 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3093 3021 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3093 3028 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3032 105 3093 3036 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3042 105 3093 3046 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3052 105 3093 3056 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3067 105 3093 3071 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3077 105 3093 3079 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3081 105 3093 3085 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3093 3095 105 3093 minecraft:spruce_leaves[persistent=true]
+setblock 3096 105 3093 minecraft:ochre_froglight
+setblock 3097 105 3093 minecraft:spruce_leaves[persistent=true]
+fill 2904 105 3094 2909 105 3094 minecraft:spruce_leaves[persistent=true]
+setblock 2917 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2921 105 3094 2927 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 3094 2936 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2938 105 3094 2944 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2946 105 3094 2952 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2954 105 3094 2958 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2962 105 3094 2966 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2984 105 3094 2988 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 3094 3000 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 3094 3013 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3015 105 3094 3021 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3094 3028 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3033 105 3094 3035 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3053 105 3094 3055 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3068 105 3094 3070 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3077 105 3094 3079 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3082 105 3094 3084 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3094 3097 105 3094 minecraft:spruce_leaves[persistent=true]
+fill 2905 105 3095 2909 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2922 105 3095 2926 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2930 105 3095 2936 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2939 105 3095 2943 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2947 105 3095 2951 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2955 105 3095 2957 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2962 105 3095 2966 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2996 105 3095 3000 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 3095 3009 105 3095 minecraft:spruce_leaves[persistent=true]
+setblock 3010 105 3095 minecraft:shroomlight
+fill 3011 105 3095 3012 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 3016 105 3095 3020 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3095 3028 105 3095 minecraft:spruce_leaves[persistent=true]
+setblock 3034 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 3077 105 3095 3079 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3095 3097 105 3095 minecraft:spruce_leaves[persistent=true]
+fill 2906 105 3096 2908 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 2931 105 3096 2935 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 2940 105 3096 2941 105 3096 minecraft:spruce_leaves[persistent=true]
+setblock 2942 105 3096 minecraft:glowstone
+fill 2948 105 3096 2950 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 2963 105 3096 2965 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 2997 105 3096 2999 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 3003 105 3096 3009 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 3024 105 3096 3028 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 3091 105 3096 3097 105 3096 minecraft:spruce_leaves[persistent=true]
+fill 3004 105 3097 3008 105 3097 minecraft:spruce_leaves[persistent=true]
+fill 3092 105 3097 3096 105 3097 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2902 2907 106 2902 minecraft:spruce_leaves[persistent=true]
+fill 3056 106 2902 3060 106 2902 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2903 2908 106 2903 minecraft:spruce_leaves[persistent=true]
+setblock 2948 106 2903 minecraft:shroomlight
+setblock 2949 106 2903 minecraft:verdant_froglight
+setblock 2950 106 2903 minecraft:spruce_leaves[persistent=true]
+setblock 2988 106 2903 minecraft:spruce_leaves[persistent=true]
+fill 2996 106 2903 3005 106 2903 minecraft:spruce_leaves[persistent=true]
+fill 3028 106 2903 3030 106 2903 minecraft:spruce_leaves[persistent=true]
+fill 3055 106 2903 3061 106 2903 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2903 3091 106 2903 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2904 2909 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 2931 106 2904 2935 106 2904 minecraft:spruce_leaves[persistent=true]
+setblock 2947 106 2904 minecraft:ochre_froglight
+fill 2948 106 2904 2951 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 2970 106 2904 2972 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 2987 106 2904 2989 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 2996 106 2904 3006 106 2904 minecraft:spruce_leaves[persistent=true]
+setblock 3014 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 3027 106 2904 3031 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 3037 106 2904 3039 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 3055 106 2904 3061 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 3088 106 2904 3092 106 2904 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2905 2909 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2914 106 2905 2916 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2930 106 2905 2936 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2946 106 2905 2952 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2960 106 2905 2962 106 2905 minecraft:spruce_leaves[persistent=true]
+setblock 2963 106 2905 minecraft:pearlescent_froglight
+setblock 2964 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2969 106 2905 2973 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2986 106 2905 2990 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2996 106 2905 3006 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3012 106 2905 3016 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3026 106 2905 3032 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3037 106 2905 3039 106 2905 minecraft:spruce_leaves[persistent=true]
+setblock 3051 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3055 106 2905 3061 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3064 106 2905 3068 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 3088 106 2905 3092 106 2905 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2906 2909 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2913 106 2906 2917 106 2906 minecraft:spruce_leaves[persistent=true]
+setblock 2922 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2930 106 2906 2936 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2946 106 2906 2952 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2954 106 2906 2956 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2906 2965 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2969 106 2906 2973 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2977 106 2906 2979 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2987 106 2906 2989 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2996 106 2906 3006 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3012 106 2906 3016 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3019 106 2906 3021 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3026 106 2906 3032 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3037 106 2906 3039 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3049 106 2906 3053 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3055 106 2906 3061 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3063 106 2906 3069 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3076 106 2906 3078 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 3085 106 2906 3086 106 2906 minecraft:spruce_leaves[persistent=true]
+setblock 3087 106 2906 minecraft:shroomlight
+fill 3088 106 2906 3092 106 2906 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2907 2908 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2913 106 2907 2917 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2921 106 2907 2923 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2930 106 2907 2936 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2939 106 2907 2941 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2946 106 2907 2957 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2907 2965 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2969 106 2907 2971 106 2907 minecraft:spruce_leaves[persistent=true]
+setblock 2973 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2976 106 2907 2980 106 2907 minecraft:spruce_leaves[persistent=true]
+setblock 2988 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2996 106 2907 3006 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3011 106 2907 3021 106 2907 minecraft:spruce_leaves[persistent=true]
+setblock 3022 106 2907 minecraft:pearlescent_froglight
+fill 3026 106 2907 3032 106 2907 minecraft:spruce_leaves[persistent=true]
+setblock 3042 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3049 106 2907 3053 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3055 106 2907 3061 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3063 106 2907 3069 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3076 106 2907 3078 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3086 106 2907 3087 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2907 3091 106 2907 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2908 2909 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2913 106 2908 2917 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2920 106 2908 2924 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2930 106 2908 2936 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2938 106 2908 2942 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2947 106 2908 2951 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2953 106 2908 2957 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2908 2965 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2970 106 2908 2972 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2975 106 2908 2981 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3000 106 2908 3006 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3012 106 2908 3016 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3018 106 2908 3022 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3027 106 2908 3031 106 2908 minecraft:spruce_leaves[persistent=true]
+setblock 3041 106 2908 minecraft:spruce_leaves[persistent=true]
+setblock 3042 106 2908 minecraft:glowstone
+setblock 3043 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3048 106 2908 3054 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3056 106 2908 3060 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3063 106 2908 3069 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3076 106 2908 3078 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3085 106 2908 3087 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2908 3091 106 2908 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2909 2910 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2914 106 2909 2916 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2921 106 2909 2923 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2930 106 2909 2936 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2938 106 2909 2942 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2948 106 2909 2949 106 2909 minecraft:spruce_leaves[persistent=true]
+setblock 2950 106 2909 minecraft:glowstone
+fill 2953 106 2909 2957 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2909 2965 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2975 106 2909 2981 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3001 106 2909 3005 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3012 106 2909 3016 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3018 106 2909 3022 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3028 106 2909 3030 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3040 106 2909 3044 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3049 106 2909 3053 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 3063 106 2909 3069 106 2909 minecraft:spruce_leaves[persistent=true]
+setblock 3088 106 2909 minecraft:spruce_leaves[persistent=true]
+setblock 3089 106 2909 minecraft:pearlescent_froglight
+fill 3090 106 2909 3092 106 2909 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2910 2910 106 2910 minecraft:spruce_leaves[persistent=true]
+setblock 2922 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2931 106 2910 2935 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2938 106 2910 2942 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2954 106 2910 2956 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2910 2965 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2975 106 2910 2981 106 2910 minecraft:spruce_leaves[persistent=true]
+setblock 3014 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 3019 106 2910 3021 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 3041 106 2910 3042 106 2910 minecraft:spruce_leaves[persistent=true]
+setblock 3043 106 2910 minecraft:ochre_froglight
+fill 3049 106 2910 3053 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 3063 106 2910 3069 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 3088 106 2910 3092 106 2910 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2911 2910 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 2939 106 2911 2941 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 2960 106 2911 2964 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 2976 106 2911 2980 106 2911 minecraft:spruce_leaves[persistent=true]
+setblock 3042 106 2911 minecraft:spruce_leaves[persistent=true]
+setblock 3051 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 3064 106 2911 3066 106 2911 minecraft:spruce_leaves[persistent=true]
+setblock 3067 106 2911 minecraft:shroomlight
+setblock 3068 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 3088 106 2911 3092 106 2911 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2912 2909 106 2912 minecraft:spruce_leaves[persistent=true]
+fill 2977 106 2912 2979 106 2912 minecraft:spruce_leaves[persistent=true]
+fill 3003 106 2912 3005 106 2912 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2912 3036 106 2912 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2912 3091 106 2912 minecraft:spruce_leaves[persistent=true]
+fill 3002 106 2913 3006 106 2913 minecraft:spruce_leaves[persistent=true]
+fill 3031 106 2913 3037 106 2913 minecraft:spruce_leaves[persistent=true]
+fill 3076 106 2913 3080 106 2913 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2914 2909 106 2914 minecraft:spruce_leaves[persistent=true]
+setblock 2910 106 2914 minecraft:pearlescent_froglight
+fill 3001 106 2914 3007 106 2914 minecraft:spruce_leaves[persistent=true]
+fill 3031 106 2914 3037 106 2914 minecraft:spruce_leaves[persistent=true]
+fill 3076 106 2914 3081 106 2914 minecraft:spruce_leaves[persistent=true]
+fill 3093 106 2914 3095 106 2914 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2915 2910 106 2915 minecraft:spruce_leaves[persistent=true]
+fill 3001 106 2915 3007 106 2915 minecraft:spruce_leaves[persistent=true]
+fill 3031 106 2915 3037 106 2915 minecraft:spruce_leaves[persistent=true]
+setblock 3075 106 2915 minecraft:spruce_leaves[persistent=true]
+setblock 3076 106 2915 minecraft:verdant_froglight
+fill 3077 106 2915 3081 106 2915 minecraft:spruce_leaves[persistent=true]
+setblock 3086 106 2915 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2915 3096 106 2915 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2916 2910 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 2923 106 2916 2933 106 2916 minecraft:snow[layers=2]
+fill 3001 106 2916 3007 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 3031 106 2916 3037 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 3054 106 2916 3064 106 2916 minecraft:snow[layers=2]
+fill 3075 106 2916 3081 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 3085 106 2916 3087 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2916 3096 106 2916 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2917 2909 106 2917 minecraft:spruce_leaves[persistent=true]
+setblock 2910 106 2917 minecraft:pearlescent_froglight
+fill 2923 106 2917 2930 106 2917 minecraft:spruce_planks
+setblock 2931 106 2917 minecraft:cobblestone
+fill 2932 106 2917 2933 106 2917 minecraft:spruce_planks
+fill 3002 106 2917 3006 106 2917 minecraft:spruce_leaves[persistent=true]
+fill 3031 106 2917 3037 106 2917 minecraft:spruce_leaves[persistent=true]
+fill 3054 106 2917 3061 106 2917 minecraft:spruce_planks
+setblock 3062 106 2917 minecraft:cobblestone
+fill 3063 106 2917 3064 106 2917 minecraft:spruce_planks
+fill 3075 106 2917 3081 106 2917 minecraft:spruce_leaves[persistent=true]
+fill 3084 106 2917 3088 106 2917 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2917 3096 106 2917 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2918 2910 106 2918 minecraft:spruce_leaves[persistent=true]
+setblock 2924 106 2918 minecraft:spruce_planks
+setblock 2932 106 2918 minecraft:spruce_planks
+fill 3003 106 2918 3005 106 2918 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2918 3036 106 2918 minecraft:spruce_leaves[persistent=true]
+setblock 3055 106 2918 minecraft:spruce_planks
+setblock 3063 106 2918 minecraft:spruce_planks
+fill 3075 106 2918 3081 106 2918 minecraft:spruce_leaves[persistent=true]
+fill 3085 106 2918 3087 106 2918 minecraft:spruce_leaves[persistent=true]
+fill 3093 106 2918 3095 106 2918 minecraft:spruce_leaves[persistent=true]
+setblock 2924 106 2919 minecraft:spruce_planks
+setblock 2932 106 2919 minecraft:spruce_planks
+setblock 3055 106 2919 minecraft:spruce_planks
+setblock 3063 106 2919 minecraft:spruce_planks
+fill 3076 106 2919 3079 106 2919 minecraft:spruce_leaves[persistent=true]
+setblock 3080 106 2919 minecraft:verdant_froglight
+setblock 3086 106 2919 minecraft:spruce_leaves[persistent=true]
+setblock 2924 106 2920 minecraft:spruce_planks
+setblock 2932 106 2920 minecraft:spruce_planks
+setblock 3011 106 2920 minecraft:spruce_leaves[persistent=true]
+setblock 3055 106 2920 minecraft:spruce_planks
+setblock 3063 106 2920 minecraft:spruce_planks
+fill 2923 106 2921 2933 106 2921 minecraft:spruce_planks
+setblock 2962 106 2921 minecraft:spruce_leaves[persistent=true]
+setblock 2971 106 2921 minecraft:spruce_leaves[persistent=true]
+setblock 2997 106 2921 minecraft:spruce_leaves[persistent=true]
+fill 3009 106 2921 3013 106 2921 minecraft:spruce_leaves[persistent=true]
+fill 3026 106 2921 3028 106 2921 minecraft:spruce_leaves[persistent=true]
+fill 3054 106 2921 3064 106 2921 minecraft:spruce_planks
+setblock 3093 106 2921 minecraft:spruce_leaves[persistent=true]
+fill 2923 106 2922 2933 106 2922 minecraft:snow[layers=2]
+setblock 2955 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 2960 106 2922 2964 106 2922 minecraft:spruce_leaves[persistent=true]
+setblock 2970 106 2922 minecraft:spruce_leaves[persistent=true]
+setblock 2971 106 2922 minecraft:pearlescent_froglight
+setblock 2972 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 2982 106 2922 2984 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 2989 106 2922 2991 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 2995 106 2922 2999 106 2922 minecraft:spruce_leaves[persistent=true]
+setblock 3004 106 2922 minecraft:glowstone
+fill 3005 106 2922 3006 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 3009 106 2922 3013 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 3018 106 2922 3020 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 3025 106 2922 3029 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 3040 106 2922 3042 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 3054 106 2922 3064 106 2922 minecraft:snow[layers=2]
+fill 3092 106 2922 3094 106 2922 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2923 2906 106 2923 minecraft:spruce_leaves[persistent=true]
+setblock 2954 106 2923 minecraft:spruce_leaves[persistent=true]
+setblock 2956 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2960 106 2923 2964 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2969 106 2923 2973 106 2923 minecraft:spruce_leaves[persistent=true]
+setblock 2976 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2981 106 2923 2985 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2988 106 2923 2992 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2995 106 2923 2999 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3003 106 2923 3014 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3017 106 2923 3021 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3025 106 2923 3029 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3033 106 2923 3035 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3039 106 2923 3043 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2923 3095 106 2923 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2924 2907 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2953 106 2924 2957 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2959 106 2924 2965 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2970 106 2924 2972 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2975 106 2924 2976 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 2977 106 2924 minecraft:shroomlight
+fill 2981 106 2924 2985 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2988 106 2924 2992 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2994 106 2924 3000 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3003 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3004 106 2924 minecraft:ochre_froglight
+setblock 3005 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3007 106 2924 minecraft:shroomlight
+fill 3009 106 2924 3013 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 3016 106 2924 3022 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 3025 106 2924 3029 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2924 3034 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3035 106 2924 minecraft:shroomlight
+setblock 3036 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 3039 106 2924 3043 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3092 106 2924 minecraft:spruce_leaves[persistent=true]
+setblock 3094 106 2924 minecraft:spruce_leaves[persistent=true]
+fill 2902 106 2925 2908 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2954 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2955 106 2925 minecraft:verdant_froglight
+setblock 2956 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2925 minecraft:pearlescent_froglight
+fill 2961 106 2925 2964 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2971 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 2974 106 2925 2976 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2978 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 2981 106 2925 minecraft:pearlescent_froglight
+fill 2982 106 2925 2985 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 2988 106 2925 2992 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 2995 106 2925 2999 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 3003 106 2925 3007 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 3009 106 2925 3013 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 3016 106 2925 minecraft:ochre_froglight
+fill 3017 106 2925 3022 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 3026 106 2925 3028 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2925 3036 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 3039 106 2925 3043 106 2925 minecraft:spruce_leaves[persistent=true]
+setblock 3093 106 2925 minecraft:spruce_leaves[persistent=true]
+fill 2902 106 2926 2908 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 2955 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 2960 106 2926 2964 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 2975 106 2926 2977 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 2982 106 2926 minecraft:pearlescent_froglight
+fill 2983 106 2926 2984 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 2989 106 2926 2991 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 2995 106 2926 2996 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 2997 106 2926 minecraft:verdant_froglight
+fill 2998 106 2926 2999 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 3004 106 2926 minecraft:shroomlight
+fill 3005 106 2926 3006 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 3011 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 3016 106 2926 3022 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2926 3035 106 2926 minecraft:spruce_leaves[persistent=true]
+setblock 3036 106 2926 minecraft:pearlescent_froglight
+fill 3040 106 2926 3042 106 2926 minecraft:spruce_leaves[persistent=true]
+fill 2902 106 2927 2908 106 2927 minecraft:spruce_leaves[persistent=true]
+setblock 2962 106 2927 minecraft:spruce_leaves[persistent=true]
+setblock 2976 106 2927 minecraft:spruce_leaves[persistent=true]
+setblock 2997 106 2927 minecraft:spruce_leaves[persistent=true]
+fill 3017 106 2927 3021 106 2927 minecraft:spruce_leaves[persistent=true]
+fill 3033 106 2927 3035 106 2927 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2928 2907 106 2928 minecraft:spruce_leaves[persistent=true]
+fill 3018 106 2928 3020 106 2928 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2929 2906 106 2929 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2930 2907 106 2930 minecraft:spruce_leaves[persistent=true]
+setblock 3093 106 2930 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2931 2908 106 2931 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2931 3095 106 2931 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2932 2908 106 2932 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2932 minecraft:white_wool
+setblock 2968 106 2932 minecraft:white_wool
+setblock 2974 106 2932 minecraft:white_wool
+setblock 2982 106 2932 minecraft:white_wool
+setblock 2988 106 2932 minecraft:white_wool
+setblock 2996 106 2932 minecraft:white_wool
+setblock 3002 106 2932 minecraft:white_wool
+setblock 3010 106 2932 minecraft:white_wool
+setblock 3016 106 2932 minecraft:white_wool
+setblock 3024 106 2932 minecraft:white_wool
+setblock 3030 106 2932 minecraft:white_wool
+setblock 3038 106 2932 minecraft:white_wool
+fill 3091 106 2932 3095 106 2932 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2933 2908 106 2933 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2933 minecraft:white_wool
+fill 2961 106 2933 2967 106 2933 minecraft:spruce_planks
+setblock 2968 106 2933 minecraft:white_wool
+setblock 2974 106 2933 minecraft:white_wool
+fill 2975 106 2933 2981 106 2933 minecraft:spruce_planks
+setblock 2982 106 2933 minecraft:white_wool
+setblock 2988 106 2933 minecraft:white_wool
+fill 2989 106 2933 2995 106 2933 minecraft:spruce_planks
+setblock 2996 106 2933 minecraft:white_wool
+setblock 3002 106 2933 minecraft:white_wool
+fill 3003 106 2933 3009 106 2933 minecraft:spruce_planks
+setblock 3010 106 2933 minecraft:white_wool
+setblock 3016 106 2933 minecraft:white_wool
+fill 3017 106 2933 3023 106 2933 minecraft:spruce_planks
+setblock 3024 106 2933 minecraft:white_wool
+setblock 3030 106 2933 minecraft:white_wool
+fill 3031 106 2933 3037 106 2933 minecraft:spruce_planks
+setblock 3038 106 2933 minecraft:white_wool
+fill 3090 106 2933 3096 106 2933 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2934 2907 106 2934 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2934 minecraft:white_wool
+setblock 2968 106 2934 minecraft:white_wool
+setblock 2974 106 2934 minecraft:white_wool
+setblock 2982 106 2934 minecraft:white_wool
+setblock 2988 106 2934 minecraft:white_wool
+setblock 2996 106 2934 minecraft:white_wool
+setblock 3002 106 2934 minecraft:white_wool
+setblock 3010 106 2934 minecraft:white_wool
+setblock 3016 106 2934 minecraft:white_wool
+setblock 3024 106 2934 minecraft:white_wool
+setblock 3030 106 2934 minecraft:white_wool
+setblock 3038 106 2934 minecraft:white_wool
+fill 3091 106 2934 3095 106 2934 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2935 minecraft:white_wool
+setblock 2968 106 2935 minecraft:white_wool
+setblock 2974 106 2935 minecraft:white_wool
+setblock 2982 106 2935 minecraft:white_wool
+setblock 2988 106 2935 minecraft:white_wool
+setblock 2996 106 2935 minecraft:white_wool
+setblock 3002 106 2935 minecraft:white_wool
+setblock 3010 106 2935 minecraft:white_wool
+setblock 3016 106 2935 minecraft:white_wool
+setblock 3024 106 2935 minecraft:white_wool
+setblock 3030 106 2935 minecraft:white_wool
+setblock 3038 106 2935 minecraft:white_wool
+fill 3091 106 2935 3095 106 2935 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2936 minecraft:white_wool
+setblock 2968 106 2936 minecraft:white_wool
+setblock 2974 106 2936 minecraft:white_wool
+setblock 2982 106 2936 minecraft:white_wool
+setblock 2988 106 2936 minecraft:white_wool
+setblock 2996 106 2936 minecraft:white_wool
+setblock 3002 106 2936 minecraft:white_wool
+setblock 3010 106 2936 minecraft:white_wool
+setblock 3016 106 2936 minecraft:white_wool
+setblock 3024 106 2936 minecraft:white_wool
+setblock 3030 106 2936 minecraft:white_wool
+setblock 3038 106 2936 minecraft:white_wool
+setblock 3093 106 2936 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2937 minecraft:white_wool
+setblock 2968 106 2937 minecraft:white_wool
+setblock 2974 106 2937 minecraft:white_wool
+setblock 2982 106 2937 minecraft:white_wool
+setblock 2988 106 2937 minecraft:white_wool
+setblock 2996 106 2937 minecraft:white_wool
+setblock 3002 106 2937 minecraft:white_wool
+setblock 3010 106 2937 minecraft:white_wool
+setblock 3016 106 2937 minecraft:white_wool
+setblock 3024 106 2937 minecraft:white_wool
+setblock 3030 106 2937 minecraft:white_wool
+setblock 3038 106 2937 minecraft:white_wool
+setblock 2909 106 2938 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2938 minecraft:white_wool
+setblock 2968 106 2938 minecraft:white_wool
+setblock 2974 106 2938 minecraft:white_wool
+setblock 2982 106 2938 minecraft:white_wool
+setblock 2988 106 2938 minecraft:white_wool
+setblock 2996 106 2938 minecraft:white_wool
+setblock 3002 106 2938 minecraft:white_wool
+setblock 3010 106 2938 minecraft:white_wool
+setblock 3016 106 2938 minecraft:white_wool
+setblock 3024 106 2938 minecraft:white_wool
+setblock 3030 106 2938 minecraft:white_wool
+setblock 3038 106 2938 minecraft:white_wool
+fill 3089 106 2938 3091 106 2938 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2939 2911 106 2939 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2939 minecraft:white_wool
+setblock 2968 106 2939 minecraft:white_wool
+setblock 2974 106 2939 minecraft:white_wool
+setblock 2982 106 2939 minecraft:white_wool
+setblock 2988 106 2939 minecraft:white_wool
+setblock 2996 106 2939 minecraft:white_wool
+setblock 3002 106 2939 minecraft:white_wool
+setblock 3010 106 2939 minecraft:white_wool
+setblock 3016 106 2939 minecraft:white_wool
+setblock 3024 106 2939 minecraft:white_wool
+setblock 3030 106 2939 minecraft:white_wool
+setblock 3038 106 2939 minecraft:white_wool
+fill 3088 106 2939 3092 106 2939 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2940 2911 106 2940 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2940 minecraft:white_wool
+setblock 2968 106 2940 minecraft:white_wool
+setblock 2974 106 2940 minecraft:white_wool
+setblock 2982 106 2940 minecraft:white_wool
+setblock 2988 106 2940 minecraft:white_wool
+setblock 2996 106 2940 minecraft:white_wool
+setblock 3002 106 2940 minecraft:white_wool
+setblock 3010 106 2940 minecraft:white_wool
+setblock 3016 106 2940 minecraft:white_wool
+setblock 3024 106 2940 minecraft:white_wool
+setblock 3030 106 2940 minecraft:white_wool
+setblock 3038 106 2940 minecraft:white_wool
+fill 3088 106 2940 3092 106 2940 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2941 2912 106 2941 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2941 minecraft:white_wool
+fill 2961 106 2941 2967 106 2941 minecraft:spruce_planks
+setblock 2968 106 2941 minecraft:white_wool
+setblock 2974 106 2941 minecraft:white_wool
+fill 2975 106 2941 2981 106 2941 minecraft:spruce_planks
+setblock 2982 106 2941 minecraft:white_wool
+setblock 2988 106 2941 minecraft:white_wool
+fill 2989 106 2941 2995 106 2941 minecraft:spruce_planks
+setblock 2996 106 2941 minecraft:white_wool
+setblock 3002 106 2941 minecraft:white_wool
+fill 3003 106 2941 3009 106 2941 minecraft:spruce_planks
+setblock 3010 106 2941 minecraft:white_wool
+setblock 3016 106 2941 minecraft:white_wool
+fill 3017 106 2941 3023 106 2941 minecraft:spruce_planks
+setblock 3024 106 2941 minecraft:white_wool
+setblock 3030 106 2941 minecraft:white_wool
+fill 3031 106 2941 3037 106 2941 minecraft:spruce_planks
+setblock 3038 106 2941 minecraft:white_wool
+fill 3088 106 2941 3092 106 2941 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2942 2911 106 2942 minecraft:spruce_leaves[persistent=true]
+setblock 2960 106 2942 minecraft:white_wool
+setblock 2968 106 2942 minecraft:white_wool
+setblock 2974 106 2942 minecraft:white_wool
+setblock 2982 106 2942 minecraft:white_wool
+setblock 2988 106 2942 minecraft:white_wool
+setblock 2996 106 2942 minecraft:white_wool
+setblock 3002 106 2942 minecraft:white_wool
+setblock 3010 106 2942 minecraft:white_wool
+setblock 3016 106 2942 minecraft:white_wool
+setblock 3024 106 2942 minecraft:white_wool
+setblock 3030 106 2942 minecraft:white_wool
+setblock 3038 106 2942 minecraft:white_wool
+fill 3089 106 2942 3091 106 2942 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2943 2911 106 2943 minecraft:spruce_leaves[persistent=true]
+setblock 2909 106 2944 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2946 2909 106 2946 minecraft:spruce_leaves[persistent=true]
+setblock 3094 106 2946 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2947 2909 106 2947 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2947 3096 106 2947 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2948 2909 106 2948 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2948 3096 106 2948 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2949 2909 106 2949 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2949 3097 106 2949 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2950 2909 106 2950 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2950 3096 106 2950 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2951 3096 106 2951 minecraft:spruce_leaves[persistent=true]
+fill 2953 106 2952 2955 106 2952 minecraft:spruce_leaves[persistent=true]
+setblock 3094 106 2952 minecraft:spruce_leaves[persistent=true]
+fill 2953 106 2953 2955 106 2953 minecraft:spruce_leaves[persistent=true]
+fill 3048 106 2953 3050 106 2953 minecraft:spruce_leaves[persistent=true]
+setblock 2908 106 2954 minecraft:spruce_leaves[persistent=true]
+fill 2953 106 2954 2955 106 2954 minecraft:spruce_leaves[persistent=true]
+fill 3047 106 2954 3051 106 2954 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2955 2909 106 2955 minecraft:spruce_leaves[persistent=true]
+fill 3047 106 2955 3051 106 2955 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2955 3092 106 2955 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2956 2910 106 2956 minecraft:spruce_leaves[persistent=true]
+fill 3047 106 2956 3051 106 2956 minecraft:spruce_leaves[persistent=true]
+fill 3083 106 2956 3085 106 2956 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2956 3092 106 2956 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2957 2909 106 2957 minecraft:spruce_leaves[persistent=true]
+fill 3048 106 2957 3050 106 2957 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2957 3086 106 2957 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2957 3092 106 2957 minecraft:spruce_leaves[persistent=true]
+setblock 2908 106 2958 minecraft:spruce_leaves[persistent=true]
+fill 2951 106 2958 2953 106 2958 minecraft:spruce_leaves[persistent=true]
+fill 2977 106 2958 2979 106 2958 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2958 3086 106 2958 minecraft:spruce_leaves[persistent=true]
+fill 2950 106 2959 2954 106 2959 minecraft:spruce_leaves[persistent=true]
+fill 2976 106 2959 2980 106 2959 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2959 3086 106 2959 minecraft:spruce_leaves[persistent=true]
+fill 2950 106 2960 2954 106 2960 minecraft:spruce_leaves[persistent=true]
+fill 2976 106 2960 2980 106 2960 minecraft:spruce_leaves[persistent=true]
+fill 3083 106 2960 3085 106 2960 minecraft:spruce_leaves[persistent=true]
+fill 2950 106 2961 2954 106 2961 minecraft:spruce_leaves[persistent=true]
+fill 2976 106 2961 2980 106 2961 minecraft:spruce_leaves[persistent=true]
+setblock 3023 106 2961 minecraft:spruce_leaves[persistent=true]
+fill 3040 106 2961 3042 106 2961 minecraft:spruce_leaves[persistent=true]
+fill 2951 106 2962 2953 106 2962 minecraft:spruce_leaves[persistent=true]
+fill 2977 106 2962 2979 106 2962 minecraft:spruce_leaves[persistent=true]
+fill 3021 106 2962 3025 106 2962 minecraft:spruce_leaves[persistent=true]
+fill 3040 106 2962 3042 106 2962 minecraft:spruce_leaves[persistent=true]
+setblock 2906 106 2963 minecraft:spruce_leaves[persistent=true]
+fill 3021 106 2963 3025 106 2963 minecraft:spruce_leaves[persistent=true]
+fill 3040 106 2963 3042 106 2963 minecraft:spruce_leaves[persistent=true]
+setblock 3092 106 2963 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2964 2907 106 2964 minecraft:spruce_leaves[persistent=true]
+fill 3020 106 2964 3026 106 2964 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2964 3093 106 2964 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2965 2908 106 2965 minecraft:spruce_leaves[persistent=true]
+setblock 2971 106 2965 minecraft:spruce_leaves[persistent=true]
+fill 3021 106 2965 3025 106 2965 minecraft:spruce_leaves[persistent=true]
+fill 3083 106 2965 3085 106 2965 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2965 3094 106 2965 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2966 2907 106 2966 minecraft:spruce_leaves[persistent=true]
+fill 2970 106 2966 2972 106 2966 minecraft:spruce_leaves[persistent=true]
+fill 3021 106 2966 3025 106 2966 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2966 3086 106 2966 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2966 3093 106 2966 minecraft:spruce_leaves[persistent=true]
+setblock 2906 106 2967 minecraft:spruce_leaves[persistent=true]
+fill 2969 106 2967 2973 106 2967 minecraft:spruce_leaves[persistent=true]
+setblock 3023 106 2967 minecraft:spruce_leaves[persistent=true]
+fill 3081 106 2967 3087 106 2967 minecraft:spruce_leaves[persistent=true]
+setblock 3092 106 2967 minecraft:spruce_leaves[persistent=true]
+fill 2970 106 2968 2972 106 2968 minecraft:spruce_leaves[persistent=true]
+fill 3081 106 2968 3087 106 2968 minecraft:spruce_leaves[persistent=true]
+setblock 2971 106 2969 minecraft:spruce_leaves[persistent=true]
+setblock 3068 106 2969 minecraft:spruce_leaves[persistent=true]
+fill 3081 106 2969 3087 106 2969 minecraft:spruce_leaves[persistent=true]
+setblock 3026 106 2970 minecraft:spruce_leaves[persistent=true]
+fill 3033 106 2970 3035 106 2970 minecraft:spruce_leaves[persistent=true]
+fill 3066 106 2970 3070 106 2970 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2970 3086 106 2970 minecraft:spruce_leaves[persistent=true]
+fill 3093 106 2970 3095 106 2970 minecraft:spruce_leaves[persistent=true]
+fill 3025 106 2971 3027 106 2971 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2971 3036 106 2971 minecraft:spruce_leaves[persistent=true]
+fill 3066 106 2971 3070 106 2971 minecraft:spruce_leaves[persistent=true]
+fill 3083 106 2971 3085 106 2971 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2971 3096 106 2971 minecraft:spruce_leaves[persistent=true]
+setblock 2904 106 2972 minecraft:verdant_froglight
+fill 2905 106 2972 2906 106 2972 minecraft:spruce_leaves[persistent=true]
+fill 3024 106 2972 3028 106 2972 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2972 3036 106 2972 minecraft:spruce_leaves[persistent=true]
+fill 3065 106 2972 3071 106 2972 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2972 3096 106 2972 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2973 2907 106 2973 minecraft:spruce_leaves[persistent=true]
+fill 3025 106 2973 3027 106 2973 minecraft:spruce_leaves[persistent=true]
+fill 3032 106 2973 3036 106 2973 minecraft:spruce_leaves[persistent=true]
+fill 3066 106 2973 3070 106 2973 minecraft:spruce_leaves[persistent=true]
+fill 3092 106 2973 3096 106 2973 minecraft:spruce_leaves[persistent=true]
+setblock 2903 106 2974 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2974 2907 106 2974 minecraft:spruce_leaves[persistent=true]
+setblock 3026 106 2974 minecraft:spruce_leaves[persistent=true]
+fill 3033 106 2974 3035 106 2974 minecraft:spruce_leaves[persistent=true]
+setblock 3066 106 2974 minecraft:spruce_leaves[persistent=true]
+setblock 3067 106 2974 minecraft:ochre_froglight
+fill 3068 106 2974 3070 106 2974 minecraft:spruce_leaves[persistent=true]
+fill 3093 106 2974 3095 106 2974 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2975 2907 106 2975 minecraft:spruce_leaves[persistent=true]
+setblock 3068 106 2975 minecraft:spruce_leaves[persistent=true]
+setblock 2904 106 2976 minecraft:spruce_leaves[persistent=true]
+setblock 2905 106 2976 minecraft:glowstone
+setblock 2906 106 2976 minecraft:spruce_leaves[persistent=true]
+setblock 2907 106 2977 minecraft:spruce_leaves[persistent=true]
+setblock 3093 106 2977 minecraft:spruce_leaves[persistent=true]
+fill 2906 106 2978 2908 106 2978 minecraft:spruce_leaves[persistent=true]
+fill 3082 106 2978 3084 106 2978 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2978 3095 106 2978 minecraft:spruce_leaves[persistent=true]
+fill 2905 106 2979 2909 106 2979 minecraft:spruce_leaves[persistent=true]
+fill 3081 106 2979 3085 106 2979 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2979 3095 106 2979 minecraft:spruce_leaves[persistent=true]
+setblock 2906 106 2980 minecraft:pearlescent_froglight
+fill 2907 106 2980 2908 106 2980 minecraft:spruce_leaves[persistent=true]
+fill 3080 106 2980 3086 106 2980 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2980 3096 106 2980 minecraft:spruce_leaves[persistent=true]
+setblock 2907 106 2981 minecraft:spruce_leaves[persistent=true]
+fill 3080 106 2981 3086 106 2981 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2981 3095 106 2981 minecraft:spruce_leaves[persistent=true]
+fill 3080 106 2982 3086 106 2982 minecraft:spruce_leaves[persistent=true]
+fill 3091 106 2982 3095 106 2982 minecraft:spruce_leaves[persistent=true]
+fill 3081 106 2983 3085 106 2983 minecraft:spruce_leaves[persistent=true]
+setblock 3093 106 2983 minecraft:spruce_leaves[persistent=true]
+setblock 2939 106 2984 minecraft:red_concrete
+setblock 2942 106 2984 minecraft:red_concrete
+fill 3082 106 2984 3084 106 2984 minecraft:spruce_leaves[persistent=true]
+setblock 2936 106 2985 minecraft:red_concrete
+setblock 2945 106 2985 minecraft:red_concrete
+setblock 2906 106 2986 minecraft:spruce_leaves[persistent=true]
+setblock 2933 106 2986 minecraft:red_concrete
+setblock 2948 106 2986 minecraft:red_concrete
+fill 2997 106 2986 2999 106 2986 minecraft:spruce_leaves[persistent=true]
+fill 3001 106 2986 3002 106 2986 minecraft:spruce_leaves[persistent=true]
+setblock 3003 106 2986 minecraft:glowstone
+setblock 3092 106 2986 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2987 2908 106 2987 minecraft:spruce_leaves[persistent=true]
+setblock 2994 106 2987 minecraft:spruce_leaves[persistent=true]
+setblock 2995 106 2987 minecraft:ochre_froglight
+fill 2996 106 2987 2997 106 2987 minecraft:spruce_leaves[persistent=true]
+setblock 2998 106 2987 minecraft:ochre_froglight
+fill 2999 106 2987 3006 106 2987 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2987 3094 106 2987 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2988 2908 106 2988 minecraft:spruce_leaves[persistent=true]
+setblock 2931 106 2988 minecraft:red_concrete
+setblock 2951 106 2988 minecraft:red_concrete
+fill 2993 106 2988 2995 106 2988 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2988 3003 106 2988 minecraft:spruce_leaves[persistent=true]
+fill 3005 106 2988 3007 106 2988 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2988 3094 106 2988 minecraft:spruce_leaves[persistent=true]
+fill 2903 106 2989 2909 106 2989 minecraft:spruce_leaves[persistent=true]
+setblock 2991 106 2989 minecraft:spruce_leaves[persistent=true]
+setblock 2992 106 2989 minecraft:shroomlight
+setblock 2993 106 2989 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2989 3003 106 2989 minecraft:spruce_leaves[persistent=true]
+fill 3007 106 2989 3009 106 2989 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2989 3095 106 2989 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2990 2908 106 2990 minecraft:spruce_leaves[persistent=true]
+setblock 2928 106 2990 minecraft:red_concrete
+setblock 2953 106 2990 minecraft:red_concrete
+fill 2990 106 2990 2992 106 2990 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2990 3003 106 2990 minecraft:spruce_leaves[persistent=true]
+fill 3008 106 2990 3010 106 2990 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2990 3094 106 2990 minecraft:spruce_leaves[persistent=true]
+fill 2904 106 2991 2908 106 2991 minecraft:spruce_leaves[persistent=true]
+fill 2989 106 2991 2990 106 2991 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2991 3003 106 2991 minecraft:spruce_leaves[persistent=true]
+fill 3010 106 2991 3011 106 2991 minecraft:spruce_leaves[persistent=true]
+fill 3090 106 2991 3094 106 2991 minecraft:spruce_leaves[persistent=true]
+setblock 2906 106 2992 minecraft:spruce_leaves[persistent=true]
+setblock 2927 106 2992 minecraft:red_concrete
+setblock 2989 106 2992 minecraft:spruce_leaves[persistent=true]
+setblock 2990 106 2992 minecraft:glowstone
+fill 2997 106 2992 3003 106 2992 minecraft:spruce_leaves[persistent=true]
+fill 3010 106 2992 3011 106 2992 minecraft:spruce_leaves[persistent=true]
+fill 3089 106 2992 3093 106 2992 minecraft:spruce_leaves[persistent=true]
+setblock 2954 106 2993 minecraft:red_concrete
+fill 2988 106 2993 2989 106 2993 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2993 3003 106 2993 minecraft:spruce_leaves[persistent=true]
+fill 3011 106 2993 3012 106 2993 minecraft:spruce_leaves[persistent=true]
+fill 3088 106 2993 3094 106 2993 minecraft:spruce_leaves[persistent=true]
+fill 2908 106 2994 2910 106 2994 minecraft:spruce_leaves[persistent=true]
+fill 2940 106 2994 2944 106 2994 minecraft:spruce_leaves[persistent=true]
+fill 2987 106 2994 2988 106 2994 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2994 3003 106 2994 minecraft:spruce_leaves[persistent=true]
+setblock 3012 106 2994 minecraft:spruce_leaves[persistent=true]
+setblock 3013 106 2994 minecraft:pearlescent_froglight
+fill 3088 106 2994 3094 106 2994 minecraft:spruce_leaves[persistent=true]
+fill 2907 106 2995 2911 106 2995 minecraft:spruce_leaves[persistent=true]
+setblock 2925 106 2995 minecraft:red_concrete
+fill 2938 106 2995 2946 106 2995 minecraft:spruce_leaves[persistent=true]
+fill 2987 106 2995 2988 106 2995 minecraft:spruce_leaves[persistent=true]
+fill 2997 106 2995 3003 106 2995 minecraft:spruce_leaves[persistent=true]
+fill 3012 106 2995 3013 106 2995 minecraft:spruce_leaves[persistent=true]
