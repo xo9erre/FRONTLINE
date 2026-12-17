@@ -57,11 +57,12 @@ public class S2CStats {
     public record QuestObjective(String text, int progress, int target) {
     }
 
-    public record QuestRow(String name, String reward, String icon, boolean done, boolean hard, List<QuestObjective> objectives) {
+    public record QuestRow(String name, String reward, String icon, boolean done, boolean hard, boolean locked, List<QuestObjective> objectives) {
     }
 
     public List<QuestRow> quests = new ArrayList<>();
     public int questsTotal;
+    public int questsHidden;
     public String dailyLeft = "";
     public String weeklyLeft = "";
     public String season = "";
@@ -147,9 +148,10 @@ public class S2CStats {
             for (fr.fallenlegion.Quests.Objective o : r.objectives()) {
                 objs.add(new QuestObjective(o.text(), o.progress(), o.target()));
             }
-            out.quests.add(new QuestRow(r.name(), r.reward(), r.icon(), r.done(), r.hard(), objs));
+            out.quests.add(new QuestRow(r.name(), r.reward(), r.icon(), r.done(), r.hard(), r.locked(), objs));
         }
         out.questsTotal = fr.fallenlegion.Quests.total();
+        out.questsHidden = fr.fallenlegion.Quests.hidden(player.getUUID());
         out.dailyLeft = fr.fallenlegion.Challenges.timeLeft(false);
         out.weeklyLeft = fr.fallenlegion.Challenges.timeLeft(true);
         out.season = fr.fallenlegion.Seasons.enabled() ? fr.fallenlegion.Seasons.label() : "";
@@ -213,6 +215,7 @@ public class S2CStats {
             buf.writeUtf(q.icon());
             buf.writeBoolean(q.done());
             buf.writeBoolean(q.hard());
+            buf.writeBoolean(q.locked());
             buf.writeVarInt(q.objectives().size());
             for (QuestObjective o : q.objectives()) {
                 buf.writeUtf(o.text());
@@ -221,6 +224,7 @@ public class S2CStats {
             }
         }
         buf.writeVarInt(questsTotal);
+        buf.writeVarInt(questsHidden);
         buf.writeUtf(dailyLeft);
         buf.writeUtf(weeklyLeft);
         buf.writeUtf(season);
@@ -270,14 +274,16 @@ public class S2CStats {
             String icon = buf.readUtf();
             boolean done = buf.readBoolean();
             boolean hard = buf.readBoolean();
+            boolean locked = buf.readBoolean();
             int on = buf.readVarInt();
             List<QuestObjective> objs = new ArrayList<>();
             for (int j = 0; j < on; j++) {
                 objs.add(new QuestObjective(buf.readUtf(), buf.readVarInt(), buf.readVarInt()));
             }
-            out.quests.add(new QuestRow(name, reward, icon, done, hard, objs));
+            out.quests.add(new QuestRow(name, reward, icon, done, hard, locked, objs));
         }
         out.questsTotal = buf.readVarInt();
+        out.questsHidden = buf.readVarInt();
         out.dailyLeft = buf.readUtf();
         out.weeklyLeft = buf.readUtf();
         out.season = buf.readUtf();

@@ -242,24 +242,30 @@ public class StatsScreen extends Screen {
             return y;
         }
         g.drawString(font, "QUÊTES SPÉCIALES", x, y, QUEST, false);
-        String count = d.quests.size() + " / " + d.questsTotal + " découvertes";
+        long doneCount = d.quests.stream().filter(S2CStats.QuestRow::done).count();
+        String count = doneCount + " / " + d.questsTotal + " accomplies";
         g.drawString(font, count, x + tw - font.width(count), y, 0xFF888888, false);
         y += 12;
         for (S2CStats.QuestRow q : d.quests) {
             boolean done = q.done();
-            int accent = done ? 0xFF55E05A : q.hard() ? 0xFFE5484D : QUEST;
-            int h = 26 + 11 * q.objectives().size();
-            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : q.hard() ? 0xA0221212 : 0xA0201A10);
+            boolean locked = q.locked();
+            int accent = done ? 0xFF55E05A : locked ? (q.hard() ? 0xFF9A5A5C : 0xFF8F8670) : q.hard() ? 0xFFE5484D : QUEST;
+            int h = 26 + 11 * q.objectives().size() + (locked ? 11 : 0);
+            g.fill(x, y, x + tw, y + h, done ? 0xA0142014 : locked ? 0xA0141414 : q.hard() ? 0xA0221212 : 0xA0201A10);
             g.fill(x, y, x + 2, y + h, accent);
             g.renderItem(questIcon(q.icon()), x + 6, y + 4);
             int tx = x + 28;
             g.drawString(font, q.name(), tx, y + 3, accent, false);
-            String tag = done ? "ACCOMPLIE" : q.hard() ? "DIFFICILE" : "";
+            String tag = done ? "ACCOMPLIE" : locked ? (q.hard() ? "VERROUILLÉE · DIFFICILE" : "VERROUILLÉE") : q.hard() ? "DIFFICILE" : "";
             if (!tag.isEmpty()) {
                 g.drawString(font, tag, x + tw - 4 - font.width(tag), y + 3, accent, false);
             }
             g.drawString(font, font.plainSubstrByWidth("Récompense : " + q.reward(), tw - (tx - x) - 6), tx, y + 14, 0xFFB08CF0, false);
             int oy = y + 26;
+            if (locked) {
+                g.drawString(font, "§oPour la débloquer :", tx, oy, 0xFF888888, false);
+                oy += 11;
+            }
             int bw = 90;
             for (S2CStats.QuestObjective o : q.objectives()) {
                 boolean ok = o.progress() >= o.target();
@@ -275,7 +281,7 @@ public class StatsScreen extends Screen {
             }
             y += h + 3;
         }
-        int hidden = Math.max(0, d.questsTotal - d.quests.size());
+        int hidden = d.questsHidden;
         if (hidden > 0) {
             g.fill(x, y, x + tw, y + 18, 0x80101010);
             String t = hidden + (hidden > 1 ? " quêtes cachées : à toi de les trouver..." : " quête cachée : à toi de la trouver...");
