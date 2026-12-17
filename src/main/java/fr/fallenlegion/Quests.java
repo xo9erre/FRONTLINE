@@ -209,10 +209,11 @@ public final class Quests {
         public boolean enabled = true;
         public String timezone = "Europe/Paris";
         /**
-         * Niveaux du catalogue codmatchmaking imposes au demarrage. Par defaut, la SCAR-H TaCZ
-         * (14 degats) remplace au niveau 31 la SCAR-H Daffa's (17 degats), devenue arme de quete.
+         * Niveaux du catalogue codmatchmaking imposes au demarrage. Une arme listee ici redevient
+         * une arme de progression (retiree des recompenses). Par defaut, la SCAR-H Daffa's reste au
+         * niveau 31 ; la SCAR-H TaCZ est l'arme de la quete "Force de frappe".
          */
-        public Map<String, Integer> catalogLevels = new LinkedHashMap<>(Map.of("tacz:scar_h", 31));
+        public Map<String, Integer> catalogLevels = new LinkedHashMap<>(Map.of("daffas_arsenal:scarhahaha", 31));
         public List<Def> quests = new ArrayList<>(List.of(
                 new Def("silence", "Le Silence", "minecraft:silence_armor_trim_smithing_template", "Dix camos... Les armes parlent. Fais-les taire.")
                         .when(g(Trigger.CAMOS, 10)).goal(g(Trigger.KNIFE_KILLS, 100))
@@ -263,7 +264,7 @@ public final class Quests {
                 new Def("force_frappe", "Force de frappe", "minecraft:iron_sword", "Agent fédéral et rang Or : l'unité d'élite t'attend.")
                         .after("federal").when(g(Trigger.RANK, 6))
                         .goal(g(Trigger.RANKED_KILLS, 600), g(Trigger.WINS, 60), g(Trigger.MATCHES, 150))
-                        .weapon("daffas_arsenal:scarhahaha").xp(5000)));
+                        .weapon("tacz:scar_h").xp(5000)));
     }
 
     public static class PlayerData {
@@ -416,6 +417,11 @@ public final class Quests {
         }
         if (!ids.isEmpty()) {
             UnlockManager.addRewardsForced(ids);
+        }
+        for (String id : cfg.catalogLevels.keySet()) {
+            if (!ids.contains(id)) {
+                UnlockManager.removeReward(id);
+            }
         }
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             refresh(p);
