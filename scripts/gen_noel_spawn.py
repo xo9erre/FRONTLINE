@@ -1,0 +1,525 @@
+#!/usr/bin/env python3
+"""Genere le spawn de Noel 200x200 en datapack (server/datapacks/fl_noel).
+
+Lancement sur le serveur : /reload puis /function noel:build (construit en plusieurs etapes,
+une toutes les 2 s, pour ne pas geler le serveur). /function noel:tp pour y aller.
+Aussi : un apercu vu de dessus (--preview chemin.png).
+
+Plan (coordonnees locales, centre 0,0, sol y=0) :
+  centre : sapin geant (~42 blocs) avec guirlandes lumineuses et etoile, place ronde, cadeaux
+  est    : patinoire (glace compactee) entouree de barrieres et lanternes
+  ouest  : parcours en spirale qui monte jusqu'a une plateforme d'arrivee (recompense du jour)
+  nord   : marche de Noel (chalets)
+  sud    : point de spawn, panneaux d'accueil
+  bord   : rangee de sapins, mur invisible
+"""
+import math
+import random
+import sys
+from pathlib import Path
+
+CX, CY, CZ = 3000, 100, 3000
+HALF = 100
+ROOT = Path(__file__).resolve().parent.parent / "server" / "datapacks" / "fl_noel"
+SPAWN = (0, 1, 84)
+PARKOUR_END = None  # rempli par parkour()
+
+rng = random.Random(25)
+V = {}  # (x, y, z) local -> bloc
+
+
+def put(x, y, z, b):
+    V[(x, y, z)] = b
+
+
+def leaves():
+    return "minecraft:spruce_leaves[persistent=true]"
+
+
+# ---------------------------------------------------------------- sol et chemins
+
+PAVE = ["minecraft:stone_bricks", "minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:cracked_stone_bricks"]
+
+
+def disc(cx, cz, r, b, y=0):
+    for x in range(int(cx - r) - 1, int(cx + r) + 2):
+        for z in range(int(cz - r) - 1, int(cz + r) + 2):
+            if (x - cx) ** 2 + (z - cz) ** 2 <= r * r:
+                put(x, y, z, b() if callable(b) else b)
+
+
+def path(x1, z1, x2, z2, w=2):
+    n = max(abs(x2 - x1), abs(z2 - z1))
+    for i in range(n + 1):
+        x = round(x1 + (x2 - x1) * i / n)
+        z = round(z1 + (z2 - z1) * i / n)
+        for dx in range(-w, w + 1):
+            for dz in range(-w, w + 1):
+                put(x + dx, 0, z + dz, rng.choice(PAVE))
+
+
+def lamp(x, z, h=3):
+    for y in range(1, h + 1):
+        put(x, y, z, "minecraft:spruce_fence")
+    put(x, h + 1, z, "minecraft:lantern")
+
+
+def lamps_along(x1, z1, x2, z2, off=3, step=8):
+    n = max(abs(x2 - x1), abs(z2 - z1))
+    px, pz = (0, off) if abs(x2 - x1) > abs(z2 - z1) else (off, 0)
+    for i in range(4, n, step):
+        x = round(x1 + (x2 - x1) * i / n)
+        z = round(z1 + (z2 - z1) * i / n)
+        lamp(x + px, z + pz)
+        lamp(x - px, z - pz)
+
+
+# ---------------------------------------------------------------- sapins
+
+LIGHTS = ["minecraft:ochre_froglight", "minecraft:pearlescent_froglight", "minecraft:verdant_froglight",
+          "minecraft:shroomlight", "minecraft:glowstone", "minecraft:sea_lantern"]
+
+
+def tree(cx, cz, height, base_r, trunk=1, lights=0.0, garland=False):
+    """Sapin en etages : chaque etage s'evase puis se resserre (dents de scie)."""
+    t0 = -(trunk // 2)
+    for y in range(1, height - 1):
+        for dx in range(t0, t0 + trunk):
+            for dz in range(t0, t0 + trunk):
+                put(cx + dx, y, cz + dz, "minecraft:spruce_log")
+    start = max(2, height // 8)
+    tiers = max(3, height // 7)
+    span = height - start
+    for y in range(start, height + 1):
+        k = (y - start) / span  # 0 en bas, 1 en haut
+        tier_pos = (k * tiers) % 1.0
+        r = base_r * (1 - k) * (0.62 + 0.38 * (1 - tier_pos)) + 0.6
+        ri = int(r) + 1
+        for dx in range(-ri, ri + 1):
+            for dz in range(-ri, ri + 1):
+                d = math.hypot(dx, dz)
+                if d > r:
+                    continue
+                inner = d < r - 1.6 and y < height - 2
+                if inner and abs(dx) > trunk and abs(dz) > trunk:
+                    continue  # creux : moins de blocs
+                b = leaves()
+                if lights and not inner and rng.random() < lights:
+                    b = rng.choice(LIGHTS)
+                if garland:
+                    ang = math.atan2(dz, dx)
+                    spiral = (ang / (2 * math.pi) + y / 9.0) % 1.0
+                    if not inner and d > r - 1.2 and spiral < 0.06:
+                        b = "minecraft:red_wool" if (y // 2) % 2 else "minecraft:gold_block"
+                put(cx + dx, y, cz + dz, b)
+    return height
+
+
+def star(cx, top, cz):
+    """Etoile a la pointe : branches dans les deux plans verticaux."""
+    c = top + 3
+    put(cx, c, cz, "minecraft:glowstone")
+    for d in range(1, 4):
+        for (ax, ay, az) in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]:
+            if d == 3 and ay != 0:
+                continue
+            put(cx + ax * d, c + ay * d, cz + az * d, "minecraft:gold_block" if d > 1 else "minecraft:glowstone")
+    for (ax, ay) in [(1, 1), (-1, 1), (1, -1), (-1, -1)]:
+        put(cx + ax, c + ay, cz, "minecraft:gold_block")
+        put(cx, c + ay, cz + ax, "minecraft:gold_block")
+    put(cx, c + 4, cz, "minecraft:end_rod")
+
+
+# ---------------------------------------------------------------- decor
+
+GIFT_COLORS = ["red", "blue", "green", "purple", "orange", "light_blue", "magenta", "yellow"]
+
+
+def gift(x, z, size=2):
+    c = rng.choice(GIFT_COLORS)
+    rib = "white" if c != "yellow" else "red"
+    for dx in range(size):
+        for dz in range(size):
+            for y in range(1, size + 1):
+                put(x + dx, y, z + dz, f"minecraft:{c}_wool")
+            put(x + dx, size + 1, z + dz, f"minecraft:{rib}_carpet")
+
+
+def snowman(x, z):
+    put(x, 1, z, "minecraft:snow_block")
+    put(x, 2, z, "minecraft:snow_block")
+    put(x, 3, z, "minecraft:carved_pumpkin[facing=south]")
+
+
+def sign(x, y, z, lines, rot=8, wood="spruce", wall=None):
+    msgs = ",".join("'{\"text\":\"%s\",\"bold\":%s}'" % (l.replace('"', ''), "true" if i == 0 else "false")
+                    for i, l in enumerate((lines + ["", "", "", ""])[:4]))
+    state = f"[facing={wall}]" if wall else f"[rotation={rot}]"
+    kind = f"{wood}_wall_sign" if wall else f"{wood}_sign"
+    put(x, y, z, f"minecraft:{kind}{state}{{front_text:{{color:\"white\",has_glowing_text:1b,messages:[{msgs}]}}}}")
+
+
+def chalet(x0, z0, w=7, d=5, roof="red", facing="south", label=None):
+    """Chalet de marche ouvert vers le sud (z croissant)."""
+    for x in range(x0, x0 + w):
+        for z in range(z0, z0 + d):
+            put(x, 0, z, "minecraft:spruce_planks")
+            edge_x = x in (x0, x0 + w - 1)
+            back = z == z0
+            if edge_x or back:
+                for y in range(1, 4):
+                    put(x, y, z, "minecraft:stripped_spruce_log" if (edge_x and z in (z0, z0 + d - 1)) else "minecraft:spruce_planks")
+            # toit a deux pans (rayures)
+            rx = min(x - x0, x0 + w - 1 - x)
+            col = roof if (x - x0) % 2 == 0 else "white"
+            put(x, 4 + rx, z, f"minecraft:{col}_wool")
+            if rx == (w - 1) // 2:
+                put(x, 5 + rx, z, "minecraft:snow_block")
+        put(x, 4, z0 + d, "minecraft:lantern[hanging=true]" if x in (x0 + 1, x0 + w - 2) else "minecraft:air")
+    for x in range(x0 + 1, x0 + w - 1):
+        put(x, 1, z0 + d - 1, "minecraft:spruce_slab[type=top]")
+    put(x0 + 3, 1, z0 + 1, "minecraft:barrel[facing=up]")
+    put(x0 + 3, 2, z0 + 1, "minecraft:lantern")
+    if label:
+        sign(x0 + w // 2, 3, z0 + d, label, wall="south")
+
+
+# ---------------------------------------------------------------- zones
+
+def plaza():
+    disc(0, 0, 24, lambda: rng.choice(PAVE))
+    disc(0, 0, 18, "minecraft:snow_block")  # pied du sapin enneige
+    for r, b in [(24, "minecraft:polished_deepslate"), (18.5, "minecraft:polished_deepslate")]:
+        for a in range(0, 360, 2):
+            x = round(math.cos(math.radians(a)) * r)
+            z = round(math.sin(math.radians(a)) * r)
+            put(x, 0, z, b)
+    top = tree(0, 0, 44, 15, trunk=3, lights=0.07, garland=True)
+    star(0, top, 0)
+    # cadeaux autour du tronc
+    for i in range(14):
+        a = i * 2 * math.pi / 14 + rng.random() * 0.2
+        r = 13 + rng.random() * 3
+        gift(round(math.cos(a) * r), round(math.sin(a) * r), size=rng.choice([1, 2, 2, 3]))
+    # lampadaires autour de la place
+    for a in range(0, 360, 30):
+        x = round(math.cos(math.radians(a + 15)) * 22)
+        z = round(math.sin(math.radians(a + 15)) * 22)
+        lamp(x, z, 4)
+    sign(0, 1, 25, ["JOYEUX NOEL", "Calendrier : /noel", "Defis de Noel : /defis", "Menus : touche Echap"], rot=8)
+
+
+def rink():
+    cx, cz, a, b = 58, 0, 26, 16
+    for x in range(cx - a - 3, cx + a + 4):
+        for z in range(cz - b - 3, cz + b + 4):
+            e = ((x - cx) / a) ** 2 + ((z - cz) / b) ** 2
+            if e <= 1:
+                put(x, 0, z, "minecraft:packed_ice" if (x + z) % 7 else "minecraft:blue_ice")
+                for y in range(1, 6):
+                    V.pop((x, y, z), None)
+            elif e <= 1.32:
+                put(x, 0, z, rng.choice(PAVE))
+    # barriere : contour de l'ellipse, entree a l'ouest
+    for t in range(0, 720):
+        ang = math.radians(t / 2)
+        x = round(cx + math.cos(ang) * (a + 1))
+        z = round(cz + math.sin(ang) * (b + 1))
+        if x < cx - a + 2 and abs(z - cz) <= 2:
+            continue
+        put(x, 1, z, "minecraft:spruce_fence")
+    for t in range(0, 360, 20):
+        ang = math.radians(t)
+        x = round(cx + math.cos(ang) * (a + 3))
+        z = round(cz + math.sin(ang) * (b + 3))
+        if not (x < cx - a + 2 and abs(z - cz) <= 4):
+            lamp(x, z, 3)
+    # petit sapin au milieu de la patinoire
+    disc(cx, cz, 3, "minecraft:snow_block")
+    tree(cx, cz, 12, 4, lights=0.12)
+    sign(cx - a - 3, 1, cz + 5, ["PATINOIRE", "Glace glissante", "Bonne glisse !"], rot=4)
+
+
+def parkour():
+    """Spirale qui monte autour d'un sapin, de y=1 a ~22, puis plateforme d'arrivee."""
+    global PARKOUR_END
+    cx, cz = -58, 0
+    disc(cx, cz, 30, lambda: "minecraft:snow_block" if rng.random() < 0.8 else "minecraft:powder_snow" if False else "minecraft:snow_block")
+    tree(cx, cz, 30, 8, lights=0.1)
+    mats = ["minecraft:spruce_planks", "minecraft:snow_block", "minecraft:packed_ice", "minecraft:red_concrete",
+            "minecraft:white_concrete", "minecraft:spruce_planks"]
+    ang = 0.0
+    r = 24.0
+    y = 1
+    pts = []
+    for i in range(46):
+        x = round(cx + math.cos(ang) * r)
+        z = round(cz + math.sin(ang) * r)
+        pts.append((x, y, z))
+        # saut de ~3 blocs entre les centres, monte d'un bloc un saut sur deux
+        ang += 3.1 / r
+        r -= 0.28
+        if i % 2 == 1:
+            y += 1
+    for i, (x, y, z) in enumerate(pts):
+        m = mats[i % len(mats)]
+        size = 2 if i % 5 else 1
+        for dx in range(size):
+            for dz in range(size):
+                put(x + dx, y, z + dz, m)
+                # pilier en sucre d'orge sous la plateforme
+                if dx == 0 and dz == 0:
+                    for py in range(1, y):
+                        put(x, py, z, "minecraft:red_concrete" if (py // 2) % 2 else "minecraft:white_concrete")
+        if i % 6 == 3:
+            put(x, y + 1, z, "minecraft:lantern")
+    ex, ey, ez = pts[-1]
+    # arrivee 5x5 doree
+    for dx in range(-2, 3):
+        for dz in range(-2, 3):
+            put(ex + dx, ey, ez + dz, "minecraft:gold_block" if (dx + dz) % 2 == 0 else "minecraft:red_concrete")
+    for (dx, dz) in [(-2, -2), (2, -2), (-2, 2), (2, 2)]:
+        lamp(ex + dx, ez + dz, 0)
+        put(ex + dx, ey + 1, ez + dz, "minecraft:lantern")
+    gift(ex - 1, ez - 1, 1)
+    PARKOUR_END = (ex, ey + 1, ez)
+    sx, sy, sz = pts[0]
+    sign(sx + 2, 1, sz + 3, ["PARCOURS DE NOEL", "Atteins le sommet", "Recompense 1 fois", "par jour"], rot=4)
+
+
+def market():
+    labels = [["CAISSES", "Echap > CAISSES", "Caisse de Noel", "en jeu"],
+              ["LOADOUT", "Echap > LOADOUT"],
+              ["DEFIS", "/defis", "2 defis de Noel", "par jour"],
+              ["CALENDRIER", "/noel", "1 cadeau par jour"],
+              ["PARRAINAGE", "/parrainage", "Invite un ami"],
+              ["SERIES", "Echap > SERIES"]]
+    roofs = ["red", "green", "red", "green", "red", "green"]
+    for i, lab in enumerate(labels):
+        x0 = -40 + i * 13
+        chalet(x0, -62, 9, 6, roofs[i], label=lab)
+    path(-44, -53, 44, -53, 2)
+    lamps_along(-44, -53, 44, -53, 4, 9)
+
+
+def spawn_area():
+    disc(0, 84, 8, lambda: rng.choice(PAVE))
+    for a in range(0, 360, 4):
+        put(round(math.cos(math.radians(a)) * 8), 0, 84 + round(math.sin(math.radians(a)) * 8), "minecraft:polished_deepslate")
+    # arche
+    for y in range(1, 8):
+        for x in (-5, 5):
+            put(x, y, 76, "minecraft:red_concrete" if (y // 2) % 2 else "minecraft:white_concrete")
+    for x in range(-5, 6):
+        put(x, 8, 76, "minecraft:spruce_planks")
+        put(x, 9, 76, "minecraft:snow_block")
+        if x % 2 == 0:
+            put(x, 7, 76, "minecraft:lantern[hanging=true]") if abs(x) < 5 else None
+    sign(0, 1, 79, ["FALLEN LEGION", "Joyeux Noel !", "Event jusqu'au 6/01"], rot=8)
+    snowman(-7, 78)
+    snowman(7, 78)
+
+
+def border():
+    # rangee de sapins le long du bord
+    for t in range(-92, 93, 9):
+        for (x, z) in [(t, -93), (t, 92), (-93, t), (92, t)]:
+            tree(x + rng.randint(-2, 2), z + rng.randint(-2, 2), rng.randint(9, 15), rng.randint(3, 4), lights=0.03 if rng.random() < 0.5 else 0)
+    # quelques sapins et bonshommes disperses
+    for _ in range(26):
+        x, z = rng.randint(-85, 85), rng.randint(-85, 85)
+        if (abs(x) < 30 and abs(z) < 30) or (x > 25 and abs(z) < 24) or (x < -24 and abs(z) < 34) or z < -48 or (abs(x) < 10 and z > 70):
+            continue
+        if any((x + dx, 1, z + dz) in V for dx in (-3, 0, 3) for dz in (-3, 0, 3)):
+            continue
+        if rng.random() < 0.8:
+            tree(x, z, rng.randint(8, 13), 3)
+        else:
+            snowman(x, z)
+
+
+def build():
+    plaza()
+    path(0, 24, 0, 76, 2)
+    lamps_along(0, 24, 0, 76, 4)
+    path(24, 0, 30, 0, 2)
+    lamps_along(24, 0, 30, 0, 4)
+    path(-24, 0, -30, 0, 1)
+    path(0, -24, 0, -53, 2)
+    lamps_along(0, -24, 0, -53, 4)
+    rink()
+    parkour()
+    market()
+    spawn_area()
+    border()
+
+
+# ---------------------------------------------------------------- sortie
+
+def w(x, y, z):
+    return f"{CX + x} {CY + y} {CZ + z}"
+
+
+def runs(cells):
+    """Cellules -> commandes fill/setblock (fusion par lignes en x)."""
+    out = []
+    by_row = {}
+    for (x, y, z), b in cells.items():
+        by_row.setdefault((y, z), []).append((x, b))
+    for (y, z), row in sorted(by_row.items()):
+        row.sort()
+        i = 0
+        while i < len(row):
+            x0, b = row[i]
+            j = i
+            while j + 1 < len(row) and row[j + 1][0] == row[j][0] + 1 and row[j + 1][1] == b:
+                j += 1
+            x1 = row[j][0]
+            if "{" in b or x0 == x1:
+                for x in range(x0, x1 + 1):
+                    out.append(f"setblock {w(x, y, z)} {b}")
+            else:
+                out.append(f"fill {w(x0, y, z)} {w(x1, y, z)} {b}")
+            i = j + 1
+    return out
+
+
+def chunked_fill(y0, y1, block):
+    cmds = []
+    for x in range(-HALF, HALF, 16):
+        for z in range(-HALF, HALF, 16):
+            cmds.append(f"fill {w(x, y0, z)} {w(min(x + 15, HALF - 1), y1, min(z + 15, HALF - 1))} {block}")
+    return cmds
+
+
+def write():
+    build()
+    fn = ROOT / "data" / "noel" / "functions"
+    if fn.exists():
+        for f in fn.glob("*.mcfunction"):
+            f.unlink()
+    fn.mkdir(parents=True, exist_ok=True)
+    (ROOT / "pack.mcmeta").write_text('{"pack":{"pack_format":15,"description":"Fallen Legion : spawn de Noel"}}\n')
+    stages = []
+    # 1. on degage le volume et on pose le socle
+    stages.append(["forceload add %d %d %d %d" % (CX - HALF, CZ - HALF, CX + HALF - 1, CZ + HALF - 1)])
+    stages.append(chunked_fill(1, 63, "minecraft:air"))
+    stages.append(chunked_fill(-6, -1, "minecraft:stone") + chunked_fill(0, 0, "minecraft:snow_block")
+                  + [c.replace("fill ", "fillbiome ", 1).replace("minecraft:biome", "minecraft:snowy_plains")
+                     for c in chunked_fill(-8, 64, "minecraft:biome")])
+    # mur invisible
+    wall = []
+    for a, b in [((-HALF, -HALF), (HALF - 1, -HALF)), ((-HALF, HALF - 1), (HALF - 1, HALF - 1)),
+                 ((-HALF, -HALF), (-HALF, HALF - 1)), ((HALF - 1, -HALF), (HALF - 1, HALF - 1))]:
+        wall.append(f"fill {w(a[0], 1, a[1])} {w(b[0], 24, b[1])} minecraft:barrier")
+    stages.append(wall)
+    # 2. decor, par tranches de hauteur (signes et lanternes en dernier)
+    late = {k: v for k, v in V.items() if "sign" in v or "lantern" in v or "carpet" in v or "end_rod" in v}
+    early = {k: v for k, v in V.items() if k not in late}
+    # pas de neige au sol sous les chemins : le sol y=0 vient de V
+    cmds = runs(early)
+    part = 2500
+    for i in range(0, len(cmds), part):
+        stages.append(cmds[i:i + part])
+    stages.append(runs(late))
+    ex, ey, ez = PARKOUR_END
+    stages.append(["setworldspawn %s" % w(*SPAWN) if False else "say [Noel] Spawn de Noel construit.",
+                   "forceload remove %d %d %d %d" % (CX - HALF, CZ - HALF, CX + HALF - 1, CZ + HALF - 1)])
+    names = []
+    for i, s in enumerate(stages):
+        name = f"stage{i:02d}"
+        names.append(name)
+        (fn / f"{name}.mcfunction").write_text("\n".join(s) + "\n")
+    build_fn = ["say [Noel] Construction du spawn de Noel (%d etapes, ~%d s)..." % (len(names), len(names) * 2)]
+    for i, n in enumerate(names):
+        build_fn.append(f"schedule function noel:{n} {1 + i * 40}t append")
+    (fn / "build.mcfunction").write_text("\n".join(build_fn) + "\n")
+    sx, sy, sz = SPAWN
+    (fn / "tp.mcfunction").write_text(f"tp @s {w(sx, sy, sz)} 180 0\n")
+    total = sum(len(s) for s in stages)
+    print(f"{len(stages)} etapes, {total} commandes, {len(V)} blocs de decor")
+    print(f"spawn {w(*SPAWN)}  arrivee parcours {w(ex, ey, ez)}")
+    for f in sorted(fn.glob("*.mcfunction")):
+        print(f.name, f.stat().st_size)
+
+
+def preview(png):
+    from PIL import Image
+    colors = {
+        "snow_block": (240, 244, 250), "spruce_leaves": (46, 84, 52), "stone_bricks": (128, 128, 128),
+        "cracked_stone_bricks": (115, 115, 115), "polished_andesite": (140, 142, 140), "polished_deepslate": (60, 60, 66),
+        "packed_ice": (140, 180, 235), "blue_ice": (110, 160, 230), "spruce_planks": (115, 85, 50), "spruce_log": (70, 50, 30),
+        "red_concrete": (150, 30, 30), "white_concrete": (225, 225, 225), "gold_block": (245, 205, 60), "glowstone": (250, 215, 120),
+        "red_wool": (170, 40, 40), "white_wool": (230, 230, 230), "green_wool": (80, 110, 30), "lantern": (255, 190, 90),
+        "spruce_fence": (105, 78, 45), "stripped_spruce_log": (130, 100, 60), "barrel": (120, 90, 50),
+    }
+    top = {}
+    for (x, y, z), b in V.items():
+        if b.endswith(":air"):
+            continue
+        if (x, z) not in top or y > top[(x, z)][0]:
+            top[(x, z)] = (y, b)
+    S = 4
+    img = Image.new("RGB", (HALF * 2 * S, HALF * 2 * S), (240, 244, 250))
+    px = img.load()
+    for (x, z), (y, b) in top.items():
+        if not (-HALF <= x < HALF and -HALF <= z < HALF):
+            continue
+        name = b.split(":")[1].split("[")[0].split("{")[0]
+        c = colors.get(name)
+        if c is None:
+            c = (240, 200, 90) if "light" in name or "lantern" in name else (200, 60, 60) if "wool" in name else (150, 150, 150)
+        shade = 1.0 if y <= 0 else 0.8 + 0.2 * min(1, y / 40)
+        c = tuple(min(255, int(v * shade)) for v in c)
+        for i in range(S):
+            for j in range(S):
+                px[(x + HALF) * S + i, (z + HALF) * S + j] = c
+    img.save(png)
+
+
+def iso_view(png, colors):
+    from PIL import Image, ImageDraw
+    S = 3
+    W, H = 1400, 1000
+    img = Image.new("RGB", (W, H), (14, 22, 38))
+    d = ImageDraw.Draw(img)
+    ox, oy = W // 2, 330
+
+    def pt(x, y, z):
+        return (ox + (x - z) * S * 1.0, oy + (x + z) * S * 0.5 - y * S * 1.15)
+
+    # sol
+    d.polygon([pt(-HALF, 0, -HALF), pt(HALF, 0, -HALF), pt(HALF, 0, HALF), pt(-HALF, 0, HALF)], fill=(236, 240, 248))
+    d.polygon([pt(-HALF, 0, HALF), pt(HALF, 0, HALF), pt(HALF, -6, HALF), pt(-HALF, -6, HALF)], fill=(110, 110, 118))
+    d.polygon([pt(HALF, 0, -HALF), pt(HALF, 0, HALF), pt(HALF, -6, HALF), pt(HALF, -6, -HALF)], fill=(85, 85, 92))
+    cells = sorted(((x, y, z, b) for (x, y, z), b in V.items() if not b.endswith(":air")), key=lambda c: (c[0] + c[2], c[1]))
+    for x, y, z, b in cells:
+        name = b.split(":")[1].split("[")[0].split("{")[0]
+        c = colors.get(name) or ((240, 200, 90) if "light" in name or "lantern" in name else (200, 60, 60) if "wool" in name else (150, 150, 150))
+        if y == 0 and name in ("snow_block",):
+            continue
+        top = [pt(x, y + 1, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]
+        left = [pt(x, y + 1, z + 1), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1), pt(x, y, z + 1)]
+        right = [pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y, z)]
+        d.polygon(left, fill=tuple(int(v * 0.72) for v in c))
+        d.polygon(right, fill=tuple(int(v * 0.85) for v in c))
+        d.polygon(top, fill=c)
+    img.save(png)
+
+
+COLORS = {
+    "snow_block": (240, 244, 250), "spruce_leaves": (46, 84, 52), "stone_bricks": (128, 128, 128),
+    "cracked_stone_bricks": (115, 115, 115), "polished_andesite": (140, 142, 140), "polished_deepslate": (60, 60, 66),
+    "packed_ice": (140, 180, 235), "blue_ice": (110, 160, 230), "spruce_planks": (115, 85, 50), "spruce_log": (70, 50, 30),
+    "red_concrete": (150, 30, 30), "white_concrete": (225, 225, 225), "gold_block": (245, 205, 60), "glowstone": (250, 215, 120),
+    "red_wool": (170, 40, 40), "white_wool": (230, 230, 230), "green_wool": (80, 110, 30), "lantern": (255, 190, 90),
+    "spruce_fence": (105, 78, 45), "stripped_spruce_log": (130, 100, 60), "barrel": (120, 90, 50),
+    "ochre_froglight": (250, 220, 140), "pearlescent_froglight": (245, 220, 240), "verdant_froglight": (220, 245, 200),
+    "shroomlight": (240, 150, 70), "sea_lantern": (200, 230, 230), "carved_pumpkin": (200, 120, 30),
+}
+
+if __name__ == "__main__":
+    write()
+    if len(sys.argv) > 2 and sys.argv[1] == "--preview":
+        preview(sys.argv[2])
+        iso_view(sys.argv[2].replace(".png", "_iso.png"), COLORS)

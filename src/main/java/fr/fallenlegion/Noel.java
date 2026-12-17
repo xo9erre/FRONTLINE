@@ -57,6 +57,11 @@ public final class Noel {
         public String timezone = "Europe/Paris";
         public String crateId = "noel";
         public List<Gift> gifts = new ArrayList<>(defaults());
+        /** Arrivee du parcours du spawn de Noel "x y z" (overworld) ; vide = pas de recompense. */
+        public String parkourEnd = "2938 124 3011";
+        public int parkourXp = 500;
+        /** Caisse en plus a l'arrivee ; vide = aucune. */
+        public String parkourCrate = "";
     }
 
     private static List<Gift> defaults() {
@@ -80,6 +85,8 @@ public final class Noel {
         public Map<String, Integer> opened = new HashMap<>();
         /** uuid -> dernier jour ouvert (yyyy-mm-dd). */
         public Map<String, String> lastDay = new HashMap<>();
+        /** uuid -> dernier jour ou le parcours a ete recompense. */
+        public Map<String, String> parkour = new HashMap<>();
     }
 
     private static Config config = new Config();
@@ -156,8 +163,41 @@ public final class Noel {
         if (!active()) {
             return;
         }
+        int[] end = parkourEnd();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             open(p);
+            if (end != null && p.level().dimension() == net.minecraft.world.level.Level.OVERWORLD
+                    && Math.abs(p.getX() - (end[0] + 0.5)) <= 2.6 && Math.abs(p.getZ() - (end[2] + 0.5)) <= 2.6
+                    && p.getY() >= end[1] - 0.5 && p.getY() <= end[1] + 2.5) {
+                parkour(p);
+            }
+        }
+    }
+
+    private static int[] parkourEnd() {
+        try {
+            String[] a = config.parkourEnd.trim().split("[ ,]+");
+            return new int[] {Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2])};
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static synchronized void parkour(ServerPlayer p) {
+        String key = p.getUUID().toString();
+        String today = today().toString();
+        if (today.equals(data.parkour.get(key))) {
+            return;
+        }
+        data.parkour.put(key, today);
+        dirty = true;
+        Chat.send(p, Chat.Tag.NOEL, Chat.text("Parcours de Noël terminé ! ").append(Chat.hl(Chat.Tag.NOEL, "+" + config.parkourXp + " XP"))
+                .append(Chat.text(" (une fois par jour)")));
+        if (config.parkourXp > 0) {
+            Grants.xp(p, config.parkourXp);
+        }
+        if (config.parkourCrate != null && !config.parkourCrate.isBlank()) {
+            Crates.give(p, config.parkourCrate, "parcours de Noël");
         }
     }
 
@@ -231,6 +271,9 @@ public final class Noel {
         }
         if (data.lastDay == null) {
             data.lastDay = new HashMap<>();
+        }
+        if (data.parkour == null) {
+            data.parkour = new HashMap<>();
         }
     }
 
