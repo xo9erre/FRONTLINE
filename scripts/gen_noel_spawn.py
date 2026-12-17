@@ -28,8 +28,128 @@ rng = random.Random(25)
 V = {}  # (x, y, z) local -> bloc
 
 
+BASE = 0  # hauteur du sol sous l'objet en cours (relief)
+
+
 def put(x, y, z, b):
-    V[(x, y, z)] = b
+    V[(x, y + BASE, z)] = b
+
+
+# ---------------------------------------------------------------- relief
+
+MOUNT = (-61, 63, 35, 46)  # centre x, z, rayon, hauteur
+# zones gardees a plat (sol y=0) : rectangles (x1, z1, x2, z2) et cercles (x, z, r)
+FLAT_RECTS = [(-3, 20, 3, 78), (20, -3, 34, 3), (-34, -2, -20, 2), (-3, -56, 3, -20), (-48, -82, 48, -50),
+              (28, -22, 90, 22), (42, 49, 75, 71), (53, -86, 66, -76), (-78, -86, -65, -76), (-38, 38, -26, 48)]
+FLAT_CIRCLES = [(0, 0, 27), (-58, 0, 32), (0, 84, 11), (66, -66, 6), (48, -66, 5), (-62, -64, 6), (-22, 58, 6), (-20, 74, 5)]
+H = {}
+TRAIL = set()
+
+
+def _dist_flat(x, z):
+    d = 1e9
+    for (x1, z1, x2, z2) in FLAT_RECTS:
+        dx = max(x1 - x, 0, x - x2)
+        dz = max(z1 - z, 0, z - z2)
+        d = min(d, math.hypot(dx, dz))
+    for (cx, cz, r) in FLAT_CIRCLES:
+        d = min(d, max(0.0, math.hypot(x - cx, z - cz) - r))
+    return d
+
+
+def relief():
+    """Plaines douces (0 a 4 blocs) + montagne au sud-ouest ; a plat sous les constructions."""
+    waves = [(rng.uniform(0.02, 0.06), rng.uniform(0.02, 0.06), rng.uniform(0, 6.3), rng.uniform(0.6, 1.2)) for _ in range(5)]
+    mx, mz, mr, mh = MOUNT
+    for x in range(-HALF, HALF):
+        for z in range(-HALF, HALF):
+            mask = min(1.0, _dist_flat(x, z) / 9.0)
+            mask = mask * mask * (3 - 2 * mask)
+            edge = min(1.0, (HALF - 2 - max(abs(x + 0.5), abs(z + 0.5))) / 6.0)
+            n = sum(a * math.sin(x * fx + z * fz + ph) for (fx, fz, ph, a) in waves)
+            plain = max(0.0, 1.6 + n)  # ~0..4
+            d = math.hypot(x - mx, z - mz) / mr
+            m = 0.0
+            if d < 1:
+                rough = 1 + 0.12 * math.sin(x * 0.4 + z * 0.3) + 0.08 * math.sin(z * 0.7 - x * 0.2)
+                m = mh * (1 - d) ** 1.35 * rough
+            H[(x, z)] = int(round(max(plain * mask * max(edge, 0), m * max(mask, 0.0) if d < 1 else 0)))
+
+
+def height(x, z):
+    return H.get((x, z), 0)
+
+
+def on(x, z):
+    global BASE
+    BASE = height(x, z)
+
+
+def terrain():
+    """Pose le sol en relief (avant le decor, qui l'ecrase)."""
+    global BASE
+    BASE = 0
+    for (x, z), h in H.items():
+        if h <= 0:
+            continue
+        steep = max(abs(h - height(x + dx, z + dz)) for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        for y in range(1, h + 1):
+            if (x, y, z) in V:
+                continue
+            if y == h:
+                b = "minecraft:stone" if steep >= 3 and h < 26 else "minecraft:snow_block"
+            elif y >= h - 2:
+                b = "minecraft:andesite" if steep >= 2 else "minecraft:dirt"
+            else:
+                b = "minecraft:stone"
+            V[(x, y, z)] = b
+
+
+def mountain_trail():
+    """Sentier en spirale jusqu'au belvedere du sommet."""
+    global BASE
+    BASE = 0
+    mx, mz, mr, mh = MOUNT
+    ang0 = math.atan2(40 - MOUNT[1], -30 - MOUNT[0])  # pied cote est-nord-est (vers le spawn)
+    steps = 520
+    last = None
+    for i in range(steps):
+        p = i / steps
+        r = (mr - 4) * (1 - p) + 3.5 * p
+        a = ang0 - p * 2 * math.pi * 1.6
+        x = round(mx + math.cos(a) * r)
+        z = round(mz + math.sin(a) * r)
+        if (x, z) == last:
+            continue
+        last = (x, z)
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                h = height(x + dx, z + dz)
+                TRAIL.add((x + dx, z + dz))
+                if h > 0:
+                    V[(x + dx, h, z + dz)] = rng.choice(["minecraft:cobblestone", "minecraft:gravel", "minecraft:stone_bricks"])
+                    for y in range(h + 1, h + 3):
+                        V.pop((x + dx, y, z + dz), None)
+        if i % 30 == 15:
+            on(x + 2, z + 2)
+            lamp(x + 2, z + 2, 2)
+    # belvedere : sommet aplani
+    top = height(mx, mz)
+    for x in range(mx - 5, mx + 6):
+        for z in range(mz - 5, mz + 6):
+            if math.hypot(x - mx, z - mz) <= 5:
+                for y in range(top + 1, top + 8):
+                    V.pop((x, y, z), None)
+                V[(x, top, z)] = "minecraft:stone_bricks" if math.hypot(x - mx, z - mz) < 4 else "minecraft:polished_andesite"
+                if 4.4 < math.hypot(x - mx, z - mz) <= 5:
+                    V[(x, top + 1, z)] = "minecraft:spruce_fence"
+    BASE = top
+    tree(mx, mz - 1, 9, 3, lights=0.15)
+    star(mx, BASE + 9, mz - 1) if False else None
+    lamp(mx + 3, mz + 3, 2)
+    lamp(mx - 3, mz + 3, 2)
+    sign(mx, 1, mz + 3, ["BELVEDERE", "Vue sur tout", "le spawn"], rot=8)
+    BASE = 0
 
 
 def leaves():
@@ -266,7 +386,8 @@ def pond(cx, cz, a, b):
 
 
 def free(x, z, r):
-    return not any((x + dx, y, z + dz) in V for dx in range(-r, r + 1, 2) for dz in range(-r, r + 1, 2) for y in (0, 1, 2))
+    return not any((x + dx, y, z + dz) in V for dx in range(-r, r + 1, 2) for dz in range(-r, r + 1, 2)
+                   for y in range(height(x + dx, z + dz) + 1, height(x + dx, z + dz) + 3)) and not (-3 <= x <= 3 and z > 20) and not any((x + dx, z + dz) in TRAIL for dx in range(-r - 1, r + 2) for dz in range(-r - 1, r + 2))
 
 
 def grove(cx, cz, n, spread):
@@ -276,8 +397,10 @@ def grove(cx, cz, n, spread):
         x, z = cx + rng.randint(-spread, spread), cz + rng.randint(-spread, spread)
         if abs(x) > 88 or abs(z) > 88 or not free(x, z, 3):
             continue
+        on(x, z)
         tree(x, z, rng.randint(8, 16), rng.randint(3, 5), lights=0.04 if rng.random() < 0.3 else 0)
         n -= 1
+    on(10 ** 6, 0)
 
 
 def gift_pile(cx, cz):
@@ -433,34 +556,40 @@ def border():
                 z += rng.randint(-2, 2)
                 if row == 1 and not free(x, z, 3):
                     continue
+                on(x, z)
                 tree(x, z, rng.randint(10, 17) - row * 2, rng.randint(3, 5), lights=0.04 if rng.random() < 0.4 else 0)
-    # coins et espaces exterieurs
+    on(10 ** 6, 0)
+    # coins et espaces exterieurs (zones aplanies, voir FLAT_*)
     cabin(55, -84)
     campfire(66, -66)
     gift_pile(48, -66)
     cabin(-76, -84)
     campfire(-62, -64)
-    cabin(-80, 52)
-    campfire(-62, 62)
-    gift_pile(-48, 74)
+    cabin(-36, 40)
+    campfire(-22, 58)
+    gift_pile(-20, 74)
     pond(58, 60, 14, 9)
-    for (x, z) in [(40, 50), (76, 44), (50, 78)]:
-        mound(x, z, rng.randint(4, 6), rng.randint(2, 4))
-    for (x, z) in [(-40, 45), (-76, 30), (30, -36), (-30, -40), (78, -40)]:
-        mound(x, z, rng.randint(3, 5), rng.randint(2, 3))
     lamp(58 - 16, 60, 3)
     lamp(58 + 16, 60, 3)
     sign(58, 1, 71, ["ETANG GELE"], rot=8)
-    for (x, z, n, sp) in [(22, 45, 6, 8), (-22, 45, 6, 8), (28, -32, 4, 6), (-28, -34, 4, 6), (80, 8, 5, 10),
-                          (-82, -10, 0, 0), (40, 80, 5, 8), (-30, 80, 5, 8), (75, -20, 4, 8), (-45, -45, 3, 5),
-                          (45, -42, 3, 5), (20, 66, 3, 5), (-20, 66, 3, 5)]:
+    for (x, z, r, h) in [(40, 30, 5, 3), (78, 40, 5, 3), (30, -36, 4, 2), (-30, -40, 4, 2), (78, -40, 4, 2), (20, 88, 5, 2)]:
+        on(x, z)
+        mound(x, z, r, h)
+    on(10 ** 6, 0)
+    for (x, z, n, sp) in [(22, 45, 6, 8), (28, -32, 4, 6), (-28, -34, 4, 6), (80, 8, 5, 10), (40, 80, 5, 8),
+                          (75, -20, 4, 8), (-45, -45, 3, 5), (45, -42, 3, 5), (20, 66, 3, 5),
+                          # flancs de la montagne
+                          (-40, 70, 5, 6), (-50, 88, 5, 6), (-86, 50, 5, 6), (-80, 80, 4, 5), (-46, 48, 3, 4)]:
         grove(x, z, n, sp)
-    for (x, z) in [(14, 40), (-14, 52), (36, 24), (-38, 40), (70, -50), (-70, 40), (34, 64), (-12, -40)]:
+    for (x, z) in [(14, 40), (-14, 52), (36, 24), (70, -50), (34, 64), (-12, -40), (-14, 88)]:
         if free(x, z, 1):
+            on(x, z)
             snowman(x, z)
+    on(10 ** 6, 0)
 
 
 def build():
+    relief()
     plaza()
     path(0, 24, 0, 76, 2)
     lamps_along(0, 24, 0, 76, 4)
@@ -473,7 +602,9 @@ def build():
     parkour()
     market()
     spawn_area()
+    mountain_trail()
     border()
+    terrain()
 
 
 # ---------------------------------------------------------------- sortie
