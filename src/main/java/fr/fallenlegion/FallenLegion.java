@@ -24,6 +24,7 @@ public class FallenLegion {
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> fr.fallenlegion.client.ClientHooks::init);
         MinecraftForge.EVENT_BUS.addListener(FallenLegion::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(FallenLegion::onServerStarting);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, Armors::onAttributes);
     }
 
     public static void reloadAll() {
@@ -33,6 +34,7 @@ public class FallenLegion {
         Camos.load();
         Challenges.load();
         Noel.load();
+        Armors.load();
         Crates.load();
         Medals.load();
     }

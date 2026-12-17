@@ -145,6 +145,7 @@ public final class StatsEvents {
         StreakDefs.loadData(event.getServer());
         Referrals.loadData(event.getServer());
         Noel.loadData(event.getServer());
+        Armors.onServerStarted(event.getServer());
     }
 
     @SubscribeEvent
@@ -153,6 +154,7 @@ public final class StatsEvents {
         Challenges.saveIfDirty();
         Crates.saveIfDirty();
         Noel.saveIfDirty();
+        Armors.onServerStopped();
     }
 
     @SubscribeEvent
