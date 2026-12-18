@@ -47,7 +47,7 @@ public class FlPauseScreen extends Screen {
 
     /** Haut de la colonne de boutons : centree si la place le permet, sous le titre sinon. */
     private int buttonsTop() {
-        int count = (inMatch() ? 13 : 12) + (CalendarScreen.eventActive() ? 1 : 0);
+        int count = (inMatch() ? 14 : 13) + (CalendarScreen.eventActive() ? 1 : 0);
         int total = count * (BTN_H + BTN_GAP) + 12;
         return Mth.clamp(height / 2 - total / 2 + 24, LOGO_H + 30, 84 + Math.max(0, height / 2 - 180));
     }
@@ -88,7 +88,7 @@ public class FlPauseScreen extends Screen {
         int w = BTN_W;
         Minecraft mc = Minecraft.getInstance();
         // Hauteur des boutons adaptee a l'ecran (echelle d'interface 3 ou 4 : ecran de 270 a 360 de haut).
-        int count = (inMatch() ? 13 : 12) + (CalendarScreen.eventActive() ? 1 : 0);
+        int count = (inMatch() ? 14 : 13) + (CalendarScreen.eventActive() ? 1 : 0);
         int top = buttonsTop();
         btnH = Mth.clamp((height - top - 8 - 12) / count - BTN_GAP, 12, BTN_H);
         int y = top;
@@ -107,6 +107,7 @@ public class FlPauseScreen extends Screen {
         y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
         y = add(x, y, w, "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
         y = add(x, y, w, "PASSE DE SAISON", 0xFFBEF232, () -> mc.setScreen(new PassScreen(this)));
+        y = add(x, y, w, "CLAN", 0xFF8FD14F, () -> mc.setScreen(new ClanScreen(this)));
         y = add(x, y, w, "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
         y = add(x, y, w, "HUD ET RÉGLAGES", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)));
         y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));

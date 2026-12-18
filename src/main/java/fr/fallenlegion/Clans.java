@@ -2,7 +2,8 @@ package fr.fallenlegion;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.brigadier.context.CommandContext;
+import fr.fallenlegion.net.FlNetwork;
+import fr.fallenlegion.net.S2CClan;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -13,7 +14,6 @@ import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
@@ -25,7 +25,7 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 /**
  * Clans : tag de 2 a 4 caracteres (affiche dans le Tab), 8 membres, creation gratuite, invitation par le chef.
  * Classement des clans sur les victoires (puis les kills) de leurs membres depuis leur arrivee.
- * Commandes : /clan creer|inviter|rejoindre|quitter|exclure|chef|dissoudre|info|top|chat, /cc <message>.
+ * Tout passe par le menu CLAN (menu Echap ou /clan) ; /cc <message> reste un raccourci de chat de clan.
  * Donnees : config/fallenlegion/clans-data.json.
  */
 public final class Clans {
@@ -55,8 +55,8 @@ public final class Clans {
 
     private static Data data;
     private static boolean dirty;
-    /** invite (uuid) -> {tag, expiration}. */
-    private static final Map<UUID, Map.Entry<String, Long>> INVITES = new HashMap<>();
+    /** invite (uuid) -> invitations en attente (plusieurs clans possibles). */
+    private static final Map<UUID, List<Invite>> INVITES = new HashMap<>();
 
     private static synchronized Data data() {
         if (data == null) {
@@ -108,45 +108,149 @@ public final class Clans {
         }
     }
 
-    // ------------------------------------------------------------------ commandes
+    // ------------------------------------------------------------------ menu
 
+    /** /clan ouvre le menu ; /cc reste un raccourci de chat de clan. Tout le reste passe par le menu. */
     public static void register(CommandDispatcher<CommandSourceStack> d) {
-        d.register(Commands.literal("clan")
-                .executes(c -> info(c, null))
-                .then(Commands.literal("creer")
-                        .then(Commands.argument("tag", StringArgumentType.word())
-                                .then(Commands.argument("nom", StringArgumentType.greedyString()).executes(Clans::create))))
-                .then(Commands.literal("inviter")
-                        .then(Commands.argument("joueur", EntityArgument.player()).executes(Clans::invite)))
-                .then(Commands.literal("rejoindre")
-                        .then(Commands.argument("tag", StringArgumentType.word()).executes(Clans::join)))
-                .then(Commands.literal("quitter").executes(Clans::leave))
-                .then(Commands.literal("exclure")
-                        .then(Commands.argument("pseudo", StringArgumentType.word()).executes(Clans::kick)))
-                .then(Commands.literal("chef")
-                        .then(Commands.argument("joueur", EntityArgument.player()).executes(Clans::promote)))
-                .then(Commands.literal("dissoudre").executes(Clans::disband))
-                .then(Commands.literal("info")
-                        .executes(c -> info(c, null))
-                        .then(Commands.argument("tag", StringArgumentType.word()).executes(c -> info(c, StringArgumentType.getString(c, "tag")))))
-                .then(Commands.literal("top").executes(Clans::top))
-                .then(Commands.literal("chat")
-                        .then(Commands.argument("message", StringArgumentType.greedyString()).executes(Clans::chat))));
+        d.register(Commands.literal("clan").executes(c -> {
+            send(c.getSource().getPlayerOrException(), "", true, true);
+            return 1;
+        }));
         d.register(Commands.literal("cc")
-                .then(Commands.argument("message", StringArgumentType.greedyString()).executes(Clans::chat)));
+                .then(Commands.argument("message", StringArgumentType.greedyString()).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    String err = chat(p, StringArgumentType.getString(c, "message"));
+                    if (err != null) {
+                        fail(p, err);
+                    }
+                    return 1;
+                })));
+    }
+
+    /** Action recue du menu. Chaque action renvoie l'etat a jour avec un message. */
+    public static void handle(ServerPlayer p, String action, String a, String b) {
+        String err;
+        String okMsg = "";
+        switch (action) {
+            case "open" -> {
+                send(p, "", true, false);
+                return;
+            }
+            case "create" -> {
+                err = create(p, a, b);
+                okMsg = "Clan créé. Invite tes amis depuis l'onglet GESTION.";
+            }
+            case "invite" -> {
+                err = invite(p, a);
+                okMsg = "Invitation envoyée à " + a + " (5 min).";
+            }
+            case "accept" -> {
+                err = join(p, a);
+                okMsg = "Bienvenue dans [" + a.toUpperCase(Locale.ROOT) + "].";
+            }
+            case "decline" -> {
+                synchronized (Clans.class) {
+                    List<Invite> l = INVITES.get(p.getUUID());
+                    if (l != null) {
+                        l.removeIf(i -> i.tag.equalsIgnoreCase(a));
+                    }
+                }
+                err = null;
+                okMsg = "Invitation refusée.";
+            }
+            case "leave" -> {
+                err = leave(p);
+                okMsg = "Tu as quitté le clan.";
+            }
+            case "kick" -> {
+                err = kick(p, a);
+                okMsg = a + " a été exclu.";
+            }
+            case "lead" -> {
+                err = promote(p, a);
+                okMsg = a + " est le nouveau chef.";
+            }
+            case "disband" -> {
+                err = disband(p);
+                okMsg = "Clan dissous.";
+            }
+            case "chat" -> {
+                err = chat(p, b);
+                okMsg = "";
+            }
+            default -> {
+                return;
+            }
+        }
+        send(p, err != null ? err : okMsg, err == null, false);
+    }
+
+    private record Invite(String tag, String from, long expires) {
+    }
+
+    /** Etat du menu pour ce joueur. */
+    public static void send(ServerPlayer p, String message, boolean ok, boolean open) {
+        S2CClan s = new S2CClan();
+        s.open = open;
+        s.message = message == null ? "" : message;
+        s.ok = ok;
+        s.max = MAX_MEMBERS;
+        MinecraftServer server = p.getServer();
+        synchronized (Clans.class) {
+            Clan c = of(p.getUUID());
+            List<Clan> rk = ranking();
+            if (c != null) {
+                s.tag = c.tag;
+                s.name = c.name;
+                s.leader = c.leader.equals(p.getUUID().toString());
+                s.rank = rk.indexOf(c) + 1;
+                s.wins = c.wins;
+                s.kills = c.kills;
+                for (String m : c.members) {
+                    boolean online = server != null && server.getPlayerList().getPlayer(UUID.fromString(m)) != null;
+                    s.members.add(new S2CClan.Member(name(m), online, m.equals(c.leader)));
+                }
+            } else {
+                List<Invite> l = INVITES.get(p.getUUID());
+                if (l != null) {
+                    l.removeIf(i -> i.expires < System.currentTimeMillis() || !data().clans.containsKey(i.tag));
+                    for (Invite i : l) {
+                        Clan ic = data().clans.get(i.tag);
+                        s.invites.add(new S2CClan.Invite(i.tag, ic.name, i.from));
+                    }
+                }
+            }
+            for (int i = 0; i < Math.min(10, rk.size()); i++) {
+                Clan t = rk.get(i);
+                s.top.add(new S2CClan.Top(t.tag, t.name, t.members.size(), t.wins, t.kills));
+            }
+            if (s.leader && server != null) {
+                for (ServerPlayer o : server.getPlayerList().getPlayers()) {
+                    if (o != p && of(o.getUUID()) == null && s.free.size() < 100) {
+                        s.free.add(o.getGameProfile().getName());
+                    }
+                }
+            }
+        }
+        FlNetwork.sendTo(p, s);
+    }
+
+    /** Rafraichit le menu des autres joueurs concernes (s'ils l'ont ouvert ; sinon le client ignore). */
+    private static void refreshMenus(MinecraftServer server, Iterable<String> uuids) {
+        for (String m : uuids) {
+            ServerPlayer o = server.getPlayerList().getPlayer(UUID.fromString(m));
+            if (o != null) {
+                send(o, "", true, false);
+            }
+        }
     }
 
     private static MutableComponent pre() {
         return Component.literal("[CLAN] ").withStyle(s -> s.withColor(COLOR).withBold(true));
     }
 
-    private static void say(ServerPlayer p, String msg) {
-        p.sendSystemMessage(pre().append(Component.literal(msg).withStyle(ChatFormatting.WHITE)));
-    }
-
-    private static int fail(ServerPlayer p, String msg) {
+    private static void fail(ServerPlayer p, String msg) {
         p.sendSystemMessage(pre().append(Component.literal(msg).withStyle(ChatFormatting.RED)));
-        return 0;
     }
 
     private static void toMembers(MinecraftServer server, Clan c, Component msg) {
@@ -156,6 +260,10 @@ public final class Clans {
                 o.sendSystemMessage(msg);
             }
         }
+    }
+
+    private static Component note(String msg) {
+        return pre().append(Component.literal(msg).withStyle(ChatFormatting.WHITE));
     }
 
     private static void refreshTab(MinecraftServer server, String uuid) {
@@ -170,22 +278,25 @@ public final class Clans {
         return n == null ? uuid.substring(0, 8) : n;
     }
 
-    private static int create(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        String tag = StringArgumentType.getString(ctx, "tag").toUpperCase(Locale.ROOT);
-        String nom = StringArgumentType.getString(ctx, "nom").trim();
+    private static boolean isLeader(Clan c, ServerPlayer p) {
+        return c != null && c.leader.equals(p.getUUID().toString());
+    }
+
+    private static String create(ServerPlayer p, String tagIn, String nomIn) {
+        String tag = tagIn.trim().toUpperCase(Locale.ROOT);
+        String nom = nomIn.trim();
         if (!tag.matches("[A-Z0-9]{2,4}")) {
-            return fail(p, "Le tag fait 2 à 4 lettres ou chiffres (ex. FLG).");
+            return "Le tag fait 2 à 4 lettres ou chiffres (ex. FLG).";
         }
         if (nom.isEmpty() || nom.length() > 24) {
-            return fail(p, "Le nom fait 1 à 24 caractères.");
+            return "Le nom fait 1 à 24 caractères.";
         }
         synchronized (Clans.class) {
             if (of(p.getUUID()) != null) {
-                return fail(p, "Tu es déjà dans un clan : /clan quitter d'abord.");
+                return "Tu es déjà dans un clan.";
             }
             if (data().clans.containsKey(tag)) {
-                return fail(p, "Le tag " + tag + " est déjà pris.");
+                return "Le tag " + tag + " est déjà pris.";
             }
             Clan c = new Clan();
             c.tag = tag;
@@ -195,54 +306,61 @@ public final class Clans {
             c.created = System.currentTimeMillis();
             data().clans.put(tag, c);
             data().names.put(c.leader, p.getGameProfile().getName());
+            INVITES.remove(p.getUUID());
             dirty = true;
         }
         p.refreshTabListName();
-        say(p, "Clan [" + tag + "] " + nom + " créé. Invite tes amis : /clan inviter <joueur>.");
-        return 1;
+        return null;
     }
 
-    private static int invite(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        ServerPlayer t = EntityArgument.getPlayer(ctx, "joueur");
+    private static String invite(ServerPlayer p, String who) {
+        ServerPlayer t = p.getServer().getPlayerList().getPlayerByName(who.trim());
         Clan c = of(p.getUUID());
-        if (c == null || !c.leader.equals(p.getUUID().toString())) {
-            return fail(p, "Seul le chef d'un clan peut inviter.");
+        if (!isLeader(c, p)) {
+            return "Seul le chef du clan peut inviter.";
+        }
+        if (t == null) {
+            return who + " n'est pas connecté.";
+        }
+        if (t == p) {
+            return "Tu ne peux pas t'inviter toi-même.";
         }
         if (c.members.size() >= MAX_MEMBERS) {
-            return fail(p, "Clan complet (" + MAX_MEMBERS + " membres).");
+            return "Clan complet (" + MAX_MEMBERS + " membres).";
         }
         if (of(t.getUUID()) != null) {
-            return fail(p, t.getGameProfile().getName() + " est déjà dans un clan.");
+            return t.getGameProfile().getName() + " est déjà dans un clan.";
         }
         synchronized (Clans.class) {
-            INVITES.put(t.getUUID(), Map.entry(c.tag, System.currentTimeMillis() + INVITE_MS));
+            List<Invite> l = INVITES.computeIfAbsent(t.getUUID(), k -> new ArrayList<>());
+            l.removeIf(i -> i.tag.equals(c.tag));
+            l.add(new Invite(c.tag, p.getGameProfile().getName(), System.currentTimeMillis() + INVITE_MS));
         }
-        say(p, "Invitation envoyée à " + t.getGameProfile().getName() + " (5 min).");
-        t.sendSystemMessage(pre().append(Component.literal(p.getGameProfile().getName() + " t'invite dans [" + c.tag + "] " + c.name + ". ")
-                .withStyle(ChatFormatting.WHITE)).append(Component.literal("[Rejoindre]").withStyle(s -> s.withColor(COLOR).withUnderlined(true)
-                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/clan rejoindre " + c.tag)))));
-        return 1;
+        t.sendSystemMessage(note(p.getGameProfile().getName() + " t'invite dans [" + c.tag + "] " + c.name + ". ")
+                .copy().append(Component.literal("[Ouvrir le menu]").withStyle(s -> s.withColor(COLOR).withUnderlined(true)
+                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/clan")))));
+        send(t, "", true, false);
+        return null;
     }
 
-    private static int join(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        String tag = StringArgumentType.getString(ctx, "tag").toUpperCase(Locale.ROOT);
+    private static String join(ServerPlayer p, String tagIn) {
+        String tag = tagIn.trim().toUpperCase(Locale.ROOT);
         Clan c;
         synchronized (Clans.class) {
-            Map.Entry<String, Long> inv = INVITES.get(p.getUUID());
-            if (inv == null || !inv.getKey().equals(tag) || inv.getValue() < System.currentTimeMillis()) {
-                return fail(p, "Pas d'invitation valide pour [" + tag + "].");
+            List<Invite> l = INVITES.get(p.getUUID());
+            Invite inv = l == null ? null : l.stream().filter(i -> i.tag.equals(tag)).findFirst().orElse(null);
+            if (inv == null || inv.expires < System.currentTimeMillis()) {
+                return "Pas d'invitation valide pour [" + tag + "].";
             }
             if (of(p.getUUID()) != null) {
-                return fail(p, "Tu es déjà dans un clan.");
+                return "Tu es déjà dans un clan.";
             }
             c = data().clans.get(tag);
             if (c == null) {
-                return fail(p, "Ce clan n'existe plus.");
+                return "Ce clan n'existe plus.";
             }
             if (c.members.size() >= MAX_MEMBERS) {
-                return fail(p, "Clan complet (" + MAX_MEMBERS + " membres).");
+                return "Clan complet (" + MAX_MEMBERS + " membres).";
             }
             INVITES.remove(p.getUUID());
             c.members.add(p.getUUID().toString());
@@ -250,17 +368,17 @@ public final class Clans {
             dirty = true;
         }
         p.refreshTabListName();
-        toMembers(p.getServer(), c, pre().append(Component.literal(p.getGameProfile().getName() + " rejoint le clan.").withStyle(ChatFormatting.WHITE)));
-        return 1;
+        toMembers(p.getServer(), c, note(p.getGameProfile().getName() + " rejoint le clan."));
+        refreshMenus(p.getServer(), c.members);
+        return null;
     }
 
-    private static int leave(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
+    private static String leave(ServerPlayer p) {
         Clan c;
         synchronized (Clans.class) {
             c = of(p.getUUID());
             if (c == null) {
-                return fail(p, "Tu n'es dans aucun clan.");
+                return "Tu n'es dans aucun clan.";
             }
             String me = p.getUUID().toString();
             c.members.remove(me);
@@ -273,23 +391,20 @@ public final class Clans {
             dirty = true;
         }
         p.refreshTabListName();
-        say(p, "Tu as quitté [" + c.tag + "].");
         if (!c.members.isEmpty()) {
-            toMembers(p.getServer(), c, pre().append(Component.literal(p.getGameProfile().getName() + " a quitté le clan. Chef : " + name(c.leader) + ".")
-                    .withStyle(ChatFormatting.WHITE)));
+            toMembers(p.getServer(), c, note(p.getGameProfile().getName() + " a quitté le clan. Chef : " + name(c.leader) + "."));
+            refreshMenus(p.getServer(), c.members);
         }
-        return 1;
+        return null;
     }
 
-    private static int kick(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        String who = StringArgumentType.getString(ctx, "pseudo");
+    private static String kick(ServerPlayer p, String who) {
         Clan c;
         String target = null;
         synchronized (Clans.class) {
             c = of(p.getUUID());
-            if (c == null || !c.leader.equals(p.getUUID().toString())) {
-                return fail(p, "Seul le chef peut exclure.");
+            if (!isLeader(c, p)) {
+                return "Seul le chef peut exclure.";
             }
             for (String m : c.members) {
                 if (name(m).equalsIgnoreCase(who)) {
@@ -297,7 +412,7 @@ public final class Clans {
                 }
             }
             if (target == null || target.equals(c.leader)) {
-                return fail(p, who + " n'est pas un membre que tu peux exclure.");
+                return who + " n'est pas un membre que tu peux exclure.";
             }
             c.members.remove(target);
             dirty = true;
@@ -306,37 +421,43 @@ public final class Clans {
         ServerPlayer t = p.getServer().getPlayerList().getPlayer(UUID.fromString(target));
         if (t != null) {
             t.sendSystemMessage(pre().append(Component.literal("Tu as été exclu de [" + c.tag + "].").withStyle(ChatFormatting.RED)));
+            send(t, "", true, false);
         }
-        toMembers(p.getServer(), c, pre().append(Component.literal(name(target) + " a été exclu du clan.").withStyle(ChatFormatting.WHITE)));
-        return 1;
+        toMembers(p.getServer(), c, note(name(target) + " a été exclu du clan."));
+        refreshMenus(p.getServer(), c.members);
+        return null;
     }
 
-    private static int promote(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        ServerPlayer t = EntityArgument.getPlayer(ctx, "joueur");
+    private static String promote(ServerPlayer p, String who) {
         Clan c;
+        String target = null;
         synchronized (Clans.class) {
             c = of(p.getUUID());
-            if (c == null || !c.leader.equals(p.getUUID().toString())) {
-                return fail(p, "Seul le chef peut passer la main.");
+            if (!isLeader(c, p)) {
+                return "Seul le chef peut passer la main.";
             }
-            if (!c.members.contains(t.getUUID().toString())) {
-                return fail(p, t.getGameProfile().getName() + " n'est pas dans ton clan.");
+            for (String m : c.members) {
+                if (name(m).equalsIgnoreCase(who)) {
+                    target = m;
+                }
             }
-            c.leader = t.getUUID().toString();
+            if (target == null || target.equals(c.leader)) {
+                return who + " n'est pas dans ton clan.";
+            }
+            c.leader = target;
             dirty = true;
         }
-        toMembers(p.getServer(), c, pre().append(Component.literal(t.getGameProfile().getName() + " est le nouveau chef.").withStyle(ChatFormatting.WHITE)));
-        return 1;
+        toMembers(p.getServer(), c, note(name(target) + " est le nouveau chef."));
+        refreshMenus(p.getServer(), c.members);
+        return null;
     }
 
-    private static int disband(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
+    private static String disband(ServerPlayer p) {
         Clan c;
         synchronized (Clans.class) {
             c = of(p.getUUID());
-            if (c == null || !c.leader.equals(p.getUUID().toString())) {
-                return fail(p, "Seul le chef peut dissoudre le clan.");
+            if (!isLeader(c, p)) {
+                return "Seul le chef peut dissoudre le clan.";
             }
             data().clans.remove(c.tag);
             dirty = true;
@@ -345,27 +466,8 @@ public final class Clans {
         for (String m : c.members) {
             refreshTab(p.getServer(), m);
         }
-        return 1;
-    }
-
-    private static int info(CommandContext<CommandSourceStack> ctx, String tagArg) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        Clan c = tagArg == null ? of(p.getUUID()) : data().clans.get(tagArg.toUpperCase(Locale.ROOT));
-        if (c == null) {
-            say(p, tagArg == null ? "Tu n'es dans aucun clan. /clan creer <TAG> <nom> ou demande une invitation." : "Clan introuvable.");
-            say(p, "Commandes : creer, inviter, rejoindre, quitter, exclure, chef, dissoudre, info, top, /cc <message>.");
-            return 1;
-        }
-        int rank = ranking().indexOf(c) + 1;
-        say(p, "[" + c.tag + "] " + c.name + "  ·  " + c.members.size() + "/" + MAX_MEMBERS + " membres  ·  #" + rank + " au classement");
-        say(p, c.wins + " victoires, " + c.kills + " kills");
-        List<String> names = new ArrayList<>();
-        for (String m : c.members) {
-            boolean online = p.getServer().getPlayerList().getPlayer(UUID.fromString(m)) != null;
-            names.add((m.equals(c.leader) ? "★" : "") + name(m) + (online ? " (en ligne)" : ""));
-        }
-        say(p, "Membres : " + String.join(", ", names));
-        return 1;
+        refreshMenus(p.getServer(), c.members);
+        return null;
     }
 
     private static synchronized List<Clan> ranking() {
@@ -374,32 +476,22 @@ public final class Clans {
         return l;
     }
 
-    private static int top(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
-        List<Clan> l = ranking();
-        if (l.isEmpty()) {
-            say(p, "Aucun clan pour l'instant. Crée le premier : /clan creer <TAG> <nom>.");
-            return 1;
-        }
-        say(p, "Classement des clans (victoires) :");
-        for (int i = 0; i < Math.min(10, l.size()); i++) {
-            Clan c = l.get(i);
-            say(p, (i + 1) + ". [" + c.tag + "] " + c.name + " : " + c.wins + " victoires, " + c.kills + " kills");
-        }
-        return 1;
-    }
-
-    private static int chat(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-        ServerPlayer p = ctx.getSource().getPlayerOrException();
+    private static String chat(ServerPlayer p, String msg) {
         Clan c = of(p.getUUID());
         if (c == null) {
-            return fail(p, "Tu n'es dans aucun clan.");
+            return "Tu n'es dans aucun clan.";
         }
-        String msg = StringArgumentType.getString(ctx, "message");
+        msg = msg == null ? "" : msg.trim();
+        if (msg.isEmpty()) {
+            return "Message vide.";
+        }
+        if (msg.length() > 200) {
+            msg = msg.substring(0, 200);
+        }
         toMembers(p.getServer(), c, Component.literal("[" + c.tag + "] ").withStyle(s -> s.withColor(COLOR))
                 .append(Component.literal(p.getGameProfile().getName() + " : ").withStyle(ChatFormatting.GRAY))
                 .append(Component.literal(msg).withStyle(ChatFormatting.WHITE)));
-        return 1;
+        return null;
     }
 
     // ------------------------------------------------------------------ cycle

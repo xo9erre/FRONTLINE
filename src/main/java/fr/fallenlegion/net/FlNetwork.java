@@ -94,6 +94,12 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CPass.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CPass::encode).decoder(S2CPass::decode)
                 .consumerMainThread(S2CPass::handle).add();
+        CHANNEL.messageBuilder(C2SClan.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SClan::encode).decoder(C2SClan::decode)
+                .consumerMainThread(C2SClan::handle).add();
+        CHANNEL.messageBuilder(S2CClan.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CClan::encode).decoder(S2CClan::decode)
+                .consumerMainThread(S2CClan::handle).add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {
