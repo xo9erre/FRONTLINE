@@ -47,7 +47,7 @@ public class FlPauseScreen extends Screen {
 
     /** Haut de la colonne de boutons : centree si la place le permet, sous le titre sinon. */
     private int buttonsTop() {
-        int count = (inMatch() ? 14 : 13) + (CalendarScreen.eventActive() ? 1 : 0);
+        int count = rows();
         int total = count * (BTN_H + BTN_GAP) + 12;
         return Mth.clamp(height / 2 - total / 2 + 24, LOGO_H + 30, 84 + Math.max(0, height / 2 - 180));
     }
@@ -88,37 +88,55 @@ public class FlPauseScreen extends Screen {
         int w = BTN_W;
         Minecraft mc = Minecraft.getInstance();
         // Hauteur des boutons adaptee a l'ecran (echelle d'interface 3 ou 4 : ecran de 270 a 360 de haut).
-        int count = (inMatch() ? 14 : 13) + (CalendarScreen.eventActive() ? 1 : 0);
+        int count = rows();
         int top = buttonsTop();
         btnH = Mth.clamp((height - top - 8 - 12) / count - BTN_GAP, 12, BTN_H);
         int y = top;
 
+        int half = (w - BTN_GAP) / 2;
+        int x2 = x + half + BTN_GAP;
         y = add(x, y, w, "REPRENDRE", ACCENT, () -> mc.setScreen(null));
         y += 6;
-        y = add(x, y, w, "LOADOUT", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()));
         int n = ClientCrates.total();
-        y = add(x, y, w, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
+        pair(x, x2, y, half, "LOADOUT", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()),
+                n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
+        y += btnH + BTN_GAP;
         if (CalendarScreen.eventActive()) {
             boolean gift = CalendarScreen.available();
             y = add(x, y, w, gift ? "ÉVÉNEMENT (1)" : "ÉVÉNEMENT", gift ? 0xFF55FF55 : 0xFFFFC94A,
                     () -> mc.setScreen(new EventScreen(this)));
         }
-        y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
-        y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
-        y = add(x, y, w, "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
-        y = add(x, y, w, "PASSE DE SAISON", 0xFFBEF232, () -> mc.setScreen(new PassScreen(this)));
-        y = add(x, y, w, "CLAN", 0xFF8FD14F, () -> mc.setScreen(new ClanScreen(this)));
-        y = add(x, y, w, "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
-        y = add(x, y, w, "HUD ET RÉGLAGES", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)));
-        y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
+        pair(x, x2, y, half, "PASSE", 0xFFBEF232, () -> mc.setScreen(new PassScreen(this)),
+                "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
+        y += btnH + BTN_GAP;
+        pair(x, x2, y, half, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS),
+                "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
+        y += btnH + BTN_GAP;
+        pair(x, x2, y, half, "CLAN", 0xFF8FD14F, () -> mc.setScreen(new ClanScreen(this)),
+                "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
+        y += btnH + BTN_GAP;
+        pair(x, x2, y, half, "HUD", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)),
+                "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
+        y += btnH + BTN_GAP;
         y += 6;
         if (inMatch()) {
-            y = add(x, y, w, "LEAVE GAME", DANGER, () -> {
+            pair(x, x2, y, half, "QUITTER", DANGER, () -> {
                 PacketHandler.sendToServer(new C2SRequestLeavePacket());
                 mc.setScreen(null);
-            });
+            }, "DÉCONNEXION", DANGER, this::disconnect);
+        } else {
+            add(x, y, w, "DÉCONNEXION", DANGER, this::disconnect);
         }
-        add(x, y, w, "DÉCONNEXION", DANGER, this::disconnect);
+    }
+
+    /** Nombre de lignes de boutons (les boutons secondaires vont par deux). */
+    private static int rows() {
+        return 7 + (CalendarScreen.eventActive() ? 1 : 0);
+    }
+
+    private void pair(int x, int x2, int y, int w, String l1, int c1, Runnable a1, String l2, int c2, Runnable a2) {
+        addRenderableWidget(new FlButton(x, y, w, btnH, l1, c1, b -> a1.run()));
+        addRenderableWidget(new FlButton(x2, y, w, btnH, l2, c2, b -> a2.run()));
     }
 
     private int add(int x, int y, int w, String label, int accent, Runnable action) {
@@ -201,7 +219,19 @@ public class FlPauseScreen extends Screen {
             Component label = getMessage().copy().withStyle(ChatFormatting.BOLD);
             var font = Minecraft.getInstance().font;
             int color = hot ? 0xFF000000 : (accent == 0xFFE8ECF0 || accent == 0xFFFFAA00 ? 0xFFFFFFFF : accent);
-            g.drawString(font, label, x + (width - font.width(label)) / 2, y + (height - 8) / 2 + 1, color, false);
+            int lw = font.width(label);
+            int max = width - 6;
+            if (lw <= max) {
+                g.drawString(font, label, x + (width - lw) / 2, y + (height - 8) / 2 + 1, color, false);
+            } else {
+                // Libelle trop long pour un demi-bouton : reduit pour tenir dans le cadre.
+                float k = max / (float) lw;
+                g.pose().pushPose();
+                g.pose().translate(x + width / 2f, y + height / 2f + 0.5f, 0);
+                g.pose().scale(k, k, 1f);
+                g.drawString(font, label, -lw / 2, -4, color, false);
+                g.pose().popPose();
+            }
         }
     }
 }
