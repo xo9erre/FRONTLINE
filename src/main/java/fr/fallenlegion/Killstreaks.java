@@ -229,6 +229,7 @@ public final class Killstreaks {
     }
 
     private static void trigger(ServerPlayer p, GameSession s, String id) {
+        Quests.event(p, Quests.Trigger.STREAKS, 1);
         switch (id) {
             case "sprint" -> sprint(p);
             case "gilet" -> vest(p);

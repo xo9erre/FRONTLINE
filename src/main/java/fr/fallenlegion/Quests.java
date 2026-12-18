@@ -55,6 +55,7 @@ public final class Quests {
         DEATHS("morts en partie"),
         NIGHT_MATCHES("parties terminées entre minuit et 5 h"),
         CRATES("caisses ouvertes"),
+        STREAKS("séries de kills déclenchées"),
         // A seuil (etat du joueur) :
         LEVEL("niveau"),
         RANK("palier ranked"),
@@ -141,6 +142,8 @@ public final class Quests {
         public List<String> streaks = new ArrayList<>();
         public int xp;
         public List<String> commands = new ArrayList<>();
+        /** Texte de recompense des commandes (ex. "Caisse Arsenal") ; vide = rien d'affiche. */
+        public String commandsLabel = "";
         /** Objet d'icone dans le menu. */
         public String icon = "minecraft:paper";
 
@@ -196,6 +199,12 @@ public final class Quests {
             return this;
         }
 
+        Def cmd(String c, String label) {
+            commands.add(c);
+            commandsLabel = label;
+            return this;
+        }
+
         Def xp(int n) {
             xp = n;
             return this;
@@ -218,6 +227,9 @@ public final class Quests {
                     parts.add("Série " + (sd == null ? id : sd.name()));
                 }
             }
+            if (commandsLabel != null && !commandsLabel.isBlank()) {
+                parts.add(commandsLabel);
+            }
             if (xp > 0) {
                 parts.add(xp + " XP");
             }
@@ -235,6 +247,17 @@ public final class Quests {
          */
         public Map<String, Integer> catalogLevels = new LinkedHashMap<>(Map.of("daffas_arsenal:scarhahaha", 31));
         public List<Def> quests = new ArrayList<>(List.of(
+                // Premier soir : trois quetes simples puis une recompense, pour accrocher les nouveaux.
+                new Def("premiers_pas", "Premiers pas", "minecraft:leather_boots", "Bienvenue dans la Légion. Termine ta première partie.").shown()
+                        .goal(new Goal(Trigger.MATCHES, 1, "Terminer 1 partie")).xp(500),
+                new Def("premiere_serie", "Première série", "minecraft:blaze_powder", "Enchaîne les kills sans mourir : ta série se déclenche toute seule.").shown()
+                        .goal(new Goal(Trigger.STREAKS, 1, "Déclencher 1 série de kills")).xp(750),
+                new Def("premiere_caisse", "Ouvre-la", "minecraft:chest", "Ta caisse du jour t'attend dans le menu CAISSES.").shown()
+                        .goal(new Goal(Trigger.CRATES, 1, "Ouvrir 1 caisse")).xp(500),
+                new Def("recrue", "Recrue confirmée", "minecraft:iron_helmet", "Tu connais la maison. Montre que tu sais gagner.").shown()
+                        .after("premiers_pas", "premiere_serie", "premiere_caisse")
+                        .goal(new Goal(Trigger.MATCHES, 5, "Terminer 5 parties"), new Goal(Trigger.WINS, 1, "Gagner 1 partie"))
+                        .cmd("tdmcase give {player} arsenal", "Caisse Arsenal").xp(1500),
                 new Def("silence", "Le Silence", "minecraft:silence_armor_trim_smithing_template", "Dix camos... Les armes parlent. Fais-les taire.")
                         .when(g(Trigger.CAMOS, 10)).goal(g(Trigger.KNIFE_KILLS, 100))
                         .trim("pattern:silence").xp(3000),
@@ -321,7 +344,7 @@ public final class Quests {
     private static boolean dirty;
 
     /** Quetes par defaut ajoutees apres la premiere version : fusionnees dans un quests.json existant. */
-    private static final List<String> NEW_DEFAULTS = List.of("ralliement");
+    private static final List<String> NEW_DEFAULTS = List.of("ralliement", "premiers_pas", "premiere_serie", "premiere_caisse", "recrue");
 
     public static void load() {
         cfg = Json.load("quests.json", Config.class, Config::new);
@@ -350,7 +373,8 @@ public final class Quests {
             cfg.offeredDefaults.add(d.id);
             changed = true;
             if (cfg.quests.stream().noneMatch(q -> q != null && d.id.equals(q.id))) {
-                cfg.quests.add(d);
+                // Meme place que dans la liste par defaut (les quetes de demarrage restent en tete).
+                cfg.quests.add(Math.min(defaults.indexOf(d), cfg.quests.size()), d);
             }
         }
         if (changed) {
