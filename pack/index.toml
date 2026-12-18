@@ -5,10 +5,6 @@ file = "config/QuantifiedAPI/quantified_config.json"
 hash = "31241e29da47ae2d283d8c08b525c69f9146eb924518fd232595f62359a04196"
 
 [[files]]
-file = "config/acc_anime-client.toml"
-hash = "aaa3ee7b43b3febc93066aa17d8c518fc9ae5dff3d3ac22f9554b3bedd1fb80a"
-
-[[files]]
 file = "config/arcadia/ArcadiaGuard/arcadiaguard-common.toml"
 hash = "4ea3e14b710066a8f77e6d4a39ceeeb4eba9171f325cc5627200a248fddf801a"
 
@@ -25,37 +21,8 @@ file = "config/arcadia/lib/client.toml"
 hash = "9e219402a45354f81c9246789d7ec13489bcfafbb036704cdf80ff26bef839ce"
 
 [[files]]
-file = "config/codhealthbar-client.toml"
-hash = "44d85db7eb7a60d745ea6eaa4c5ad3587def7eea25dbf64e85a086277e714686"
-preserve = true
-
-[[files]]
-file = "config/codhealthbar-common.toml"
-hash = "69967b8ed8bf474325a9ce4b49502e0792847fb876c15249afa332a31ee0746e"
-
-[[files]]
-file = "config/codlrfix-daily.properties"
-hash = "feea04d32f507c9f3b1ceadcd4e572c90537973892646b511dc422d063dbc949"
-
-[[files]]
-file = "config/codlrfix-xp.properties"
-hash = "8b35a961d0cc22cb8a004b1440adb40625426ef27eaa6f2dfe7da26436c83356"
-
-[[files]]
-file = "config/codlrfix.properties"
-hash = "abc661ba267ff914770b528408556257971a9377d75ea730039c7929059f1318"
-
-[[files]]
 file = "config/codmatchmaking-common.toml"
 hash = "2ecfed69a00d93dcbce7dd5dedb3ff62035fd4bca3d0b054955bf85d07422726"
-
-[[files]]
-file = "config/curios-client.toml"
-hash = "ebc96c813d601e9c61b6929a8490e71fa990dc64918c19e1f9937bb275510abc"
-
-[[files]]
-file = "config/curios-common.toml"
-hash = "5fe808869d46a4b80e1191fbe40f40a4d63987beda0eaeb2d89b909a990ea2ea"
 
 [[files]]
 file = "config/fancymenu/assets/button_hover.png"
@@ -95,7 +62,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "33f6f7b2160f9f904085af1d27a5d9aa0f50fa59da3a4b1b6f2f4dd5e1d10fcc"
+hash = "6cd915f95379790793d0c3a4392bf5d3fa8e42307075f9e97df6cfcde4cf6fb9"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -184,14 +151,6 @@ file = "config/ragdollified/ragdollifiedreactions-common.toml"
 hash = "261137fa6005456963af3f7bc712fbebb298d57e7ed83538f41c488684640852"
 
 [[files]]
-file = "config/schematicprinter.toml"
-hash = "ee10ab594854f3641212b26ce11e1441f9c629ae489a05b7112351e9ecd45014"
-
-[[files]]
-file = "config/simplebedrockmodel-client.toml"
-hash = "b37982e0286a75e47ba11061f60d5cd721494e82603d5c1eb89714e1f77f180c"
-
-[[files]]
 file = "config/tacz-client.toml"
 hash = "993bf525248750c529629f609a031dfa2eaee424e960f5f45fc6fc41a656ec8e"
 
@@ -217,14 +176,6 @@ file = "config/tacz_ragdoll_thermal-client.toml"
 hash = "2648df076c8d0bb73b3d5b27b466e9a13d2ded227458ea4b173c423e0b3281df"
 
 [[files]]
-file = "config/tacz_tactical_breaching-common.toml"
-hash = "d48f28331049e903635493c225949ad06edc63643aa3a1c3d15649a561678d03"
-
-[[files]]
-file = "config/tacz_tactical_hud-client.toml"
-hash = "a3364e0aa232d2fe35f22ff738210f12ce27e53d1b215449c4480b46b4aecd15"
-
-[[files]]
 file = "config/taczadditions-client.toml"
 hash = "debb811270dbaaaf564aae14d85214fa914f81238dba4a06526ccd3dfaa07e17"
 
@@ -239,14 +190,6 @@ hash = "07316110a97b6662883496528fae5fe54f477be99b05653a3efae44d07b6169b"
 [[files]]
 file = "config/tacztweaks.json"
 hash = "0e60034bee321020be0430658666d533310969f33f8ba160e450f1f63bd47ebb"
-
-[[files]]
-file = "config/weaponswap-client.toml"
-hash = "4933e15f88287e6ee26745606b4ad543259e412275dfbf9fd9f1c05c77a6a1dd"
-
-[[files]]
-file = "config/weaponswap-common.toml"
-hash = "43292899d7e113f1d8567e7b73339ae129def3e1f71790c465f3809cd6b8b90b"
 
 [[files]]
 file = "config/worldedit/.archive-unpack/2e1dd752/.unpack_finished"
