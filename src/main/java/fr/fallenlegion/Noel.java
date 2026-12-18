@@ -56,7 +56,7 @@ public final class Noel {
         public boolean enabled = true;
         public String start = "2026-12-17";
         /** Dernier jour inclus. */
-        public String end = "2027-01-06";
+        public String end = "2027-01-10";
         public String timezone = "Europe/Paris";
         public String crateId = "noel";
         public List<Gift> gifts = new ArrayList<>(defaults());
