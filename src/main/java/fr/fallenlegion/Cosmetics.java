@@ -13,7 +13,7 @@ public final class Cosmetics {
     }
 
     /** Animations a debloquer (la "relief" et "aucune" sont offertes) ; meme liste que PauseAnims cote client. */
-    public static final List<String> ANIMS = List.of("glitch", "radar", "braises", "douilles", "neige", "aurore", "cadeaux");
+    public static final List<String> ANIMS = List.of("glitch", "radar", "braises", "douilles", "ravitaillement", "neige", "aurore", "cadeaux");
 
     public static void sync(ServerPlayer p) {
         List<String> anims = new ArrayList<>();

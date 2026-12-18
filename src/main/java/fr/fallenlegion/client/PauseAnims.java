@@ -35,8 +35,8 @@ public final class PauseAnims {
     }
 
     public static final String FREE = "relief";
-    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "neige", "aurore", "cadeaux", "aucune"};
-    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Chute de neige", "Aurore boréale", "Chute de cadeaux", "Aucune"};
+    public static final String[] IDS = {"relief", "glitch", "radar", "braises", "douilles", "ravitaillement", "neige", "aurore", "cadeaux", "aucune"};
+    private static final String[] NAMES = {"Relief", "Glitch", "Scan radar", "Braises", "Pluie de douilles", "Ravitaillement", "Chute de neige", "Aurore boréale", "Chute de cadeaux", "Aucune"};
     private static final Set<String> UNLOCKED = new HashSet<>(Set.of(FREE, "aucune"));
 
     public static void setUnlocked(List<String> ids) {
@@ -47,7 +47,7 @@ public final class PauseAnims {
     }
 
     private static final String[] SOURCES = {"Offerte", "Caisse série 7 jours", "Caisse série 30 jours", "Caisse série 30 jours",
-            "Caisse série 7 jours", "Event de Noël (calendrier, caisse de Noël)",
+            "Caisse série 7 jours", "Caisse série 7 jours", "Event de Noël (calendrier, caisse de Noël)",
             "Event de Noël : top 1 du classement", "Event de Noël : top 3 du classement", "Offerte"};
 
     public static boolean unlocked(String id) {
@@ -136,6 +136,7 @@ public final class PauseAnims {
             case "radar" -> radar(g, w, h, panelW, t, dt);
             case "braises" -> embers(g, w, h, t, dt);
             case "douilles" -> shells(g, w, h, dt);
+            case "ravitaillement" -> ammoBoxes(g, w, h, dt);
             case "neige" -> snow(g, w, h, t, dt);
             case "aurore" -> aurora(g, w, h, t);
             case "cadeaux" -> gifts(g, w, h, t, dt);
@@ -522,6 +523,91 @@ public final class PauseAnims {
         float lifeMax = type == 2 ? 14 + RNG.nextFloat() * 10 : 8 + RNG.nextFloat() * 10;
         return new float[]{x, y, (RNG.nextFloat() - 0.5f) * 20, vy, 0, lifeMax, size, d, type, RNG.nextFloat() * 6.28f,
                 RNG.nextFloat() * 6.28f};
+    }
+
+    // ---------------------------------------------------------- ravitaillement (boites de munitions TaCZ, ralenti)
+
+    private static final String[] AMMO = {"tacz:556x45", "tacz:762x39", "tacz:308", "tacz:57x28", "tacz:46x30", "tacz:50ae",
+            "tacz:338", "tacz:762x54", "tacz:50bmg", "tacz:12g"};
+    private static List<ItemStack> ammoStacks;
+
+    private static List<ItemStack> ammo() {
+        if (ammoStacks == null) {
+            ammoStacks = new ArrayList<>();
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("tacz", "ammo"));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) {
+                for (String id : AMMO) {
+                    ItemStack st = new ItemStack(item);
+                    st.getOrCreateTag().putString("AmmoId", id);
+                    ammoStacks.add(st);
+                }
+            }
+        }
+        return ammoStacks;
+    }
+
+    // p : 0 x, 1 y, 2 vx, 3 vy, 4 rx, 5 ry, 6 rz, 7 wx, 8 wy, 9 wz, 10 taille, 11 type, 12 temps sous l'ecran
+    private static void ammoBoxes(GuiGraphics g, int w, int h, float dt) {
+        if (PARTS.isEmpty()) {
+            for (int i = 0; i < 14; i++) {
+                float[] p = ammoBox(w);
+                p[1] = RNG.nextFloat() * h;
+                PARTS.add(p);
+            }
+        }
+        if (PARTS.size() < 26 && RNG.nextFloat() < 0.06f) {
+            PARTS.add(ammoBox(w));
+        }
+        List<ItemStack> stacks = ammo();
+        Minecraft mc = Minecraft.getInstance();
+        PoseStack ps = g.pose();
+        if (!stacks.isEmpty()) {
+            Lighting.setupFor3DItems();
+        }
+        Iterator<float[]> it = PARTS.iterator();
+        while (it.hasNext()) {
+            float[] p = it.next();
+            // Ralenti : gravite faible et vitesse limite basse.
+            p[3] = Math.min(p[3] + 14 * dt, 55 + p[10] * 0.3f);
+            p[0] += p[2] * dt;
+            p[1] += p[3] * dt;
+            p[4] += p[7] * dt;
+            p[5] += p[8] * dt;
+            p[6] += p[9] * dt;
+            // Pas de sol : une fois sortie par le bas, la boite disparait 1 s plus tard.
+            if (p[1] - p[10] > h) {
+                p[12] += dt;
+                if (p[12] >= 1f) {
+                    it.remove();
+                }
+                continue;
+            }
+            if (stacks.isEmpty()) {
+                int x = (int) p[0];
+                int y = (int) p[1];
+                g.fill(x, y, x + 3, y + 8, 0xD0D4A24C);
+                g.fill(x, y, x + 3, y + 2, 0xD0F0D080);
+                continue;
+            }
+            ps.pushPose();
+            ps.translate(p[0], p[1], 150);
+            ps.scale(p[10], -p[10], p[10]);
+            ps.mulPose(Axis.XP.rotationDegrees(p[4]));
+            ps.mulPose(Axis.YP.rotationDegrees(p[5]));
+            ps.mulPose(Axis.ZP.rotationDegrees(p[6]));
+            ItemStack st = stacks.get((int) p[11] % stacks.size());
+            mc.getItemRenderer().renderStatic(st, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, ps,
+                    g.bufferSource(), mc.level, 0);
+            ps.popPose();
+        }
+        g.flush();
+    }
+
+
+    private static float[] ammoBox(int w) {
+        float[] p = shell(w);
+        p[11] = RNG.nextInt(AMMO.length);
+        return p;
     }
 
     // ---------------------------------------------------------- pluie de douilles (douilles 3D dessinees, ralenti)
