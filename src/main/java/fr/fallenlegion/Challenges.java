@@ -223,6 +223,7 @@ public final class Challenges {
         Quests.onChallenge(player, type, amount);
         Noel.onProgress(player, type, amount);
         SeasonPass.onProgress(player, type, amount);
+        Clans.onProgress(player, type, amount);
     }
 
     private static void apply(ServerPlayer player, Type type, int amount, List<Def> defs, String period, boolean weekly) {

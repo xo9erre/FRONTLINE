@@ -20,6 +20,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(InfectedManager.class);
         MinecraftForge.EVENT_BUS.register(TabRanks.class);
         MinecraftForge.EVENT_BUS.register(SeasonPass.class);
+        MinecraftForge.EVENT_BUS.register(Clans.class);
         Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
@@ -57,5 +58,6 @@ public class FallenLegion {
         BrCommand.register(event.getDispatcher());
         FlCommand.register(event.getDispatcher());
         Aliases.register(event.getDispatcher());
+        Clans.register(event.getDispatcher());
     }
 }

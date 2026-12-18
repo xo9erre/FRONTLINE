@@ -164,6 +164,7 @@ public final class StatsEvents {
         Noel.saveIfDirty();
         Quests.saveIfDirty();
         SeasonPass.save();
+        Clans.save();
         Armors.onServerStopped();
     }
 

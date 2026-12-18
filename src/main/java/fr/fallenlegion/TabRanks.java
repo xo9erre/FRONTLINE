@@ -37,7 +37,12 @@ public final class TabRanks {
         UUID id = e.getEntity().getUUID();
         String label = label(id);
         SHOWN.put(id, label == null ? "" : label);
+        String clan = Clans.tag(id);
         if (label == null || label.isBlank()) {
+            if (clan != null) {
+                Component base = e.getDisplayName() != null ? e.getDisplayName() : e.getEntity().getDisplayName();
+                e.setDisplayName(Component.empty().append(clanTag(clan)).append(base));
+            }
             return;
         }
         BrConfig cfg = BrConfig.get();
@@ -58,7 +63,15 @@ public final class TabRanks {
             int color = COLORS[Math.max(0, Math.min(COLORS.length - 1, tier))];
             out = Component.literal("[" + label + "] ").withStyle(s -> s.withColor(color));
         }
+        if (clan != null) {
+            out.append(clanTag(clan));
+        }
         e.setDisplayName(out.append(base));
+    }
+
+    /** "[TAG] " en vert, police normale. */
+    private static Component clanTag(String tag) {
+        return Component.literal("[" + tag + "] ").withStyle(s -> s.withColor(0x8FD14F));
     }
 
     @SubscribeEvent
