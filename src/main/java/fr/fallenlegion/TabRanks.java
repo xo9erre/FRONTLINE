@@ -48,9 +48,12 @@ public final class TabRanks {
         MutableComponent out;
         if (tier >= 0 && tier < 6 && div >= 0 && div < 3) {
             // Logo du rang (police fallenlegion:ranks, memes images que le menu STATS).
-            out = Component.literal(String.valueOf((char) (0xE100 + tier * 3 + div)))
-                    .withStyle(s -> s.withFont(FONT).withColor(0xFFFFFF))
-                    .append(Component.literal(" ").withStyle(s -> s.withFont(net.minecraft.network.chat.Style.DEFAULT_FONT)));
+            // Racine vide : le logo, l'espace et le pseudo sont freres. Sinon le pseudo herite de la
+            // police des logos (qui n'a pas de lettres) et s'affiche en rectangles blancs.
+            out = Component.empty()
+                    .append(Component.literal(String.valueOf((char) (0xE100 + tier * 3 + div)))
+                            .withStyle(s -> s.withFont(FONT).withColor(0xFFFFFF)))
+                    .append(Component.literal(" "));
         } else {
             int color = COLORS[Math.max(0, Math.min(COLORS.length - 1, tier))];
             out = Component.literal("[" + label + "] ").withStyle(s -> s.withColor(color));
