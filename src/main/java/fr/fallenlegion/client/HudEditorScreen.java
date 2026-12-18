@@ -25,7 +25,6 @@ public class HudEditorScreen extends Screen {
     private static final int OFF = 0xFF6B6B6B;
     private static final String KF = "tacz_kill_feed_plus-client.toml";
     private static final String MH = "modernhud-hud.toml";
-    private static final String HB = "codhealthbar-client.toml";
     private static final int COL_W = 300;
     private static final int ROW_H = 18;
     private static final int TILE_W = 96;
@@ -110,7 +109,6 @@ public class HudEditorScreen extends Screen {
         rows.add(toggle("Suivi des défis de Noël", () -> d.eventHud, () -> d.eventHud = !d.eventHud));
         rows.add(external("Kill feed", KF, "layout", "enabled"));
         rows.add(external("Widget de vie", MH, "general", "enabled"));
-        rows.add(external("Barre de vie des ennemis", HB, "visibility", "showOnPlayers"));
     }
 
     private static Row section(String title) {

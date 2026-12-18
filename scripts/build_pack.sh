@@ -85,7 +85,7 @@ PY
   packwiz refresh
   # Fichiers fournis une seule fois puis laisses au joueur (jamais ecrases).
   python3 ../scripts/mark_preserve.py index.toml servers.dat options.txt config/fancymenu/options.txt \
-    config/tacz_kill_feed_plus-client.toml config/modernhud-hud.toml config/codhealthbar-client.toml
+    config/tacz_kill_feed_plus-client.toml config/modernhud-hud.toml
   packwiz refresh
 )
 
