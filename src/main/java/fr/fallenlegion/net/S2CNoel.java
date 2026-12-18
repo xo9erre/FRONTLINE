@@ -10,7 +10,8 @@ import net.minecraftforge.network.NetworkEvent;
 
 /** Etat du calendrier de l'Avent. open = ouvrir le menu ; revealed = case qui vient d'etre ouverte (-1 sinon). */
 public class S2CNoel {
-    public record Row(String label, String icon, List<String> details) {
+    /** requireFrom : cases a avoir toutes ouvertes depuis ce numero pour avoir le cadeau (0 = aucune condition). */
+    public record Row(String label, String icon, List<String> details, int requireFrom) {
     }
 
     public final boolean open;
@@ -22,6 +23,9 @@ public class S2CNoel {
     public final int parkourXp;
     public final int revealed;
     public final List<Row> rows;
+    /** Case du jour (-1 = aucune) et cases ouvertes. Une case passee non ouverte est ratee. */
+    public int today = -1;
+    public List<Integer> days = new ArrayList<>();
 
     public S2CNoel(boolean open, boolean active, int opened, boolean openedToday, String daysLeft, boolean parkourDone,
                    int parkourXp, int revealed, List<Row> rows) {
@@ -53,6 +57,12 @@ public class S2CNoel {
             for (String d : r.details) {
                 b.writeUtf(d, 128);
             }
+            b.writeVarInt(r.requireFrom);
+        }
+        b.writeVarInt(today + 1);
+        b.writeVarInt(days.size());
+        for (int d : days) {
+            b.writeVarInt(d);
         }
     }
 
@@ -75,9 +85,15 @@ public class S2CNoel {
             for (int j = 0; j < m; j++) {
                 d.add(b.readUtf(128));
             }
-            rows.add(new Row(label, icon, d));
+            rows.add(new Row(label, icon, d, b.readVarInt()));
         }
-        return new S2CNoel(open, active, opened, today, left, pk, pkXp, revealed, rows);
+        S2CNoel m = new S2CNoel(open, active, opened, today, left, pk, pkXp, revealed, rows);
+        m.today = b.readVarInt() - 1;
+        int dn = Math.min(b.readVarInt(), 64);
+        for (int i = 0; i < dn; i++) {
+            m.days.add(b.readVarInt());
+        }
+        return m;
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

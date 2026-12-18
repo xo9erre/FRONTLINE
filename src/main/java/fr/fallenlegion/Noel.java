@@ -20,8 +20,8 @@ import net.minecraft.world.level.storage.LevelResource;
 
 /**
  * Event de Noel (config/fallenlegion/noel.json).
- * Calendrier de l'Avent : une case par jour, ouverte par le joueur dans le menu /noel (le n-ieme
- * jour d'ouverture donne le n-ieme cadeau, un retard ne fait donc rien perdre). Le dernier cadeau est
+ * Calendrier de l'Avent : une case par jour, ouverte par le joueur dans le menu /noel (la case n
+ * correspond au n-ieme jour de l'event ; une case pas ouverte le jour meme est perdue). Le dernier cadeau est
  * l'exclusif. Rappel dans le chat a la connexion tant que la case du jour n'est pas ouverte.
  * Client sans le mod : /noel ouvre la case directement et l'affiche dans le chat. Les defis de Noel sont dans challenges.json ("noel"), actifs seulement pendant l'event.
  * Progression : <monde>/fallenlegion/noel.json.
@@ -40,6 +40,11 @@ public final class Noel {
         public List<String> commands = new ArrayList<>();
         /** Icone du menu ("ns:objet") ; vide = deduite du cadeau. */
         public String icon = "";
+        /**
+         * Condition : toutes les cases de ce numero (1 = premiere) jusqu'a celle-ci doivent etre ouvertes ;
+         * sinon seule l'XP est donnee (pas de caisse, de deblocage ni de commande). 0 = sans condition.
+         */
+        public int requireFrom;
 
         public Gift() {
         }
@@ -56,7 +61,7 @@ public final class Noel {
         public boolean enabled = true;
         public String start = "2026-12-17";
         /** Dernier jour inclus. */
-        public String end = "2027-01-06";
+        public String end = "2027-01-10";
         public String timezone = "Europe/Paris";
         public String crateId = "noel";
         public List<Gift> gifts = new ArrayList<>(defaults());
@@ -153,9 +158,11 @@ public final class Noel {
         List<Gift> g = new ArrayList<>();
         for (int day = 1; day <= 21; day++) {
             if (day == 21) {
-                g.add(new Gift("Fond animé « Chute de neige » (exclusif)", 3000, "noel", "anim:neige"));
+                Gift last = new Gift("Fond animé « Chute de neige » (exclusif)", 3000, "noel", "anim:neige");
+                last.requireFrom = 3;
+                g.add(last);
             } else if (day % 7 == 0) {
-                g.add(new Gift("Caisse Prototype", 1500, "prototype", ""));
+                g.add(new Gift("Caisse de Noël", 1500, "noel", ""));
             } else if (day % 3 == 0) {
                 g.add(new Gift("Caisse de Noël", 750, "noel", ""));
             } else {
@@ -168,6 +175,8 @@ public final class Noel {
     public static class Data {
         /** uuid -> jours de calendrier ouverts. */
         public Map<String, Integer> opened = new HashMap<>();
+        /** uuid -> cases ouvertes (index 0 = premier jour de l'event). Une case ratee est perdue. */
+        public Map<String, List<Integer>> days = new HashMap<>();
         /** uuid -> dernier jour ouvert (yyyy-mm-dd). */
         public Map<String, String> lastDay = new HashMap<>();
         /** uuid -> dernier jour ou le parcours a ete recompense. */
@@ -239,11 +248,27 @@ public final class Noel {
 
     /** Jours ouverts par ce joueur. */
     public static synchronized int opened(UUID id) {
-        return data.opened.getOrDefault(id.toString(), 0);
+        return data.days.getOrDefault(id.toString(), List.of()).size();
     }
 
+    /** Case du jour (0 = premier jour de l'event) ; -1 si hors calendrier. */
+    public static int todayIndex() {
+        try {
+            long d = today().toEpochDay() - LocalDate.parse(config.start).toEpochDay();
+            return d >= 0 && d < config.gifts.size() ? (int) d : -1;
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    public static synchronized List<Integer> openedDays(UUID id) {
+        return new ArrayList<>(data.days.getOrDefault(id.toString(), List.of()));
+    }
+
+    /** Case du jour deja ouverte (ou pas de case aujourd'hui). */
     public static synchronized boolean openedToday(UUID id) {
-        return today().toString().equals(data.lastDay.get(id.toString()));
+        int t = todayIndex();
+        return t < 0 || data.days.getOrDefault(id.toString(), List.of()).contains(t);
     }
 
     public static int total() {
@@ -312,19 +337,30 @@ public final class Noel {
         }
         String key = p.getUUID().toString();
         String today = today().toString();
-        if (today.equals(data.lastDay.get(key))) {
+        int n = todayIndex();
+        List<Integer> mine = data.days.computeIfAbsent(key, k -> new ArrayList<>());
+        if (n < 0 || mine.contains(n)) {
             return -1;
         }
-        int n = data.opened.getOrDefault(key, 0);
-        if (n >= config.gifts.size()) {
-            return -1;
-        }
+        mine.add(n);
         data.lastDay.put(key, today);
+        data.opened.put(key, mine.size());
         dirty = true;
         Gift g = config.gifts.get(n);
-        data.opened.put(key, n + 1);
         addPoints(p, config.pointsCalendar);
         boolean last = n + 1 == config.gifts.size();
+        int missedAt = firstMissed(mine, g, n);
+        if (missedAt >= 0) {
+            Chat.send(p, Chat.Tag.NOEL, Chat.text("Calendrier de l'Avent, case " + (n + 1) + "/" + config.gifts.size() + " : ")
+                    .append(Chat.hl(Chat.Tag.NOEL, "+" + g.xp + " XP")));
+            Chat.send(p, Chat.Tag.NOEL, "Il fallait ouvrir toutes les cases depuis la " + g.requireFrom + " : la case " + (missedAt + 1)
+                    + " a été ratée, « " + g.label + " » est perdu.");
+            if (g.xp > 0) {
+                Grants.xp(p, g.xp);
+            }
+            Chat.send(p, Chat.Tag.NOEL, last ? "Calendrier terminé, joyeux Noël !" : "Prochaine case demain. Fin de l'event dans " + daysLeft() + ".");
+            return n;
+        }
         Chat.send(p, Chat.Tag.NOEL, Chat.text("Calendrier de l'Avent, case " + (n + 1) + "/" + config.gifts.size() + " : ")
                 .append(Chat.hl(Chat.Tag.NOEL, g.label.isBlank() ? "cadeau" : g.label)));
         if (g.xp > 0) {
@@ -352,17 +388,30 @@ public final class Noel {
         return n;
     }
 
+    /** Premiere case ratee qui annule la condition du cadeau n (-1 = condition remplie ou absente). */
+    private static int firstMissed(List<Integer> opened, Gift g, int n) {
+        if (g.requireFrom <= 0) {
+            return -1;
+        }
+        for (int i = Math.max(0, g.requireFrom - 1); i < n; i++) {
+            if (!opened.contains(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     /** Une fois par jour et par joueur : la case du jour attend. */
     private static void remind(ServerPlayer p) {
         String key = p.getUUID().toString();
         String today = today().toString();
         synchronized (Noel.class) {
-            if (today.equals(data.lastDay.get(key)) || data.opened.getOrDefault(key, 0) >= config.gifts.size()
-                    || !reminded.add(key + "|" + today)) {
+            int t = todayIndex();
+            if (t < 0 || data.days.getOrDefault(key, List.of()).contains(t) || !reminded.add(key + "|" + today)) {
                 return;
             }
         }
-        int n = opened(p.getUUID());
+        int n = todayIndex();
         net.minecraft.network.chat.MutableComponent btn = Chat.hl(Chat.Tag.NOEL, "[OUVRIR]").withStyle(s -> s
                 .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/noel"))
                 .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
@@ -379,14 +428,18 @@ public final class Noel {
         List<fr.fallenlegion.net.S2CNoel.Row> rows = new ArrayList<>();
         var ra = p.server.registryAccess();
         for (Gift g : config.gifts) {
-            rows.add(new fr.fallenlegion.net.S2CNoel.Row(g.label == null || g.label.isBlank() ? "Cadeau" : g.label, icon(g, ra), details(g)));
+            rows.add(new fr.fallenlegion.net.S2CNoel.Row(g.label == null || g.label.isBlank() ? "Cadeau" : g.label, icon(g, ra), details(g),
+                    g.requireFrom));
         }
         boolean parkourDone;
         synchronized (Noel.class) {
             parkourDone = today().toString().equals(data.parkour.get(id.toString()));
         }
-        fr.fallenlegion.net.FlNetwork.sendTo(p, new fr.fallenlegion.net.S2CNoel(open, active(), opened(id), openedToday(id),
-                daysLeft(), parkourDone, config.parkourXp, revealed, rows));
+        fr.fallenlegion.net.S2CNoel msg = new fr.fallenlegion.net.S2CNoel(open, active(), opened(id), openedToday(id),
+                daysLeft(), parkourDone, config.parkourXp, revealed, rows);
+        msg.today = todayIndex();
+        msg.days = openedDays(id);
+        fr.fallenlegion.net.FlNetwork.sendTo(p, msg);
     }
 
     private static String icon(Gift g, net.minecraft.core.RegistryAccess ra) {
@@ -427,6 +480,10 @@ public final class Noel {
 
     private static List<String> details(Gift g) {
         List<String> out = new ArrayList<>();
+        if (g.requireFrom > 0) {
+            out.add("Seulement si les cases " + g.requireFrom + " à " + (config.gifts.indexOf(g) + 1) + " sont toutes ouvertes");
+            out.add("Sinon : +" + g.xp + " XP seulement");
+        }
         String u = g.unlock == null ? "" : g.unlock;
         if (u.startsWith(Trims.PREFIX)) {
             out.add("Trim d'armure : " + Trims.label(u.substring(Trims.PREFIX.length())));
@@ -451,10 +508,13 @@ public final class Noel {
     /** Lignes du calendrier pour /noel (client sans le mod). */
     public static List<String> lines(UUID id) {
         List<String> out = new ArrayList<>();
-        int n = opened(id);
+        List<Integer> mine = openedDays(id);
+        int t = todayIndex();
+        boolean over = t < 0 && active();
         for (int i = 0; i < config.gifts.size(); i++) {
             Gift g = config.gifts.get(i);
-            out.add((i < n ? "✔ " : i == n ? "▶ " : "· ") + "Case " + (i + 1) + " : " + g.label);
+            String mark = mine.contains(i) ? "✔ " : i == t ? "▶ " : (over || i < t) ? "✘ " : "· ";
+            out.add(mark + "Case " + (i + 1) + " : " + g.label + (!mine.contains(i) && (over || i < t) ? " (ratée)" : ""));
         }
         return out;
     }
@@ -686,6 +746,20 @@ public final class Noel {
         }
         if (data.lastDay == null) {
             data.lastDay = new HashMap<>();
+        }
+        if (data.days == null) {
+            data.days = new HashMap<>();
+        }
+        // Ancien format (nombre de cases ouvertes a la suite) : les n premieres cases.
+        for (Map.Entry<String, Integer> e : data.opened.entrySet()) {
+            if (!data.days.containsKey(e.getKey())) {
+                List<Integer> l = new ArrayList<>();
+                for (int i = 0; i < e.getValue(); i++) {
+                    l.add(i);
+                }
+                data.days.put(e.getKey(), l);
+                dirty = true;
+            }
         }
         if (data.parkour == null) {
             data.parkour = new HashMap<>();
