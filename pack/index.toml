@@ -2,11 +2,11 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/QuantifiedAPI/quantified_config.json"
-hash = "31241e29da47ae2d283d8c08b525c69f9146eb924518fd232595f62359a04196"
+hash = "31efd78d9bca69e6bc08d275d04a81b44f481c9bfcc81153e032cfa3fa05f85e"
 
 [[files]]
 file = "config/arcadia/ArcadiaGuard/arcadiaguard-common.toml"
-hash = "4ea3e14b710066a8f77e6d4a39ceeeb4eba9171f325cc5627200a248fddf801a"
+hash = "09284137165425265896623cc98b83ee45aad55f2d7b922c0c45de047bfe03cc"
 
 [[files]]
 file = "config/arcadia/arcadiaadminpanel/config.json"
@@ -22,7 +22,7 @@ hash = "9e219402a45354f81c9246789d7ec13489bcfafbb036704cdf80ff26bef839ce"
 
 [[files]]
 file = "config/codmatchmaking-common.toml"
-hash = "2ecfed69a00d93dcbce7dd5dedb3ff62035fd4bca3d0b054955bf85d07422726"
+hash = "2f2ec11f26f1d08d026b78912e9ec67ad2cb6bfe560a456c2553f60f85fb2326"
 
 [[files]]
 file = "config/fancymenu/assets/button_hover.png"
@@ -62,7 +62,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "a6501bc912d0f95974d56fb9475a6708e60242d05a94e0059a8ead96449608a8"
+hash = "269addc9633a9df5a62e7dad165b0d14d2a99403d63780f3b3dd7fbe488ed7ad"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -71,11 +71,11 @@ preserve = true
 
 [[files]]
 file = "config/fml.toml"
-hash = "506f0c4c714bf1528d45ab8202f303bde6ba5f9e53778c92a679efbc185afb12"
+hash = "2a2501a2bf09c87a0e707cfde999f67016228edf35c4ac2b90a2a3b6f4e7aae6"
 
 [[files]]
 file = "config/forge-client.toml"
-hash = "0b1b3c45343435184c9dde3149b38afcdb97953e287686ecda54385f53ebcddc"
+hash = "a8448518860cd8b542dadf75521bfab981451775212ee1b51ddc646d998f9311"
 
 [[files]]
 file = "config/immersive_ballistic/ammo_rules.json"
@@ -87,27 +87,27 @@ hash = "a2f97afe555e92a7066768e11a09783b0049bfcad5bf8a5c142a5b61775391af"
 
 [[files]]
 file = "config/immersive_ballistic/immersive_ballistic-common.toml"
-hash = "4e767e185d39e6f7c4530941295aaa023822aac1aa12e91021d8f04a18f98b2e"
+hash = "96aa7de5126907218aa61e16239d0137b2b917fa33c25c87326e2e448e3fe820"
 
 [[files]]
 file = "config/lrarmor-common.toml"
-hash = "bdec3b93960e7eb668779b201c0d483f569c9fc10c140d86900e0f9e2539017b"
+hash = "02d1bfe2959200328a7dd9caacaea106c2e001e182b56ac86ebc8592566b222f"
 
 [[files]]
 file = "config/lrtactical-client.toml"
-hash = "4e6a04bad1226d0691f13d43adca9ba261c9237305f1f6757f08040a678b448e"
+hash = "55da608bc8d68698c3ea2eec80d6d55eaea9480d8ab2311c54183beb6ff1ceb0"
 
 [[files]]
 file = "config/lrtactical-common.toml"
-hash = "bbc36c3d894b632e919513f30373a90a9ea1db9ee4f7651d69393f863726b779"
+hash = "2e330f0df77061187eba0bb94cf941ca4a93818b7373b7ca5d75b3b9da7dc163"
 
 [[files]]
 file = "config/modernhud-bossbar.toml"
-hash = "3faac47b258c76a83ed6b226e4fdc2e704eb373de39fe18ace253574c593e711"
+hash = "65a8f1a9b7f0a1a374c88809ed702bd555500363a96fe24b902dded2ae6f709c"
 
 [[files]]
 file = "config/modernhud-common.toml"
-hash = "36ae2c97b7f33f5816c72847cb8104e8a7737de918c46aae98c4ae5ca1ff1552"
+hash = "d6ea314ed0451a415df31a90a235d5ce1668b1878c8b457980364d5ae18f14a1"
 
 [[files]]
 file = "config/modernhud-compass.toml"
@@ -115,7 +115,7 @@ hash = "2605e4bb034448a1756390d3a321e2750e9a4d7afbd8cb6efff9f686e853f720"
 
 [[files]]
 file = "config/modernhud-hitindication.toml"
-hash = "6c6a2ec7c67e53e40cea5cfbb4da769ad5c2b2aed3f810634fec2aa1a10943fd"
+hash = "d0c882f7e69321aacdb840fab53ef2f4c1ddb2ab13e96774fdbaef9076cf4ad1"
 
 [[files]]
 file = "config/modernhud-hud.toml"
@@ -124,39 +124,39 @@ preserve = true
 
 [[files]]
 file = "config/modernhud-killstreak.toml"
-hash = "d56e1bb90db4cc32fd07c812d48bb17204fbb2340d6fe438ebc1f0ebc7123a77"
+hash = "ae1ab6d624949e50d25c55dbf5f1c89a95e70217da88cb602f5f320c5ca20bfa"
 
 [[files]]
 file = "config/modernhud-sounds.toml"
-hash = "982b914e9c44f5929145d6bbcf7ebf14396f663feb2ca731833022c671a10f79"
+hash = "5de9f869970191d74f11140727970735d4bd5977e7b221e81460c9c6bff06c0b"
 
 [[files]]
 file = "config/modernhud-weapon.toml"
-hash = "6eae24eb33510c5f670954bb8503bd5aa5b4868e9644f74db4e6adbdcd2a4bcd"
+hash = "8f6a9547f55fe29f7f0b2c34e8e0dccac2dbe6a5fb6790e117fa5e8ae405fbf6"
 
 [[files]]
 file = "config/ragdollified/ragdollified-client.toml"
-hash = "64178aada5d4647c3dd3368a50b25e81e4727ab541ffe9d3e0b28c2ba372f281"
+hash = "6164b84cb9ea66f4177f52b0e4dbf605ce926ac54d40c5f8e6e761094c7df887"
 
 [[files]]
 file = "config/ragdollified/ragdollified-common.toml"
-hash = "3e06d958b34147a35671284e63eeb8cb28f40007c3bc33c19ce6b877a47bc1e3"
+hash = "6cf7448f9e4d2f1ebbeb536a7fdf6da5a61ee6d272e200a0d16caeda3b73ab3d"
 
 [[files]]
 file = "config/ragdollified/ragdollifiedreactions-client.toml"
-hash = "66b38174453ea8d87e5b6ce3299b446b911350846b79a86f5410b5dc58795216"
+hash = "f12570763739f4bec5c892e82ad703c1f82b47b882f51a2f9163673820bfcdd6"
 
 [[files]]
 file = "config/ragdollified/ragdollifiedreactions-common.toml"
-hash = "261137fa6005456963af3f7bc712fbebb298d57e7ed83538f41c488684640852"
+hash = "25efa560ea7ed3be5b18897b00217ac64c4a6e9b251f24e3b8059b1da8058106"
 
 [[files]]
 file = "config/tacz-client.toml"
-hash = "993bf525248750c529629f609a031dfa2eaee424e960f5f45fc6fc41a656ec8e"
+hash = "f1e7aec7935ad8be201f63e2a6d5465da9f67a3edf348e0e64534dddfb11e44e"
 
 [[files]]
 file = "config/tacz-common.toml"
-hash = "1fecd7a30826575080e6a9270e7aedf6db991837922b6fbfce46a75a586c7ebf"
+hash = "e241064d39c443857113c7f386011b37611937dfcd9aabdc6d4387a3b4ee3ed1"
 
 [[files]]
 file = "config/tacz_kill_feed_plus-client.toml"
@@ -165,27 +165,27 @@ preserve = true
 
 [[files]]
 file = "config/tacz_kill_feed_plus-common.toml"
-hash = "0ec3a74f4fa5e8484b57dcb108499e6954aaa419622c27244d7247bf79f8fadc"
+hash = "96f475f138d5aaa96e59a9a52b53b604e3150a7b017a63c5945a68742989b341"
 
 [[files]]
 file = "config/tacz_presence-client.toml"
-hash = "da2dd4520c3de9f54d390129674fcba2edf89da52e304db0550709d7f69dc754"
+hash = "71beec44dfbb3fb8f27b6ce722465bc94bec6cbce5abc01852cdec8dacd57a14"
 
 [[files]]
 file = "config/tacz_ragdoll_thermal-client.toml"
-hash = "2648df076c8d0bb73b3d5b27b466e9a13d2ded227458ea4b173c423e0b3281df"
+hash = "dec5390da8b5bc6308aa6333c7e0ac33bcfde602b3fbf5dc82a1d75a2af6864b"
 
 [[files]]
 file = "config/taczadditions-client.toml"
-hash = "debb811270dbaaaf564aae14d85214fa914f81238dba4a06526ccd3dfaa07e17"
+hash = "9fcdd15f3ac29289f5a9fc3eb7d455f3cf7583fa56ef1b6945be34df814a9a55"
 
 [[files]]
 file = "config/taczadditions-common.toml"
-hash = "f5db583fccc72a11453c0f076cb6f9619e017f28e7fb4615be3276c83a3306c3"
+hash = "5819a280194e186c3bdf7d33e51c3e9b383711484683395ccbd1c8a53f265f85"
 
 [[files]]
 file = "config/taczquestcreator-common.toml"
-hash = "07316110a97b6662883496528fae5fe54f477be99b05653a3efae44d07b6169b"
+hash = "5df0753ebdf66903b05bfa46f3cf5f1e982d8359c555beb2c9cc6bdee3daea45"
 
 [[files]]
 file = "config/tacztweaks.json"
@@ -677,7 +677,7 @@ hash = "bea1807d68cb1b6f0f74a4644e1ce55540d3f1cd4e071e97c240bdf8ef5cc3cc"
 
 [[files]]
 file = "config/worldedit/worldedit.properties"
-hash = "5d5af6f669ab9d008dc8f3201b26140b932876dfcb3363a7f13b388f2bf0faa9"
+hash = "a8e7ac9c10e4042d78602f4561dbb06689019e3af3779340454e67bba3cfcf5f"
 
 [[files]]
 file = "config/xaerominimap.txt"
