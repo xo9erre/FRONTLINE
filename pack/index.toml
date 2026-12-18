@@ -62,7 +62,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/frontline_title.txt"
-hash = "a6561d60208182a5fb23899310e833668876dc293fc08f15de3853148eff53c9"
+hash = "c5ad589139eb47487dd0005ad34f07f128c68edb69918ce7a421d9c738e177cf"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -726,7 +726,7 @@ metafile = true
 
 [[files]]
 file = "mods/fallenlegion-2.0.0.jar"
-hash = "0756957044237dc1e96a38748cb8e12aa616452f9741572cf6984cccdb08e93b"
+hash = "f21711d8ebe03fdc31f4de40686f1cd1f33fa809a1708baba102be1a40ea2b15"
 
 [[files]]
 file = "mods/fancymenu.pw.toml"
