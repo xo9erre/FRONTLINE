@@ -63,16 +63,20 @@ public final class Killstreaks {
 
 
     private static final String HELI_TAG = "fl_ks_heli";
-    private static final ResourceLocation HELI_TYPE = new ResourceLocation("superbwarfare", "ah_6");
+    private static final ResourceLocation HELI_TYPE = new ResourceLocation("superbwarfare", "mi_28");
+    /** Siege du tireur (canon 30 mm) du Mi-28 ; le siege 0 (pilote, roquettes et missiles) reste vide. */
+    private static final int GUNNER_SEAT = 1;
+    /** Tag NBT du moniteur qui fait monter dans l'helico (valeur : UUID de l'helico). */
+    private static final String HELI_MONITOR = "FlHeli";
+    /** Missiles guides (arme 1 du tireur) par helico ; l'arme 2 (missiles a verrouillage) reste bloquee. */
+    private static final int HELI_MISSILES = 4;
     private static final float HELI_HP = 80f;
     private static final int HELI_TICKS = 20 * 180;
     private static final int RADAR_TICKS = 20 * 15;
     private static final double RADAR_RANGE = 60;
     /** Intervalle entre deux impulsions du radar (ticks). */
     private static final int RADAR_PULSE = 40;
-    private static final double HELI_RANGE = 70;
     private static final double ORBIT_RADIUS = 14;
-    private static final float SHOT_DAMAGE = 3.0f;
     private static final int MAX_HELIS_PER_MATCH = 2;
 
     private static final Map<UUID, Integer> STREAK = new HashMap<>();
@@ -160,10 +164,9 @@ public final class Killstreaks {
         float hp = HELI_HP;
         int ticks;
         double angle;
-        ServerPlayer target;
-        int retarget;
-        int burstShots;
-        int cooldown = 40;
+        /** Ou renvoyer le joueur quand il descend (position au moment ou il est monte). */
+        Vec3 ground;
+        int missiles = HELI_MISSILES;
 
         Heli(Entity entity, ServerPlayer owner, GameSession session, Vec3 center, double angle) {
             this.entity = entity;
@@ -230,21 +233,22 @@ public final class Killstreaks {
             case "sprint" -> sprint(p);
             case "gilet" -> vest(p);
             case "radar" -> radar(p, s);
-            case "frappe" -> strike(p, s);
+            case "frappe" -> designator(p, s, "frappe");
             case "helico" -> heli(p, s);
-            case "soins" -> heal(p, s);
+            case "soins" -> placeItem(p, s, "soins");
             case "radar_equipe" -> teamRadar(p, s);
             case "iem" -> emp(p, s);
             case "adrenaline" -> adrenaline(p, s);
-            case "loups" -> dogs(p, s);
+            case "loups" -> placeItem(p, s, "chenil");
             case "drone" -> drone(p, s);
-            case "bombardier" -> bomber(p, s);
+            case "bombardier" -> designator(p, s, "bombardier");
             case "invisible" -> invisible(p);
             case "fantome" -> ghost(p);
-            case "ravito" -> resupply(p);
+            case "ravito" -> placeItem(p, s, "ravito");
+            case "balise" -> placeItem(p, s, "balise");
             case "cadeau" -> giftTrap(p, s);
             case "blizzard" -> blizzard(p, s);
-            case "pere_noel" -> santa(p, s);
+            case "pere_noel" -> designator(p, s, "pere_noel");
             case "esprit" -> christmasSpirit(p, s);
             default -> {
             }
@@ -297,6 +301,20 @@ public final class Killstreaks {
         for (Heli h : HELIS) {
             if (h.session == s) {
                 h.ticks = HELI_TICKS;
+            }
+        }
+        for (Placed pl : PLACED) {
+            if (pl.session == s) {
+                pl.ticks = pl.life;
+            }
+        }
+        MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            for (UUID id : s.getPlayerUUIDs()) {
+                ServerPlayer p = server.getPlayerList().getPlayer(id);
+                if (p != null) {
+                    stripItems(p);
+                }
             }
         }
     }
@@ -367,14 +385,6 @@ public final class Killstreaks {
         return out;
     }
 
-    private static void heal(ServerPlayer p, GameSession s) {
-        for (ServerPlayer a : allies(s, p)) {
-            a.heal(a.getMaxHealth());
-            a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 1, false, false, true));
-        }
-        announce(p, s, "SOINS D'ÉQUIPE", false);
-    }
-
     private static void teamRadar(ServerPlayer p, GameSession s) {
         for (ServerPlayer a : allies(s, p)) {
             RADARS.put(a.getUUID(), new Radar(s, TEAM_RADAR_TICKS, 512));
@@ -409,39 +419,38 @@ public final class Killstreaks {
     private static final int DRONE_TICKS = 20 * 120;
     private static final int BOMBER_SHELLS = 10;
 
-    /** 3 loups affaiblis (10 PV, 3 degats) qui traquent les ennemis 40 s ; leurs kills reviennent au joueur. */
-    private static void dogs(ServerPlayer p, GameSession s) {
+    /** Un loup affaibli (10 PV, 3 degats) qui traque les ennemis 40 s ; ses kills reviennent au joueur. */
+    private static void spawnDog(ServerPlayer p, GameSession s, Vec3 at, int i) {
         ServerLevel level = p.serverLevel();
-        for (int i = 0; i < DOG_COUNT; i++) {
-            net.minecraft.world.entity.animal.Wolf w = EntityType.WOLF.create(level);
-            if (w == null) {
-                continue;
-            }
-            double a = i * Math.PI * 2 / DOG_COUNT;
-            w.moveTo(p.getX() + Math.cos(a) * 1.5, p.getY(), p.getZ() + Math.sin(a) * 1.5, p.getYRot(), 0f);
-            w.tame(p);
-            w.addTag(DOG_TAG);
-            w.setPersistenceRequired();
-            w.setCustomName(Component.literal("Chien de " + p.getName().getString()));
-            var hp = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
-            if (hp != null) {
-                hp.setBaseValue(10);
-            }
-            w.setHealth(10);
-            var dmg = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-            if (dmg != null) {
-                dmg.setBaseValue(3);
-            }
-            if (level.addFreshEntity(w)) {
-                PETS.add(new Pet(w, p.getUUID(), s, DOG_TICKS));
-            }
+        net.minecraft.world.entity.animal.Wolf w = EntityType.WOLF.create(level);
+        if (w == null) {
+            return;
         }
-        announce(p, s, "CHIENS D'ATTAQUE", true);
+        double a = i * Math.PI * 2 / DOG_COUNT;
+        w.moveTo(at.x + Math.cos(a) * 1.2, at.y, at.z + Math.sin(a) * 1.2, (float) Math.toDegrees(a), 0f);
+        w.tame(p);
+        w.addTag(DOG_TAG);
+        w.setPersistenceRequired();
+        w.setCustomName(Component.literal("Chien de " + p.getName().getString()));
+        var hp = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (hp != null) {
+            hp.setBaseValue(10);
+        }
+        w.setHealth(10);
+        var dmg = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.setBaseValue(3);
+        }
+        if (level.addFreshEntity(w)) {
+            PETS.add(new Pet(w, p.getUUID(), s, DOG_TICKS));
+            level.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.5, at.z, 8, 0.3, 0.3, 0.3, 0.02);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.WOLF_GROWL, SoundSource.HOSTILE, 1f, 1f);
+        }
     }
 
     /**
-     * Drone kamikaze Superb Warfare en 3 etapes : le drone apparait (deja lie au joueur), puis le moniteur
-     * lie, puis la roquette RPG a accrocher au drone (clic droit dessus) avant de plonger.
+     * Drone kamikaze Superb Warfare : le drone apparait deja lie au joueur, le moniteur lie et la roquette
+     * RPG (a accrocher au drone, clic droit dessus) arrivent juste apres, sans message par etape.
      */
     private static void drone(ServerPlayer p, GameSession s) {
         ServerLevel level = p.serverLevel();
@@ -477,45 +486,38 @@ public final class Killstreaks {
         }
         PETS.add(new Pet(d, p.getUUID(), s, DRONE_TICKS));
         announce(p, s, "DRONE KAMIKAZE", true);
-        Chat.send(p, Chat.Tag.SERIE, "Drone 1/3 · ton drone est prêt");
         String droneId = d.getStringUUID();
         UUID owner = p.getUUID();
-        later(p.server, 20, () -> {
+        // Moniteur puis roquette presque aussitot (2 ticks : le drone doit d'abord exister cote client).
+        later(p.server, 2, () -> {
             ServerPlayer o = p.server.getPlayerList().getPlayer(owner);
             if (o != null && !d.isRemoved()) {
                 net.minecraft.world.item.ItemStack m = new net.minecraft.world.item.ItemStack(monitor);
                 m.getOrCreateTag().putBoolean("Linked", true);
                 m.getOrCreateTag().putString("LinkedDrone", droneId);
                 o.getInventory().add(m);
-                Chat.send(o, Chat.Tag.SERIE, "Drone 2/3 · moniteur lié : prends-le en main pour piloter");
-            }
-        });
-        later(p.server, 40, () -> {
-            ServerPlayer o = p.server.getPlayerList().getPlayer(owner);
-            if (o != null && !d.isRemoved()) {
                 o.getInventory().add(new net.minecraft.world.item.ItemStack(rocket));
-                Chat.send(o, Chat.Tag.SERIE, "Drone 3/3 · roquette : clic droit sur le drone pour l'accrocher");
             }
         });
     }
 
-    /** 10 explosions en ligne dans la direction visee, a partir de 8 blocs devant soi. */
-    private static void bomber(ServerPlayer p, GameSession s) {
+    /** 10 explosions en ligne, centrees sur le point marque, dans l'axe ou le joueur regardait. */
+    private static void bomber(ServerPlayer p, GameSession s, Vec3 target, Vec3 look) {
         ServerLevel level = p.serverLevel();
-        Vec3 dir = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z);
+        Vec3 dir = new Vec3(look.x, 0, look.z);
         if (dir.lengthSqr() < 1e-4) {
             dir = new Vec3(0, 0, 1);
         }
         dir = dir.normalize();
         List<Vec3> pts = new ArrayList<>();
         for (int i = 0; i < BOMBER_SHELLS; i++) {
-            double x = p.getX() + dir.x * (8 + i * 4);
-            double z = p.getZ() + dir.z * (8 + i * 4);
+            double off = (i - (BOMBER_SHELLS - 1) / 2.0) * 4;
+            double x = target.x + dir.x * off;
+            double z = target.z + dir.z * off;
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
             pts.add(new Vec3(x, y, z));
         }
-        STRIKES.add(new Strike(p, s, pts.get(0), pts, BOMBER_SHELLS));
-        announce(p, s, "BOMBARDIER", true);
+        STRIKES.add(new Strike(p, s, target, pts, BOMBER_SHELLS));
     }
 
     private static void invisible(ServerPlayer p) {
@@ -538,7 +540,7 @@ public final class Killstreaks {
     }
 
     /** Rend la grenade et les objets de la classe active (cmm). */
-    private static void resupply(ServerPlayer p) {
+    private static void restock(ServerPlayer p) {
         try {
             var data = com.codmatchmaking.loadout.PlayerLoadoutManager.getInstance().getOrCreate(p.getUUID());
             var lo = data == null ? null : data.getActiveLoadout();
@@ -567,7 +569,6 @@ public final class Killstreaks {
         } catch (Throwable t) {
             FallenLegion.LOGGER.debug("[Killstreaks] ravitaillement : {}", t.toString());
         }
-        announce(p, null, "RAVITAILLEMENT", false);
     }
 
     private static void later(MinecraftServer server, int delay, Runnable r) {
@@ -776,16 +777,11 @@ public final class Killstreaks {
         }
     }
 
-    /** Livraison du Pere Noel : grelots puis 8 cadeaux explosifs autour du point vise. */
-    private static void santa(ServerPlayer p, GameSession s) {
-        Vec3 eye = p.getEyePosition();
-        Vec3 end = eye.add(p.getLookAngle().scale(150));
-        HitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        Vec3 target = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
+    /** Livraison du Pere Noel : grelots puis 8 cadeaux explosifs autour du point marque. */
+    private static void santa(ServerPlayer p, GameSession s, Vec3 target) {
         Strike st = new Strike(p, s, target, List.of(), SANTA_SHELLS);
         st.festive = true;
         STRIKES.add(st);
-        announce(p, s, "LIVRAISON DU PÈRE NOËL", true);
     }
 
     /** Esprit de Noel (passive) : toi et tes allies, Regeneration I 20 s et 2 coeurs d'or. */
@@ -802,16 +798,581 @@ public final class Killstreaks {
         announce(p, s, "ESPRIT DE NOËL", false);
     }
 
+    // ------------------------------------------------------------------ designateur
+
+    /** Tag NBT du designateur (valeur : frappe, bombardier, pere_noel). */
+    private static final String STRIKE_ITEM = "FlStrike";
+    /** Tag NBT d'un objet a poser (valeur : ravito, soins, chenil, balise). */
+    private static final String PLACE_ITEM = "FlPlace";
+    /** Tick serveur au-dela duquel l'objet de serie disparait. */
+    private static final String EXPIRE = "FlExpire";
+    private static final int DESIGNATOR_TICKS = 20 * 30;
+    /** Joueurs qui portent un objet de serie a duree limitee. */
+    private static final Set<UUID> TIMED = new HashSet<>();
+
+    private static String strikeName(String kind) {
+        return switch (kind) {
+            case "bombardier" -> "BOMBARDIER";
+            case "pere_noel" -> "LIVRAISON DU PÈRE NOËL";
+            default -> "FRAPPE D'ARTILLERIE";
+        };
+    }
+
+    /**
+     * Frappe, bombardier, Pere Noel : le joueur recoit un indicateur d'artillerie Superb Warfare.
+     * Clic droit maintenu = visee a la lunette, relacher = la cible est marquee et la frappe part.
+     * L'objet disparait apres usage ou au bout de 30 s.
+     */
+    private static void designator(ServerPlayer p, GameSession s, String kind) {
+        net.minecraft.world.item.Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "artillery_indicator"));
+        if (it == null || it == net.minecraft.world.item.Items.AIR) {
+            launch(p, s, kind, aimPoint(p), p.getLookAngle());
+            return;
+        }
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(it);
+        st.getOrCreateTag().putString(STRIKE_ITEM, kind);
+        st.getOrCreateTag().putLong(EXPIRE, (long) p.server.getTickCount() + DESIGNATOR_TICKS);
+        st.setHoverName(Component.literal("Désignateur · " + strikeName(kind)).withStyle(x -> x.withItalic(false).withColor(0xFF6A3D)));
+        if (!p.getInventory().add(st)) {
+            launch(p, s, kind, aimPoint(p), p.getLookAngle());
+            return;
+        }
+        TIMED.add(p.getUUID());
+        Chat.send(p, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, strikeName(kind)))
+                .append(Chat.muted("  (série) · désignateur : maintiens clic droit pour viser, relâche pour marquer · 30 s")));
+        p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.8f, 1.4f);
+    }
+
+    private static void launch(ServerPlayer p, GameSession s, String kind, Vec3 target, Vec3 look) {
+        switch (kind) {
+            case "bombardier" -> bomber(p, s, target, look);
+            case "pere_noel" -> santa(p, s, target);
+            default -> STRIKES.add(new Strike(p, s, target, List.of(), STRIKE_SHELLS));
+        }
+        announce(p, s, strikeName(kind), true);
+    }
+
+    /** Relache du clic droit avec le designateur : cible marquee. */
+    @SubscribeEvent
+    public static void onDesignatorRelease(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Stop e) {
+        if (useDesignator(e.getEntity(), e.getItem())) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDesignatorFinish(net.minecraftforge.event.entity.living.LivingEntityUseItemEvent.Finish e) {
+        if (useDesignator(e.getEntity(), e.getItem())) {
+            e.setResultStack(net.minecraft.world.item.ItemStack.EMPTY);
+        }
+    }
+
+    private static boolean useDesignator(Entity who, net.minecraft.world.item.ItemStack st) {
+        if (!(who instanceof ServerPlayer p) || !st.hasTag() || !st.getTag().contains(STRIKE_ITEM)) {
+            return false;
+        }
+        String kind = st.getTag().getString(STRIKE_ITEM);
+        st.setCount(0);
+        GameSession s = GameManager.getInstance().getSessionForPlayer(p.getUUID());
+        if (!enabled(s)) {
+            return true;
+        }
+        Vec3 target = aimPoint(p);
+        p.serverLevel().sendParticles(ParticleTypes.FLAME, target.x, target.y + 0.2, target.z, 12, 0.3, 0.1, 0.3, 0.01);
+        p.playNotifySound(SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.MASTER, 1f, 1.8f);
+        launch(p, s, kind, target, p.getLookAngle());
+        return true;
+    }
+
+    private static final net.minecraft.core.particles.DustParticleOptions ZONE =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.25f, 1f, 0.35f), 1.6f);
+    /** Rayon touche par la frappe et le Pere Noel : obus jusqu'a 6 blocs du centre + souffle. */
+    private static final double STRIKE_ZONE = 8;
+
+    /**
+     * Pendant la visee au designateur : la zone qui sera touchee est dessinee en vert au sol,
+     * visible du seul tireur (cercle pour la frappe / le Pere Noel, couloir pour le bombardier).
+     */
+    private static void tickPreview(MinecraftServer server) {
+        if (server.getTickCount() % 3 != 0 || TIMED.isEmpty()) {
+            return;
+        }
+        for (UUID id : TIMED) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p == null || !p.isUsingItem()) {
+                continue;
+            }
+            net.minecraft.world.item.ItemStack st = p.getUseItem();
+            if (!st.hasTag() || !st.getTag().contains(STRIKE_ITEM)) {
+                continue;
+            }
+            ServerLevel level = p.serverLevel();
+            Vec3 target = aimPoint(p);
+            List<Vec3> pts = new ArrayList<>();
+            if ("bombardier".equals(st.getTag().getString(STRIKE_ITEM))) {
+                Vec3 dir = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z);
+                dir = dir.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : dir.normalize();
+                Vec3 side = new Vec3(-dir.z, 0, dir.x);
+                double half = (BOMBER_SHELLS - 1) / 2.0 * 4 + 3;
+                for (double t = -half; t <= half; t += 1.5) {
+                    pts.add(target.add(dir.scale(t)).add(side.scale(3)));
+                    pts.add(target.add(dir.scale(t)).add(side.scale(-3)));
+                }
+                for (double w = -3; w <= 3; w += 1.5) {
+                    pts.add(target.add(dir.scale(half)).add(side.scale(w)));
+                    pts.add(target.add(dir.scale(-half)).add(side.scale(w)));
+                }
+            } else {
+                int n = 40;
+                for (int i = 0; i < n; i++) {
+                    double a = i * Math.PI * 2 / n;
+                    pts.add(target.add(Math.cos(a) * STRIKE_ZONE, 0, Math.sin(a) * STRIKE_ZONE));
+                }
+                for (int i = 0; i < 12; i++) {
+                    double a = i * Math.PI * 2 / 12;
+                    pts.add(target.add(Math.cos(a) * 1.2, 0, Math.sin(a) * 1.2));
+                }
+            }
+            for (Vec3 pt : pts) {
+                // Pose chaque point sur le relief.
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pt.x), Mth.floor(pt.z));
+                double py = Math.abs(y - target.y) < 12 ? y + 0.15 : target.y + 0.15;
+                level.sendParticles(p, ZONE, true, pt.x, py, pt.z, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    /** Retire les objets de serie expires (designateur 30 s). */
+    private static void tickTimed(MinecraftServer server) {
+        if (server.getTickCount() % 10 != 0 || TIMED.isEmpty()) {
+            return;
+        }
+        long now = server.getTickCount();
+        Iterator<UUID> it = TIMED.iterator();
+        while (it.hasNext()) {
+            ServerPlayer p = server.getPlayerList().getPlayer(it.next());
+            if (p == null) {
+                it.remove();
+                continue;
+            }
+            boolean left = false;
+            boolean expired = false;
+            var inv = p.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                net.minecraft.world.item.ItemStack st = inv.getItem(i);
+                if (!st.hasTag() || !st.getTag().contains(EXPIRE)) {
+                    continue;
+                }
+                if (st.getTag().getLong(EXPIRE) <= now) {
+                    inv.setItem(i, net.minecraft.world.item.ItemStack.EMPTY);
+                    expired = true;
+                } else {
+                    left = true;
+                }
+            }
+            if (expired) {
+                Chat.send(p, Chat.Tag.SERIE, "Désignateur expiré : frappe perdue.");
+            }
+            if (!left) {
+                it.remove();
+            }
+        }
+    }
+
+    /** Objets de serie (designateur, objets a poser, moniteur d'helico) retires en fin de partie. */
+    private static void stripItems(ServerPlayer p) {
+        p.getInventory().clearOrCountMatchingItems(st -> st.hasTag()
+                && (st.getTag().contains(STRIKE_ITEM) || st.getTag().contains(PLACE_ITEM) || st.getTag().contains(HELI_MONITOR)),
+                -1, p.inventoryMenu.getCraftSlots());
+    }
+
+    // ------------------------------------------------------------------ series a poser
+
+    private static final String PLACE_TAG = "fl_ks_place";
+    private static final int RAVITO_TICKS = 20 * 60;
+    private static final int SOINS_TICKS = 20 * 20;
+    private static final double SOINS_RADIUS = 5;
+    private static final int BEACON_TICKS = 20 * 120;
+    private static final int BEACON_HITS = 3;
+    private static final List<Placed> PLACED = new ArrayList<>();
+    /** Balise de reapparition active de chaque joueur (une seule). */
+    private static final Map<UUID, Placed> BEACONS = new HashMap<>();
+
+    private static final class Placed {
+        final String kind;
+        final UUID owner;
+        final String ownerName;
+        final GameSession session;
+        final ServerLevel level;
+        final net.minecraft.core.BlockPos pos;
+        final int life;
+        final Set<UUID> used = new HashSet<>();
+        Entity display;
+        Entity hitbox;
+        boolean light;
+        int ticks;
+        int hits;
+
+        Placed(String kind, ServerPlayer owner, GameSession session, net.minecraft.core.BlockPos pos, int life) {
+            this.kind = kind;
+            this.owner = owner.getUUID();
+            this.ownerName = owner.getName().getString();
+            this.session = session;
+            this.level = owner.serverLevel();
+            this.pos = pos;
+            this.life = life;
+        }
+
+        Vec3 center() {
+            return new Vec3(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        }
+    }
+
+    private static String placeName(String kind) {
+        return switch (kind) {
+            case "soins" -> "SOINS D'ÉQUIPE";
+            case "chenil" -> "CHIENS D'ATTAQUE";
+            case "balise" -> "BALISE DE RÉAPPARITION";
+            default -> "RAVITAILLEMENT";
+        };
+    }
+
+    private static net.minecraft.world.item.Item placeIcon(String kind) {
+        return switch (kind) {
+            case "soins" -> net.minecraft.world.item.Items.LIME_STAINED_GLASS;
+            case "chenil" -> net.minecraft.world.item.Items.COMPOSTER;
+            case "balise" -> net.minecraft.world.item.Items.BEACON;
+            default -> net.minecraft.world.item.Items.BARREL;
+        };
+    }
+
+    private static net.minecraft.world.level.block.state.BlockState placeBlock(String kind) {
+        return switch (kind) {
+            case "soins" -> net.minecraft.world.level.block.Blocks.LIME_STAINED_GLASS.defaultBlockState();
+            case "chenil" -> net.minecraft.world.level.block.Blocks.COMPOSTER.defaultBlockState();
+            case "balise" -> net.minecraft.world.level.block.Blocks.BEACON.defaultBlockState();
+            default -> net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, net.minecraft.core.Direction.UP);
+        };
+    }
+
+    /** Donne l'objet a poser ; inventaire plein = pose immediate aux pieds. */
+    private static void placeItem(ServerPlayer p, GameSession s, String kind) {
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(placeIcon(kind));
+        st.getOrCreateTag().putString(PLACE_ITEM, kind);
+        st.setHoverName(Component.literal("Poser · " + placeName(kind)).withStyle(x -> x.withItalic(false).withColor(0x7CFC9A)));
+        if (!p.getInventory().add(st)) {
+            place(p, s, kind, p.blockPosition());
+            return;
+        }
+        Chat.send(p, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, placeName(kind)))
+                .append(Chat.muted("  (série) · clic droit sur le sol pour poser")));
+        p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.8f, 1.4f);
+    }
+
+    /** Clic droit sur un bloc avec un objet a poser. */
+    @SubscribeEvent
+    public static void onPlaceClick(PlayerInteractEvent.RightClickBlock e) {
+        net.minecraft.world.item.ItemStack st = e.getItemStack();
+        if (!st.hasTag() || !st.getTag().contains(PLACE_ITEM)) {
+            return;
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        if (!(e.getEntity() instanceof ServerPlayer p)) {
+            return;
+        }
+        GameSession s = GameManager.getInstance().getSessionForPlayer(p.getUUID());
+        if (!enabled(s)) {
+            return;
+        }
+        net.minecraft.core.BlockPos at = e.getPos().above();
+        if (e.getFace() != net.minecraft.core.Direction.UP || !p.level().getBlockState(at).canBeReplaced()
+                || !p.level().getBlockState(at.above()).canBeReplaced()) {
+            p.displayClientMessage(Component.literal("Vise le dessus d'un bloc dégagé.").withStyle(x -> x.withColor(0xFF6A3D)), true);
+            return;
+        }
+        String kind = st.getTag().getString(PLACE_ITEM);
+        if ("balise".equals(kind) && BEACONS.containsKey(p.getUUID())) {
+            p.displayClientMessage(Component.literal("Tu as déjà une balise active.").withStyle(x -> x.withColor(0xFF6A3D)), true);
+            return;
+        }
+        if (place(p, s, kind, at)) {
+            st.shrink(1);
+        }
+    }
+
+    /** Clic droit dans le vide avec un objet a poser : rien (pas de lancer d'objet). */
+    @SubscribeEvent
+    public static void onPlaceAir(PlayerInteractEvent.RightClickItem e) {
+        net.minecraft.world.item.ItemStack st = e.getItemStack();
+        if (st.hasTag() && st.getTag().contains(PLACE_ITEM)) {
+            e.setCanceled(true);
+        }
+    }
+
+    private static boolean place(ServerPlayer p, GameSession s, String kind, net.minecraft.core.BlockPos at) {
+        ServerLevel level = p.serverLevel();
+        int life = switch (kind) {
+            case "soins" -> SOINS_TICKS;
+            case "chenil" -> DOG_TICKS;
+            case "balise" -> BEACON_TICKS;
+            default -> RAVITO_TICKS;
+        };
+        Placed pl = new Placed(kind, p, s, at, life);
+        Vec3 c = pl.center();
+        // Visuel : bloc d'affichage (sans collision), centre sur la case, a 80 %.
+        Entity disp = EntityType.BLOCK_DISPLAY.create(level);
+        Entity box = EntityType.INTERACTION.create(level);
+        if (disp == null || box == null) {
+            return false;
+        }
+        disp.moveTo(c.x, c.y, c.z, 0f, 0f);
+        net.minecraft.nbt.CompoundTag t = disp.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        t.put("block_state", net.minecraft.nbt.NbtUtils.writeBlockState(placeBlock(kind)));
+        net.minecraft.nbt.CompoundTag tr = new net.minecraft.nbt.CompoundTag();
+        tr.put("left_rotation", floats(0, 0, 0, 1));
+        tr.put("right_rotation", floats(0, 0, 0, 1));
+        tr.put("translation", floats(-0.4f, 0, -0.4f));
+        tr.put("scale", floats(0.8f, 0.8f, 0.8f));
+        t.put("transformation", tr);
+        disp.load(t);
+        disp.addTag(PLACE_TAG);
+        // Zone cliquable / frappable.
+        box.moveTo(c.x, c.y, c.z, 0f, 0f);
+        net.minecraft.nbt.CompoundTag bt = box.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        bt.putFloat("width", 0.9f);
+        bt.putFloat("height", 0.9f);
+        bt.putBoolean("response", true);
+        box.load(bt);
+        box.addTag(PLACE_TAG);
+        pl.display = disp;
+        pl.hitbox = box;
+        PLACED.add(pl);
+        if (!level.addFreshEntity(disp) || !level.addFreshEntity(box)) {
+            PLACED.remove(pl);
+            disp.discard();
+            box.discard();
+            return false;
+        }
+        if ("balise".equals(kind)) {
+            BEACONS.put(p.getUUID(), pl);
+            if (level.getBlockState(at).isAir()) {
+                level.setBlock(at, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState(), 3);
+                pl.light = true;
+            }
+        }
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1f, 0.9f);
+        announce(p, s, placeName(kind), "chenil".equals(kind));
+        switch (kind) {
+            case "ravito" -> Chat.send(p, Chat.Tag.SERIE, "Caisse posée : toi et tes alliés, clic droit dessus pour se ravitailler (60 s).");
+            case "soins" -> Chat.send(p, Chat.Tag.SERIE, "Station de soins : régénère les alliés à 5 blocs pendant 20 s.");
+            case "balise" -> Chat.send(p, Chat.Tag.SERIE, "Balise posée : à ta prochaine mort, tu réapparais dessus (2 min, 3 coups ennemis la détruisent).");
+            default -> {
+            }
+        }
+        if ("ravito".equals(kind) || "soins".equals(kind)) {
+            for (ServerPlayer a : allies(s, p)) {
+                if (a != p) {
+                    Chat.send(a, Chat.Tag.SERIE, Component.empty().append(Chat.hl(Chat.Tag.SERIE, placeName(kind)))
+                            .append(Chat.muted("  posé par " + p.getName().getString())));
+                }
+            }
+        }
+        return true;
+    }
+
+    private static net.minecraft.nbt.ListTag floats(float... v) {
+        net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+        for (float f : v) {
+            l.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        }
+        return l;
+    }
+
+    private static void removePlaced(Placed pl) {
+        if (pl.display != null && !pl.display.isRemoved()) {
+            pl.display.discard();
+        }
+        if (pl.hitbox != null && !pl.hitbox.isRemoved()) {
+            pl.hitbox.discard();
+        }
+        if (pl.light && pl.level.getBlockState(pl.pos).is(net.minecraft.world.level.block.Blocks.LIGHT)) {
+            pl.level.setBlock(pl.pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        }
+        Vec3 c = pl.center();
+        pl.level.sendParticles(ParticleTypes.POOF, c.x, c.y + 0.5, c.z, 10, 0.3, 0.3, 0.3, 0.02);
+        if (BEACONS.get(pl.owner) == pl) {
+            BEACONS.remove(pl.owner);
+        }
+    }
+
+    private static void tickPlaced(MinecraftServer server) {
+        Iterator<Placed> it = PLACED.iterator();
+        while (it.hasNext()) {
+            Placed pl = it.next();
+            pl.ticks++;
+            if (pl.ticks >= pl.life || pl.session.getState() != MatchState.PLAYING
+                    || pl.display.isRemoved() || pl.hitbox.isRemoved()) {
+                if ("balise".equals(pl.kind) && pl.ticks >= pl.life) {
+                    ServerPlayer o = server.getPlayerList().getPlayer(pl.owner);
+                    if (o != null) {
+                        Chat.send(o, Chat.Tag.SERIE, "Ta balise de réapparition s'est éteinte.");
+                    }
+                }
+                removePlaced(pl);
+                it.remove();
+                continue;
+            }
+            Vec3 c = pl.center();
+            ServerPlayer owner = server.getPlayerList().getPlayer(pl.owner);
+            switch (pl.kind) {
+                case "soins" -> {
+                    if (pl.ticks % 10 == 0) {
+                        pl.level.sendParticles(ParticleTypes.HAPPY_VILLAGER, c.x, c.y + 0.6, c.z, 6, SOINS_RADIUS * 0.5, 0.2, SOINS_RADIUS * 0.5, 0);
+                        if (owner != null) {
+                            for (ServerPlayer a : allies(pl.session, owner)) {
+                                if (a.level() == pl.level && a.position().distanceToSqr(c) <= SOINS_RADIUS * SOINS_RADIUS
+                                        && a.getHealth() < a.getMaxHealth()) {
+                                    a.heal(1.0f);
+                                    pl.level.sendParticles(ParticleTypes.HEART, a.getX(), a.getY() + 2.1, a.getZ(), 1, 0.2, 0.1, 0.2, 0);
+                                }
+                            }
+                        }
+                    }
+                }
+                case "chenil" -> {
+                    // Les chiens sortent du chenil l'un apres l'autre.
+                    if (owner != null && pl.ticks % 10 == 5 && pl.ticks < 10 * DOG_COUNT) {
+                        spawnDog(owner, pl.session, c, pl.ticks / 10);
+                    }
+                }
+                case "balise" -> {
+                    if (pl.ticks % 5 == 0) {
+                        pl.level.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1.2, c.z, 2, 0.05, 1.0, 0.05, 0.01);
+                    }
+                }
+                default -> {
+                    if (pl.ticks % 40 == 0) {
+                        pl.level.sendParticles(ParticleTypes.COMPOSTER, c.x, c.y + 1, c.z, 5, 0.3, 0.2, 0.3, 0);
+                    }
+                }
+            }
+        }
+    }
+
+    private static Placed placedOf(Entity e) {
+        if (e == null || !e.getTags().contains(PLACE_TAG)) {
+            return null;
+        }
+        for (Placed pl : PLACED) {
+            if (pl.hitbox == e || pl.display == e) {
+                return pl;
+            }
+        }
+        return null;
+    }
+
+    /** Clic droit sur une serie posee : ravitaillement (proprietaire et allies, une fois chacun). */
+    @SubscribeEvent
+    public static void onPlacedInteract(PlayerInteractEvent.EntityInteract e) {
+        if (!e.getTarget().getTags().contains(PLACE_TAG)) {
+            return;
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        Placed pl = placedOf(e.getTarget());
+        if (pl == null || !(e.getEntity() instanceof ServerPlayer p) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) {
+            return;
+        }
+        boolean friend = p.getUUID().equals(pl.owner) || !isEnemy(pl.session, pl.owner, p.getUUID());
+        if ("ravito".equals(pl.kind) && friend) {
+            if (!pl.used.add(p.getUUID())) {
+                p.displayClientMessage(Component.literal("Déjà ravitaillé sur cette caisse.").withStyle(x -> x.withColor(0xAAAAAA)), true);
+                return;
+            }
+            restock(p);
+            p.playNotifySound(SoundEvents.ARMOR_EQUIP_GENERIC, SoundSource.PLAYERS, 1f, 1.1f);
+            p.displayClientMessage(Component.literal("Ravitaillé : grenade et objets de ta classe.").withStyle(x -> x.withColor(0x7CFC9A)), true);
+        } else if ("balise".equals(pl.kind) && p.getUUID().equals(pl.owner)) {
+            int left = (pl.life - pl.ticks) / 20;
+            p.displayClientMessage(Component.literal("Ta balise : réapparition ici à ta prochaine mort (" + left + " s).")
+                    .withStyle(x -> x.withColor(0x7CFC9A)), true);
+        }
+    }
+
+    /** Coup sur une serie posee : seule la balise se detruit (3 coups ennemis). */
+    @SubscribeEvent
+    public static void onPlacedAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        if (!e.getTarget().getTags().contains(PLACE_TAG)) {
+            return;
+        }
+        e.setCanceled(true);
+        if (e.getEntity() instanceof ServerPlayer p) {
+            hitPlaced(placedOf(e.getTarget()), p);
+        }
+    }
+
+    private static void hitPlaced(Placed pl, Entity attacker) {
+        if (pl == null || !"balise".equals(pl.kind) || attacker == null || !isEnemy(pl.session, pl.owner, attacker.getUUID())) {
+            return;
+        }
+        Vec3 c = pl.center();
+        pl.hits++;
+        pl.level.playSound(null, c.x, c.y, c.z, SoundEvents.GLASS_HIT, SoundSource.PLAYERS, 1f, 0.8f);
+        if (attacker instanceof ServerPlayer sp) {
+            sp.displayClientMessage(Component.literal("BALISE " + Math.max(0, BEACON_HITS - pl.hits) + " / " + BEACON_HITS)
+                    .withStyle(x -> x.withColor(0xFF6A3D).withBold(true)), true);
+        }
+        if (pl.hits < BEACON_HITS) {
+            return;
+        }
+        pl.level.playSound(null, c.x, c.y, c.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.2f, 0.7f);
+        removePlaced(pl);
+        PLACED.remove(pl);
+        ServerPlayer o = pl.level.getServer().getPlayerList().getPlayer(pl.owner);
+        if (o != null) {
+            Chat.send(o, Chat.Tag.SERIE, Component.empty().append(Chat.text("Ta balise a été détruite par "))
+                    .append(Chat.hl(Chat.Tag.SERIE, attacker.getName().getString())));
+        }
+    }
+
+    /** Apres une reapparition cmm : le proprietaire d'une balise reapparait dessus, une seule fois. */
+    public static void afterRespawn(GameSession s, ServerPlayer p) {
+        Placed pl = BEACONS.get(p.getUUID());
+        if (pl == null || pl.session != s || s.getState() != MatchState.PLAYING || !PLACED.contains(pl)) {
+            return;
+        }
+        Vec3 c = pl.center();
+        removePlaced(pl);
+        PLACED.remove(pl);
+        p.teleportTo(pl.level, c.x, c.y, c.z, p.getYRot(), p.getXRot());
+        p.fallDistance = 0;
+        pl.level.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1, c.z, 30, 0.3, 1, 0.3, 0.05);
+        Chat.send(p, Chat.Tag.SERIE, "Réapparition sur ta balise.");
+    }
+
+    /** Obus du canon de l'helico : les allies du tireur et lui-meme sont epargnes. */
+    @SubscribeEvent
+    public static void onGunnerHit(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer sp) || !isHeli(sp.getVehicle())
+                || !(e.getEntity() instanceof ServerPlayer v)) {
+            return;
+        }
+        Heli h = find(sp.getVehicle());
+        if (v == sp || (h != null && !isEnemy(h.session, sp.getUUID(), v.getUUID()))) {
+            e.setCanceled(true);
+        }
+    }
+
     // ------------------------------------------------------------------ frappe d'artillerie
 
-    /** Vise le bloc regarde (150 blocs max), ou devant soi a defaut. */
-    private static void strike(ServerPlayer p, GameSession s) {
+    /** Bloc regarde (150 blocs max), ou 40 blocs devant soi a defaut. */
+    private static Vec3 aimPoint(ServerPlayer p) {
         Vec3 eye = p.getEyePosition();
         Vec3 end = eye.add(p.getLookAngle().scale(150));
         HitResult hit = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        Vec3 target = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
-        STRIKES.add(new Strike(p, s, target, List.of(), STRIKE_SHELLS));
-        announce(p, s, "FRAPPE D'ARTILLERIE", true);
+        return hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : eye.add(p.getLookAngle().scale(40));
     }
 
     private static void tickStrikes(MinecraftServer server) {
@@ -934,7 +1495,7 @@ public final class Killstreaks {
 
     /** Kill fait par une serie (helico, chiens, frappe, bombardier, drone, cadeaux) : hors compteur. */
     private static boolean isStreakKill(ServerPlayer killer, Entity direct) {
-        if (IN_STRIKE.get() != null || isHeli(direct)) {
+        if (IN_STRIKE.get() != null || isHeli(direct) || isHeli(killer.getVehicle())) {
             return true;
         }
         if (direct != null && (direct.getTags().contains(DOG_TAG) || direct.getTags().contains(DRONE_TAG))) {
@@ -945,10 +1506,16 @@ public final class Killstreaks {
         return held != null && "superbwarfare".equals(held.getNamespace()) && "monitor".equals(held.getPath());
     }
 
+    /**
+     * Mi-28 qui tourne seul au-dessus de la carte (3 min) sans tirer. Le joueur recoit un moniteur :
+     * clic droit = il monte au poste du tireur (canon 30 mm seul), touche de descente = retour au sol.
+     */
     private static void heli(ServerPlayer p, GameSession s) {
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(HELI_TYPE);
+        net.minecraft.world.item.Item monitor = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "monitor"));
         long inMatch = HELIS.stream().filter(h -> h.session == s).count();
-        if (type == null || !HELI_TYPE.equals(ForgeRegistries.ENTITY_TYPES.getKey(type)) || inMatch >= MAX_HELIS_PER_MATCH) {
+        if (type == null || !HELI_TYPE.equals(ForgeRegistries.ENTITY_TYPES.getKey(type)) || inMatch >= MAX_HELIS_PER_MATCH
+                || monitor == null || monitor == net.minecraft.world.item.Items.AIR) {
             // Pas de Superb Warfare ou ciel deja occupe : radar a la place.
             radar(p, s);
             return;
@@ -972,8 +1539,17 @@ public final class Killstreaks {
         }
         Heli h = new Heli(e, p, s, center, angle);
         syncHealth(h);
+        refillAmmo(e);
         HELIS.add(h);
         announce(p, s, "HÉLICO DE COMBAT", true);
+        net.minecraft.world.item.ItemStack m = new net.minecraft.world.item.ItemStack(monitor);
+        m.getOrCreateTag().putString(HELI_MONITOR, e.getStringUUID());
+        m.setHoverName(Component.literal("Moniteur · Hélico de combat").withStyle(st -> st.withItalic(false).withColor(0xFFB347)));
+        if (p.getInventory().add(m)) {
+            Chat.send(p, Chat.Tag.SERIE, "Clic droit avec le moniteur : tu montes au canon de l'hélico. Touche de descente : retour au sol.");
+        } else {
+            board(p, h);
+        }
     }
 
     /** Centre des points d'apparition de la carte, assez haut pour survoler les batiments. */
@@ -1027,6 +1603,9 @@ public final class Killstreaks {
         tickTraps(server);
         tickBlizzards(server);
         tickPets(server);
+        tickPlaced(server);
+        tickTimed(server);
+        tickPreview(server);
         tickLater(server);
         Iterator<Heli> it = HELIS.iterator();
         while (it.hasNext()) {
@@ -1088,6 +1667,7 @@ public final class Killstreaks {
         }
         if (h.ticks >= HELI_TICKS || now != h.session || h.session.getState() != MatchState.PLAYING) {
             level.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY() + 1, e.getZ(), 30, 1.5, 1, 1.5, 0.05);
+            release(server, h);
             e.discard();
             if (owner != null && h.ticks >= HELI_TICKS) {
                 Chat.send(owner, Chat.Tag.SERIE, "Ton hélico quitte la zone.");
@@ -1095,17 +1675,12 @@ public final class Killstreaks {
             return false;
         }
 
-        // Vol : orbite lente autour du centre, tourne vers sa cible.
+        // Vol : orbite lente autour du centre, nez dans le sens de la marche. Aucun tir automatique.
         h.angle += 0.010;
         double bob = Math.sin(h.ticks * 0.05) * 0.6;
         double x = h.center.x + Math.cos(h.angle) * ORBIT_RADIUS;
         double z = h.center.z + Math.sin(h.angle) * ORBIT_RADIUS;
-        float yaw;
-        if (h.target != null && h.target.isAlive()) {
-            yaw = (float) (Mth.atan2(h.target.getZ() - z, h.target.getX() - x) * (180 / Math.PI)) - 90f;
-        } else {
-            yaw = (float) (h.angle * (180 / Math.PI));
-        }
+        float yaw = (float) (h.angle * (180 / Math.PI));
         spinRotors(e);
         e.setPos(x, h.center.y + bob, z);
         e.setDeltaMovement(Vec3.ZERO);
@@ -1113,99 +1688,136 @@ public final class Killstreaks {
         e.setYHeadRot(yaw);
         e.fallDistance = 0;
 
-        if (owner == null) {
+        if (owner == null || owner.getVehicle() != e) {
             return true;
         }
-        // Cible : ennemi visible le plus proche, revu toutes les 10 ticks.
-        Vec3 muzzle = e.position().add(0, 0.2, 0);
-        if (--h.retarget <= 0) {
-            h.retarget = 10;
-            ServerPlayer best = null;
-            double bestD = Double.MAX_VALUE;
-            for (ServerPlayer o : enemies(h.session, h.owner, level, muzzle, HELI_RANGE)) {
-                if (h.session.isInvincible(o.getUUID()) || !visible(level, e, muzzle, o.getEyePosition())) {
-                    continue;
-                }
-                double d = o.distanceToSqr(muzzle);
-                if (d < bestD) {
-                    bestD = d;
-                    best = o;
-                }
+        // Le tireur reste au poste du canon : pas de siege pilote, pas de missiles.
+        if (sbwSeat(e, owner) != GUNNER_SEAT) {
+            sbwCall(e, "changeSeat", new Class<?>[]{Entity.class, int.class}, owner, GUNNER_SEAT);
+        }
+        // Arme 0 = canon, 1 = missiles guides (tant qu'il en reste), 2 = missiles a verrouillage (interdits).
+        Object w = sbwCall(e, "getWeaponIndex", new Class<?>[]{int.class}, GUNNER_SEAT);
+        if (w instanceof Integer wi && (wi > 1 || (wi == 1 && h.missiles <= 0))) {
+            sbwCall(e, "setWeaponIndex", new Class<?>[]{int.class, int.class}, GUNNER_SEAT, 0);
+            if (wi == 1 || h.ticks % 40 == 0) {
+                owner.displayClientMessage(Component.literal(h.missiles <= 0 ? "Missiles épuisés : canon seulement." : "Arme non disponible.")
+                        .withStyle(st -> st.withColor(0xFF6A3D)), true);
             }
-            h.target = best;
         }
-        if (h.cooldown > 0) {
-            h.cooldown--;
-            return true;
+        if (owner.containerMenu != owner.inventoryMenu) {
+            // Inventaire du vehicule (caisse de munitions creative) : ferme.
+            owner.closeContainer();
         }
-        if (h.target == null || !h.target.isAlive()) {
-            return true;
-        }
-        // Rafales de 8 coups (1 toutes les 3 ticks) puis 1,2 s de pause.
-        if (h.ticks % 3 != 0) {
-            return true;
-        }
-        fire(level, h, owner, muzzle, h.target);
-        if (++h.burstShots >= 8) {
-            h.burstShots = 0;
-            h.cooldown = 24;
+        if (h.ticks % 20 == 0) {
+            refillAmmo(e);
+            net.minecraft.world.item.Item box = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "creative_ammo_box"));
+            if (box != null && box != net.minecraft.world.item.Items.AIR) {
+                owner.getInventory().clearOrCountMatchingItems(st -> st.is(box), -1, owner.inventoryMenu.getCraftSlots());
+            }
         }
         return true;
     }
 
-    private static boolean visible(ServerLevel level, Entity heli, Vec3 from, Vec3 to) {
-        return level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, heli)).getType() == HitResult.Type.MISS;
+    /** Monte le joueur au poste du tireur (il est d'abord amene a cote de l'helico). */
+    private static void board(ServerPlayer p, Heli h) {
+        Entity e = h.entity;
+        if (e.isRemoved() || !p.isAlive() || p.isSpectator() || p.getVehicle() == e) {
+            return;
+        }
+        if (p.isPassenger()) {
+            p.stopRiding();
+        }
+        h.ground = p.position();
+        p.teleportTo((ServerLevel) e.level(), e.getX(), e.getY() + 1, e.getZ(), p.getYRot(), p.getXRot());
+        UUID id = p.getUUID();
+        later(p.server, 2, () -> {
+            ServerPlayer o = p.server.getPlayerList().getPlayer(id);
+            if (o == null || e.isRemoved() || !o.isAlive() || !HELIS.contains(h)) {
+                return;
+            }
+            java.util.function.Function<Entity, Integer> seat = x -> x == o ? GUNNER_SEAT : null;
+            sbwCall(e, "setEntityIndexOverride", new Class<?>[]{java.util.function.Function.class}, seat);
+            BOARDING.set(true);
+            try {
+                o.startRiding(e, true);
+            } finally {
+                BOARDING.remove();
+                sbwCall(e, "setEntityIndexOverride", new Class<?>[]{java.util.function.Function.class}, (Object) null);
+            }
+            if (o.getVehicle() == e && sbwSeat(e, o) != GUNNER_SEAT) {
+                sbwCall(e, "changeSeat", new Class<?>[]{Entity.class, int.class}, o, GUNNER_SEAT);
+            }
+            o.fallDistance = 0;
+        });
     }
 
-    /** Visee moyenne : ~40 % de touches, moins sur une cible qui sprinte ou qui est loin. */
-    private static void fire(ServerLevel level, Heli h, ServerPlayer owner, Vec3 muzzle, ServerPlayer target) {
-        RandomSource r = level.random;
-        double chance = 0.40;
-        if (target.isSprinting()) {
-            chance -= 0.15;
+    /** Fait descendre le joueur de l'helico et le repose la ou il etait monte. */
+    private static void land(ServerPlayer p, Heli h) {
+        if (p.getVehicle() == h.entity) {
+            p.stopRiding();
         }
-        if (target.isCrouching()) {
-            chance -= 0.05;
-        }
-        if (target.distanceToSqr(muzzle) > 40 * 40) {
-            chance -= 0.10;
-        }
-        Vec3 aim = target.position().add(0, target.getBbHeight() * 0.6, 0);
-        boolean hit = r.nextDouble() < chance && visible(level, h.entity, muzzle, aim);
-        Vec3 end;
-        if (hit) {
-            end = aim;
-        } else {
-            Vec3 off = new Vec3(r.nextGaussian(), r.nextGaussian() * 0.4, r.nextGaussian()).normalize().scale(1.2 + r.nextDouble() * 2.0);
-            Vec3 miss = aim.add(off);
-            Vec3 dir = miss.subtract(muzzle).normalize();
-            var res = level.clip(new ClipContext(muzzle, muzzle.add(dir.scale(HELI_RANGE + 10)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, h.entity));
-            end = res.getLocation();
-            level.sendParticles(ParticleTypes.SMOKE, end.x, end.y, end.z, 3, 0.1, 0.1, 0.1, 0.01);
-        }
-        // Traceur
-        Vec3 d = end.subtract(muzzle);
-        int steps = Math.max(4, (int) (d.length() / 2.5));
-        for (int i = 1; i <= steps; i++) {
-            Vec3 pt = muzzle.add(d.scale(i / (double) steps));
-            level.sendParticles(ParticleTypes.CRIT, pt.x, pt.y, pt.z, 1, 0, 0, 0, 0);
-        }
-        level.playSound(null, muzzle.x, muzzle.y, muzzle.z, shotSound(), SoundSource.HOSTILE, 2.5f, 0.9f + r.nextFloat() * 0.2f);
-        if (hit) {
-            DamageSource src = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_PROJECTILE), h.entity, owner);
-            target.invulnerableTime = 0;
-            target.hurt(src, SHOT_DAMAGE);
+        Vec3 g = h.ground;
+        if (g != null && p.isAlive()) {
+            p.teleportTo((ServerLevel) h.entity.level(), g.x, g.y, g.z, p.getYRot(), p.getXRot());
+            p.fallDistance = 0;
         }
     }
 
-    private static SoundEvent shotSound() {
-        SoundEvent s = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("superbwarfare", "ah_6_cannon_fire_3p"));
-        return s != null ? s : SoundEvents.GENERIC_EXPLODE;
+    private static final ThreadLocal<Boolean> BOARDING = new ThreadLocal<>();
+
+    /** Caisse de munitions creative dans le coffre du vehicule : canon a munitions illimitees. */
+    private static void refillAmmo(Entity e) {
+        net.minecraft.world.item.Item box = ForgeRegistries.ITEMS.getValue(new ResourceLocation("superbwarfare", "creative_ammo_box"));
+        if (box == null || box == net.minecraft.world.item.Items.AIR) {
+            return;
+        }
+        Object cur = sbwCall(e, "getItem", new Class<?>[]{int.class}, 0);
+        if (!(cur instanceof net.minecraft.world.item.ItemStack st) || !st.is(box)) {
+            sbwCall(e, "setItem", new Class<?>[]{int.class, net.minecraft.world.item.ItemStack.class}, 0, new net.minecraft.world.item.ItemStack(box));
+        }
+    }
+
+    private static int sbwSeat(Entity e, Entity passenger) {
+        Object r = sbwCall(e, "getSeatIndex", new Class<?>[]{Entity.class}, passenger);
+        return r instanceof Integer i ? i : -1;
+    }
+
+    private static final Map<String, Method> SBW_METHODS = new HashMap<>();
+
+    /** Appel reflexif d'une methode publique de VehicleEntity (Superb Warfare n'est pas une dependance de compilation). */
+    private static Object sbwCall(Entity e, String name, Class<?>[] types, Object... args) {
+        String key = e.getClass().getName() + "#" + name + types.length;
+        try {
+            Method m = SBW_METHODS.get(key);
+            if (m == null) {
+                m = e.getClass().getMethod(name, types);
+                SBW_METHODS.put(key, m);
+            }
+            return m.invoke(e, args);
+        } catch (Throwable t) {
+            FallenLegion.LOGGER.debug("[Killstreaks] SBW {} : {}", name, t.toString());
+            return null;
+        }
+    }
+
+    /** Fin de l'helico : le tireur est redescendu au sol et le moniteur repris. */
+    private static void release(MinecraftServer server, Heli h) {
+        ServerPlayer o = server.getPlayerList().getPlayer(h.owner);
+        if (o == null) {
+            return;
+        }
+        if (o.getVehicle() == h.entity) {
+            land(o, h);
+        }
+        String id = h.entity.getStringUUID();
+        o.getInventory().clearOrCountMatchingItems(st -> st.hasTag() && id.equals(st.getTag().getString(HELI_MONITOR)), -1,
+                o.inventoryMenu.getCraftSlots());
     }
 
     private static void downed(MinecraftServer server, Heli h, ServerPlayer by) {
         Entity e = h.entity;
         ServerLevel level = (ServerLevel) e.level();
+        release(server, h);
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, e.getX(), e.getY(), e.getZ(), 1, 0, 0, 0, 0);
         level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 4f, 0.8f);
         e.discard();
@@ -1228,11 +1840,28 @@ public final class Killstreaks {
         return null;
     }
 
-    /** Pas de pilote : personne ne monte dans l'helico de serie. */
+    /**
+     * Personne ne monte dans l'helico de serie, sauf son proprietaire via le moniteur. S'il en descend
+     * (touche de descente Superb Warfare), il est repose au sol la ou il etait monte.
+     */
     @SubscribeEvent
     public static void onMount(EntityMountEvent e) {
-        if (e.isMounting() && isHeli(e.getEntityBeingMounted())) {
-            e.setCanceled(true);
+        if (!isHeli(e.getEntityBeingMounted()) || e.getLevel().isClientSide()) {
+            return;
+        }
+        if (e.isMounting()) {
+            if (!Boolean.TRUE.equals(BOARDING.get())) {
+                e.setCanceled(true);
+            }
+            return;
+        }
+        Heli h = find(e.getEntityBeingMounted());
+        if (h != null && e.getEntityMounting() instanceof ServerPlayer p && p.getUUID().equals(h.owner)) {
+            later(p.server, 1, () -> {
+                if (p.isAlive() && p.getVehicle() != h.entity) {
+                    land(p, h);
+                }
+            });
         }
     }
 
@@ -1250,10 +1879,84 @@ public final class Killstreaks {
         }
     }
 
+    /** Moniteur de l'helico : clic droit = monter au canon. */
+    @SubscribeEvent
+    public static void onUseMonitor(PlayerInteractEvent.RightClickItem e) {
+        net.minecraft.world.item.ItemStack st = e.getItemStack();
+        if (!st.hasTag() || !st.getTag().contains(HELI_MONITOR)) {
+            return;
+        }
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        if (!(e.getEntity() instanceof ServerPlayer p)) {
+            return;
+        }
+        String id = st.getTag().getString(HELI_MONITOR);
+        for (Heli h : HELIS) {
+            if (h.entity.getStringUUID().equals(id) && h.owner.equals(p.getUUID()) && !h.entity.isRemoved()) {
+                if (GameManager.getInstance().getSessionForPlayer(p.getUUID()) != h.session) {
+                    break;
+                }
+                board(p, h);
+                return;
+            }
+        }
+        st.setCount(0);
+        Chat.send(p, Chat.Tag.SERIE, "Ton hélico n'est plus là.");
+    }
+
+    /**
+     * Projectile Superb Warfare (hors obus du canon) tire depuis un helico de serie : un missile de
+     * moins. Au-dela du stock, il n'apparait pas.
+     */
+    private static boolean countMissile(Entity proj) {
+        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(proj.getType());
+        if (key == null || !"superbwarfare".equals(key.getNamespace()) || key.getPath().contains("cannon_shell")
+                || isHeli(proj) || proj.getTags().contains(DRONE_TAG)
+                || !(proj instanceof net.minecraft.world.entity.projectile.Projectile || key.getPath().contains("missile") || key.getPath().contains("rocket"))) {
+            return false;
+        }
+        for (Heli h : HELIS) {
+            if (h.entity.isRemoved() || h.entity.level() != proj.level() || proj.distanceToSqr(h.entity) > 12 * 12) {
+                continue;
+            }
+            Entity gunner = null;
+            for (Entity pass : h.entity.getPassengers()) {
+                if (pass.getUUID().equals(h.owner)) {
+                    gunner = pass;
+                }
+            }
+            if (gunner == null) {
+                continue;
+            }
+            if (proj instanceof net.minecraft.world.entity.projectile.Projectile pr && pr.getOwner() != null && pr.getOwner() != gunner) {
+                continue;
+            }
+            if (h.missiles <= 0) {
+                return true;
+            }
+            h.missiles--;
+            if (gunner instanceof ServerPlayer sp) {
+                sp.displayClientMessage(Component.literal("Missiles : " + h.missiles + " / " + HELI_MISSILES)
+                        .withStyle(x -> x.withColor(0xFFB347).withBold(true)), true);
+            }
+            return false;
+        }
+        return false;
+    }
+
     /** Un helico de serie recharge depuis la sauvegarde (arret serveur en pleine partie) est supprime. */
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() && !HELIS.isEmpty() && countMissile(e.getEntity())) {
+            e.setCanceled(true);
+            return;
+        }
         if (!e.getLevel().isClientSide() && isHeli(e.getEntity()) && !OWN_HELIS.contains(e.getEntity().getUUID())) {
+            e.setCanceled(true);
+        }
+        if (!e.getLevel().isClientSide() && e.getEntity().getTags().contains(PLACE_TAG)
+                && PLACED.stream().noneMatch(pl -> pl.display == e.getEntity() || pl.hitbox == e.getEntity())) {
             e.setCanceled(true);
         }
         if (!e.getLevel().isClientSide() && e.getEntity().getTags().contains(TRAP_TAG)
@@ -1376,6 +2079,11 @@ public final class Killstreaks {
     private static void onTaczHurt(Event ev) {
         try {
             Entity hurt = (Entity) evHurtEntity.invoke(ev);
+            if (hurt != null && !hurt.level().isClientSide() && hurt.getTags().contains(PLACE_TAG)) {
+                ev.setCanceled(true);
+                hitPlaced(placedOf(hurt), (Entity) evAttacker.invoke(ev));
+                return;
+            }
             if (hurt == null || hurt.level().isClientSide() || !isHeli(hurt)) {
                 return;
             }
