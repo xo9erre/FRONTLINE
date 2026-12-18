@@ -700,10 +700,14 @@ public final class Killstreaks {
         stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RED_SHULKER_BOX));
         stand.moveTo(p.getX(), p.getY() - 0.45, p.getZ(), p.getYRot(), 0f);
         stand.addTag(TRAP_TAG);
-        if (level.addFreshEntity(stand)) {
-            Strike st = new Strike(p, s, stand.position(), List.of(), 1);
-            st.festive = true;
-            TRAPS.add(new Trap(stand, st));
+        // Enregistre AVANT l'ajout au monde : onJoin annule toute entite TRAP_TAG inconnue (anti-orphelins).
+        Strike st = new Strike(p, s, stand.position(), List.of(), 1);
+        st.festive = true;
+        Trap trap = new Trap(stand, st);
+        TRAPS.add(trap);
+        if (!level.addFreshEntity(stand)) {
+            TRAPS.remove(trap);
+        } else {
             level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 1f, 1.6f);
         }
         announce(p, s, "CADEAU PIÉGÉ", false);
