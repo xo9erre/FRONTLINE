@@ -58,7 +58,8 @@ public final class Challenges {
         BR_WINS("Top 1 en Battle Royale"),
         INFECTED_SURVIVE("survies en Infecte"),
         INFECTED_KILLS("contaminations en Infecte"),
-        CAMOS("camos debloques");
+        CAMOS("camos debloques"),
+        COOP_WAVES("vagues nettoyees en Survie");
 
         public final String label;
 
@@ -354,7 +355,7 @@ public final class Challenges {
                 Quests.onMatchFinished(p);
             }
         }
-        if (BrManager.isBrSession(s) || InfectedManager.isActive(s)) {
+        if (BrManager.isBrSession(s) || InfectedManager.isActive(s) || CoopManager.isActive(s)) {
             return;
         }
         if (s.isFFA()) {

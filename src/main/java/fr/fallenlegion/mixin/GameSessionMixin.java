@@ -3,6 +3,7 @@ package fr.fallenlegion.mixin;
 import com.codmatchmaking.game.GameSession;
 import fr.fallenlegion.BrManager;
 import fr.fallenlegion.Challenges;
+import fr.fallenlegion.CoopManager;
 import fr.fallenlegion.InfectedManager;
 import fr.fallenlegion.VoteManager;
 import net.minecraft.server.MinecraftServer;
@@ -34,6 +35,7 @@ public abstract class GameSessionMixin {
     private void frontline$startMatchReturn(CallbackInfo ci) {
         BrManager.onStartMatchReturn(frontline$self());
         InfectedManager.onStartMatchReturn(frontline$self());
+        CoopManager.onStartMatchReturn(frontline$self());
         fr.fallenlegion.Killstreaks.onMatchStart(frontline$self());
         fr.fallenlegion.Medals.onMatchStart(frontline$self());
     }
@@ -56,7 +58,8 @@ public abstract class GameSessionMixin {
         // En BR les kills sont comptes par BrManager (mort du joueur) : on coupe la logique FFA
         // (fin de partie a la limite de kills, soin du tueur, series de kills).
         // Infecte : kills comptes par InfectedManager (pas de limite de kills FFA ni de soin).
-        if (BrManager.isBrSession(frontline$self()) || InfectedManager.isActive(frontline$self())) {
+        if (BrManager.isBrSession(frontline$self()) || InfectedManager.isActive(frontline$self())
+                || CoopManager.isActive(frontline$self())) {
             ci.cancel();
         }
     }
@@ -65,6 +68,7 @@ public abstract class GameSessionMixin {
     private void frontline$tick(MinecraftServer server, CallbackInfo ci) {
         BrManager.onSessionTick(frontline$self(), server);
         InfectedManager.onTick(frontline$self());
+        CoopManager.onTick(frontline$self());
     }
 
     @Inject(method = "endMatch", at = @At("HEAD"), cancellable = true)
@@ -72,6 +76,7 @@ public abstract class GameSessionMixin {
         // Defis "parties jouees / victoires" (une seule fois : endMatch peut etre rappele hors PLAYING).
         Challenges.onMatchEnd(frontline$self());
         InfectedManager.onEndMatchHead(frontline$self());
+        CoopManager.onEndMatchHead(frontline$self());
         fr.fallenlegion.Killstreaks.onMatchEnd(frontline$self());
         if (BrManager.onEndMatch(frontline$self())) {
             ci.cancel();

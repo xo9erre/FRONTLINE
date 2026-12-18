@@ -56,6 +56,8 @@ public final class Quests {
         NIGHT_MATCHES("parties terminées entre minuit et 5 h"),
         CRATES("caisses ouvertes"),
         STREAKS("séries de kills déclenchées"),
+        COOP_WAVES("vagues nettoyées en Survie"),
+        COOP_KILLS("monstres tués en Survie"),
         // A seuil (etat du joueur) :
         LEVEL("niveau"),
         RANK("palier ranked"),
@@ -258,6 +260,12 @@ public final class Quests {
                         .after("premiers_pas", "premiere_serie", "premiere_caisse")
                         .goal(new Goal(Trigger.MATCHES, 5, "Terminer 5 parties"), new Goal(Trigger.WINS, 1, "Gagner 1 partie"))
                         .cmd("tdmcase give {player} arsenal", "Caisse Arsenal").xp(1500),
+                new Def("rempart", "Le Rempart", "minecraft:shield", "Les vagues se brisent sur toi.").shown()
+                        .when(g(Trigger.COOP_WAVES, 1)).goal(g(Trigger.COOP_WAVES, 30))
+                        .cmd("tdmcase give {player} arsenal", "Caisse Arsenal").xp(2000),
+                new Def("exterminateur", "Exterminateur", "minecraft:zombie_head", "Il en reste toujours un. Plus maintenant.").shown()
+                        .after("rempart").goal(g(Trigger.COOP_KILLS, 500))
+                        .cmd("tdmcase give {player} prototype", "Caisse Prototype").xp(3000),
                 new Def("silence", "Le Silence", "minecraft:silence_armor_trim_smithing_template", "Dix camos... Les armes parlent. Fais-les taire.")
                         .when(g(Trigger.CAMOS, 10)).goal(g(Trigger.KNIFE_KILLS, 100))
                         .trim("pattern:silence").xp(3000),
@@ -344,7 +352,7 @@ public final class Quests {
     private static boolean dirty;
 
     /** Quetes par defaut ajoutees apres la premiere version : fusionnees dans un quests.json existant. */
-    private static final List<String> NEW_DEFAULTS = List.of("ralliement", "premiers_pas", "premiere_serie", "premiere_caisse", "recrue");
+    private static final List<String> NEW_DEFAULTS = List.of("ralliement", "premiers_pas", "premiere_serie", "premiere_caisse", "recrue", "rempart", "exterminateur");
 
     public static void load() {
         cfg = Json.load("quests.json", Config.class, Config::new);

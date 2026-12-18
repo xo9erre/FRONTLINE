@@ -82,6 +82,7 @@ public final class SeasonPass {
         public int pointsKill = 10;
         public int pointsMatch = 50;
         public int pointsWin = 50;
+        public int pointsWave = 20;
         public int pointsDaily = 150;
         public int pointsWeekly = 500;
         public List<Reward> tiers = new ArrayList<>(List.of(
@@ -207,6 +208,7 @@ public final class SeasonPass {
             case MATCHES -> cfg.pointsMatch * amount;
             // BR_WINS est toujours accompagne d'un WINS : compte une seule fois.
             case WINS -> cfg.pointsWin * amount;
+            case COOP_WAVES -> cfg.pointsWave * amount;
             default -> 0;
         };
         add(p, pts);
