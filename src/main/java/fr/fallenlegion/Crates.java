@@ -325,7 +325,7 @@ public final class Crates {
         if (Noel.active()) {
             int n = Noel.opened(uuid);
             out.add(src(Noel.get().crateId, "Noël : calendrier de l'Avent (1 case par jour) et défis de Noël", n, Noel.total(),
-                    Noel.openedToday(uuid) ? "Case " + n + " ouverte, fin dans " + Noel.daysLeft() : "Case du jour à ouvrir : /noel"));
+                    Noel.openedToday(uuid) ? n + " case(s) ouverte(s), fin dans " + Noel.daysLeft() : "Case du jour à ouvrir : /noel (une case ratée est perdue)"));
         }
         if (config.dailyCase != null && !config.dailyCase.isBlank()) {
             out.add(src(config.dailyCase, "Connexion du jour", todayDone ? 1 : 0, 1, todayDone ? "Reçue aujourd'hui" : "À la connexion"));

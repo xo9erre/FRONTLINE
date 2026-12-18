@@ -90,7 +90,12 @@ public class CalendarScreen extends Screen {
 
     /** Une case attend d'etre ouverte aujourd'hui. */
     public static boolean available() {
-        return last != null && last.active && !last.openedToday && last.opened < last.rows.size();
+        return last != null && last.active && last.today >= 0 && last.today < last.rows.size() && !last.days.contains(last.today);
+    }
+
+    /** Case passee jamais ouverte : perdue. */
+    private static boolean missed(int i) {
+        return last != null && !last.days.contains(i) && (last.today >= 0 ? i < last.today : last.active);
     }
 
     private static ItemStack icon(String spec) {
@@ -119,7 +124,7 @@ public class CalendarScreen extends Screen {
         int by = height - 26;
         if (available()) {
             addRenderableWidget(new FlPauseScreen.FlButton(width / 2 - 154, by, 150, 18,
-                    "OUVRIR LA CASE " + (last.opened + 1), GOLD, b -> claim()));
+                    "OUVRIR LA CASE " + (last.today + 1), GOLD, b -> claim()));
             addRenderableWidget(new FlPauseScreen.FlButton(width / 2 + 4, by, 150, 18, "RETOUR", 0xFFE8ECF0, b -> onClose()));
         } else {
             addRenderableWidget(new FlPauseScreen.FlButton(width / 2 - 75, by, 150, 18, "RETOUR", 0xFFE8ECF0, b -> onClose()));
@@ -200,9 +205,9 @@ public class CalendarScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         int i = button == 0 && last != null ? hovered(mx, my) : -1;
         if (i >= 0) {
-            if (i == last.opened && available()) {
+            if (i == last.today && available()) {
                 claim();
-            } else if (i >= last.opened) {
+            } else if (!last.days.contains(i)) {
                 shakeIdx = i;
                 shakeAt = System.currentTimeMillis();
                 sound(SoundEvents.CHEST_LOCKED, 1.4f);
@@ -229,7 +234,7 @@ public class CalendarScreen extends Screen {
         int n = last.rows.size();
 
         board(g, now);
-        String sub = "Case " + Math.min(last.opened, n) + "/" + n + "  ·  fin de l'event dans " + last.daysLeft;
+        String sub = "Cases ouvertes " + last.days.size() + "/" + n + "  ·  une case ratée est perdue  ·  fin de l'event dans " + last.daysLeft;
         g.drawCenteredString(font, sub, width / 2, by0 + 5, 0xFFF3E6C8);
 
         int hov = hovered(mx, my);
@@ -249,7 +254,7 @@ public class CalendarScreen extends Screen {
         int infoY = by1 + 5;
         String pk = last.parkourDone ? "Parcours du jour : fait ✔" : "Parcours du jour : à faire (+" + last.parkourXp + " XP)";
         g.drawString(font, pk, bx0, infoY, last.parkourDone ? GREEN : 0xFFD8D8D8, false);
-        String ch = last.opened >= n ? "Calendrier terminé, joyeux Noël !" : "Défis de Noël : menu DÉFIS";
+        String ch = last.today < 0 || last.today >= n ? "Calendrier terminé, joyeux Noël !" : "Défis de Noël : menu ÉVÉNEMENT";
         g.drawString(font, ch, bx1 - font.width(ch), infoY, 0xFFD8D8D8, false);
 
         revealBanner(g, now);
@@ -261,7 +266,7 @@ public class CalendarScreen extends Screen {
 
     /** Ouverte cote serveur (la porte en cours d'animation compris). */
     private boolean isOpen(int i, long now) {
-        return i < last.opened;
+        return last.days.contains(i);
     }
 
     /** Panneau du calendrier : cadre, ciel de nuit, lune, etoiles, collines enneigees et sapins. */
@@ -330,7 +335,7 @@ public class CalendarScreen extends Screen {
         int y = d[1];
         int w = d[2];
         int h = d[3];
-        boolean today = i == last.opened && available();
+        boolean today = i == last.today && available();
         boolean exclusive = i == last.rows.size() - 1;
         if (i == shakeIdx && now - shakeAt < SHAKE_MS) {
             float t = (now - shakeAt) / (float) SHAKE_MS;
@@ -377,6 +382,22 @@ public class CalendarScreen extends Screen {
             g.drawString(font, "❄", x + 3, y + 2, light ? 0x807A1C22 : 0x80FFFFFF, false);
         }
 
+        if (missed(i)) {
+            // Case ratee : voile sombre, croix et mention.
+            g.fill(x, y, x + w, y + h, 0xB0101010);
+            int c = 0xC0E23B3B;
+            for (int k = 0; k < Math.min(w, h) - 4; k++) {
+                float fx = k / (float) (Math.min(w, h) - 4);
+                int px = x + 2 + (int) (fx * (w - 4));
+                int py = y + 2 + (int) (fx * (h - 4));
+                int qy = y + h - 3 - (int) (fx * (h - 4));
+                g.fill(px, py, px + 2, py + 2, c);
+                g.fill(px, qy, px + 2, qy + 2, c);
+            }
+            if (w >= font.width("RATÉE") + 4) {
+                g.drawCenteredString(font, "RATÉE", x + w / 2, y + h - 11, 0xFFE23B3B);
+            }
+        }
         if (today) {
             float p = (float) (0.5 + 0.5 * Math.sin(now / 240.0));
             int glow = lerp(0xFFB8862A, 0xFFFFF0A0, p);
@@ -525,17 +546,19 @@ public class CalendarScreen extends Screen {
     private void tooltip(GuiGraphics g, int i, int mx, int my) {
         S2CNoel.Row r = last.rows.get(i);
         List<Component> lines = new ArrayList<>();
-        boolean opened = i < last.opened;
+        boolean opened = last.days.contains(i);
         lines.add(Component.literal("Case " + (i + 1) + (opened ? " : " + r.label() : "")).withStyle(Style.EMPTY.withColor(GOLD & 0xFFFFFF)));
         if (opened) {
             for (String d : r.details()) {
                 lines.add(Component.literal(d).withStyle(Style.EMPTY.withColor(0xD8D8D8)));
             }
             lines.add(Component.literal("Ouverte").withStyle(Style.EMPTY.withColor(GREEN & 0xFFFFFF)));
-        } else if (i == last.opened && available()) {
+        } else if (i == last.today && available()) {
             lines.add(Component.literal("Clique pour l'ouvrir !").withStyle(Style.EMPTY.withColor(GOLD & 0xFFFFFF)));
+        } else if (missed(i)) {
+            lines.add(Component.literal("Ratée : cette case est perdue").withStyle(Style.EMPTY.withColor(RED & 0xFFFFFF)));
         } else {
-            int days = i - last.opened + (last.openedToday ? 1 : 0);
+            int days = i - last.today;
             lines.add(Component.literal(days <= 1 ? "S'ouvre demain" : "S'ouvre dans " + days + " jours")
                     .withStyle(Style.EMPTY.withColor(0x9A9A9A)));
         }

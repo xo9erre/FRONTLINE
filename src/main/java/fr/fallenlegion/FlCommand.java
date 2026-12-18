@@ -69,7 +69,7 @@ public final class FlCommand {
             for (String l : Noel.lines(p.getUUID())) {
                 line(c, l, l.startsWith("✔") ? ChatFormatting.GREEN : ChatFormatting.WHITE);
             }
-            line(c, "Une case par jour (ouverte avec /noel). Les défis de Noël sont dans /defis.", ChatFormatting.GRAY);
+            line(c, "Une case par jour (ouverte avec /noel) ; une case ratée est perdue. Les défis de Noël sont dans /defis.", ChatFormatting.GRAY);
             return 1;
         }));
         d.register(Commands.literal("caisses").executes(c -> {
