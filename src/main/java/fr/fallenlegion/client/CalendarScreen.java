@@ -248,7 +248,7 @@ public class CalendarScreen extends Screen {
 
         board(g, now);
         String sub = "Cases ouvertes " + last.days.size() + "/" + n + "  ·  une case ratée est perdue  ·  fin de l'event dans " + last.daysLeft;
-        g.drawCenteredString(font, sub, width / 2, by0 + 5, 0xFFF3E6C8);
+        Txt.center(g, font, sub, width / 2, by0 + 5, bx1 - bx0 - 12, 0xFFF3E6C8);
 
         int hov = hovered(mx, my);
         // Portes fermees d'abord, puis les ouvertes (leur battant deborde sur la voisine de gauche).
@@ -266,9 +266,11 @@ public class CalendarScreen extends Screen {
 
         int infoY = by1 + 5;
         String pk = last.parkourDone ? "Parcours du jour : fait ✔" : "Parcours du jour : à faire (+" + last.parkourXp + " XP)";
-        g.drawString(font, pk, bx0, infoY, last.parkourDone ? GREEN : 0xFFD8D8D8, false);
         String ch = last.today < 0 || last.today >= n ? "Calendrier terminé, joyeux Noël !" : "Défis de Noël : menu ÉVÉNEMENT";
-        g.drawString(font, ch, bx1 - font.width(ch), infoY, 0xFFD8D8D8, false);
+        // Deux textes sur la meme ligne : chacun garde sa moitie.
+        int half = (bx1 - bx0) / 2 - 6;
+        Txt.draw(g, font, pk, bx0, infoY, half, last.parkourDone ? GREEN : 0xFFD8D8D8, false);
+        Txt.right(g, font, ch, bx1, infoY, half, 0xFFD8D8D8, false);
 
         revealBanner(g, now);
         super.render(g, mx, my, partial);
@@ -545,7 +547,7 @@ public class CalendarScreen extends Screen {
         S2CNoel.Row r = last.rows.get(revealIdx);
         String title = "Case " + (revealIdx + 1) + " : " + r.label();
         String det = String.join("  ·  ", r.details());
-        int w = Math.max(font.width(title), font.width(det)) + 24;
+        int w = Math.min(width - 16, Math.max(font.width(title), font.width(det)) + 24);
         int x = width / 2 - w / 2;
         int y = by1 - 34;
         int ta = (int) (a * 255) << 24;
@@ -554,8 +556,8 @@ public class CalendarScreen extends Screen {
         g.fill(x, y, x + w, y + 26, (alpha << 24) | 0x1A0C0E);
         frame(g, x, y, x + w, y + 26, ta | (GOLD & 0xFFFFFF));
         if (alpha > 8) {
-            g.drawCenteredString(font, title, width / 2, y + 4, ta | (GOLD & 0xFFFFFF));
-            g.drawCenteredString(font, det, width / 2, y + 15, ta | 0xE0E0E0);
+            Txt.center(g, font, title, width / 2, y + 4, w - 12, ta | (GOLD & 0xFFFFFF));
+            Txt.center(g, font, det, width / 2, y + 15, w - 12, ta | 0xE0E0E0);
         }
         g.pose().popPose();
     }

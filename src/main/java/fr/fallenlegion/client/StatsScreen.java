@@ -100,7 +100,7 @@ public class StatsScreen extends Screen {
         g.drawCenteredString(font, "MORTS", cDeaths, y, 0xFF888888);
         g.drawCenteredString(font, "K/D", cKd, y, 0xFF888888);
         if (d.weapons.isEmpty()) {
-            g.drawCenteredString(font, "Aucune stat pour l'instant : joue une partie !", width / 2, height / 2, 0xFFAAAAAA);
+            Txt.center(g, font, "Aucune stat pour l'instant : joue une partie !", width / 2, height / 2, width - 20, 0xFFAAAAAA);
             return;
         }
         int top = listTop();
@@ -122,7 +122,7 @@ public class StatsScreen extends Screen {
             }
             String camo = r.camo().isEmpty() ? "" : r.camo().toUpperCase(Locale.ROOT);
             int camoW = camo.isEmpty() ? 0 : font.width(camo) + 8;
-            String name = font.plainSubstrByWidth(r.name().getString(), cKills - 30 - (x + 24) - camoW);
+            String name = Txt.fit(font, r.name().getString(), cKills - 30 - (x + 24) - camoW);
             int nameColor = r.camoRgb() != 0 ? 0xFF000000 | r.camoRgb() : 0xFFFFFFFF;
             g.drawString(font, name, x + 24, ry + 5, nameColor, false);
             if (!camo.isEmpty()) {
@@ -187,7 +187,7 @@ public class StatsScreen extends Screen {
             String left = weekly ? d.weeklyLeft : d.dailyLeft;
             g.drawString(font, head, x, y, ACCENT, false);
             if (!left.isEmpty()) {
-                g.drawString(font, "reste " + left, x + tw - font.width("reste " + left), y, 0xFF888888, false);
+                Txt.right(g, font, "reste " + left, x + tw, y, tw - font.width(head) - 10, 0xFF888888, false);
             }
             y += 12;
             for (S2CStats.ChallengeRow c : d.challenges) {
@@ -198,14 +198,14 @@ public class StatsScreen extends Screen {
                 g.fill(x, y, x + tw, y + 26, 0xA0181818);
                 g.fill(x, y, x + 2, y + 26, done ? 0xFF55E05A : ACCENT);
                 String xp = "+" + c.xp() + " XP";
-                g.drawString(font, font.plainSubstrByWidth(c.text(), tw - 16 - font.width(xp)), x + 6, y + 3,
-                        done ? 0xFF55E05A : 0xFFFFFFFF, false);
+                Txt.draw(g, font, c.text(), x + 6, y + 3, tw - 16 - font.width(xp), done ? 0xFF55E05A : 0xFFFFFFFF, false);
                 g.drawString(font, xp, x + tw - 4 - font.width(xp), y + 3, 0xFFFFFF55, false);
-                int bw = tw - 70;
+                String prog = done ? "FAIT" : Math.min(c.progress(), c.target()) + " / " + c.target();
+                // La barre s'arrete avant le compteur (plus de chevauchement avec "1234 / 5000").
+                int bw = Math.max(20, tw - 18 - font.width(prog));
                 float p = c.target() <= 0 ? 1F : Math.min(1F, (float) c.progress() / c.target());
                 g.fill(x + 6, y + 16, x + 6 + bw, y + 20, 0xFF333333);
                 g.fill(x + 6, y + 16, x + 6 + (int) (bw * p), y + 20, done ? 0xFF55E05A : ACCENT);
-                String prog = done ? "FAIT" : Math.min(c.progress(), c.target()) + " / " + c.target();
                 g.drawString(font, prog, x + tw - 4 - font.width(prog), y + 14, done ? 0xFF55E05A : 0xFFAAAAAA, false);
                 y += 29;
             }
@@ -255,18 +255,19 @@ public class StatsScreen extends Screen {
             g.fill(x, y, x + 2, y + h, accent);
             g.renderItem(questIcon(q.icon()), x + 6, y + 4);
             int tx = x + 28;
-            g.drawString(font, q.name(), tx, y + 3, accent, false);
             String tag = done ? "ACCOMPLIE" : q.secret() ? (q.hard() ? "SECRÈTE · DIFFICILE" : "SECRÈTE") : locked ? (q.hard() ? "VERROUILLÉE · DIFFICILE" : "VERROUILLÉE") : q.hard() ? "DIFFICILE" : "";
+            int tagW = tag.isEmpty() ? 0 : font.width(tag) + 8;
+            Txt.draw(g, font, q.name(), tx, y + 3, tw - (tx - x) - 4 - tagW, accent, false);
             if (!tag.isEmpty()) {
                 g.drawString(font, tag, x + tw - 4 - font.width(tag), y + 3, accent, false);
             }
-            g.drawString(font, font.plainSubstrByWidth("Récompense : " + q.reward(), tw - (tx - x) - 6), tx, y + 14, 0xFFB08CF0, false);
+            Txt.draw(g, font, "Récompense : " + q.reward(), tx, y + 14, tw - (tx - x) - 6, 0xFFB08CF0, false);
             int oy = y + 26;
             if (locked) {
                 g.drawString(font, "§oPour la débloquer :", tx, oy, 0xFF888888, false);
                 oy += 11;
             } else if (q.secret()) {
-                g.drawString(font, "§o??? Objectifs secrets, révélés à la fin.", tx, oy, 0xFF888888, false);
+                Txt.draw(g, font, "§o??? Objectifs secrets, révélés à la fin.", tx, oy, tw - (tx - x) - 6, 0xFF888888, false);
                 oy += 11;
             }
             int bw = 90;
@@ -275,7 +276,7 @@ public class StatsScreen extends Screen {
                 String prog = Math.min(o.progress(), o.target()) + " / " + o.target();
                 int px = x + tw - 4 - font.width(prog);
                 int bx = px - 6 - bw;
-                g.drawString(font, font.plainSubstrByWidth((ok ? "✔ " : "• ") + o.text(), bx - tx - 6), tx, oy, ok ? 0xFF55E05A : 0xFFCCCCCC, false);
+                Txt.draw(g, font, (ok ? "✔ " : "• ") + o.text(), tx, oy, bx - tx - 6, ok ? 0xFF55E05A : 0xFFCCCCCC, false);
                 float p = o.target() <= 0 ? 1F : Math.min(1F, (float) o.progress() / o.target());
                 g.fill(bx, oy + 2, bx + bw, oy + 6, 0xFF333333);
                 g.fill(bx, oy + 2, bx + (int) (bw * p), oy + 6, ok ? 0xFF55E05A : accent);
@@ -288,7 +289,7 @@ public class StatsScreen extends Screen {
         if (hidden > 0) {
             g.fill(x, y, x + tw, y + 18, 0x80101010);
             String t = hidden + (hidden > 1 ? " quêtes cachées : à toi de les trouver..." : " quête cachée : à toi de la trouver...");
-            g.drawCenteredString(font, "§o" + t, x + tw / 2, y + 5, 0xFF777777);
+            Txt.center(g, font, "§o" + t, x + tw / 2, y + 5, tw - 8, 0xFF777777);
             y += 21;
         }
         return y + 6;
@@ -333,7 +334,8 @@ public class StatsScreen extends Screen {
                 + (d.nextAt >= 0 ? " / " + d.nextAt : "") + "  |  "
                 + (d.rank > 0 ? "Rang #" + d.rank : "Non classe") + "  |  " + d.rankedMatches + " parties  |  K/D "
                 + kd(d.rankedKills, d.rankedDeaths);
-        int mw = font.width(mine) + 14;
+        int mineMax = width - 30;
+        int mw = Math.min(font.width(mine), mineMax) + 14;
         g.fill(cx - mw / 2 - 3, 28, cx + mw / 2 + 3, 42, 0xC0101010);
         int myColor = rankColor(d.tierIndex);
         g.fill(cx - mw / 2 - 3, 28, cx - mw / 2 - 1, 42, myColor);
@@ -349,9 +351,9 @@ public class StatsScreen extends Screen {
             for (int i = d.badges.size() - 1; i >= from; i--) {
                 sb.append(sb.length() > 0 ? "  |  " : "").append("[").append(d.badges.get(i)).append("]");
             }
-            g.drawCenteredString(font, font.plainSubstrByWidth(sb.toString(), width - 16), cx, height - 23, 0xFFBBBBBB);
+            Txt.center(g, font, sb.toString(), cx, height - 23, width - 16, 0xFFBBBBBB);
         }
-        g.drawString(font, mine, cx - mw / 2 + 14, 31, myColor, false);
+        Txt.draw(g, font, mine, cx - mw / 2 + 14, 31, mineMax, myColor, false);
 
         for (S2CStats.TopRow t : d.top) {
             SkinCache.request(t.uuid(), t.name(), t.skinValue(), t.skinSignature());
@@ -397,7 +399,7 @@ public class StatsScreen extends Screen {
             String right = t.points() + " RP";
             int rw = font.width(right);
             drawRankIcon(g, t.tierIndex(), t.division(), rx + colW - rw - 18, ry + 1, 10);
-            g.drawString(font, font.plainSubstrByWidth(t.name(), colW - rw - 60), rx + 38, ry + 2, 0xFFFFFFFF, false);
+            Txt.draw(g, font, t.name(), rx + 38, ry + 2, colW - rw - 60, 0xFFFFFFFF, false);
             g.drawString(font, right, rx + colW - rw - 4, ry + 2, rankColor(t.tierIndex()), false);
         }
         if (d.top.isEmpty()) {
@@ -455,11 +457,10 @@ public class StatsScreen extends Screen {
         drawRankIcon(g, t.tierIndex(), t.division(), x + 3, by + 5, 20);
         int tx = x + 26;
         int tw = w - 29;
-        g.drawString(font, font.plainSubstrByWidth(t.name(), tw), tx, by + 5, 0xFFFFFFFF, true);
+        Txt.draw(g, font, t.name(), tx, by + 5, tw, 0xFFFFFFFF, true);
         String pts = t.points() + " RP ";
         g.drawString(font, pts, tx, by + 17, c[2], true);
-        g.drawString(font, font.plainSubstrByWidth(t.tier(), tw - font.width(pts)), tx + font.width(pts), by + 17,
-                rankColor(t.tierIndex()), true);
+        Txt.draw(g, font, t.tier(), tx + font.width(pts), by + 17, tw - font.width(pts), rankColor(t.tierIndex()), true);
         g.pose().popPose();
     }
 

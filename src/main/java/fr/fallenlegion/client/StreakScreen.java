@@ -23,7 +23,7 @@ public class StreakScreen extends Screen {
     private static final int ACCENT = 0xFFFF6A3D;
     private static final int PASSIVE = 0xFF6EC6FF;
     private static final int CARD_W = 150;
-    private static final int CARD_H = 46;
+    private static final int CARD_H = 56;
     private static final int GAP = 6;
     private static final int SLOTS = 3;
 
@@ -87,16 +87,21 @@ public class StreakScreen extends Screen {
                     int col = r.passive() ? PASSIVE : ACCENT;
                     g.fill(x, y, x + 2, y + 26, col);
                     g.renderItem(StreakHud.icon(r.icon()), x + 5, y + 5);
-                    g.drawString(font, font.plainSubstrByWidth(r.name(), 80), x + 25, y + 5, 0xFFFFFFFF, false);
-                    g.drawString(font, r.cost() + " kills" + (r.passive() ? " · passive" : ""), x + 25, y + 15, col, false);
+                    Txt.draw(g, font, r.name(), x + 25, y + 5, 82, 0xFFFFFFFF, false);
+                    Txt.draw(g, font, r.cost() + " kills" + (r.passive() ? " · passive" : ""), x + 25, y + 15, 82, col, false);
                 }
             } else {
                 g.drawCenteredString(font, "emplacement libre", x + 55, y + 9, 0xFF666666);
             }
         }
-        g.drawCenteredString(font, "Clic : équiper / retirer  ·  orange = active (remise à 0 à la mort)  ·  bleu = passive (gardée, plus chère)",
-                width / 2, 66, 0xFF888888);
+        // Aide sur deux lignes au plus : elle ne sort plus de l'ecran.
+        List<net.minecraft.util.FormattedCharSequence> help = font.split(Component.literal(
+                "Clic : équiper / retirer  ·  orange = active (remise à 0 à la mort)  ·  bleu = passive (gardée, plus chère)"), width - 20);
+        for (int l = 0; l < Math.min(2, help.size()); l++) {
+            g.drawCenteredString(font, help.get(l), width / 2, (help.size() > 1 ? 62 : 66) + l * 10, 0xFF888888);
+        }
 
+        S2CStreakMenu.Row hoverRow = null;
         g.enableScissor(0, GRID_Y - 2, width, height - 6);
         for (int i = 0; i < state.rows.size(); i++) {
             S2CStreakMenu.Row r = state.rows.get(i);
@@ -114,19 +119,38 @@ public class StreakScreen extends Screen {
             }
             g.renderItem(StreakHud.icon(r.icon()), c[0] + 6, c[1] + 6);
             int tc = r.unlocked() ? 0xFFFFFFFF : 0xFF777777;
-            g.drawString(font, font.plainSubstrByWidth(r.name(), CARD_W - 60), c[0] + 27, c[1] + 6, tc, false);
+            Txt.draw(g, font, r.name(), c[0] + 27, c[1] + 6, CARD_W - 60, tc, false);
             String cost = r.cost() + (r.passive() ? " P" : " A");
             g.drawString(font, cost, c[0] + CARD_W - 5 - font.width(cost), c[1] + 6, r.unlocked() ? col : 0xFF555555, false);
             List<net.minecraft.util.FormattedCharSequence> lines = font.split(Component.literal(r.desc()), CARD_W - 32);
-            for (int l = 0; l < Math.min(2, lines.size()); l++) {
-                g.drawString(font, lines.get(l), c[0] + 27, c[1] + 17 + l * 9, 0xFFAAAAAA, false);
+            int maxLines = r.unlocked() ? 4 : 3;
+            for (int l = 0; l < Math.min(maxLines, lines.size()); l++) {
+                if (l == maxLines - 1 && lines.size() > maxLines) {
+                    // Derniere ligne visible : coupee avec « … » (texte complet au survol).
+                    g.drawString(font, lines.get(l), c[0] + 27, c[1] + 17 + l * 9, 0xFFAAAAAA, false);
+                    g.drawString(font, "…", c[0] + 27 + Math.min(font.width(lines.get(l)), CARD_W - 38), c[1] + 17 + l * 9, 0xFFAAAAAA, false);
+                } else {
+                    g.drawString(font, lines.get(l), c[0] + 27, c[1] + 17 + l * 9, 0xFFAAAAAA, false);
+                }
             }
             if (!r.unlocked()) {
-                g.drawString(font, "Verrouillé · " + r.source(), c[0] + 6, c[1] + CARD_H - 10, 0xFFCC8844, false);
+                Txt.draw(g, font, "Verrouillé · " + r.source(), c[0] + 6, c[1] + CARD_H - 10, CARD_W - 10, 0xFFCC8844, false);
+            }
+            if (hover && my < height - 6) {
+                hoverRow = r;
             }
         }
         g.disableScissor();
         super.render(g, mx, my, partial);
+        if (hoverRow != null) {
+            List<Component> tip = new java.util.ArrayList<>();
+            tip.add(Component.literal(hoverRow.name()));
+            tip.add(Component.literal(hoverRow.desc()).withStyle(net.minecraft.ChatFormatting.GRAY));
+            if (!hoverRow.unlocked()) {
+                tip.add(Component.literal("Verrouillé · " + hoverRow.source()).withStyle(net.minecraft.ChatFormatting.GOLD));
+            }
+            g.renderComponentTooltip(font, tip, mx, my);
+        }
     }
 
     private S2CStreakMenu.Row row(String id) {

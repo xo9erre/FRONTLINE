@@ -140,7 +140,11 @@ public class EventScreen extends Screen {
             return;
         }
         String left = "fin dans " + last.daysLeft;
-        g.drawString(font, left, width - 8 - font.width(left), 7, 0xFFBBBBBB, false);
+        // Pas sur le titre centre.
+        int roomLeft = width / 2 - font.width("ÉVÉNEMENT DE NOËL") / 2 - 16;
+        if (roomLeft >= 30) {
+            Txt.right(g, font, left, width - 8, 7, roomLeft, 0xFFBBBBBB, false);
+        }
 
         int[] c = cols();
         int y0 = topY();
@@ -159,7 +163,7 @@ public class EventScreen extends Screen {
     private void panel(GuiGraphics g, int x0, int y0, int x1, int y1, String title, int accent) {
         g.fill(x0, y0, x1, y1, PANEL);
         g.fill(x0, y0, x1, y0 + 1, accent);
-        g.drawString(font, title, x0 + 8, y0 + 6, accent, false);
+        Txt.draw(g, font, title, x0 + 8, y0 + 6, x1 - x0 - 16, accent, false);
     }
 
     private void me(GuiGraphics g, int x0, int y0, int x1, int y1, long now) {
@@ -172,8 +176,8 @@ public class EventScreen extends Screen {
         g.pose().popPose();
         g.drawString(font, "pts", x0 + 12 + (int) (font.width(pts) * 2.5f), y0 + 32, 0xFF999999, false);
         String r = last.rank > 0 ? "#" + last.rank + " sur " + last.players : "pas encore classé";
-        g.drawString(font, r, x0 + 8, y0 + 46, last.rank > 0 && last.rank <= 3 ? PODIUM[last.rank - 1] : 0xFFD8D8D8, false);
-        g.drawString(font, "Calendrier : case " + last.opened + "/" + last.total, x0 + 8, y0 + 59, 0xFFBBBBBB, false);
+        Txt.draw(g, font, r, x0 + 8, y0 + 46, x1 - x0 - 16, last.rank > 0 && last.rank <= 3 ? PODIUM[last.rank - 1] : 0xFFD8D8D8, false);
+        Txt.draw(g, font, "Calendrier : case " + last.opened + "/" + last.total, x0 + 8, y0 + 59, x1 - x0 - 16, 0xFFBBBBBB, false);
         // bouton du calendrier a y0 + 74
         int y = y0 + 98;
         if (!rules.isEmpty() && y + 10 < y1) {
@@ -183,7 +187,7 @@ public class EventScreen extends Screen {
                 if (y + 9 > y1) {
                     break;
                 }
-                g.drawString(font, font.plainSubstrByWidth(l, x1 - x0 - 14), x0 + 8, y, 0xFF9AA3AA, false);
+                Txt.draw(g, font, l, x0 + 8, y, x1 - x0 - 14, 0xFF9AA3AA, false);
                 y += 10;
             }
         }
@@ -192,10 +196,14 @@ public class EventScreen extends Screen {
     private void challenges(GuiGraphics g, int x0, int y0, int x1, int y1, long now) {
         panel(g, x0, y0, x1, y1, "DÉFIS DE NOËL", RED);
         String reset = "nouveaux dans " + last.resetIn;
-        g.drawString(font, reset, x1 - 6 - font.width(reset), y0 + 6, 0xFF888888, false);
+        // A cote du titre du panneau, sans le chevaucher.
+        int roomReset = x1 - x0 - 8 - Math.min(font.width("DÉFIS DE NOËL"), x1 - x0 - 16) - 16;
+        if (roomReset >= 40) {
+            Txt.right(g, font, reset, x1 - 6, y0 + 6, roomReset, 0xFF888888, false);
+        }
         int y = y0 + 20;
         if (last.challenges.isEmpty()) {
-            g.drawString(font, "Aucun défi aujourd'hui.", x0 + 8, y, 0xFF999999, false);
+            Txt.draw(g, font, "Aucun défi aujourd'hui.", x0 + 8, y, x1 - x0 - 16, 0xFF999999, false);
             return;
         }
         int ch = Math.min(40, (y1 - y - 4) / Math.max(1, last.challenges.size()));
@@ -219,15 +227,15 @@ public class EventScreen extends Screen {
                 g.fill(x0 + 6, y, x1 - 6, y + ch - 4, (a << 24) | 0xFFD24A);
             }
             int tw = x1 - x0 - 20;
-            g.drawString(font, font.plainSubstrByWidth((done ? "✔ " : "") + c.text(), tw - 40), x0 + 10, y + 4, done ? GREEN : 0xFFE8ECF0, false);
             String xp = "+" + c.xp() + " XP";
+            Txt.draw(g, font, (done ? "✔ " : "") + c.text(), x0 + 10, y + 4, tw - font.width(xp) - 8, done ? GREEN : 0xFFE8ECF0, false);
             g.drawString(font, xp, x1 - 10 - font.width(xp), y + 4, 0xFFB08CF0, false);
             int by = y + 16;
-            int bw = tw - 44;
+            String prog = Math.min(c.progress(), c.target()) + "/" + c.target();
+            int bw = Math.max(16, tw - font.width(prog) - 6);
             float p = c.target() <= 0 ? 1 : Math.min(1f, cur / c.target());
             g.fill(x0 + 10, by, x0 + 10 + bw, by + 5, 0xFF333333);
             g.fill(x0 + 10, by, x0 + 10 + (int) (bw * p), by + 5, done ? GREEN : RED);
-            String prog = Math.min(c.progress(), c.target()) + "/" + c.target();
             g.drawString(font, prog, x1 - 10 - font.width(prog), by - 1, done ? GREEN : 0xFFCCCCCC, false);
             y += ch;
         }
@@ -251,20 +259,20 @@ public class EventScreen extends Screen {
             }
             int col = i < 3 ? PODIUM[i] : 0xFFD8D8D8;
             g.drawString(font, (i + 1) + ".", x0 + 8, y, col, false);
-            g.drawString(font, font.plainSubstrByWidth(e.name(), x1 - x0 - 70), x0 + 24, y, mine ? 0xFFFFFFFF : col, false);
             String p = e.points() + " pts";
+            Txt.draw(g, font, e.name(), x0 + 24, y, x1 - x0 - 24 - 14 - font.width(p), mine ? 0xFFFFFFFF : col, false);
             g.drawString(font, p, x1 - 8 - font.width(p), y, col, false);
             y += row;
         }
         if (last.top.isEmpty()) {
-            g.drawString(font, "Personne encore : lance-toi !", x0 + 8, y, 0xFF999999, false);
+            Txt.draw(g, font, "Personne encore : lance-toi !", x0 + 8, y, x1 - x0 - 16, 0xFF999999, false);
         } else if (!inTop && last.rank > 0 && y + row <= y1) {
             g.drawString(font, "...", x0 + 8, y - 4, 0xFF777777, false);
             y += row - 4;
             g.fill(x0 + 4, y - 2, x1 - 4, y + row - 2, 0x506EC6FF);
             g.drawString(font, last.rank + ".", x0 + 8, y, 0xFFFFFFFF, false);
-            g.drawString(font, me, x0 + 24, y, 0xFFFFFFFF, false);
             String p = last.myPoints + " pts";
+            Txt.draw(g, font, me, x0 + 24, y, x1 - x0 - 24 - 14 - font.width(p), 0xFFFFFFFF, false);
             g.drawString(font, p, x1 - 8 - font.width(p), y, 0xFFFFFFFF, false);
         }
     }
@@ -347,18 +355,20 @@ public class EventScreen extends Screen {
         }
         int tx = x0 + 20 + h;
         int col = ((int) (alpha * 255) << 24) | 0xFFFFFF;
-        g.drawString(font, s.kicker(), tx, y0 + 8, ((int) (alpha * 255) << 24) | (s.color() & 0xFFFFFF), false);
+        // Texte arrete avant les fleches (x1 - 38).
+        int room = x1 - tx - 44;
+        Txt.draw(g, font, s.kicker(), tx, y0 + 8, room, ((int) (alpha * 255) << 24) | (s.color() & 0xFFFFFF), false);
         g.pose().pushPose();
         g.pose().translate(tx, y0 + 19, 0);
         g.pose().scale(1.5f, 1.5f, 1);
-        g.drawString(font, font.plainSubstrByWidth(s.title(), (int) ((x1 - tx - 30) / 1.5f)), 0, 0, col, true);
+        Txt.draw(g, font, s.title(), 0, 0, (int) (room / 1.5f), col, true);
         g.pose().popPose();
         int ly = y0 + 35;
         for (String l : s.lines()) {
             if (ly + 9 > y1 - 4) {
                 break;
             }
-            g.drawString(font, font.plainSubstrByWidth("• " + l, x1 - tx - 30), tx, ly, ((int) (alpha * 230) << 24) | 0xD8D8D8, false);
+            Txt.draw(g, font, "• " + l, tx, ly, room, ((int) (alpha * 230) << 24) | 0xD8D8D8, false);
             ly += 10;
         }
         g.pose().popPose();
