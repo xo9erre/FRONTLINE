@@ -12,7 +12,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * Rang classe affiche devant le pseudo dans la liste des joueurs (Tab), en partie comme au lobby :
+ * Logo du rang classe affiche devant le pseudo dans la liste des joueurs (Tab), en partie comme au lobby :
  * le nametag peut etre masque en match, le Tab garde le rang. Rafraichi quand le rang change.
  */
 public final class TabRanks {
@@ -22,6 +22,7 @@ public final class TabRanks {
     /** Couleur par rang (index de rankNames) : Bronze, Argent, Or, Platine, Diamant, Elite. */
     private static final int[] COLORS = {0xCD7F32, 0xC0C0C0, 0xFFD700, 0x5FE3D6, 0x6EC6FF, 0xFF4D6D};
     private static final Map<UUID, String> SHOWN = new HashMap<>();
+    private static final net.minecraft.resources.ResourceLocation FONT = new net.minecraft.resources.ResourceLocation("fallenlegion", "ranks");
 
     static String label(UUID id) {
         StatsStore.PlayerStats st = StatsStore.peek(id);
@@ -40,10 +41,20 @@ public final class TabRanks {
             return;
         }
         BrConfig cfg = BrConfig.get();
-        int tier = cfg.rankTier(Ranks.held(StatsStore.peek(id)));
-        int color = COLORS[Math.max(0, Math.min(COLORS.length - 1, tier))];
+        int held = Ranks.held(StatsStore.peek(id));
+        int tier = cfg.rankTier(held);
+        int div = cfg.rankDivision(held);
         Component base = e.getDisplayName() != null ? e.getDisplayName() : e.getEntity().getDisplayName();
-        MutableComponent out = Component.literal("[" + label + "] ").withStyle(s -> s.withColor(color).withBold(false));
+        MutableComponent out;
+        if (tier >= 0 && tier < 6 && div >= 0 && div < 3) {
+            // Logo du rang (police fallenlegion:ranks, memes images que le menu STATS).
+            out = Component.literal(String.valueOf((char) (0xE100 + tier * 3 + div)))
+                    .withStyle(s -> s.withFont(FONT).withColor(0xFFFFFF))
+                    .append(Component.literal(" ").withStyle(s -> s.withFont(net.minecraft.network.chat.Style.DEFAULT_FONT)));
+        } else {
+            int color = COLORS[Math.max(0, Math.min(COLORS.length - 1, tier))];
+            out = Component.literal("[" + label + "] ").withStyle(s -> s.withColor(color));
+        }
         e.setDisplayName(out.append(base));
     }
 

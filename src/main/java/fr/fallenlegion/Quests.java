@@ -137,6 +137,8 @@ public final class Quests {
         public String armorName = "";
         /** Armes reservees a cette quete : invisibles dans les loadouts tant qu'on ne les a pas. */
         public List<String> weapons = new ArrayList<>();
+        /** Series de kills debloquees (ids de StreakDefs, ex. "balise"). */
+        public List<String> streaks = new ArrayList<>();
         public int xp;
         public List<String> commands = new ArrayList<>();
         /** Objet d'icone dans le menu. */
@@ -189,6 +191,11 @@ public final class Quests {
             return this;
         }
 
+        Def streak(String id) {
+            streaks.add(id);
+            return this;
+        }
+
         Def xp(int n) {
             xp = n;
             return this;
@@ -204,6 +211,12 @@ public final class Quests {
             }
             for (String t : trims) {
                 parts.add(Trims.label(t));
+            }
+            if (streaks != null) {
+                for (String id : streaks) {
+                    StreakDefs.Def sd = StreakDefs.get(id);
+                    parts.add("Série " + (sd == null ? id : sd.name()));
+                }
             }
             if (xp > 0) {
                 parts.add(xp + " XP");
@@ -271,7 +284,16 @@ public final class Quests {
                 new Def("force_frappe", "Force de frappe", "minecraft:iron_sword", "Agent fédéral et rang Or : l'unité d'élite t'attend.").shown()
                         .after("federal").when(g(Trigger.RANK, 6))
                         .goal(g(Trigger.RANKED_KILLS, 600), g(Trigger.WINS, 60), g(Trigger.MATCHES, 150))
-                        .weapon("tacz:scar_h").xp(5000)));
+                        .weapon("tacz:scar_h").xp(5000),
+                new Def("ralliement", "Point de ralliement", "minecraft:beacon", "Tu tiens la ligne partie après partie : pose ta balise.").shown()
+                        .goal(g(Trigger.MATCHES, 100), g(Trigger.WINS, 25))
+                        .streak("balise").xp(2000)));
+        /**
+         * Quetes par defaut deja proposees a ce serveur. Une quete par defaut absente de cette liste
+         * est ajoutee au chargement (nouvelle quete d'une mise a jour), puis memorisee : une quete
+         * supprimee a la main ne revient pas.
+         */
+        public List<String> offeredDefaults;
     }
 
     public static class PlayerData {
@@ -298,6 +320,9 @@ public final class Quests {
     private static Store store;
     private static boolean dirty;
 
+    /** Quetes par defaut ajoutees apres la premiere version : fusionnees dans un quests.json existant. */
+    private static final List<String> NEW_DEFAULTS = List.of("ralliement");
+
     public static void load() {
         cfg = Json.load("quests.json", Config.class, Config::new);
         if (cfg.quests == null) {
@@ -305,6 +330,31 @@ public final class Quests {
         }
         if (cfg.catalogLevels == null) {
             cfg.catalogLevels = new LinkedHashMap<>();
+        }
+        List<Def> defaults = new Config().quests;
+        boolean changed = false;
+        if (cfg.offeredDefaults == null) {
+            // Serveur d'avant la fusion : tout est considere comme deja propose, sauf les ajouts recents.
+            cfg.offeredDefaults = new ArrayList<>();
+            for (Def d : defaults) {
+                if (!NEW_DEFAULTS.contains(d.id)) {
+                    cfg.offeredDefaults.add(d.id);
+                }
+            }
+            changed = true;
+        }
+        for (Def d : defaults) {
+            if (cfg.offeredDefaults.contains(d.id)) {
+                continue;
+            }
+            cfg.offeredDefaults.add(d.id);
+            changed = true;
+            if (cfg.quests.stream().noneMatch(q -> q != null && d.id.equals(q.id))) {
+                cfg.quests.add(d);
+            }
+        }
+        if (changed) {
+            Json.save("quests.json", cfg);
         }
         cfg.quests.removeIf(d -> d == null || d.id == null || d.objectives == null || d.objectives.isEmpty());
         for (Def d : cfg.quests) {
@@ -319,6 +369,9 @@ public final class Quests {
             }
             if (d.weapons == null) {
                 d.weapons = new ArrayList<>();
+            }
+            if (d.streaks == null) {
+                d.streaks = new ArrayList<>();
             }
             d.reveal.removeIf(x -> x == null || x.type == null);
             d.objectives.removeIf(x -> x == null || x.type == null);
@@ -610,6 +663,18 @@ public final class Quests {
             } else {
                 FallenLegion.LOGGER.warn("[FallenLegion] Quete {} : trim inconnu {}", d.id, t);
             }
+        }
+        for (String sid : d.streaks) {
+            StreakDefs.Def sd = StreakDefs.get(sid);
+            if (sd == null) {
+                FallenLegion.LOGGER.warn("[FallenLegion] Quete {} : serie inconnue {}", d.id, sid);
+                continue;
+            }
+            UnlockManager.grantForced(player, StreakDefs.unlockKey(sid));
+            Chat.send(player, Chat.Tag.DEBLOCAGE, Chat.text("Série débloquée : ").append(Chat.hl(Chat.Tag.DEBLOCAGE, sd.name())));
+        }
+        if (!d.streaks.isEmpty()) {
+            StreakDefs.sendMenu(player);
         }
         Grants.xp(player, d.xp);
         Grants.commands(player.getServer(), d.commands, player.getName().getString(), Map.of());

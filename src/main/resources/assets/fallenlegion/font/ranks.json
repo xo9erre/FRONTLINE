@@ -1,0 +1,166 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_0_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue100"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_0_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue101"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_0_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue102"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_1_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue103"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_1_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue104"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_1_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue105"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_2_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue106"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_2_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue107"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_2_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue108"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_3_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue109"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_3_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_3_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_4_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_4_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_4_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_5_0.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue10f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_5_1.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue110"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "fallenlegion:gui/ranks/rank_5_2.png",
+   "height": 9,
+   "ascent": 8,
+   "chars": [
+    "\ue111"
+   ]
+  }
+ ]
+}

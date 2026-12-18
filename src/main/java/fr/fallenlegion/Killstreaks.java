@@ -68,6 +68,8 @@ public final class Killstreaks {
     private static final int GUNNER_SEAT = 1;
     /** Tag NBT du moniteur qui fait monter dans l'helico (valeur : UUID de l'helico). */
     private static final String HELI_MONITOR = "FlHeli";
+    /** Missiles guides (arme 1 du tireur) par helico ; l'arme 2 (missiles a verrouillage) reste bloquee. */
+    private static final int HELI_MISSILES = 4;
     private static final float HELI_HP = 80f;
     private static final int HELI_TICKS = 20 * 180;
     private static final int RADAR_TICKS = 20 * 15;
@@ -164,6 +166,7 @@ public final class Killstreaks {
         double angle;
         /** Ou renvoyer le joueur quand il descend (position au moment ou il est monte). */
         Vec3 ground;
+        int missiles = HELI_MISSILES;
 
         Heli(Entity entity, ServerPlayer owner, GameSession session, Vec3 center, double angle) {
             this.entity = entity;
@@ -881,6 +884,64 @@ public final class Killstreaks {
         return true;
     }
 
+    private static final net.minecraft.core.particles.DustParticleOptions ZONE =
+            new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.25f, 1f, 0.35f), 1.6f);
+    /** Rayon touche par la frappe et le Pere Noel : obus jusqu'a 6 blocs du centre + souffle. */
+    private static final double STRIKE_ZONE = 8;
+
+    /**
+     * Pendant la visee au designateur : la zone qui sera touchee est dessinee en vert au sol,
+     * visible du seul tireur (cercle pour la frappe / le Pere Noel, couloir pour le bombardier).
+     */
+    private static void tickPreview(MinecraftServer server) {
+        if (server.getTickCount() % 3 != 0 || TIMED.isEmpty()) {
+            return;
+        }
+        for (UUID id : TIMED) {
+            ServerPlayer p = server.getPlayerList().getPlayer(id);
+            if (p == null || !p.isUsingItem()) {
+                continue;
+            }
+            net.minecraft.world.item.ItemStack st = p.getUseItem();
+            if (!st.hasTag() || !st.getTag().contains(STRIKE_ITEM)) {
+                continue;
+            }
+            ServerLevel level = p.serverLevel();
+            Vec3 target = aimPoint(p);
+            List<Vec3> pts = new ArrayList<>();
+            if ("bombardier".equals(st.getTag().getString(STRIKE_ITEM))) {
+                Vec3 dir = new Vec3(p.getLookAngle().x, 0, p.getLookAngle().z);
+                dir = dir.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : dir.normalize();
+                Vec3 side = new Vec3(-dir.z, 0, dir.x);
+                double half = (BOMBER_SHELLS - 1) / 2.0 * 4 + 3;
+                for (double t = -half; t <= half; t += 1.5) {
+                    pts.add(target.add(dir.scale(t)).add(side.scale(3)));
+                    pts.add(target.add(dir.scale(t)).add(side.scale(-3)));
+                }
+                for (double w = -3; w <= 3; w += 1.5) {
+                    pts.add(target.add(dir.scale(half)).add(side.scale(w)));
+                    pts.add(target.add(dir.scale(-half)).add(side.scale(w)));
+                }
+            } else {
+                int n = 40;
+                for (int i = 0; i < n; i++) {
+                    double a = i * Math.PI * 2 / n;
+                    pts.add(target.add(Math.cos(a) * STRIKE_ZONE, 0, Math.sin(a) * STRIKE_ZONE));
+                }
+                for (int i = 0; i < 12; i++) {
+                    double a = i * Math.PI * 2 / 12;
+                    pts.add(target.add(Math.cos(a) * 1.2, 0, Math.sin(a) * 1.2));
+                }
+            }
+            for (Vec3 pt : pts) {
+                // Pose chaque point sur le relief.
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pt.x), Mth.floor(pt.z));
+                double py = Math.abs(y - target.y) < 12 ? y + 0.15 : target.y + 0.15;
+                level.sendParticles(p, ZONE, true, pt.x, py, pt.z, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
     /** Retire les objets de serie expires (designateur 30 s). */
     private static void tickTimed(MinecraftServer server) {
         if (server.getTickCount() % 10 != 0 || TIMED.isEmpty()) {
@@ -1544,6 +1605,7 @@ public final class Killstreaks {
         tickPets(server);
         tickPlaced(server);
         tickTimed(server);
+        tickPreview(server);
         tickLater(server);
         Iterator<Heli> it = HELIS.iterator();
         while (it.hasNext()) {
@@ -1633,9 +1695,14 @@ public final class Killstreaks {
         if (sbwSeat(e, owner) != GUNNER_SEAT) {
             sbwCall(e, "changeSeat", new Class<?>[]{Entity.class, int.class}, owner, GUNNER_SEAT);
         }
+        // Arme 0 = canon, 1 = missiles guides (tant qu'il en reste), 2 = missiles a verrouillage (interdits).
         Object w = sbwCall(e, "getWeaponIndex", new Class<?>[]{int.class}, GUNNER_SEAT);
-        if (w instanceof Integer wi && wi != 0) {
+        if (w instanceof Integer wi && (wi > 1 || (wi == 1 && h.missiles <= 0))) {
             sbwCall(e, "setWeaponIndex", new Class<?>[]{int.class, int.class}, GUNNER_SEAT, 0);
+            if (wi == 1 || h.ticks % 40 == 0) {
+                owner.displayClientMessage(Component.literal(h.missiles <= 0 ? "Missiles épuisés : canon seulement." : "Arme non disponible.")
+                        .withStyle(st -> st.withColor(0xFF6A3D)), true);
+            }
         }
         if (owner.containerMenu != owner.inventoryMenu) {
             // Inventaire du vehicule (caisse de munitions creative) : ferme.
@@ -1838,9 +1905,53 @@ public final class Killstreaks {
         Chat.send(p, Chat.Tag.SERIE, "Ton hélico n'est plus là.");
     }
 
+    /**
+     * Projectile Superb Warfare (hors obus du canon) tire depuis un helico de serie : un missile de
+     * moins. Au-dela du stock, il n'apparait pas.
+     */
+    private static boolean countMissile(Entity proj) {
+        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(proj.getType());
+        if (key == null || !"superbwarfare".equals(key.getNamespace()) || key.getPath().contains("cannon_shell")
+                || isHeli(proj) || proj.getTags().contains(DRONE_TAG)
+                || !(proj instanceof net.minecraft.world.entity.projectile.Projectile || key.getPath().contains("missile") || key.getPath().contains("rocket"))) {
+            return false;
+        }
+        for (Heli h : HELIS) {
+            if (h.entity.isRemoved() || h.entity.level() != proj.level() || proj.distanceToSqr(h.entity) > 12 * 12) {
+                continue;
+            }
+            Entity gunner = null;
+            for (Entity pass : h.entity.getPassengers()) {
+                if (pass.getUUID().equals(h.owner)) {
+                    gunner = pass;
+                }
+            }
+            if (gunner == null) {
+                continue;
+            }
+            if (proj instanceof net.minecraft.world.entity.projectile.Projectile pr && pr.getOwner() != null && pr.getOwner() != gunner) {
+                continue;
+            }
+            if (h.missiles <= 0) {
+                return true;
+            }
+            h.missiles--;
+            if (gunner instanceof ServerPlayer sp) {
+                sp.displayClientMessage(Component.literal("Missiles : " + h.missiles + " / " + HELI_MISSILES)
+                        .withStyle(x -> x.withColor(0xFFB347).withBold(true)), true);
+            }
+            return false;
+        }
+        return false;
+    }
+
     /** Un helico de serie recharge depuis la sauvegarde (arret serveur en pleine partie) est supprime. */
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
+        if (!e.getLevel().isClientSide() && !HELIS.isEmpty() && countMissile(e.getEntity())) {
+            e.setCanceled(true);
+            return;
+        }
         if (!e.getLevel().isClientSide() && isHeli(e.getEntity()) && !OWN_HELIS.contains(e.getEntity().getUUID())) {
             e.setCanceled(true);
         }

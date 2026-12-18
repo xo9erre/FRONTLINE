@@ -42,7 +42,7 @@ public final class StreakDefs {
             new Def("gilet", "GILET LOURD", "Absorption III 60 s et Résistance I 15 s.", false, 4, false, "minecraft:netherite_chestplate", "Caisse série 7 jours"),
             new Def("radar", "RADAR", "Ennemis à moins de 60 blocs en surbrillance 15 s, pour toi seul.", false, 5, true, "minecraft:spyglass", ""),
             new Def("frappe", "FRAPPE D'ARTILLERIE", "Désignateur (30 s) : marque un point, 6 obus y tombent après 2 s d'alerte.", false, 7, false, "minecraft:tnt", "Caisse Prototype"),
-            new Def("helico", "HÉLICO DE COMBAT", "Mi-28 en orbite 3 min ; moniteur pour monter au canon 30 mm (poste du tireur).", false, 8, false, "superbwarfare:monitor", "Caisse série 30 jours"),
+            new Def("helico", "HÉLICO DE COMBAT", "Mi-28 en orbite 3 min ; moniteur pour monter au poste du tireur : canon 30 mm et 4 missiles guidés.", false, 8, false, "superbwarfare:monitor", "Caisse série 30 jours"),
             new Def("soins", "SOINS D'ÉQUIPE", "Station à poser : régénère les alliés à 5 blocs pendant 20 s.", true, 6, false, "minecraft:splash_potion{Potion:\"minecraft:strong_healing\"}", "Caisse série 7 jours"),
             new Def("radar_equipe", "RADAR D'ÉQUIPE", "Toute ton équipe voit les ennemis pendant 20 s.", true, 8, false, "minecraft:recovery_compass", "Caisse série 30 jours"),
             new Def("iem", "IEM", "Ennemis : Obscurité et Lenteur pendant 8 s.", true, 10, false, "minecraft:echo_shard", "Caisse Prototype"),
@@ -53,7 +53,7 @@ public final class StreakDefs {
             new Def("bombardier", "BOMBARDIER", "Désignateur (30 s) : 10 explosions en ligne sur le point marqué.", false, 11, false, "minecraft:fire_charge", "Caisse Prototype"),
             new Def("fantome", "FANTÔME", "60 s invisible aux radars et à l'hélico ennemis.", true, 7, false, "minecraft:phantom_membrane", "Caisse série 30 jours"),
             new Def("balise", "BALISE DE RÉAPPARITION", "Balise lumineuse à poser (2 min) : tu réapparais dessus une fois. 3 coups ennemis la détruisent.",
-                    false, 4, true, "minecraft:beacon", ""),
+                    false, 4, false, "minecraft:beacon", "Quête « Point de ralliement »"),
             new Def("ravito", "RAVITAILLEMENT", "Caisse à poser (60 s) : toi et tes alliés récupérez grenade et objets de classe.", true, 8, false, "minecraft:chest", "Caisse série 7 jours"),
             // Series de l'event de Noel : gagnees pendant l'event, gardees ensuite.
             new Def("cadeau", "CADEAU PIÉGÉ", "Pose un cadeau qui explose quand un ennemi s'approche (90 s).", false, 5, false,
