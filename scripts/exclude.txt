@@ -43,3 +43,14 @@ mods/killstreaksystem*.jar
 # Mods CurseForge a retirer du manifest de l'export (projet:<id CurseForge>)
 # Killstreak System [TACZ-SBW] : remplace par les series de Fallen Legion
 projet:1864870
+
+# Configs de mods retires du pack (Prism signale des fichiers sans mod)
+config/acc_anime-client.toml
+config/codhealthbar-*.toml
+config/codlrfix*.properties
+config/curios-*.toml
+config/schematicprinter.toml
+config/simplebedrockmodel-client.toml
+config/weaponswap-*.toml
+config/tacz_tactical_breaching-common.toml
+config/tacz_tactical_hud-client.toml
