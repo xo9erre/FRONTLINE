@@ -2,6 +2,8 @@ package fr.fallenlegion.client;
 
 import com.codmatchmaking.client.gui.LoadoutSelectionScreen;
 import fr.fallenlegion.net.C2SJoinRanked;
+import fr.fallenlegion.net.C2SRequestStats;
+import net.minecraft.client.Minecraft;
 import fr.fallenlegion.net.FlNetwork;
 import fr.fallenlegion.net.S2CStats;
 import java.util.Locale;
@@ -20,7 +22,9 @@ public class StatsScreen extends Screen {
     public static final int TAB_WEAPONS = 0;
     public static final int TAB_RANKED = 1;
     public static final int TAB_CHALLENGES = 2;
-    private static final int TABS = 3;
+    public static final int TAB_PASS = 3;
+    private static final int TABS = 4;
+    private static final String[] TAB_NAMES = {"ARMES", "RANKED", "DÉFIS", "PASSE"};
     private static final int ROW_H = 20;
     private static final int ACCENT = 0xFFFFAA00;
 
@@ -44,8 +48,47 @@ public class StatsScreen extends Screen {
     }
 
     private int[] tabRect(int i) {
-        int cx = width / 2;
-        return new int[]{cx - 152 + i * 104, 4, 100, 18};
+        return tabRect(width, i);
+    }
+
+    /** Onglets partages avec le menu PASSE (meme barre en haut). */
+    static int[] tabRect(int width, int i) {
+        int w = Math.min(100, (width - 8 - (TABS - 1) * 4) / TABS);
+        int x0 = width / 2 - (TABS * w + (TABS - 1) * 4) / 2;
+        return new int[]{x0 + i * (w + 4), 4, w, 18};
+    }
+
+    static void drawTabs(GuiGraphics g, net.minecraft.client.gui.Font font, int width, int active, int mx, int my) {
+        g.fill(0, 0, width, 26, 0xDD000000);
+        for (int i = 0; i < TABS; i++) {
+            int[] r = tabRect(width, i);
+            boolean hover = mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
+            ClientHooks.drawButton(g, font, r, TAB_NAMES[i], i == active ? ACCENT : 0xFF888888, hover || i == active);
+        }
+    }
+
+    /** Onglet sous la souris, ou -1. */
+    static int tabAt(int width, double mx, double my) {
+        for (int i = 0; i < TABS; i++) {
+            int[] r = tabRect(width, i);
+            if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** Ouvre l'onglet voulu : PASSE a son propre ecran, les autres sont dans StatsScreen. */
+    static void open(int tab) {
+        Minecraft mc = Minecraft.getInstance();
+        if (tab == TAB_PASS) {
+            mc.setScreen(new PassScreen(null));
+        } else {
+            if (ClientStats.get() == null) {
+                FlNetwork.sendToServer(new C2SRequestStats());
+            }
+            mc.setScreen(new StatsScreen(tab));
+        }
     }
 
     private int[] rankedButton() {
@@ -67,13 +110,7 @@ public class StatsScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
-        g.fill(0, 0, width, 26, 0xDD000000);
-        String[] names = {"ARMES", "RANKED", "DEFIS"};
-        for (int i = 0; i < TABS; i++) {
-            int[] r = tabRect(i);
-            boolean hover = mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3];
-            ClientHooks.drawButton(g, font, r, names[i], i == tab ? ACCENT : 0xFF888888, hover || i == tab);
-        }
+        drawTabs(g, font, width, tab, mouseX, mouseY);
         S2CStats d = ClientStats.get();
         if (d == null) {
             g.drawCenteredString(font, "Chargement...", width / 2, height / 2, 0xFFAAAAAA);
@@ -467,14 +504,16 @@ public class StatsScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
-            for (int i = 0; i < TABS; i++) {
-                int[] r = tabRect(i);
-                if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
-                    tab = i;
-                    scroll = 0;
-                    chScroll = 0;
-                    return true;
-                }
+            int t = tabAt(width, mx, my);
+            if (t == TAB_PASS) {
+                open(TAB_PASS);
+                return true;
+            }
+            if (t >= 0) {
+                tab = t;
+                scroll = 0;
+                chScroll = 0;
+                return true;
             }
             if (tab == TAB_CHALLENGES) {
                 int[] th = chThumb();

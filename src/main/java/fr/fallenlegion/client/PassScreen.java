@@ -53,7 +53,6 @@ public class PassScreen extends Screen {
     @Override
     protected void init() {
         FlNetwork.sendToServer(new C2SPass());
-        addRenderableWidget(new FlPauseScreen.FlButton(width / 2 - 75, height - 22, 150, 18, "RETOUR", 0xFFE8ECF0, b -> onClose()));
     }
 
     @Override
@@ -66,7 +65,18 @@ public class PassScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(parent);
+        // Meme sortie que les autres onglets de stats ; parent quand on vient d'ailleurs.
+        Minecraft.getInstance().setScreen(parent != null ? parent : new com.codmatchmaking.client.gui.LoadoutSelectionScreen());
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        int t = button == 0 ? StatsScreen.tabAt(width, mx, my) : -1;
+        if (t >= 0 && t != StatsScreen.TAB_PASS) {
+            StatsScreen.open(t);
+            return true;
+        }
+        return super.mouseClicked(mx, my, button);
     }
 
     private int cols() {
@@ -85,11 +95,8 @@ public class PassScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
-        g.fill(0, 0, width, 22, 0xF0121212);
-        g.fill(0, 22, width, 23, ACCENT);
+        StatsScreen.drawTabs(g, font, width, StatsScreen.TAB_PASS, mx, my);
         S2CPass s = state;
-        String title = s == null ? "PASSE DE SAISON" : "PASSE DE SAISON · SAISON " + s.season;
-        Txt.center(g, font, title, width / 2, 7, width - 20, ACCENT);
         if (s == null) {
             Txt.center(g, font, "Chargement...", width / 2, height / 2, width - 20, 0xFFAAAAAA);
             super.render(g, mx, my, partial);
@@ -109,7 +116,7 @@ public class PassScreen extends Screen {
         } else if (maxed) {
             head = "Passe terminé : " + total + "/" + total + " paliers. Bravo !";
         } else {
-            head = "Palier " + tier + "/" + total + "  ·  " + into + " / " + s.tierPoints + " points vers le palier " + (tier + 1);
+            head = "Saison " + s.season + "  ·  Palier " + tier + "/" + total + "  ·  " + into + " / " + s.tierPoints + " points vers le palier " + (tier + 1);
         }
         Txt.center(g, font, head, width / 2, 32, width - 20, 0xFFE8ECF0);
         g.fill(bx, 46, bx + bw, 54, 0xFF1A1E22);
@@ -153,7 +160,8 @@ public class PassScreen extends Screen {
 
         // Bareme.
         String rules = String.join("   ·   ", s.rules);
-        Txt.center(g, font, rules, width / 2, height - 34, width - 20, 0xFF9A9A9A);
+        Txt.center(g, font, rules, width / 2, height - 28, width - 20, 0xFF9A9A9A);
+        g.drawCenteredString(font, "[ESC] Retour", width / 2, height - 12, 0xFF666666);
         super.render(g, mx, my, partial);
         if (tip != null) {
             g.renderComponentTooltip(font, List.of(Component.literal(tip)), mx, my);

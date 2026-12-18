@@ -21,7 +21,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Ajouts cote client, sans modifier codmatchmaking :
- *  - boutons RANKED et STATS ARMES a droite du menu principal (LoadoutSelectionScreen, vue lobby),
+ *  - boutons RANKED, CLAN et STATS ARMES a droite du menu principal (LoadoutSelectionScreen, vue lobby),
  *    CAISSES a gauche ;
  *  - titre "VOTE : MODE DE JEU" sur l'ecran de vote quand on vote pour un mode.
  * Le menu de codmatchmaking dessine ses boutons a la main : on fait pareil (dessin + clic par evenement).
@@ -53,10 +53,12 @@ public final class ClientHooks {
         if (space >= 90) {
             int bw = Math.min(140, space);
             // CAISSES a gauche, de la hauteur de PLAY jusqu'a WEAPONS (bouton haut et visible).
-            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}, {cx - 108 - bw, playY, bw, weaponsY + 30 - playY}};
+            // CLAN entre RANKED et STATS ARMES.
+            return new int[][]{{cx + 108, playY, bw, 30}, {cx + 108, weaponsY, bw, 30}, {cx - 108 - bw, playY, bw, weaponsY + 30 - playY},
+                    {cx + 108, playY + 38, bw, 30}};
         }
-        // Ecran etroit : dans la barre du haut, CAISSES a gauche, RANKED et STATS ARMES a droite.
-        return new int[][]{{w - 84, 3, 80, 16}, {w - 84, 21, 80, 16}, {4, 3, 80, 16}};
+        // Ecran etroit : dans la barre du haut, CAISSES a gauche, RANKED, CLAN et STATS ARMES a droite.
+        return new int[][]{{w - 84, 3, 80, 16}, {w - 84, 39, 80, 16}, {4, 3, 80, 16}, {w - 84, 21, 80, 16}};
     }
 
     private static boolean inside(int[] r, double mx, double my) {
@@ -101,6 +103,7 @@ public final class ClientHooks {
         if (isLobbyMenu(s)) {
             int[][] b = buttons(s);
             drawButton(g, font, b[0], "RANKED", 0xFFFFAA00, inside(b[0], event.getMouseX(), event.getMouseY()));
+            drawButton(g, font, b[3], "CLAN", 0xFF8FD14F, inside(b[3], event.getMouseX(), event.getMouseY()));
             drawButton(g, font, b[1], "STATS ARMES", 0xFF55FFFF, inside(b[1], event.getMouseX(), event.getMouseY()));
             int n = ClientCrates.total();
             int[] cb = b[2];
@@ -153,6 +156,11 @@ public final class ClientHooks {
         if (inside(b[2], event.getMouseX(), event.getMouseY())) {
             event.setCanceled(true);
             Minecraft.getInstance().setScreen(new CratesScreen());
+            return;
+        }
+        if (inside(b[3], event.getMouseX(), event.getMouseY())) {
+            event.setCanceled(true);
+            Minecraft.getInstance().setScreen(new ClanScreen(Minecraft.getInstance().screen));
             return;
         }
         int tab = -1;
