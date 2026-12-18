@@ -19,6 +19,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(StatsEvents.class);
         MinecraftForge.EVENT_BUS.register(InfectedManager.class);
         MinecraftForge.EVENT_BUS.register(TabRanks.class);
+        MinecraftForge.EVENT_BUS.register(SeasonPass.class);
         Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
@@ -43,6 +44,7 @@ public class FallenLegion {
         Quests.load();
         Crates.load();
         Medals.load();
+        SeasonPass.load();
     }
 
     private static void onServerStarting(ServerStartingEvent event) {

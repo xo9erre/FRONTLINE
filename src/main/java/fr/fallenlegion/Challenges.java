@@ -222,6 +222,7 @@ public final class Challenges {
         apply(player, type, amount, activeWeekly(), weekKey(), true);
         Quests.onChallenge(player, type, amount);
         Noel.onProgress(player, type, amount);
+        SeasonPass.onProgress(player, type, amount);
     }
 
     private static void apply(ServerPlayer player, Type type, int amount, List<Def> defs, String period, boolean weekly) {
@@ -260,6 +261,7 @@ public final class Challenges {
     }
 
     private static void complete(ServerPlayer player, Def d, boolean weekly, int done, int total) {
+        SeasonPass.onChallengeDone(player, weekly);
         Chat.send(player, Chat.Tag.DEFI, Chat.text((weekly ? "Défi de la semaine" : d.id.startsWith("n_") ? "Défi de Noël" : "Défi du jour") + " terminé : " + d.text() + " ")
                 .append(Chat.hl(Chat.Tag.DEFI, "+" + d.xp + " XP")));
         Grants.xp(player, d.xp);
