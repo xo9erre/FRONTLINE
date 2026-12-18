@@ -36,6 +36,13 @@ final class Patterns {
         ALL.put("sapin", new Pattern("Sapin", fir()));
         ALL.put("givre", new Pattern("Givre", frost()));
         ALL.put("pull", new Pattern("Pull de Noel", sweater()));
+        // Cristaux : facettes taillees (Voronoi), chaque facette eclairee selon sa propre inclinaison.
+        ALL.put("diamant", new Pattern("Diamant", gem(0x5F8FA8, 0xBFEFFF, 0xFFFFFF)));
+        ALL.put("emeraude", new Pattern("Emeraude", gem(0x05401F, 0x16A85A, 0x9CFFC8)));
+        ALL.put("obsidienne", new Pattern("Obsidienne", gem(0x050308, 0x1C1426, 0x7A4BC0)));
+        ALL.put("rubis", new Pattern("Rubis", gem(0x4A0410, 0xC8102E, 0xFF8FA0)));
+        ALL.put("saphir", new Pattern("Saphir", gem(0x0A1A5A, 0x1E4FD0, 0xA8C8FF)));
+        ALL.put("amethyste", new Pattern("Amethyste", gem(0x2E0F50, 0x8A3FD0, 0xE2BCFF)));
     }
 
     private Patterns() {}
@@ -171,6 +178,67 @@ final class Patterns {
             }
         }
         return inside;
+    }
+
+    /**
+     * Cristal : facettes de Voronoi de taille reguliere. Chaque facette a une inclinaison aleatoire :
+     * son eclairage (sombre -> base -> reflet) est plat sur toute la facette, avec un leger degrade
+     * interne, des aretes claires et fines, et quelques facettes qui scintillent.
+     */
+    private static Fn gem(int dark, int base, int hl) {
+        return (x, y, c) -> {
+            double s = 0.075;
+            double px = x / s;
+            double py = (y + 1.0) / s;
+            int ci = (int) Math.floor(px);
+            int cj = (int) Math.floor(py);
+            double d1 = 9;
+            double d2 = 9;
+            int bi = 0;
+            int bj = 0;
+            for (int j = cj - 2; j <= cj + 2; j++) {
+                for (int i = ci - 2; i <= ci + 2; i++) {
+                    double fx = i + 0.15 + hash(i, j, 61) * 0.7;
+                    double fy = j + 0.15 + hash(i, j, 62) * 0.7;
+                    double d = Math.hypot(px - fx, py - fy);
+                    if (d < d1) {
+                        d2 = d1;
+                        d1 = d;
+                        bi = i;
+                        bj = j;
+                    } else if (d < d2) {
+                        d2 = d;
+                    }
+                }
+            }
+            // Normale de la facette -> lumiere venant du haut a gauche.
+            double nx = (hash(bi, bj, 63) - 0.5) * 1.4;
+            double ny = (hash(bi, bj, 64) - 0.5) * 1.4;
+            double lit = 0.5 + (-nx * 0.6 - ny * 0.5) * 0.7;
+            double fx = px - (bi + 0.5);
+            double fy = py - (bj + 0.5);
+            lit += (fx * nx + fy * ny) * 0.25;
+            lit = Math.max(0, Math.min(1, lit));
+            int col = lit < 0.5 ? mix(dark, base, lit * 2) : mix(base, hl, (lit - 0.5) * 2);
+            double edge = d2 - d1;
+            if (edge < 0.035) {
+                col = mix(col, hl, 0.8);
+            } else if (edge < 0.08) {
+                col = mix(col, hl, 0.25);
+            }
+            if (hash(bi, bj, 65) > 0.93 && d1 < 0.22) {
+                col = mix(col, 0xFFFFFF, 0.8);
+            }
+            return col;
+        };
+    }
+
+    private static int mix(int a, int b, double t) {
+        t = Math.max(0, Math.min(1, t));
+        int r = (int) Math.round(((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
+        int g = (int) Math.round(((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
+        int bb = (int) Math.round((a & 255) * (1 - t) + (b & 255) * t);
+        return (r << 16) | (g << 8) | bb;
     }
 
     // ------------------------------------------------------------------ motifs de Noel
