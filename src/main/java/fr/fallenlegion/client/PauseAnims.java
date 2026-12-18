@@ -128,6 +128,10 @@ public final class PauseAnims {
             lastH = h;
         }
         float t = (now % 1_000_000L) / 1000f;
+        if (!"aucune".equals(id)) {
+            // Fond noir opaque sous toutes les animations : le jeu ne transparait plus derriere.
+            g.fill(0, 0, w, h, 0xFF000000);
+        }
         switch (id) {
             case "radar" -> radar(g, w, h, panelW, t, dt);
             case "braises" -> embers(g, w, h, t, dt);
@@ -225,7 +229,7 @@ public final class PauseAnims {
     /** Relief recouvre tout l'ecran (fond opaque du menu principal). */
     public static boolean opaque() {
         String id = ClientSettings.get().pauseAnim;
-        return !UNLOCKED.contains(id) || FREE.equals(id);
+        return !UNLOCKED.contains(id) ? true : !"aucune".equals(id);
     }
 
     /** Copie du fond anime du menu principal : fond fixe + lignes de niveau qui glissent (alpha 38/255). */
@@ -520,26 +524,27 @@ public final class PauseAnims {
                 RNG.nextFloat() * 6.28f};
     }
 
-    // ---------------------------------------------------------- pluie de douilles (modeles 3D TaCZ, ralenti)
+    // ---------------------------------------------------------- pluie de douilles (douilles 3D dessinees, ralenti)
+    // L'item tacz:ammo s'affiche comme une boite de munitions : on dessine donc nos propres douilles.
 
-    private static final String[] AMMO = {"tacz:556x45", "tacz:762x39", "tacz:308", "tacz:57x28", "tacz:46x30", "tacz:50ae",
-            "tacz:338", "tacz:762x54", "tacz:50bmg", "tacz:12g"};
-    private static List<ItemStack> ammoStacks;
-
-    private static List<ItemStack> ammo() {
-        if (ammoStacks == null) {
-            ammoStacks = new ArrayList<>();
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("tacz", "ammo"));
-            if (item != null && item != net.minecraft.world.item.Items.AIR) {
-                for (String id : AMMO) {
-                    ItemStack st = new ItemStack(item);
-                    st.getOrCreateTag().putString("AmmoId", id);
-                    ammoStacks.add(st);
-                }
-            }
-        }
-        return ammoStacks;
-    }
+    /** Profils de revolution {z, rayon, teinte} : 0 laiton, 1 culot, 2 plastique rouge, 3 culot de cartouche. */
+    private static final float[][][] CASINGS = {
+            // fusil (epaulement + goulot)
+            {{0, .17f, 1}, {.05f, .17f, 1}, {.05f, .135f, 1}, {.09f, .135f, 1}, {.11f, .17f, 0}, {.62f, .165f, 0},
+                    {.72f, .11f, 0}, {1f, .105f, 0}},
+            // pistolet (droite, courte)
+            {{0, .17f, 1}, {.05f, .17f, 1}, {.05f, .14f, 1}, {.08f, .14f, 1}, {.10f, .165f, 0}, {.55f, .16f, 0}},
+            // cartouche de chasse (culot laiton, corps rouge)
+            {{0, .22f, 1}, {.04f, .22f, 1}, {.04f, .2f, 3}, {.22f, .2f, 3}, {.22f, .195f, 2}, {.85f, .195f, 2}},
+            // gros calibre (long goulot)
+            {{0, .15f, 1}, {.04f, .15f, 1}, {.04f, .12f, 1}, {.08f, .12f, 1}, {.10f, .15f, 0}, {.7f, .14f, 0},
+                    {.8f, .09f, 0}, {1.1f, .085f, 0}},
+    };
+    private static final int[] TINTS = {0xD9A441, 0xB0802E, 0xB3261E, 0xC9A24A};
+    private static final int SEGS = 14;
+    private static final float DEG = (float) (Math.PI / 180);
+    private static final org.joml.Vector3f LIGHT = new org.joml.Vector3f(-0.5f, -0.6f, -0.6f).normalize();
+    private static final org.joml.Vector3f HALF = new org.joml.Vector3f(LIGHT).add(0, 0, -1).normalize();
 
     // p : 0 x, 1 y, 2 vx, 3 vy, 4 rx, 5 ry, 6 rz, 7 wx, 8 wy, 9 wz, 10 taille, 11 type, 12 temps sous l'ecran
     private static void shells(GuiGraphics g, int w, int h, float dt) {
@@ -553,12 +558,9 @@ public final class PauseAnims {
         if (PARTS.size() < 26 && RNG.nextFloat() < 0.06f) {
             PARTS.add(shell(w));
         }
-        List<ItemStack> stacks = ammo();
-        Minecraft mc = Minecraft.getInstance();
-        PoseStack ps = g.pose();
-        if (!stacks.isEmpty()) {
-            Lighting.setupFor3DItems();
-        }
+        // Les petites (lointaines) d'abord : les grosses passent devant.
+        PARTS.sort((x, y) -> Float.compare(x[10], y[10]));
+        List<float[]> faces = new ArrayList<>();
         Iterator<float[]> it = PARTS.iterator();
         while (it.hasNext()) {
             float[] p = it.next();
@@ -577,25 +579,84 @@ public final class PauseAnims {
                 }
                 continue;
             }
-            if (stacks.isEmpty()) {
-                int x = (int) p[0];
-                int y = (int) p[1];
-                g.fill(x, y, x + 3, y + 8, 0xD0D4A24C);
-                g.fill(x, y, x + 3, y + 2, 0xD0F0D080);
+            casing(faces, p);
+        }
+        Matrix4f m = g.pose().last().pose();
+        VertexConsumer vc = begin(g);
+        for (float[] f : faces) {
+            int c = (int) f[9] | 0xFF000000;
+            quad(vc, m, f[1], f[2], c, f[3], f[4], c, f[5], f[6], c, f[7], f[8], c);
+        }
+        end(g);
+    }
+
+    /** Ajoute les faces visibles d'une douille, triees de la plus lointaine a la plus proche. */
+    private static void casing(List<float[]> out, float[] p) {
+        int t = (int) p[11] % 10;
+        float[][] prof = CASINGS[t < 5 ? 0 : t < 8 ? 1 : t < 9 ? 2 : 3];
+        float len = p[10] * 0.55f;
+        float half = prof[prof.length - 1][0] / 2;
+        org.joml.Quaternionf q = new org.joml.Quaternionf().rotationXYZ(p[4] * DEG, p[5] * DEG, p[6] * DEG);
+        org.joml.Vector3f[][] pts = new org.joml.Vector3f[prof.length][SEGS];
+        for (int i = 0; i < prof.length; i++) {
+            for (int j = 0; j < SEGS; j++) {
+                float an = j * Mth.TWO_PI / SEGS;
+                pts[i][j] = q.transform(new org.joml.Vector3f(Mth.cos(an) * prof[i][1], Mth.sin(an) * prof[i][1], prof[i][0] - half));
+            }
+        }
+        List<float[]> faces = new ArrayList<>();
+        for (int i = 0; i + 1 < prof.length; i++) {
+            float dz = prof[i + 1][0] - prof[i][0];
+            float dr = prof[i + 1][1] - prof[i][1];
+            if (dz == 0 && dr == 0) {
                 continue;
             }
-            ps.pushPose();
-            ps.translate(p[0], p[1], 150);
-            ps.scale(p[10], -p[10], p[10]);
-            ps.mulPose(Axis.XP.rotationDegrees(p[4]));
-            ps.mulPose(Axis.YP.rotationDegrees(p[5]));
-            ps.mulPose(Axis.ZP.rotationDegrees(p[6]));
-            ItemStack st = stacks.get((int) p[11] % stacks.size());
-            mc.getItemRenderer().renderStatic(st, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, ps,
-                    g.bufferSource(), mc.level, 0);
-            ps.popPose();
+            int tint = TINTS[(int) prof[i + 1][2]];
+            for (int j = 0; j < SEGS; j++) {
+                int j2 = (j + 1) % SEGS;
+                float mid = (j + 0.5f) * Mth.TWO_PI / SEGS;
+                org.joml.Vector3f n = q.transform(new org.joml.Vector3f(Mth.cos(mid) * dz, Mth.sin(mid) * dz, -dr).normalize());
+                face(faces, p, len, n, tint, prof[i + 1][2] != 2, 0, pts[i][j], pts[i][j2], pts[i + 1][j2], pts[i + 1][j]);
+            }
         }
-        g.flush();
+        // Culot avec amorce, et bouche sombre.
+        org.joml.Vector3f nb = q.transform(new org.joml.Vector3f(0, 0, -1));
+        org.joml.Vector3f nm = q.transform(new org.joml.Vector3f(0, 0, 1));
+        org.joml.Vector3f cb = q.transform(new org.joml.Vector3f(0, 0, -half));
+        org.joml.Vector3f cm = q.transform(new org.joml.Vector3f(0, 0, half));
+        int last = prof.length - 1;
+        boolean shotgun = prof[last][2] == 2;
+        for (int j = 0; j < SEGS; j++) {
+            int j2 = (j + 1) % SEGS;
+            face(faces, p, len, nb, TINTS[1], true, 0, cb, cb, pts[0][j2], pts[0][j]);
+            face(faces, p, len, nm, shotgun ? 0x5A1410 : 0x2A1E0C, false, 0, cm, cm, pts[last][j2], pts[last][j]);
+            float a1 = j * Mth.TWO_PI / SEGS;
+            float a2 = j2 * Mth.TWO_PI / SEGS;
+            float pr = prof[0][1] * 0.38f;
+            org.joml.Vector3f e1 = q.transform(new org.joml.Vector3f(Mth.cos(a1) * pr, Mth.sin(a1) * pr, -half));
+            org.joml.Vector3f e2 = q.transform(new org.joml.Vector3f(Mth.cos(a2) * pr, Mth.sin(a2) * pr, -half));
+            face(faces, p, len, nb, 0xC8C8C8, true, -0.02f, cb, cb, e2, e1);
+        }
+        faces.sort((x, y) -> Float.compare(y[0], x[0]));
+        out.addAll(faces);
+    }
+
+    /** Une face eclairee (diffus + reflet metal) ; cachee si elle tourne le dos. bias rapproche la face (amorce). */
+    private static void face(List<float[]> out, float[] p, float len, org.joml.Vector3f n, int tint, boolean metal, float bias,
+                             org.joml.Vector3f a, org.joml.Vector3f b, org.joml.Vector3f c, org.joml.Vector3f d) {
+        if (n.z >= 0) {
+            return;
+        }
+        float diff = Math.max(0, n.dot(LIGHT));
+        float spec = (float) Math.pow(Math.max(0, n.dot(HALF)), 24) * (metal ? 0.7f : 0.2f);
+        float k = 0.32f + 0.78f * diff;
+        int r = Math.min(255, (int) (((tint >> 16) & 255) * k + 255 * spec));
+        int gg = Math.min(255, (int) (((tint >> 8) & 255) * k + 240 * spec));
+        int bb = Math.min(255, (int) ((tint & 255) * k + 200 * spec));
+        out.add(new float[]{(a.z + b.z + c.z + d.z) / 4 + bias,
+                p[0] + a.x * len, p[1] + a.y * len, p[0] + b.x * len, p[1] + b.y * len,
+                p[0] + c.x * len, p[1] + c.y * len, p[0] + d.x * len, p[1] + d.y * len,
+                (r << 16) | (gg << 8) | bb});
     }
 
     private static float[] shell(int w) {
@@ -605,7 +666,7 @@ public final class PauseAnims {
         return new float[]{RNG.nextFloat() * w, -size, (RNG.nextFloat() - 0.5f) * 16, 8 + RNG.nextFloat() * 18,
                 RNG.nextFloat() * 360, RNG.nextFloat() * 360, RNG.nextFloat() * 360,
                 (RNG.nextFloat() - 0.5f) * 70, (RNG.nextFloat() - 0.5f) * 90, (RNG.nextFloat() - 0.5f) * 50,
-                size, RNG.nextInt(AMMO.length), 0};
+                size, RNG.nextInt(10), 0};
     }
 
     // ---------------------------------------------------------- aurore boreale (top 1 de l'event de Noel)
