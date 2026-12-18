@@ -93,50 +93,35 @@ public class FlPauseScreen extends Screen {
         btnH = Mth.clamp((height - top - 8 - 12) / count - BTN_GAP, 12, BTN_H);
         int y = top;
 
-        int half = (w - BTN_GAP) / 2;
-        int x2 = x + half + BTN_GAP;
         y = add(x, y, w, "REPRENDRE", ACCENT, () -> mc.setScreen(null));
         y += 6;
+        y = add(x, y, w, "LOADOUT", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()));
         int n = ClientCrates.total();
-        pair(x, x2, y, half, "LOADOUT", 0xFFE8ECF0, () -> mc.setScreen(new LoadoutSelectionScreen()),
-                n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
-        y += btnH + BTN_GAP;
+        y = add(x, y, w, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", n > 0 ? 0xFF55FF55 : 0xFFE8ECF0, () -> mc.setScreen(new CratesScreen()));
         if (CalendarScreen.eventActive()) {
             boolean gift = CalendarScreen.available();
             y = add(x, y, w, gift ? "ÉVÉNEMENT (1)" : "ÉVÉNEMENT", gift ? 0xFF55FF55 : 0xFFFFC94A,
                     () -> mc.setScreen(new EventScreen(this)));
         }
-        pair(x, x2, y, half, "PASSE", 0xFFBEF232, () -> mc.setScreen(new PassScreen(this)),
-                "DÉFIS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
-        y += btnH + BTN_GAP;
-        pair(x, x2, y, half, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS),
-                "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
-        y += btnH + BTN_GAP;
-        pair(x, x2, y, half, "CLAN", 0xFF8FD14F, () -> mc.setScreen(new ClanScreen(this)),
-                "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
-        y += btnH + BTN_GAP;
-        pair(x, x2, y, half, "HUD", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)),
-                "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
-        y += btnH + BTN_GAP;
+        y = add(x, y, w, "SÉRIES", 0xFFE8ECF0, () -> mc.setScreen(new StreakScreen(this)));
+        y = add(x, y, w, "STATS", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_WEAPONS));
+        y = add(x, y, w, "DÉFIS ET PASSE", 0xFFE8ECF0, () -> openStats(StatsScreen.TAB_CHALLENGES));
+        y = add(x, y, w, "PARRAINAGE", 0xFFE8ECF0, () -> mc.setScreen(new ReferralScreen(this)));
+        y = add(x, y, w, "HUD ET RÉGLAGES", 0xFFE8ECF0, () -> mc.setScreen(new HudEditorScreen(this)));
+        y = add(x, y, w, "OPTIONS", 0xFFE8ECF0, () -> mc.setScreen(new OptionsScreen(this, mc.options)));
         y += 6;
         if (inMatch()) {
-            pair(x, x2, y, half, "QUITTER", DANGER, () -> {
+            y = add(x, y, w, "LEAVE GAME", DANGER, () -> {
                 PacketHandler.sendToServer(new C2SRequestLeavePacket());
                 mc.setScreen(null);
-            }, "DÉCONNEXION", DANGER, this::disconnect);
-        } else {
-            add(x, y, w, "DÉCONNEXION", DANGER, this::disconnect);
+            });
         }
+        add(x, y, w, "DÉCONNEXION", DANGER, this::disconnect);
     }
 
-    /** Nombre de lignes de boutons (les boutons secondaires vont par deux). */
+    /** Nombre de boutons de la colonne. */
     private static int rows() {
-        return 7 + (CalendarScreen.eventActive() ? 1 : 0);
-    }
-
-    private void pair(int x, int x2, int y, int w, String l1, int c1, Runnable a1, String l2, int c2, Runnable a2) {
-        addRenderableWidget(new FlButton(x, y, w, btnH, l1, c1, b -> a1.run()));
-        addRenderableWidget(new FlButton(x2, y, w, btnH, l2, c2, b -> a2.run()));
+        return (inMatch() ? 12 : 11) + (CalendarScreen.eventActive() ? 1 : 0);
     }
 
     private int add(int x, int y, int w, String label, int accent, Runnable action) {
