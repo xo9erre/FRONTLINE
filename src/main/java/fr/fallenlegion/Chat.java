@@ -20,6 +20,7 @@ public final class Chat {
         RANKED("RANKED", 0xF2C14E),
         BR("BATTLE ROYALE", 0xE4643C),
         INFECTE("INFECTÉ", 0x62D04F),
+        SURVIE("SURVIE", 0x9BD24A),
         DEFI("DÉFI", 0x7FD88E),
         CAMO("CAMO", 0xB67CF2),
         CAISSE("CAISSE", 0xF0A030),

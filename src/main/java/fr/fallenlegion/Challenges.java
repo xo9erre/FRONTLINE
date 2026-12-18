@@ -58,7 +58,8 @@ public final class Challenges {
         BR_WINS("Top 1 en Battle Royale"),
         INFECTED_SURVIVE("survies en Infecte"),
         INFECTED_KILLS("contaminations en Infecte"),
-        CAMOS("camos debloques");
+        CAMOS("camos debloques"),
+        COOP_WAVES("vagues nettoyees en Survie");
 
         public final String label;
 
@@ -222,6 +223,8 @@ public final class Challenges {
         apply(player, type, amount, activeWeekly(), weekKey(), true);
         Quests.onChallenge(player, type, amount);
         Noel.onProgress(player, type, amount);
+        SeasonPass.onProgress(player, type, amount);
+        Clans.onProgress(player, type, amount);
     }
 
     private static void apply(ServerPlayer player, Type type, int amount, List<Def> defs, String period, boolean weekly) {
@@ -260,6 +263,7 @@ public final class Challenges {
     }
 
     private static void complete(ServerPlayer player, Def d, boolean weekly, int done, int total) {
+        SeasonPass.onChallengeDone(player, weekly);
         Chat.send(player, Chat.Tag.DEFI, Chat.text((weekly ? "Défi de la semaine" : d.id.startsWith("n_") ? "Défi de Noël" : "Défi du jour") + " terminé : " + d.text() + " ")
                 .append(Chat.hl(Chat.Tag.DEFI, "+" + d.xp + " XP")));
         Grants.xp(player, d.xp);
@@ -351,7 +355,7 @@ public final class Challenges {
                 Quests.onMatchFinished(p);
             }
         }
-        if (BrManager.isBrSession(s) || InfectedManager.isActive(s)) {
+        if (BrManager.isBrSession(s) || InfectedManager.isActive(s) || CoopManager.isActive(s)) {
             return;
         }
         if (s.isFFA()) {

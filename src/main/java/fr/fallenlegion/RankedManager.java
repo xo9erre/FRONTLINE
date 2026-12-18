@@ -51,7 +51,7 @@ public final class RankedManager {
             }
             for (FlMode m : FlMode.values()) {
                 // Infecte : pas de points ranked (un infecte n'a qu'un couteau, les kills ne sont pas comparables).
-                if (m != FlMode.INFECTED && MapModes.canHost(def, m)) {
+                if (m != FlMode.INFECTED && m != FlMode.COOP && MapModes.canHost(def, m)) {
                     all.add(new Pick(def, m));
                 }
             }

@@ -187,7 +187,7 @@ public final class Killstreaks {
 
     private static boolean enabled(GameSession s) {
         return s != null && s.getState() == MatchState.PLAYING
-                && !BrManager.isBrSession(s) && !InfectedManager.isActive(s);
+                && !BrManager.isBrSession(s) && !InfectedManager.isActive(s) && !CoopManager.isActive(s);
     }
 
     /** Appele par StatsEvents pour chaque mort de joueur dans une partie en cours. */
@@ -229,6 +229,7 @@ public final class Killstreaks {
     }
 
     private static void trigger(ServerPlayer p, GameSession s, String id) {
+        Quests.event(p, Quests.Trigger.STREAKS, 1);
         switch (id) {
             case "sprint" -> sprint(p);
             case "gilet" -> vest(p);
