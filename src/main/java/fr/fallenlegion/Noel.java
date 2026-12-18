@@ -40,6 +40,11 @@ public final class Noel {
         public List<String> commands = new ArrayList<>();
         /** Icone du menu ("ns:objet") ; vide = deduite du cadeau. */
         public String icon = "";
+        /**
+         * Condition : toutes les cases de ce numero (1 = premiere) jusqu'a celle-ci doivent etre ouvertes ;
+         * sinon seule l'XP est donnee (pas de caisse, de deblocage ni de commande). 0 = sans condition.
+         */
+        public int requireFrom;
 
         public Gift() {
         }
@@ -153,9 +158,11 @@ public final class Noel {
         List<Gift> g = new ArrayList<>();
         for (int day = 1; day <= 21; day++) {
             if (day == 21) {
-                g.add(new Gift("Fond animé « Chute de neige » (exclusif)", 3000, "noel", "anim:neige"));
+                Gift last = new Gift("Fond animé « Chute de neige » (exclusif)", 3000, "noel", "anim:neige");
+                last.requireFrom = 3;
+                g.add(last);
             } else if (day % 7 == 0) {
-                g.add(new Gift("Caisse Prototype", 1500, "prototype", ""));
+                g.add(new Gift("Caisse de Noël", 1500, "noel", ""));
             } else if (day % 3 == 0) {
                 g.add(new Gift("Caisse de Noël", 750, "noel", ""));
             } else {
@@ -342,6 +349,18 @@ public final class Noel {
         Gift g = config.gifts.get(n);
         addPoints(p, config.pointsCalendar);
         boolean last = n + 1 == config.gifts.size();
+        int missedAt = firstMissed(mine, g, n);
+        if (missedAt >= 0) {
+            Chat.send(p, Chat.Tag.NOEL, Chat.text("Calendrier de l'Avent, case " + (n + 1) + "/" + config.gifts.size() + " : ")
+                    .append(Chat.hl(Chat.Tag.NOEL, "+" + g.xp + " XP")));
+            Chat.send(p, Chat.Tag.NOEL, "Il fallait ouvrir toutes les cases depuis la " + g.requireFrom + " : la case " + (missedAt + 1)
+                    + " a été ratée, « " + g.label + " » est perdu.");
+            if (g.xp > 0) {
+                Grants.xp(p, g.xp);
+            }
+            Chat.send(p, Chat.Tag.NOEL, last ? "Calendrier terminé, joyeux Noël !" : "Prochaine case demain. Fin de l'event dans " + daysLeft() + ".");
+            return n;
+        }
         Chat.send(p, Chat.Tag.NOEL, Chat.text("Calendrier de l'Avent, case " + (n + 1) + "/" + config.gifts.size() + " : ")
                 .append(Chat.hl(Chat.Tag.NOEL, g.label.isBlank() ? "cadeau" : g.label)));
         if (g.xp > 0) {
@@ -367,6 +386,19 @@ public final class Noel {
             Chat.send(p, Chat.Tag.NOEL, "Prochaine case demain. Fin de l'event dans " + daysLeft() + ".");
         }
         return n;
+    }
+
+    /** Premiere case ratee qui annule la condition du cadeau n (-1 = condition remplie ou absente). */
+    private static int firstMissed(List<Integer> opened, Gift g, int n) {
+        if (g.requireFrom <= 0) {
+            return -1;
+        }
+        for (int i = Math.max(0, g.requireFrom - 1); i < n; i++) {
+            if (!opened.contains(i)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /** Une fois par jour et par joueur : la case du jour attend. */
@@ -396,7 +428,8 @@ public final class Noel {
         List<fr.fallenlegion.net.S2CNoel.Row> rows = new ArrayList<>();
         var ra = p.server.registryAccess();
         for (Gift g : config.gifts) {
-            rows.add(new fr.fallenlegion.net.S2CNoel.Row(g.label == null || g.label.isBlank() ? "Cadeau" : g.label, icon(g, ra), details(g)));
+            rows.add(new fr.fallenlegion.net.S2CNoel.Row(g.label == null || g.label.isBlank() ? "Cadeau" : g.label, icon(g, ra), details(g),
+                    g.requireFrom));
         }
         boolean parkourDone;
         synchronized (Noel.class) {
@@ -447,6 +480,10 @@ public final class Noel {
 
     private static List<String> details(Gift g) {
         List<String> out = new ArrayList<>();
+        if (g.requireFrom > 0) {
+            out.add("Seulement si les cases " + g.requireFrom + " à " + (config.gifts.indexOf(g) + 1) + " sont toutes ouvertes");
+            out.add("Sinon : +" + g.xp + " XP seulement");
+        }
         String u = g.unlock == null ? "" : g.unlock;
         if (u.startsWith(Trims.PREFIX)) {
             out.add("Trim d'armure : " + Trims.label(u.substring(Trims.PREFIX.length())));

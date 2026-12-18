@@ -93,6 +93,19 @@ public class CalendarScreen extends Screen {
         return last != null && last.active && last.today >= 0 && last.today < last.rows.size() && !last.days.contains(last.today);
     }
 
+    /** Cadeau a condition dont une case requise est deja ratee : seulement l'XP. -1 si toujours possible. */
+    private static int conditionLost(int i) {
+        if (last == null || i >= last.rows.size() || last.rows.get(i).requireFrom() <= 0 || last.days.contains(i)) {
+            return -1;
+        }
+        for (int j = Math.max(0, last.rows.get(i).requireFrom() - 1); j < i; j++) {
+            if (missed(j)) {
+                return j;
+            }
+        }
+        return -1;
+    }
+
     /** Case passee jamais ouverte : perdue. */
     private static boolean missed(int i) {
         return last != null && !last.days.contains(i) && (last.today >= 0 ? i < last.today : last.active);
@@ -398,6 +411,10 @@ public class CalendarScreen extends Screen {
                 g.drawCenteredString(font, "RATÉE", x + w / 2, y + h - 11, 0xFFE23B3B);
             }
         }
+        if (conditionLost(i) >= 0 && w >= font.width("XP SEULE") + 4) {
+            g.fill(x, y + h - 12, x + w, y + h, 0xC0400C10);
+            g.drawCenteredString(font, "XP SEULE", x + w / 2, y + h - 10, 0xFFE23B3B);
+        }
         if (today) {
             float p = (float) (0.5 + 0.5 * Math.sin(now / 240.0));
             int glow = lerp(0xFFB8862A, 0xFFFFF0A0, p);
@@ -557,10 +574,20 @@ public class CalendarScreen extends Screen {
             lines.add(Component.literal("Clique pour l'ouvrir !").withStyle(Style.EMPTY.withColor(GOLD & 0xFFFFFF)));
         } else if (missed(i)) {
             lines.add(Component.literal("Ratée : cette case est perdue").withStyle(Style.EMPTY.withColor(RED & 0xFFFFFF)));
+        } else if (conditionLost(i) >= 0) {
+            for (String d : r.details()) {
+                lines.add(Component.literal(d).withStyle(Style.EMPTY.withColor(0x9A9A9A)));
+            }
+            lines.add(Component.literal("Case " + (conditionLost(i) + 1) + " ratée : cadeau perdu, XP seulement")
+                    .withStyle(Style.EMPTY.withColor(RED & 0xFFFFFF)));
         } else {
             int days = i - last.today;
             lines.add(Component.literal(days <= 1 ? "S'ouvre demain" : "S'ouvre dans " + days + " jours")
                     .withStyle(Style.EMPTY.withColor(0x9A9A9A)));
+            if (r.requireFrom() > 0) {
+                lines.add(Component.literal("Condition : cases " + r.requireFrom() + " à " + (i + 1) + " toutes ouvertes")
+                        .withStyle(Style.EMPTY.withColor(GOLD & 0xFFFFFF)));
+            }
         }
         if (i == last.rows.size() - 1) {
             lines.add(Component.literal("★ Exclusif de l'event").withStyle(Style.EMPTY.withColor(GOLD & 0xFFFFFF)));

@@ -10,7 +10,8 @@ import net.minecraftforge.network.NetworkEvent;
 
 /** Etat du calendrier de l'Avent. open = ouvrir le menu ; revealed = case qui vient d'etre ouverte (-1 sinon). */
 public class S2CNoel {
-    public record Row(String label, String icon, List<String> details) {
+    /** requireFrom : cases a avoir toutes ouvertes depuis ce numero pour avoir le cadeau (0 = aucune condition). */
+    public record Row(String label, String icon, List<String> details, int requireFrom) {
     }
 
     public final boolean open;
@@ -56,6 +57,7 @@ public class S2CNoel {
             for (String d : r.details) {
                 b.writeUtf(d, 128);
             }
+            b.writeVarInt(r.requireFrom);
         }
         b.writeVarInt(today + 1);
         b.writeVarInt(days.size());
@@ -83,7 +85,7 @@ public class S2CNoel {
             for (int j = 0; j < m; j++) {
                 d.add(b.readUtf(128));
             }
-            rows.add(new Row(label, icon, d));
+            rows.add(new Row(label, icon, d, b.readVarInt()));
         }
         S2CNoel m = new S2CNoel(open, active, opened, today, left, pk, pkXp, revealed, rows);
         m.today = b.readVarInt() - 1;
