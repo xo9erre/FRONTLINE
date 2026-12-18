@@ -120,31 +120,32 @@ public class ReferralScreen extends Screen {
         g.drawString(font, state.code, 0, 0, 0xFFFFFFFF, false);
         g.pose().popPose();
         boolean copied = System.currentTimeMillis() - copiedAt < 2500;
-        g.drawString(font, copied ? "Copié dans le presse-papiers." : "Donne ce code à un nouveau joueur : il le saisit dans ce menu.",
-                x, 66, copied ? 0xFF55FF55 : 0xFF9A9A9A, false);
+        Txt.draw(g, font, copied ? "Copié dans le presse-papiers." : "Donne ce code à un nouveau joueur : il le saisit dans ce menu.",
+                x, 66, W, copied ? 0xFF55FF55 : 0xFF9A9A9A, false);
 
         section(g, "TON PARRAIN", 84);
         if (state.sponsorState >= 0) {
             String st = state.sponsorState == 1 ? "validé" : state.sponsorState == 2 ? "non récompensé (même connexion)"
                     : "niveau " + state.level + " / " + state.target;
-            g.drawString(font, state.sponsor, x, 100, 0xFFFFFFFF, false);
-            g.drawString(font, st, x + W - font.width(st), 100, state.sponsorState == 1 ? 0xFF55FF55 : 0xFFE8B04A, false);
+            int stW = Txt.width(font, st, W - 60);
+            Txt.draw(g, font, state.sponsor, x, 100, W - stW - 8, 0xFFFFFFFF, false);
+            Txt.right(g, font, st, x + W, 100, W - 60, state.sponsorState == 1 ? 0xFF55FF55 : 0xFFE8B04A, false);
             if (state.sponsorState == 0) {
                 bar(g, x, 112, W, state.level, state.target);
             }
         } else if (!state.canEnter) {
-            g.drawString(font, state.hint.isEmpty() ? "Pas de parrain." : state.hint, x, 100, 0xFF9A9A9A, false);
+            Txt.draw(g, font, state.hint.isEmpty() ? "Pas de parrain." : state.hint, x, 100, W, 0xFF9A9A9A, false);
         } else {
-            g.drawString(font, state.hint, x, 126, 0xFF9A9A9A, false);
+            Txt.draw(g, font, state.hint, x, 126, W, 0xFF9A9A9A, false);
         }
         if (!state.message.isEmpty()) {
-            g.drawString(font, state.message, x, 138, state.ok ? 0xFF55FF55 : 0xFFFF5555, false);
+            Txt.draw(g, font, state.message, x, 138, W, state.ok ? 0xFF55FF55 : 0xFFFF5555, false);
         }
 
         section(g, "RÉCOMPENSES", 152);
         int y = 166;
         for (String r : state.rewards) {
-            g.drawString(font, "· " + r, x, y, 0xFFD8D8D8, false);
+            Txt.draw(g, font, "· " + r, x, y, W, 0xFFD8D8D8, false);
             y += 11;
         }
 
@@ -161,7 +162,7 @@ public class ReferralScreen extends Screen {
             int ry = listTop - scroll;
             for (S2CReferral.Row r : state.rows) {
                 if (ry > listTop - ROW_H && ry < bottom) {
-                    g.drawString(font, r.name(), x, ry + 2, 0xFFFFFFFF, false);
+                    Txt.draw(g, font, r.name(), x, ry + 2, r.state() == 0 ? 124 : W - 50, 0xFFFFFFFF, false);
                     if (r.state() == 0) {
                         bar(g, x + 130, ry + 4, 110, r.level(), state.target);
                         String lv = Math.min(r.level(), state.target) + "/" + state.target;

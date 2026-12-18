@@ -166,7 +166,9 @@ public class HudEditorScreen extends Screen {
             }
             boolean hot = mx >= x && mx < x + COL_W && my >= y && my < y + ROW_H - 2;
             g.fill(x, y, x + COL_W, y + ROW_H - 2, hot ? 0xFF1C2024 : 0xFF121518);
-            g.drawString(font, r.label(), x + 6, y + 4, 0xFFE8ECF0, false);
+            // Le libelle s'arrete avant l'interrupteur ou la valeur a droite.
+            int rightW = r.on() != null ? 34 + 6 + font.width("OFF") + 6 : r.value() != null ? font.width("◀ " + r.value().get() + " ▶") + 12 : 6;
+            Txt.draw(g, font, r.label(), x + 6, y + 4, COL_W - 6 - rightW, 0xFFE8ECF0, false);
             if (r.on() != null) {
                 boolean on = r.on().getAsBoolean();
                 int sx = x + COL_W - 34;
@@ -199,9 +201,9 @@ public class HudEditorScreen extends Screen {
             g.fill(t[0], t[1] + TILE_H - 1, t[0] + TILE_W, t[1] + TILE_H, border);
             g.fill(t[0], t[1], t[0] + 1, t[1] + TILE_H, border);
             g.fill(t[0] + TILE_W - 1, t[1], t[0] + TILE_W, t[1] + TILE_H, border);
-            g.drawString(font, PauseAnims.label(id), t[0] + 6, t[1] + 6, unlocked ? 0xFFFFFFFF : 0xFF777777, false);
+            Txt.draw(g, font, PauseAnims.label(id), t[0] + 6, t[1] + 6, TILE_W - 10, unlocked ? 0xFFFFFFFF : 0xFF777777, false);
             String sub = sel ? "Équipée" : unlocked ? "Cliquer pour équiper" : "Verrouillée";
-            g.drawString(font, sub, t[0] + 6, t[1] + 18, sel ? ACCENT : unlocked ? 0xFF9A9A9A : 0xFFAA5555, false);
+            Txt.draw(g, font, sub, t[0] + 6, t[1] + 18, TILE_W - 10, sel ? ACCENT : unlocked ? 0xFF9A9A9A : 0xFFAA5555, false);
             if (hot && !unlocked) {
                 tip = "À gagner : " + PauseAnims.source(id);
             }
@@ -330,10 +332,10 @@ public class HudEditorScreen extends Screen {
             g.fill(b.x, b.y + b.h - 1, b.x + b.w, b.y + b.h, c);
             g.fill(b.x, b.y, b.x + 1, b.y + b.h, c);
             g.fill(b.x + b.w - 1, b.y, b.x + b.w, b.y + b.h, c);
-            g.drawCenteredString(font, Component.literal(b.label).withStyle(ChatFormatting.BOLD), b.x + b.w / 2,
-                    b.y + b.h / 2 - (b.hint.isEmpty() ? 4 : 8), c);
+            Txt.center(g, font, Component.literal(b.label).withStyle(ChatFormatting.BOLD), b.x + b.w / 2,
+                    b.y + b.h / 2 - (b.hint.isEmpty() ? 4 : 8), b.w - 6, c);
             if (!b.hint.isEmpty() && b.h >= 30) {
-                g.drawCenteredString(font, b.hint, b.x + b.w / 2, b.y + b.h / 2 + 3, 0xFFB0B0B0);
+                Txt.center(g, font, b.hint, b.x + b.w / 2, b.y + b.h / 2 + 3, b.w - 6, 0xFFB0B0B0);
             }
         }
         g.fill(0, 0, width, 28, 0xD007090B);

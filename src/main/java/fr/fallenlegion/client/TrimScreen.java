@@ -117,7 +117,7 @@ public class TrimScreen extends Screen {
             if (!a.isEmpty()) {
                 g.renderItem(ClientTrims.withTrim(a, ClientTrims.choice(slot, Trims.PIECES[i])), r[0] + 5, r[1] + 6);
             }
-            g.drawString(font, PIECE_NAMES[i], r[0] + 26, r[1] + 4, sel ? ACCENT : 0xFF999999, false);
+            Txt.draw(g, font, PIECE_NAMES[i], r[0] + 26, r[1] + 4, r[2] - 30, sel ? ACCENT : 0xFF999999, false);
             Trims.Choice c = ClientTrims.choice(slot, Trims.PIECES[i]);
             String line;
             int col = 0xFFDDDDDD;
@@ -134,7 +134,7 @@ public class TrimScreen extends Screen {
                 line = ClientTrims.patternName(c.pattern) + " · " + ClientTrims.materialName(c.material).getString();
                 col = ClientTrims.materialColor(c.material);
             }
-            g.drawString(font, font.plainSubstrByWidth(line, r[2] - 30), r[0] + 26, r[1] + 16, col, false);
+            Txt.draw(g, font, line, r[0] + 26, r[1] + 16, r[2] - 30, col, false);
         }
         button(g, allBtn, "Sur les 4 pièces", mx, my, current() != null);
         button(g, clearBtn, "Retirer le trim", mx, my, current() != null);
@@ -142,11 +142,11 @@ public class TrimScreen extends Screen {
         ItemStack a = armorStack(piece);
         boolean trimmable = ClientTrims.trimmable(a);
         if (!ClientTrims.loaded()) {
-            g.drawString(font, "Chargement...", gridX, patY, 0xFF888888, false);
+            Txt.draw(g, font, "Chargement...", gridX, patY, gridW, 0xFF888888, false);
         } else if (!trimmable) {
-            g.drawString(font, a.isEmpty() ? "Aucune armure sur cette pièce dans ce loadout." : "Cette tenue n'accepte pas de trim.", gridX, patY, 0xFFAAAAAA, false);
-            g.drawString(font, "Les trims s'affichent sur les armures vanilla :", gridX, patY + 14, 0xFF777777, false);
-            g.drawString(font, "cuir, maille, fer, or, diamant, netherite.", gridX, patY + 26, 0xFF777777, false);
+            Txt.draw(g, font, a.isEmpty() ? "Aucune armure sur cette pièce dans ce loadout." : "Cette tenue n'accepte pas de trim.", gridX, patY, gridW, 0xFFAAAAAA, false);
+            Txt.draw(g, font, "Les trims s'affichent sur les armures vanilla :", gridX, patY + 14, gridW, 0xFF777777, false);
+            Txt.draw(g, font, "cuir, maille, fer, or, diamant, netherite.", gridX, patY + 26, gridW, 0xFF777777, false);
         } else {
             Trims.Choice cur = current();
             String curPattern = cur == null ? null : cur.pattern;
@@ -200,7 +200,7 @@ public class TrimScreen extends Screen {
                 }
             }
             if (cur == null && draftMaterial != null) {
-                g.drawString(font, "Choisis un motif pour appliquer ce matériau.", gridX, matY + rowsHeight(mats.size()) + 4, 0xFF888888, false);
+                Txt.draw(g, font, "Choisis un motif pour appliquer ce matériau.", gridX, matY + rowsHeight(mats.size()) + 4, gridW, 0xFF888888, false);
             }
         }
 
@@ -248,7 +248,7 @@ public class TrimScreen extends Screen {
         boolean hov = active && in(r, mx, my);
         g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], hov ? 0xE0303030 : 0xE0181818);
         border(g, r, active ? (hov ? ACCENT : 0x80FFAA00) : 0xFF333333);
-        g.drawCenteredString(font, label, r[0] + r[2] / 2, r[1] + (r[3] - 8) / 2, active ? (hov ? 0xFFFFFFFF : ACCENT) : 0xFF555555);
+        Txt.center(g, font, label, r[0] + r[2] / 2, r[1] + (r[3] - 8) / 2, r[2] - 6, active ? (hov ? 0xFFFFFFFF : ACCENT) : 0xFF555555);
     }
 
     private static void border(GuiGraphics g, int[] r, int c) {

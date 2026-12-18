@@ -120,7 +120,7 @@ public class CratesScreen extends Screen {
             g.drawCenteredString(font, "Caisses indisponibles sur le serveur.",
                     width / 2, height / 2, 0xFFFF5555);
         } else if (s.cases.isEmpty()) {
-            g.drawCenteredString(font, "Aucune caisse configuree (config/fallenlegion-cases.json).", width / 2, height / 2, 0xFFAAAAAA);
+            Txt.center(g, font, "Aucune caisse configuree (config/fallenlegion-cases.json).", width / 2, height / 2, width - 20, 0xFFAAAAAA);
         } else {
             renderList(g, s, mouseX, mouseY);
             S2CCrates.Case c = current(s);
@@ -174,7 +174,7 @@ public class CratesScreen extends Screen {
                 String count = "x" + c.count();
                 int cw = font.width(count);
                 int right = x + w - 5 - (max > 0 ? 4 : 0);
-                g.drawString(font, font.plainSubstrByWidth(c.name(), right - cw - x - 11), x + 8, y + 6, empty ? 0xFF777777 : 0xFFFFFFFF, false);
+                Txt.draw(g, font, c.name(), x + 8, y + 6, right - cw - x - 11, empty ? 0xFF777777 : 0xFFFFFFFF, false);
                 g.drawString(font, count, right - cw, y + 6, empty ? 0xFF555555 : ACCENT, false);
             }
             y += ROW_H;
@@ -197,8 +197,8 @@ public class CratesScreen extends Screen {
         int lx = 10 + listW() + 10;
         int rw = width - lx - 10;
         int top = 32;
-        g.drawString(font, c.name().toUpperCase(Locale.ROOT), lx, top - 2, 0xFF000000 | c.rgb(), false);
         String sub = c.count() > 0 ? c.count() + " a ouvrir" : "Aucune en stock";
+        Txt.draw(g, font, c.name().toUpperCase(Locale.ROOT), lx, top - 2, rw - font.width(sub) - 10, 0xFF000000 | c.rgb(), false);
         g.drawString(font, sub, lx + rw - font.width(sub), top - 2, 0xFF888888, false);
         int gy = top + 12;
         int bottom = height - 92;
@@ -254,7 +254,7 @@ public class CratesScreen extends Screen {
         int top = 32;
         g.drawString(font, "APERCU DES CAISSES", lx, top - 2, ACCENT, false);
         String hint = "Clique une caisse pour l'ouvrir";
-        g.drawString(font, hint, lx + rw - font.width(hint), top - 2, 0xFF888888, false);
+        Txt.right(g, font, hint, lx + rw, top - 2, rw - font.width("APERCU DES CAISSES") - 10, 0xFF888888, false);
         int gy = top + 12;
         int bottom = height - 92;
         int total = 0;
@@ -271,8 +271,8 @@ public class CratesScreen extends Screen {
                 boolean hoverHead = roll == null && mx >= lx && mx < lx + rw && my >= y && my < y + 12 && my >= gy && my < bottom;
                 g.fill(lx, y, lx + rw, y + bh - 4, hoverHead ? 0xD0262626 : 0xC0161616);
                 g.fill(lx, y, lx + 2, y + bh - 4, 0xFF000000 | c.rgb());
-                g.drawString(font, c.name().toUpperCase(Locale.ROOT), lx + 6, y + 3, 0xFF000000 | c.rgb(), false);
                 String cnt = c.count() > 0 ? "x" + c.count() : "aucune";
+                Txt.draw(g, font, c.name().toUpperCase(Locale.ROOT), lx + 6, y + 3, rw - font.width(cnt) - 18, 0xFF000000 | c.rgb(), false);
                 g.drawString(font, cnt, lx + rw - font.width(cnt) - 5, y + 3, c.count() > 0 ? ACCENT : 0xFF555555, false);
                 // Barre des raretes
                 List<Map.Entry<String, double[]>> tiers = tiersOf(c);
@@ -366,10 +366,9 @@ public class CratesScreen extends Screen {
         g.pose().scale(scale, scale, 1);
         g.renderItem(icon, 0, 0);
         g.pose().popPose();
-        String name = font.plainSubstrByWidth(l.label(), w - 4);
         g.pose().pushPose();
         g.pose().translate(0, 0, 200);
-        g.drawCenteredString(font, name, x + w / 2, y + h - (showPct ? 22 : 13), 0xFFFFFFFF);
+        Txt.center(g, font, l.label(), x + w / 2, y + h - (showPct ? 22 : 13), w - 4, 0xFFFFFFFF);
         if (showPct) {
             g.drawCenteredString(font, pct(l.pct()), x + w / 2, y + h - 12, rgb);
         }
@@ -391,9 +390,10 @@ public class CratesScreen extends Screen {
                 boolean today = parse(p, 3) == 1;
                 g.drawString(font, Component.literal("CONNEXIONS").withStyle(ChatFormatting.BOLD), x0, y, ACCENT, false);
                 String txt = streak + (streak > 1 ? " jours" : " jour") + " d'affilée · record " + best + (today ? " · aujourd'hui OK" : "");
-                g.drawString(font, txt, x0 + 70, y, 0xFFDDDDDD, false);
+                int txtMax = w - 70 - 80;
+                Txt.draw(g, font, txt, x0 + 70, y, txtMax, 0xFFDDDDDD, false);
                 // Les 7 jours de la semaine en cours de serie.
-                int dx = x0 + 70 + font.width(txt) + 10;
+                int dx = x0 + 70 + Txt.width(font, txt, txtMax) + 10;
                 int inWeek = streak == 0 ? 0 : ((streak - 1) % 7) + 1;
                 for (int i = 0; i < 7; i++) {
                     int c = i < inWeek ? 0xFF55D66B : 0xFF333333;
@@ -428,9 +428,9 @@ public class CratesScreen extends Screen {
             g.fill(cx, cy, cx + 2, cy + ch, rgb);
             String state = c.length > 5 ? c[5] : "";
             int sw = font.width(state);
-            g.drawString(font, font.plainSubstrByWidth(c[1], cw - sw - 14), cx + 6, cy + 3, rgb, false);
+            Txt.draw(g, font, c[1], cx + 6, cy + 3, cw - sw - 14, rgb, false);
             g.drawString(font, state, cx + cw - sw - 4, cy + 3, done ? 0xFF55D66B : 0xFFBBBBBB, false);
-            g.drawString(font, font.plainSubstrByWidth(c.length > 2 ? c[2] : "", cw - 10), cx + 6, cy + 13, 0xFF8A8A8A, false);
+            Txt.draw(g, font, c.length > 2 ? c[2] : "", cx + 6, cy + 13, cw - 10, 0xFF8A8A8A, false);
             if (max > 0) {
                 int bw = (int) ((cw - 2) * Math.min(1f, cur / (float) max));
                 g.fill(cx + 2, cy + ch - 2, cx + cw, cy + ch, 0xFF262626);
@@ -475,7 +475,7 @@ public class CratesScreen extends Screen {
         g.pose().translate(0, 0, 400);
         g.fill(0, 0, width, height, 0xE0000000);
         int cy = height / 2;
-        g.drawCenteredString(font, roll.caseName.toUpperCase(Locale.ROOT), width / 2, cy - CARD_H / 2 - 22, ACCENT);
+        Txt.center(g, font, roll.caseName.toUpperCase(Locale.ROOT), width / 2, cy - CARD_H / 2 - 22, width - 20, ACCENT);
 
         float t = Math.min(1F, (System.currentTimeMillis() - rollStart) / (float) Math.max(1, roll.durationMs));
         int step = CARD_W + GAP;
@@ -521,7 +521,7 @@ public class CratesScreen extends Screen {
         }
         if (rollDone) {
             int y = top + CARD_H + 16;
-            g.drawCenteredString(font, roll.result, width / 2, y, 0xFF000000 | roll.tierRgb);
+            Txt.center(g, font, roll.result, width / 2, y, width - 20, 0xFF000000 | roll.tierRgb);
             g.drawCenteredString(font, roll.tierLabel.toUpperCase(Locale.ROOT), width / 2, y + 12, 0xFFAAAAAA);
             S2CCrates.Case c = current(ClientCrates.state());
             int[][] b = rollButtons();

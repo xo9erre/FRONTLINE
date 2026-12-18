@@ -123,6 +123,10 @@ public final class UnlockPanel {
         for (Entry en : c.items()) {
             w = Math.max(w, 34 + font.width(en.name()));
         }
+        if (c.more() > 0) {
+            w = Math.max(w, 14 + font.width("+ " + c.more() + " autre(s) dans le menu ARMES"));
+        }
+        w = Math.min(w, mc.getWindow().getGuiScaledWidth() - 12);
         int h = 26 + (rows == 0 ? 12 : rows * 18) + 4;
         int x = Math.round(6 - (w + 10) * (1 - k));
         int y = 6;
@@ -143,11 +147,11 @@ public final class UnlockPanel {
             if (!en.icon().isEmpty()) {
                 g.renderItem(en.icon(), x + 8, ry);
             }
-            g.drawString(font, en.name(), x + 28, ry + 4, 0xFFFFFFFF, false);
+            Txt.draw(g, font, en.name(), x + 28, ry + 4, w - 34, 0xFFFFFFFF, false);
             ry += 18;
         }
         if (c.more() > 0) {
-            g.drawString(font, "+ " + c.more() + " autre(s) dans le menu ARMES", x + 8, ry + 4, 0xFF8A8A8A, false);
+            Txt.draw(g, font, "+ " + c.more() + " autre(s) dans le menu ARMES", x + 8, ry + 4, w - 14, 0xFF8A8A8A, false);
         }
     }
 

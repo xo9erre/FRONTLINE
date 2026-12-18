@@ -114,8 +114,8 @@ public final class ClientHooks {
                 g.pose().scale(2F, 2F, 1F);
                 g.renderItem(new ItemStack(Items.CHEST), 0, 0);
                 g.pose().popPose();
-                g.drawCenteredString(font, "CAISSES", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 8, hov ? 0xFFFFFFFF : accent);
-                g.drawCenteredString(font, n > 0 ? n + " a ouvrir" : "aucune", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 20,
+                Txt.center(g, font, "CAISSES", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 8, cb[2] - 6, hov ? 0xFFFFFFFF : accent);
+                Txt.center(g, font, n > 0 ? n + " a ouvrir" : "aucune", cb[0] + cb[2] / 2, cb[1] + cb[3] / 2 + 20, cb[2] - 6,
                         n > 0 ? 0xFFFFAA00 : 0xFF777777);
             } else {
                 drawButton(g, font, cb, n > 0 ? "CAISSES (" + n + ")" : "CAISSES", accent, hov);
@@ -140,7 +140,7 @@ public final class ClientHooks {
         g.fill(x, y + h - 1, x + w, y + h, border);
         g.fill(x, y, x + 1, y + h, border);
         g.fill(x + w - 1, y, x + w, y + h, border);
-        g.drawCenteredString(font, label, x + w / 2, y + (h - 8) / 2, hover ? 0xFFFFFFFF : accent);
+        Txt.center(g, font, label, x + w / 2, y + (h - 8) / 2, w - 6, hover ? 0xFFFFFFFF : accent);
     }
 
     @SubscribeEvent
