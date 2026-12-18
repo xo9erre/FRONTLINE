@@ -80,6 +80,10 @@ s = setkey(s, "version", sys.argv[1])
 open(p, "w", encoding="utf-8").write(s)
 PY
 
+# Fins de ligne LF, comme git les stocke : sinon l'empreinte de index.toml ne correspond
+# plus au fichier servi par GitHub ("Hash invalid!" chez les joueurs).
+python3 scripts/normalize_eol.py pack
+
 (
   cd pack
   packwiz refresh
