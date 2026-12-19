@@ -73,6 +73,8 @@ public final class CoopManager {
 
     static final class Match {
         final Set<UUID> mobs = new HashSet<>();
+        /** Difficulte choisie dans le menu SURVIE (Normal par defaut). */
+        SurvieLobby.Diff diff = SurvieLobby.Diff.NORMAL;
         int wave;
         int toSpawn;
         /** Ravageurs restant a faire apparaitre (vagues boss). */
@@ -185,10 +187,11 @@ public final class CoopManager {
         }
         Match m = new Match();
         m.lives = Math.min(LIFE_CAP, 3 + s.getPlayerUUIDs().size());
+        m.diff = SurvieLobby.diffFor(s);
         MATCHES.put(s, m);
         keepClock(s);
         Record r = record(s.getMapDefinition().getName());
-        say(s, Component.literal("SURVIE : tenez le plus de vagues possible. " + m.lives + " vies pour l'equipe.")
+        say(s, Component.literal("SURVIE (" + m.diff.label + ") : tenez le plus de vagues possible.")
                 .withStyle(ChatFormatting.GREEN));
         if (r != null) {
             say(s, Component.literal("Record de la carte : vague " + r.wave + " (" + String.join(", ", r.players) + ")")
@@ -196,11 +199,19 @@ public final class CoopManager {
         }
         for (ServerPlayer p : players(s)) {
             kit(p);
+            m.lives += SurvieLobby.applyShop(s, m, p);
             Chat.send(p, Chat.Tag.SURVIE, Chat.hl(Chat.Tag.SURVIE, "Survie")
                     .append(Chat.text(" : couteau seul au départ. Fouille les caisses de ravitaillement (coffres) pour trouver des armes. "
                             + "Chaque mort coûte une vie à l'équipe, chaque vague nettoyée en rend une.")));
         }
         placeCrates(s, m);
+        say(s, Component.literal(m.lives + " vies pour l'equipe.").withStyle(ChatFormatting.GREEN));
+    }
+
+    /** Vague en cours (menu SURVIE). */
+    public static int wave(GameSession s) {
+        Match m = MATCHES.get(s);
+        return m == null ? 0 : m.wave;
     }
 
     public static void onTick(GameSession s) {
@@ -278,7 +289,7 @@ public final class CoopManager {
         CoopBonuses.autoPick(s, m);
         m.wave++;
         m.waveTicks = 0;
-        m.toSpawn = 4 + m.wave * 2 + players.size() * 2;
+        m.toSpawn = (int) Math.round((4 + m.wave * 2 + players.size() * 2) * m.diff.count);
         m.bosses = bossCount(m.wave, players.size());
         m.toSpawn += m.bosses;
         say(s, Component.literal("VAGUE " + m.wave).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
@@ -297,17 +308,19 @@ public final class CoopManager {
     }
 
     private static void waveCleared(GameSession s, Match m, List<ServerPlayer> players) {
-        int xp = 40 + m.wave * 15;
+        int xp = (int) Math.round((40 + m.wave * 15) * m.diff.reward);
+        int coins = (int) Math.round((5 + 2 * m.wave) * m.diff.reward);
         boolean life = m.lives < LIFE_CAP;
         if (life) {
             m.lives++;
         }
         for (ServerPlayer p : players) {
             Grants.xp(p, xp);
+            SurvieLobby.addCoins(p.getUUID(), coins);
             Challenges.progress(p, Challenges.Type.COOP_WAVES, 1);
             p.heal(p.getMaxHealth());
         }
-        say(s, Component.literal("Vague " + m.wave + " nettoyee : +" + xp + " XP" + (life ? ", +1 vie (" + m.lives + ")" : ""))
+        say(s, Component.literal("Vague " + m.wave + " nettoyee : +" + xp + " XP, +" + coins + " $" + (life ? ", +1 vie (" + m.lives + ")" : ""))
                 .withStyle(ChatFormatting.GREEN));
         m.breakTicks = BREAK_TICKS;
         placeCrates(s, m);
@@ -349,7 +362,7 @@ public final class CoopManager {
                 mob.getVehicle().discard();
             }
             equip(mob, m.wave);
-            scale(mob, m.wave);
+            scale(mob, m.wave, m.diff);
             if (boss) {
                 mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 30, 0, false, false));
             }
@@ -466,8 +479,8 @@ public final class CoopManager {
         mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
     }
 
-    private static void scale(Mob mob, int wave) {
-        double hp = 1.0 + 0.12 * (wave - 1);
+    private static void scale(Mob mob, int wave, SurvieLobby.Diff diff) {
+        double hp = (1.0 + 0.12 * (wave - 1)) * diff.hp;
         AttributeInstance health = mob.getAttribute(Attributes.MAX_HEALTH);
         if (health != null) {
             health.setBaseValue(health.getBaseValue() * hp);
@@ -476,7 +489,7 @@ public final class CoopManager {
         AttributeInstance dmg = mob.getAttribute(Attributes.ATTACK_DAMAGE);
         if (dmg != null) {
             // Le serveur est en facile (degats des monstres reduits) : bonus fixe puis progression par vague.
-            dmg.setBaseValue(dmg.getBaseValue() + BrConfig.get().coopDamageBonus + 0.5 * (wave - 1));
+            dmg.setBaseValue((dmg.getBaseValue() + BrConfig.get().coopDamageBonus + 0.5 * (wave - 1)) * diff.dmg);
         }
         AttributeInstance range = mob.getAttribute(Attributes.FOLLOW_RANGE);
         if (range != null) {
@@ -561,6 +574,7 @@ public final class CoopManager {
                 }
             }
         }
+        SurvieLobby.record(s, Math.max(0, reached), players, m.diff);
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server != null) {
             for (ServerLevel level : server.getAllLevels()) {
@@ -864,6 +878,7 @@ public final class CoopManager {
         // XP de kill reduite : consommee par codmatchmaking (kill a l'arme TaCZ, juste apres dans le meme tick)
         // ou donnee en fin de tick (kill au couteau, que codmatchmaking ne traite plus pour ces monstres).
         PENDING_XP.merge(killer.getUUID(), 1, Integer::sum);
+        SurvieLobby.addCoins(killer.getUUID(), Math.max(1, (int) Math.round(m.diff.reward)));
         Quests.event(killer, Quests.Trigger.COOP_KILLS, 1);
         CoopBonuses.onKill(m, killer);
     }

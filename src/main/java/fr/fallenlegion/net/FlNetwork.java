@@ -100,6 +100,12 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CClan.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CClan::encode).decoder(S2CClan::decode)
                 .consumerMainThread(S2CClan::handle).add();
+        CHANNEL.messageBuilder(C2SSurvie.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SSurvie::encode).decoder(C2SSurvie::decode)
+                .consumerMainThread(C2SSurvie::handle).add();
+        CHANNEL.messageBuilder(S2CSurvie.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CSurvie::encode).decoder(S2CSurvie::decode)
+                .consumerMainThread(S2CSurvie::handle).add();
         CHANNEL.messageBuilder(C2SCoopBonus.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(C2SCoopBonus::encode).decoder(C2SCoopBonus::decode)
                 .consumerMainThread(C2SCoopBonus::handle).add();

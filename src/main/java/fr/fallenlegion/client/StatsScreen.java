@@ -23,8 +23,9 @@ public class StatsScreen extends Screen {
     public static final int TAB_RANKED = 1;
     public static final int TAB_CHALLENGES = 2;
     public static final int TAB_PASS = 3;
-    private static final int TABS = 4;
-    private static final String[] TAB_NAMES = {"ARMES", "RANKED", "DÉFIS", "PASSE"};
+    public static final int TAB_SURVIE = 4;
+    private static final int TABS = 5;
+    private static final String[] TAB_NAMES = {"ARMES", "RANKED", "DÉFIS", "PASSE", "SURVIE"};
     private static final int ROW_H = 20;
     private static final int ACCENT = 0xFFFFAA00;
 
@@ -83,6 +84,8 @@ public class StatsScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         if (tab == TAB_PASS) {
             mc.setScreen(new PassScreen(null));
+        } else if (tab == TAB_SURVIE) {
+            mc.setScreen(new SurvieScreen());
         } else {
             if (ClientStats.get() == null) {
                 FlNetwork.sendToServer(new C2SRequestStats());
@@ -505,8 +508,8 @@ public class StatsScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
             int t = tabAt(width, mx, my);
-            if (t == TAB_PASS) {
-                open(TAB_PASS);
+            if (t == TAB_PASS || t == TAB_SURVIE) {
+                open(t);
                 return true;
             }
             if (t >= 0) {

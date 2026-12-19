@@ -307,7 +307,7 @@ public final class Bots {
         String name = NAMES[st.nameIdx++ % NAMES.length];
         ChatFormatting color = team == null ? ChatFormatting.YELLOW : team.getChatColor();
         bot.setCustomName(Component.literal("[BOT] " + name).withStyle(color));
-        equip(bot, team, level);
+        equip(bot, team, level, gunPool(s));
         bot.addTag(BotEntity.TAG);
         LIVE.add(bot.getUUID());
         if (level.addFreshEntity(bot)) {
@@ -318,10 +318,32 @@ public final class Bots {
         }
     }
 
-    private static void equip(BotEntity bot, Team team, ServerLevel level) {
-        List<String> guns = BrConfig.get().botWeapons;
+    /**
+     * Armes principales debloquees au niveau moyen des joueurs de la partie (catalogue codmatchmaking) :
+     * pas d'arme de niveau 50 face a des joueurs niveau 20. Liste botWeapons si le catalogue est vide.
+     */
+    private static List<String> gunPool(GameSession s) {
+        int sum = 0;
+        int n = 0;
+        for (UUID id : s.getPlayerUUIDs()) {
+            sum += com.codmatchmaking.progression.ProgressionManager.getInstance().getOrCreate(id).getLevel();
+            n++;
+        }
+        int avg = n == 0 ? 1 : Math.max(1, Math.round((float) sum / n));
+        List<String> out = new ArrayList<>();
+        try {
+            for (com.codmatchmaking.weapon.WeaponDefinition w : com.codmatchmaking.weapon.WeaponRegistry.getInstance()
+                    .getUnlockedWeapons(avg, com.codmatchmaking.weapon.WeaponCategory.PRIMARY)) {
+                out.add(w.getId());
+            }
+        } catch (Throwable ignored) {
+        }
+        return out.isEmpty() ? BrConfig.get().botWeapons : out;
+    }
+
+    private static void equip(BotEntity bot, Team team, ServerLevel level, List<String> guns) {
         ItemStack gun = ItemStack.EMPTY;
-        for (int tries = 0; tries < 4 && gun.isEmpty(); tries++) {
+        for (int tries = 0; tries < 6 && gun.isEmpty(); tries++) {
             try {
                 gun = TaczLoadoutBuilder.buildGunStack(guns.get(level.random.nextInt(guns.size())), new HashMap<>());
             } catch (Throwable t) {
@@ -490,6 +512,13 @@ public final class Bots {
             }
         }
         LivingEntity next = bestVisible != null ? bestVisible : bestAny;
+        // Touche par quelqu'un : il riposte sur son agresseur s'il le voit.
+        LivingEntity hurtBy = bot.getLastHurtByMob();
+        if (hurtBy != null && hurtBy.isAlive() && bot.tickCount - bot.getLastHurtByMobTimestamp() < 60
+                && !allied(s, bot, hurtBy) && bot.hasLineOfSight(hurtBy)) {
+            next = hurtBy;
+            bestVisible = hurtBy;
+        }
         if (next != bot.target) {
             bot.reaction = 0;
         }
@@ -513,7 +542,10 @@ public final class Bots {
 
     private static void fire(BotEntity bot, LivingEntity t, double dist) {
         BrConfig cfg = BrConfig.get();
-        if (bot.reaction < cfg.botReactionTicks) {
+        if (bot.reaction == 0) {
+            bot.reactionGoal = cfg.botReactionTicks + bot.getRandom().nextInt(11);
+        }
+        if (bot.reaction < bot.reactionGoal) {
             bot.reaction++;
             return;
         }
@@ -522,7 +554,7 @@ public final class Bots {
             return;
         }
         if (bot.burst <= 0) {
-            bot.burst = 4 + bot.getRandom().nextInt(6);
+            bot.burst = 3 + bot.getRandom().nextInt(4);
         }
         Vec3 eye = bot.getEyePosition();
         Vec3 aim = new Vec3(t.getX(), t.getY() + t.getBbHeight() * 0.7, t.getZ());
@@ -530,7 +562,9 @@ public final class Bots {
         double dy = aim.y - eye.y;
         double dz = aim.z - eye.z;
         double h = Math.sqrt(dx * dx + dz * dz);
-        float spread = (float) cfg.botSpread;
+        // Cible qui bouge, ou loin : moins precis. Premier tir d'une rafale : un peu plus large.
+        double moving = t.getDeltaMovement().horizontalDistance();
+        float spread = (float) (cfg.botSpread * (moving > 0.08 ? 1.6 : 1.0) * (dist > 30 ? 1.3 : 1.0));
         float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f + (float) bot.getRandom().nextGaussian() * spread;
         float pitch = (float) -(Mth.atan2(dy, h) * Mth.RAD_TO_DEG) + (float) bot.getRandom().nextGaussian() * spread;
         bot.setYRot(yaw);
@@ -540,7 +574,7 @@ public final class Bots {
             String r = TaczBridge.shoot(bot, pitch, yaw);
             if (r.equals("SUCCESS")) {
                 if (--bot.burst <= 0) {
-                    bot.pause = 10 + bot.getRandom().nextInt(16);
+                    bot.pause = 15 + bot.getRandom().nextInt(21);
                 }
             } else if ((r.equals("NOT_DRAW") || r.equals("ERROR")) && ++bot.drawRetry % 40 == 0) {
                 TaczBridge.draw(bot);
@@ -616,6 +650,14 @@ public final class Bots {
         int limit = s.getMapDefinition().getKillLimit();
         if (limit > 0 && score >= limit) {
             acc.frontline$endMatch();
+        }
+    }
+
+    /** Degats des bots sur les joueurs reduits (botDamagePercent). */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (e.getEntity() instanceof ServerPlayer && e.getSource().getEntity() instanceof BotEntity) {
+            e.setAmount(e.getAmount() * Math.max(0, BrConfig.get().botDamagePercent) / 100f);
         }
     }
 

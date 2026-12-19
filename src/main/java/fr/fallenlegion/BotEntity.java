@@ -24,6 +24,7 @@ public class BotEntity extends PathfinderMob {
     LivingEntity target;
     boolean targetVisible;
     int reaction;
+    int reactionGoal;
     int burst;
     int pause;
     int strafeTicks;
