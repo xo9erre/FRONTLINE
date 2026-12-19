@@ -20,22 +20,24 @@ public abstract class ProgressionManagerMixin {
     @Inject(method = "awardKillXp", at = @At("HEAD"))
     private void frontline$coopHead(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
         CoopManager.beginKillXp(player);
+        fr.fallenlegion.Bots.beginKillXp(player);
     }
 
     @Inject(method = "awardKillXp", at = @At("RETURN"))
     private void frontline$coopReturn(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
         CoopManager.endKillXp();
+        fr.fallenlegion.Bots.endKillXp();
     }
 
     @ModifyArg(method = "awardKillXp", at = @At(value = "INVOKE",
             target = "Lcom/codmatchmaking/progression/PlayerProgression;addXp(I)Z"), index = 0)
     private int frontline$coopXp(int xp) {
-        return CoopManager.scaleKillXp(xp);
+        return fr.fallenlegion.Bots.scaleKillXp(CoopManager.scaleKillXp(xp));
     }
 
     @ModifyArg(method = "awardKillXp", at = @At(value = "INVOKE",
             target = "Lcom/codmatchmaking/network/server/S2CXpGainPacket;<init>(IZZI)V"), index = 0, require = 0)
     private int frontline$coopXpShown(int xp) {
-        return CoopManager.scaleKillXp(xp);
+        return fr.fallenlegion.Bots.scaleKillXp(CoopManager.scaleKillXp(xp));
     }
 }

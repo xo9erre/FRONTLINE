@@ -19,6 +19,10 @@ public final class Npcs {
             () -> EntityType.Builder.<NpcEntity>of(NpcEntity::new, MobCategory.MISC).sized(0.6F, 1.8F).clientTrackingRange(10)
                     .build("fallenlegion:npc"));
 
+    public static final RegistryObject<EntityType<BotEntity>> BOT = ENTITIES.register("bot",
+            () -> EntityType.Builder.<BotEntity>of(BotEntity::new, MobCategory.MISC).sized(0.6F, 1.8F).clientTrackingRange(10)
+                    .build("fallenlegion:bot"));
+
     public static void init(IEventBus modBus) {
         ENTITIES.register(modBus);
         modBus.addListener(Npcs::onAttributes);
@@ -26,5 +30,6 @@ public final class Npcs {
 
     private static void onAttributes(EntityAttributeCreationEvent e) {
         e.put(NPC.get(), NpcEntity.attributes().build());
+        e.put(BOT.get(), BotEntity.attributes().build());
     }
 }

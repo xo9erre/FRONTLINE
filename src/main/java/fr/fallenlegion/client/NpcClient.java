@@ -26,6 +26,7 @@ public final class NpcClient {
 
     private static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(Npcs.NPC.get(), NpcRenderer::new);
+        e.registerEntityRenderer(Npcs.BOT.get(), BotRenderer::new);
     }
 
     public static void interact(String role) {
