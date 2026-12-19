@@ -139,7 +139,7 @@ public final class CoopBonuses {
         m.bonuses.offers.clear();
     }
 
-    private static void grant(GameSession s, CoopManager.Match m, ServerPlayer p, Bonus b) {
+    static void grant(GameSession s, CoopManager.Match m, ServerPlayer p, Bonus b) {
         m.bonuses.owned.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).merge(b, 1, Integer::sum);
         switch (b) {
             case DRONE -> Killstreaks.coopDrone(p, s);

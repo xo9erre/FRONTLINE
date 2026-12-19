@@ -160,6 +160,7 @@ public final class StatsEvents {
     @SubscribeEvent
     public static void onServerStopping(ServerStoppingEvent event) {
         StatsStore.save();
+        SurvieLobby.save();
         Challenges.saveIfDirty();
         Crates.saveIfDirty();
         Noel.saveIfDirty();

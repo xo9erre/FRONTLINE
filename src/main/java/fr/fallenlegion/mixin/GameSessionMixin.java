@@ -38,6 +38,7 @@ public abstract class GameSessionMixin {
         CoopManager.onStartMatchReturn(frontline$self());
         fr.fallenlegion.Killstreaks.onMatchStart(frontline$self());
         fr.fallenlegion.Medals.onMatchStart(frontline$self());
+        fr.fallenlegion.Bots.onStartMatch(frontline$self());
     }
 
     @Inject(method = "respawnWithLoadout", at = @At("RETURN"))
@@ -70,6 +71,7 @@ public abstract class GameSessionMixin {
         BrManager.onSessionTick(frontline$self(), server);
         InfectedManager.onTick(frontline$self());
         CoopManager.onTick(frontline$self());
+        fr.fallenlegion.Bots.onTick(frontline$self());
     }
 
     @Inject(method = "endMatch", at = @At("HEAD"), cancellable = true)
@@ -79,6 +81,7 @@ public abstract class GameSessionMixin {
         InfectedManager.onEndMatchHead(frontline$self());
         CoopManager.onEndMatchHead(frontline$self());
         fr.fallenlegion.Killstreaks.onMatchEnd(frontline$self());
+        fr.fallenlegion.Bots.onEndMatch(frontline$self());
         if (BrManager.onEndMatch(frontline$self())) {
             ci.cancel();
         }

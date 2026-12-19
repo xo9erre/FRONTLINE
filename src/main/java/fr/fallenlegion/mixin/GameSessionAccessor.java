@@ -25,6 +25,12 @@ public interface GameSessionAccessor {
     @Accessor("remainingTicks")
     void frontline$setRemainingTicks(int ticks);
 
+    @Accessor("redScore")
+    void frontline$setRedScore(int score);
+
+    @Accessor("blueScore")
+    void frontline$setBlueScore(int score);
+
     @Accessor("playerKills")
     Map<UUID, Integer> frontline$getPlayerKills();
 

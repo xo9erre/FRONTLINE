@@ -61,8 +61,32 @@ public class BrConfig {
     public double coopZombieSpeed = 1.3;
     /** Degats ajoutes a tous les monstres (le serveur est en facile), +0.5 par vague en plus. */
     public double coopDamageBonus = 2.0;
+    /** Armes de la boutique Survie (menu Stats > SURVIE). */
+    public String coopShopPistol = "tacz:glock_17";
+    public String coopShopSmg = "tacz:hk_mp5a5";
+    public String coopShopRifle = "tacz:type_81";
     /** XP de kill codmatchmaking donnee pour un monstre, en % de l'XP d'un kill de joueur. */
     public int coopKillXpPercent = 20;
+
+    // ---------------------------------------------------------------- bots
+    /** Vote des bots au debut des parties TDM / FFA (hors ranked, BR, Infecte, Survie, Gun Game). */
+    public boolean botsEnabled = true;
+    public int botVoteSeconds = 15;
+    /** TDM : chaque equipe est completee jusqu'a ce nombre (joueurs + bots). */
+    public int botTeamSize = 4;
+    /** FFA : participants au total (joueurs + bots). */
+    public int botFfaTotal = 6;
+    /** XP de kill codmatchmaking pour un bot, en % d'un kill de joueur. */
+    public int botKillXpPercent = 50;
+    /** Dispersion du tir des bots en degres (plus haut = moins precis), x1.6 sur une cible qui bouge. */
+    public double botSpread = 3.0;
+    /** Temps de reaction avant le premier tir sur une cible (ticks), + 0 a 10 au hasard. */
+    public int botReactionTicks = 16;
+    /** Degats des bots sur les joueurs, en % des degats de l'arme. */
+    public int botDamagePercent = 60;
+    /** Armes TaCZ des bots (une au hasard par bot). */
+    public java.util.List<String> botWeapons = new java.util.ArrayList<>(java.util.List.of(
+            "tacz:type_81", "tacz:hk_mp5a5", "tacz:ump45", "tacz:ak47", "tacz:m4a1"));
 
     // ---------------------------------------------------------------- ranked
     public int rankedKillPoints = 10;
@@ -215,6 +239,9 @@ public class BrConfig {
         BrConfig c = Json.load("config.json", BrConfig.class, BrConfig::new);
         if (c.zonePhases == null) {
             c.zonePhases = defaultPhases();
+        }
+        if (c.botWeapons == null || c.botWeapons.isEmpty()) {
+            c.botWeapons = new BrConfig().botWeapons;
         }
         if (c.podiumWeapons == null) {
             c.podiumWeapons = new ArrayList<>();

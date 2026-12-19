@@ -42,6 +42,9 @@ public final class VoteManager {
 
     /** @return true pour annuler startVoting d'origine */
     public static boolean onStartVoting(GameSession s) {
+        if (SurvieLobby.onStartVoting(s)) {
+            return true;
+        }
         if (RankedManager.isRanked(s)) {
             return RankedManager.onMatchFinished(s);
         }
@@ -50,7 +53,8 @@ public final class VoteManager {
         }
         List<FlMode> modes = new ArrayList<>();
         for (FlMode m : FlMode.values()) {
-            if (!MapModes.freeMapsFor(m, s).isEmpty()) {
+            // La Survie se lance depuis son menu (Stats > SURVIE), pas au vote.
+            if (m != FlMode.COOP && !MapModes.freeMapsFor(m, s).isEmpty()) {
                 modes.add(m);
             }
         }
