@@ -15,7 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * Menu CLAN. Sans clan : onglets REJOINDRE (invitations recues, creation) et CLASSEMENT.
- * Avec clan : MEMBRES (chef : passer chef / exclure), GESTION (inviter, message au clan, quitter, dissoudre), CLASSEMENT.
+ * Avec clan : OBJECTIFS (3 objectifs communs de la semaine, contribution), MEMBRES (chef : passer chef / exclure), GESTION (inviter, message au clan, quitter, dissoudre), CLASSEMENT.
  * Le serveur verifie tout ; l'ecran envoie l'action et affiche l'etat renvoye.
  */
 @OnlyIn(Dist.CLIENT)
@@ -65,7 +65,7 @@ public class ClanScreen extends Screen {
     }
 
     private List<String> tabs() {
-        return state != null && state.inClan() ? List.of("MEMBRES", "GESTION", "CLASSEMENT") : List.of("REJOINDRE", "CLASSEMENT");
+        return state != null && state.inClan() ? List.of("MEMBRES", "OBJECTIFS", "GESTION", "CLASSEMENT") : List.of("REJOINDRE", "CLASSEMENT");
     }
 
     private boolean armed(String key) {
@@ -286,6 +286,7 @@ public class ClanScreen extends Screen {
             case "REJOINDRE" -> renderJoin(g, x);
             case "MEMBRES" -> renderMembers(g, x);
             case "GESTION" -> renderManage(g, x);
+            case "OBJECTIFS" -> renderObjectives(g, x);
             default -> renderTop(g, x);
         }
         if (!state.message.isEmpty()) {
@@ -327,6 +328,42 @@ public class ClanScreen extends Screen {
                 Txt.right(g, font, m.leader() ? "chef" : (m.online() ? "en ligne" : "hors ligne"), x + W, y + 4, 66, 0xFF8A8A8A, false);
             }
             y += ROW_H;
+        }
+    }
+
+    private void renderObjectives(GuiGraphics g, int x) {
+        section(g, "OBJECTIFS DE LA SEMAINE", TOP);
+        Txt.right(g, font, "fin dans " + state.reset, x + W, TOP, W / 2, 0xFF8A8A8A, false);
+        int y = TOP + 16;
+        int done = 0;
+        for (S2CClan.Objective o : state.objectives) {
+            boolean ok = o.progress() >= o.target();
+            if (ok) {
+                done++;
+            }
+            Txt.draw(g, font, (ok ? "✔ " : "") + o.target() + " " + o.label(), x, y, W - 80, ok ? ACCENT : 0xFFFFFFFF, false);
+            Txt.right(g, font, o.progress() + " / " + o.target(), x + W, y, 80, ok ? ACCENT : 0xFFB8B8B8, false);
+            g.fill(x, y + 11, x + W, y + 15, 0xFF2A2A2A);
+            int fw = o.target() <= 0 ? 0 : (int) ((long) W * Math.min(o.progress(), o.target()) / o.target());
+            g.fill(x, y + 11, x + fw, y + 15, ok ? ACCENT : 0xFFE8B04A);
+            y += 24;
+        }
+        Txt.draw(g, font, "Chaque objectif : +" + state.objectiveXp + " XP pour chaque membre. Les "
+                + state.objectives.size() + " : " + state.objectiveCase + " pour tous (" + done + "/" + state.objectives.size() + ").",
+                x, y, W, 0xFF8A8A8A, false);
+        Txt.draw(g, font, "Cibles selon la taille du clan. Remise à zéro chaque lundi.", x, y + 11, W, 0xFF777777, false);
+        y += 30;
+        section(g, "CONTRIBUTION", y);
+        y += 14;
+        List<S2CClan.Member> sorted = new ArrayList<>(state.members);
+        sorted.sort((a, b) -> Integer.compare(b.points(), a.points()));
+        for (S2CClan.Member m : sorted) {
+            if (y > height - 50) {
+                break;
+            }
+            Txt.draw(g, font, m.name(), x + 2, y, W - 70, m.online() ? 0xFFFFFFFF : 0xFF8A8A8A, false);
+            Txt.right(g, font, m.points() + " pts", x + W - 2, y, 66, 0xFFE8B04A, false);
+            y += 12;
         }
     }
 

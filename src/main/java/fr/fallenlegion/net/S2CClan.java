@@ -10,10 +10,13 @@ import net.minecraftforge.network.NetworkEvent;
 
 /** Etat du menu CLAN. open = ouvrir l'ecran (commande /clan). tag vide = sans clan. */
 public class S2CClan {
-    public record Member(String name, boolean online, boolean leader) {
+    public record Member(String name, boolean online, boolean leader, int points) {
     }
 
     public record Invite(String tag, String name, String from) {
+    }
+
+    public record Objective(String label, int progress, int target) {
     }
 
     public record Top(String tag, String name, int members, int wins, int kills) {
@@ -31,6 +34,11 @@ public class S2CClan {
     public List<Invite> invites = new ArrayList<>();
     public List<Top> top = new ArrayList<>();
     public List<String> free = new ArrayList<>();
+    public List<Objective> objectives = new ArrayList<>();
+    /** Temps avant la remise a zero des objectifs, XP par objectif, caisse quand tout est fait. */
+    public String reset = "";
+    public int objectiveXp;
+    public String objectiveCase = "";
     public String message = "";
     public boolean ok;
 
@@ -52,6 +60,7 @@ public class S2CClan {
             b.writeUtf(m.name(), 32);
             b.writeBoolean(m.online());
             b.writeBoolean(m.leader());
+            b.writeVarInt(m.points());
         }
         b.writeVarInt(invites.size());
         for (Invite i : invites) {
@@ -71,6 +80,15 @@ public class S2CClan {
         for (String f : free) {
             b.writeUtf(f, 32);
         }
+        b.writeVarInt(objectives.size());
+        for (Objective o : objectives) {
+            b.writeUtf(o.label(), 64);
+            b.writeVarInt(o.progress());
+            b.writeVarInt(o.target());
+        }
+        b.writeUtf(reset, 32);
+        b.writeVarInt(objectiveXp);
+        b.writeUtf(objectiveCase, 64);
         b.writeUtf(message, 256);
         b.writeBoolean(ok);
     }
@@ -87,7 +105,7 @@ public class S2CClan {
         s.max = b.readVarInt();
         int n = Math.min(b.readVarInt(), 64);
         for (int i = 0; i < n; i++) {
-            s.members.add(new Member(b.readUtf(32), b.readBoolean(), b.readBoolean()));
+            s.members.add(new Member(b.readUtf(32), b.readBoolean(), b.readBoolean(), b.readVarInt()));
         }
         n = Math.min(b.readVarInt(), 64);
         for (int i = 0; i < n; i++) {
@@ -101,6 +119,13 @@ public class S2CClan {
         for (int i = 0; i < n; i++) {
             s.free.add(b.readUtf(32));
         }
+        n = Math.min(b.readVarInt(), 16);
+        for (int i = 0; i < n; i++) {
+            s.objectives.add(new Objective(b.readUtf(64), b.readVarInt(), b.readVarInt()));
+        }
+        s.reset = b.readUtf(32);
+        s.objectiveXp = b.readVarInt();
+        s.objectiveCase = b.readUtf(64);
         s.message = b.readUtf(256);
         s.ok = b.readBoolean();
         return s;
