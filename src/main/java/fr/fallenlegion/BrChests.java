@@ -70,6 +70,31 @@ public final class BrChests {
         return filled;
     }
 
+    /** Remplit un coffre avec la table de loot du BR (caisses de la Survie). */
+    public static void fillOne(Container ct, RandomSource random) {
+        BrLoot.Table t = BrLoot.get();
+        ct.clearContent();
+        int size = ct.getContainerSize();
+        List<Integer> slots = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            slots.add(i);
+        }
+        Collections.shuffle(slots, new java.util.Random(random.nextLong()));
+        int n = t.minItemsPerChest + (t.maxItemsPerChest > t.minItemsPerChest
+                ? random.nextInt(t.maxItemsPerChest - t.minItemsPerChest + 1) : 0);
+        n = Math.min(n, size);
+        for (int k = 0; k < n; k++) {
+            ItemStack stack = ItemStack.EMPTY;
+            for (int attempt = 0; attempt < 3 && stack.isEmpty(); attempt++) {
+                stack = BrLoot.roll(random);
+            }
+            if (!stack.isEmpty()) {
+                ct.setItem(slots.get(k), stack);
+            }
+        }
+        ct.setChanged();
+    }
+
     public static int clear(MinecraftServer server, BrMaps.MapData data) {
         if (data == null) {
             return 0;

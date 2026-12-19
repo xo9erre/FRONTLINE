@@ -52,6 +52,16 @@ public class BrConfig {
     /** XP codmatchmaking donnee a chaque survivant en fin de partie. */
     public int infectedSurviveXp = 200;
 
+    // ---------------------------------------------------------------- survie
+    /** Arme de depart en Survie : objet, ou id de couteau LR. */
+    public String coopWeapon = "minecraft:iron_sword";
+    /** Caisses de ravitaillement posees a chaque vague (au plus ; joueurs + 2 sinon). */
+    public int coopCratesMax = 6;
+    /** Vitesse des zombies a la vague 1 (1.0 = vanilla), +2 % par vague, plafond x1.8. */
+    public double coopZombieSpeed = 1.3;
+    /** Degats ajoutes a tous les monstres (le serveur est en facile), +0.5 par vague en plus. */
+    public double coopDamageBonus = 2.0;
+
     // ---------------------------------------------------------------- ranked
     public int rankedKillPoints = 10;
     /** Ajoute a chaque mort (negatif = perte). */

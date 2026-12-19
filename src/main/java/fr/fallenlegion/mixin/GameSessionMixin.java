@@ -43,6 +43,7 @@ public abstract class GameSessionMixin {
     @Inject(method = "respawnWithLoadout", at = @At("RETURN"))
     private void frontline$respawnReturn(ServerPlayer player, MinecraftServer server, CallbackInfo ci) {
         InfectedManager.afterRespawn(frontline$self(), player);
+        CoopManager.afterRespawn(frontline$self(), player);
         fr.fallenlegion.Killstreaks.afterRespawn(frontline$self(), player);
     }
 

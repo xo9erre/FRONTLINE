@@ -4,7 +4,10 @@ import com.codmatchmaking.game.GameManager;
 import com.codmatchmaking.game.GameSession;
 import com.codmatchmaking.game.MatchState;
 import com.codmatchmaking.map.SpawnPoint;
+import com.codmatchmaking.loadout.LoadoutManager;
+import com.codmatchmaking.loadout.TaczLoadoutBuilder;
 import fr.fallenlegion.mixin.GameSessionAccessor;
+import net.minecraft.world.level.block.Blocks;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -77,6 +80,18 @@ public final class CoopManager {
         int waveTicks;
         int ticks;
         boolean over;
+        /** Caisses de ravitaillement posees (vague en cours). */
+        final List<Crate> crates = new ArrayList<>();
+        /** Inventaire au moment de la mort : rendu a la reapparition. */
+        final Map<UUID, List<ItemStack>> saved = new HashMap<>();
+    }
+
+    record Crate(ResourceKey<Level> dim, BlockPos pos) {
+    }
+
+    /** Caisses posees, toutes parties : retirees au demarrage si le serveur s'est arrete en pleine partie. */
+    public static class CrateStore {
+        public List<String> crates = new ArrayList<>();
     }
 
     // ------------------------------------------------------------------ records
@@ -164,9 +179,12 @@ public final class CoopManager {
                     .withStyle(ChatFormatting.GOLD));
         }
         for (ServerPlayer p : players(s)) {
+            kit(p);
             Chat.send(p, Chat.Tag.SURVIE, Chat.hl(Chat.Tag.SURVIE, "Survie")
-                    .append(Chat.text(" : pas de tir ami. Chaque mort coûte une vie à l'équipe, chaque vague nettoyée en rend une.")));
+                    .append(Chat.text(" : couteau seul au départ. Fouille les caisses de ravitaillement (coffres) pour trouver des armes. "
+                            + "Chaque mort coûte une vie à l'équipe, chaque vague nettoyée en rend une.")));
         }
+        placeCrates(s, m);
     }
 
     public static void onTick(GameSession s) {
@@ -177,6 +195,9 @@ public final class CoopManager {
         m.ticks++;
         if (m.ticks % 20 == 0) {
             keepClock(s);
+        }
+        if (m.ticks % 10 == 0) {
+            crateParticles(m);
         }
         List<ServerPlayer> players = players(s);
         if (players.isEmpty()) {
@@ -247,6 +268,7 @@ public final class CoopManager {
         say(s, Component.literal("Vague " + m.wave + " nettoyee : +" + xp + " XP" + (life ? ", +1 vie (" + m.lives + ")" : ""))
                 .withStyle(ChatFormatting.GREEN));
         m.breakTicks = BREAK_TICKS;
+        placeCrates(s, m);
     }
 
     private static void spawnBatch(GameSession s, Match m, ServerLevel playerLevel, List<ServerPlayer> players) {
@@ -357,15 +379,18 @@ public final class CoopManager {
         }
         AttributeInstance dmg = mob.getAttribute(Attributes.ATTACK_DAMAGE);
         if (dmg != null) {
-            dmg.setBaseValue(dmg.getBaseValue() + 0.25 * (wave - 1));
+            // Le serveur est en facile (degats des monstres reduits) : bonus fixe puis progression par vague.
+            dmg.setBaseValue(dmg.getBaseValue() + BrConfig.get().coopDamageBonus + 0.5 * (wave - 1));
         }
         AttributeInstance range = mob.getAttribute(Attributes.FOLLOW_RANGE);
         if (range != null) {
             range.setBaseValue(64);
         }
         AttributeInstance speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
-        if (speed != null && wave >= 10) {
-            speed.setBaseValue(speed.getBaseValue() * 1.1);
+        if (speed != null) {
+            boolean zombie = mob.getType() == EntityType.ZOMBIE || mob.getType() == EntityType.HUSK;
+            double k = zombie ? BrConfig.get().coopZombieSpeed + 0.02 * (wave - 1) : 1.0 + 0.01 * (wave - 1);
+            speed.setBaseValue(speed.getBaseValue() * Math.min(zombie ? 1.8 : 1.3, k));
         }
     }
 
@@ -453,6 +478,153 @@ public final class CoopManager {
         }
         MOBS.removeAll(m.mobs);
         m.mobs.clear();
+        removeCrates(m);
+        m.saved.clear();
+    }
+
+    // ------------------------------------------------------------------ equipement et caisses
+
+    /** Depart : couteau et caisse de munitions infinie, rien d'autre. Les armes se trouvent dans les caisses. */
+    private static void kit(ServerPlayer p) {
+        LoadoutManager.clearInventory(p);
+        ItemStack knife = TaczLoadoutBuilder.buildGrenadeStack(BrConfig.get().coopWeapon);
+        if (knife.isEmpty()) {
+            knife = new ItemStack(Items.IRON_SWORD);
+        }
+        p.getInventory().setItem(0, knife);
+        ItemStack ammo = TaczLoadoutBuilder.buildCreativeAmmoBox();
+        if (!ammo.isEmpty()) {
+            p.getInventory().setItem(8, ammo);
+        }
+        p.getInventory().selected = 0;
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    /** Apres une reapparition codmatchmaking : on rend l'inventaire d'avant la mort (sinon le kit de depart). */
+    public static void afterRespawn(GameSession s, ServerPlayer p) {
+        Match m = MATCHES.get(s);
+        if (m == null || s.getState() != MatchState.PLAYING) {
+            return;
+        }
+        List<ItemStack> items = m.saved.remove(p.getUUID());
+        if (items == null) {
+            kit(p);
+            return;
+        }
+        LoadoutManager.clearInventory(p);
+        net.minecraft.world.entity.player.Inventory inv = p.getInventory();
+        for (int i = 0; i < items.size() && i < inv.getContainerSize(); i++) {
+            inv.setItem(i, items.get(i));
+        }
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    private static void placeCrates(GameSession s, Match m) {
+        removeCrates(m);
+        List<ServerPlayer> players = players(s);
+        List<SpawnPoint> spawns = new ArrayList<>(s.getMapDefinition().getSoloSpawns());
+        if (players.isEmpty() || spawns.isEmpty()) {
+            return;
+        }
+        ServerLevel base = players.get(0).serverLevel();
+        Collections.shuffle(spawns, new java.util.Random(base.random.nextLong()));
+        int want = Math.min(BrConfig.get().coopCratesMax, players.size() + 2);
+        for (SpawnPoint sp : spawns) {
+            if (m.crates.size() >= want) {
+                break;
+            }
+            ServerLevel level = levelOf(sp, base);
+            BlockPos pos = BlockPos.containing(sp.getX(), sp.getY(), sp.getZ());
+            if (!level.getBlockState(pos).isAir()) {
+                pos = pos.above();
+                if (!level.getBlockState(pos).isAir()) {
+                    continue;
+                }
+            }
+            level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
+            if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container ct) {
+                BrChests.fillOne(ct, level.random);
+            }
+            m.crates.add(new Crate(level.dimension(), pos));
+        }
+        saveCrates();
+        if (!m.crates.isEmpty()) {
+            say(s, Component.literal(m.crates.size() + " caisse(s) de ravitaillement posee(s) sur la carte.").withStyle(ChatFormatting.YELLOW));
+        }
+    }
+
+    private static void removeCrates(Match m) {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            for (Crate c : m.crates) {
+                ServerLevel level = server.getLevel(c.dim());
+                if (level != null && level.getBlockState(c.pos()).is(Blocks.CHEST)) {
+                    if (level.getBlockEntity(c.pos()) instanceof net.minecraft.world.Container ct) {
+                        ct.clearContent();
+                    }
+                    level.setBlock(c.pos(), Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
+        }
+        m.crates.clear();
+        saveCrates();
+    }
+
+    private static void crateParticles(Match m) {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) {
+            return;
+        }
+        for (Crate c : m.crates) {
+            ServerLevel level = server.getLevel(c.dim());
+            if (level != null) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD,
+                        c.pos().getX() + 0.5, c.pos().getY() + 1.4, c.pos().getZ() + 0.5, 2, 0.15, 0.4, 0.15, 0.01);
+            }
+        }
+    }
+
+    private static void saveCrates() {
+        CrateStore st = new CrateStore();
+        synchronized (MATCHES) {
+            for (Match mm : MATCHES.values()) {
+                for (Crate c : mm.crates) {
+                    st.crates.add(c.dim().location() + " " + c.pos().getX() + " " + c.pos().getY() + " " + c.pos().getZ());
+                }
+            }
+        }
+        Json.save("survie-caisses.json", st);
+    }
+
+    /** Demarrage du serveur : retire les caisses laissees par une partie interrompue. */
+    public static void cleanupCrates(MinecraftServer server) {
+        CrateStore st = Json.load("survie-caisses.json", CrateStore.class, CrateStore::new);
+        if (st.crates == null || st.crates.isEmpty()) {
+            return;
+        }
+        int n = 0;
+        for (String line : st.crates) {
+            String[] p = line.split(" ");
+            if (p.length != 4) {
+                continue;
+            }
+            ResourceLocation id = ResourceLocation.tryParse(p[0]);
+            ServerLevel level = id == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
+            if (level == null) {
+                continue;
+            }
+            BlockPos pos = new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+            if (level.getBlockState(pos).is(Blocks.CHEST)) {
+                if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container ct) {
+                    ct.clearContent();
+                }
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                n++;
+            }
+        }
+        Json.save("survie-caisses.json", new CrateStore());
+        FallenLegion.LOGGER.info("[FallenLegion] Survie : {} caisse(s) orpheline(s) retiree(s)", n);
     }
 
     // ------------------------------------------------------------------ evenements
@@ -483,6 +655,12 @@ public final class CoopManager {
             GameSession s = GameManager.getInstance().getSessionForPlayer(victim.getUUID());
             Match m = s == null ? null : MATCHES.get(s);
             if (m != null && !m.over && s.getState() == MatchState.PLAYING) {
+                List<ItemStack> items = new ArrayList<>();
+                net.minecraft.world.entity.player.Inventory inv = victim.getInventory();
+                for (int i = 0; i < inv.getContainerSize(); i++) {
+                    items.add(inv.getItem(i).copy());
+                }
+                m.saved.put(victim.getUUID(), items);
                 loseLife(s, m, victim);
             }
             return;
@@ -503,6 +681,11 @@ public final class CoopManager {
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
         if (event.getEntity().getTags().contains(MOB_TAG)) {
+            event.setCanceled(true);
+            return;
+        }
+        // Joueur en Survie : son inventaire lui est rendu a la reapparition, rien ne tombe au sol.
+        if (event.getEntity() instanceof ServerPlayer p && matchOf(p) != null) {
             event.setCanceled(true);
         }
     }

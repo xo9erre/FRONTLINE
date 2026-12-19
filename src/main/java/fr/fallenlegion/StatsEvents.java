@@ -149,6 +149,7 @@ public final class StatsEvents {
         Challenges.loadProgress(event.getServer());
         Seasons.load(event.getServer());
         Crates.loadData(event.getServer());
+        CoopManager.cleanupCrates(event.getServer());
         StreakDefs.loadData(event.getServer());
         Referrals.loadData(event.getServer());
         Noel.loadData(event.getServer());
