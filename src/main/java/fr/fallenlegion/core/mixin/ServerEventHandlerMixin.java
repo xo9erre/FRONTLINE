@@ -18,8 +18,15 @@ public abstract class ServerEventHandlerMixin {
         XpSources.onServerTick(event);
     }
 
-    @Inject(method = "onPlayerDeath", at = @At(value = "HEAD", remap = false), remap = false)
+    @Inject(method = "onPlayerDeath", at = @At(value = "HEAD", remap = false), remap = false, cancellable = true)
     private static void codlrfix$death(LivingDeathEvent event, CallbackInfo ci) {
+        // Monstre du mode Survie : codmatchmaking compterait un kill de joueur (XP de kill 100 a 150,
+        // kill au tableau). La Survie gere ses kills elle-meme : on saute tout le traitement d'origine.
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player)
+                && event.getEntity().getTags().contains("fl_coop")) {
+            ci.cancel();
+            return;
+        }
         XpSources.onDeath(event);
     }
 
