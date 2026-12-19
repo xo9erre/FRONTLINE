@@ -75,6 +75,14 @@ public final class CoopManager {
         final Set<UUID> mobs = new HashSet<>();
         /** Difficulte choisie dans le menu SURVIE (Normal par defaut). */
         SurvieLobby.Diff diff = SurvieLobby.Diff.NORMAL;
+        /** Contrat de la vague en cours (CoopContracts) : 0 en cours, 1 reussi, 2 rate. */
+        CoopContracts.Type contract;
+        int contractState;
+        UUID elite;
+        int eliteDeadline;
+        net.minecraft.world.phys.Vec3 zone;
+        int zoneTicks;
+        int livesLost;
         int wave;
         int toSpawn;
         /** Ravageurs restant a faire apparaitre (vagues boss). */
@@ -277,10 +285,12 @@ public final class CoopManager {
             retarget(m, level, players);
             for (ServerPlayer p : players) {
                 Chat.bar(p, Chat.Tag.SURVIE, Chat.text("Vague " + m.wave + " · " + (m.mobs.size() + m.toSpawn)
-                        + " monstre(s) · " + m.lives + " vie(s)"));
+                        + " monstre(s) · " + m.lives + " vie(s)" + CoopContracts.bar(m)));
             }
         }
+        CoopContracts.tick(s, m, level, players);
         if (m.toSpawn <= 0 && m.mobs.isEmpty()) {
+            CoopContracts.onWaveCleared(s, m, players);
             waveCleared(s, m, players);
         }
     }
@@ -305,6 +315,7 @@ public final class CoopManager {
         if (m.bosses > 0) {
             say(s, Component.literal("BOSS : " + m.bosses + " ravageur(s) !").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         }
+        CoopContracts.onWaveStart(s, m, players);
     }
 
     private static void waveCleared(GameSession s, Match m, List<ServerPlayer> players) {
@@ -368,6 +379,7 @@ public final class CoopManager {
             }
             mob.addTag(MOB_TAG);
             mob.setPersistenceRequired();
+            CoopContracts.onMobSpawned(m, mob);
             MOBS.add(mob.getUUID());
             if (level.addFreshEntity(mob)) {
                 m.mobs.add(mob.getUUID());
@@ -534,6 +546,7 @@ public final class CoopManager {
 
     private static void loseLife(GameSession s, Match m, ServerPlayer victim) {
         m.lives--;
+        CoopContracts.onLifeLost(s, m);
         if (m.lives <= 0) {
             say(s, Component.literal(victim.getName().getString() + " est tombe. Plus aucune vie !")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
@@ -881,6 +894,9 @@ public final class CoopManager {
         SurvieLobby.addCoins(killer.getUUID(), Math.max(1, (int) Math.round(m.diff.reward)));
         Quests.event(killer, Quests.Trigger.COOP_KILLS, 1);
         CoopBonuses.onKill(m, killer);
+        if (event.getEntity() instanceof Mob mob) {
+            CoopContracts.onMobDeath(s, m, mob, players(s));
+        }
     }
 
     @SubscribeEvent

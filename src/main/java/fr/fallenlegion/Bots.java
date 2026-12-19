@@ -592,7 +592,7 @@ public final class Bots {
     /** Avant codmatchmaking (NORMAL) : note le kill d'un bot pour reduire l'XP qu'il va donner. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeathEarly(LivingDeathEvent e) {
-        if (e.getEntity() instanceof BotEntity && e.getSource().getEntity() instanceof ServerPlayer p) {
+        if (e.getEntity() instanceof BotEntity && !Parcours.isTarget(e.getEntity()) && e.getSource().getEntity() instanceof ServerPlayer p) {
             synchronized (PENDING_XP) {
                 PENDING_XP.merge(p.getUUID(), 1, Integer::sum);
             }
@@ -606,6 +606,9 @@ public final class Bots {
         }
         Entity killer = e.getSource().getEntity();
         if (e.getEntity() instanceof BotEntity bot) {
+            if (Parcours.isTarget(bot)) {
+                return;
+            }
             LIVE.remove(bot.getUUID());
             GameSession s = sessionOf(bot);
             if (killer instanceof ServerPlayer p) {
@@ -692,7 +695,8 @@ public final class Bots {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
-        if (!e.getLevel().isClientSide() && e.getEntity() instanceof BotEntity && !LIVE.contains(e.getEntity().getUUID())) {
+        if (!e.getLevel().isClientSide() && e.getEntity() instanceof BotEntity && !LIVE.contains(e.getEntity().getUUID())
+                && !Parcours.isTarget(e.getEntity())) {
             e.setCanceled(true);
         }
     }

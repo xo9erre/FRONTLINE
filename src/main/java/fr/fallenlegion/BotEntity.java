@@ -32,6 +32,8 @@ public class BotEntity extends PathfinderMob {
     int thinkTicks;
     Vec3 goal;
     int drawRetry;
+    /** Fantome du parcours : traverse par les balles. */
+    boolean ghost;
 
     public BotEntity(EntityType<? extends BotEntity> type, Level level) {
         super(type, level);
@@ -56,6 +58,21 @@ public class BotEntity extends PathfinderMob {
     protected void customServerAiStep() {
         super.customServerAiStep();
         Bots.think(this);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !ghost && super.isPickable();
+    }
+
+    @Override
+    public boolean canBeCollidedWith() {
+        return !ghost && super.canBeCollidedWith();
+    }
+
+    @Override
+    public boolean isPushable() {
+        return !ghost && !isNoAi() && super.isPushable();
     }
 
     @Override
