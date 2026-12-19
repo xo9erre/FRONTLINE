@@ -1,0 +1,41 @@
+package fr.fallenlegion.mixin;
+
+import com.codmatchmaking.progression.ProgressionManager;
+import fr.fallenlegion.CoopManager;
+import net.minecraft.server.level.ServerPlayer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * XP de kill reduite pour les monstres de la Survie (pourcentage de BrConfig.coopKillXpPercent).
+ * codmatchmaking donne l'XP de kill pour toute entite tuee en partie (arme TaCZ ou non) : quand le kill
+ * vient d'un monstre de Survie, CoopManager l'a note juste avant et on reduit le montant ajoute et affiche.
+ */
+@Mixin(value = ProgressionManager.class, remap = false)
+public abstract class ProgressionManagerMixin {
+
+    @Inject(method = "awardKillXp", at = @At("HEAD"))
+    private void frontline$coopHead(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
+        CoopManager.beginKillXp(player);
+    }
+
+    @Inject(method = "awardKillXp", at = @At("RETURN"))
+    private void frontline$coopReturn(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
+        CoopManager.endKillXp();
+    }
+
+    @ModifyArg(method = "awardKillXp", at = @At(value = "INVOKE",
+            target = "Lcom/codmatchmaking/progression/PlayerProgression;addXp(I)Z"), index = 0)
+    private int frontline$coopXp(int xp) {
+        return CoopManager.scaleKillXp(xp);
+    }
+
+    @ModifyArg(method = "awardKillXp", at = @At(value = "INVOKE",
+            target = "Lcom/codmatchmaking/network/server/S2CXpGainPacket;<init>(IZZI)V"), index = 0, require = 0)
+    private int frontline$coopXpShown(int xp) {
+        return CoopManager.scaleKillXp(xp);
+    }
+}

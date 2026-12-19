@@ -627,6 +627,62 @@ public final class CoopManager {
         FallenLegion.LOGGER.info("[FallenLegion] Survie : {} caisse(s) orpheline(s) retiree(s)", n);
     }
 
+    // ------------------------------------------------------------------ XP de kill
+
+    /** Kills de monstres de Survie en attente d'XP (joueur -> nombre), vide a chaque fin de tick. */
+    private static final Map<UUID, Integer> PENDING_XP = new HashMap<>();
+    private static boolean scaling;
+
+    /** Debut de ProgressionManager.awardKillXp : reduit l'XP si ce kill est un monstre de Survie. */
+    public static void beginKillXp(ServerPlayer p) {
+        Integer n = PENDING_XP.get(p.getUUID());
+        scaling = n != null && n > 0;
+        if (scaling) {
+            if (n == 1) {
+                PENDING_XP.remove(p.getUUID());
+            } else {
+                PENDING_XP.put(p.getUUID(), n - 1);
+            }
+        }
+    }
+
+    public static void endKillXp() {
+        scaling = false;
+    }
+
+    public static int scaleKillXp(int xp) {
+        if (!scaling) {
+            return xp;
+        }
+        int pct = Math.max(0, Math.min(100, BrConfig.get().coopKillXpPercent));
+        return Math.max(pct > 0 ? 1 : 0, Math.round(xp * pct / 100f));
+    }
+
+    /** Fin de tick : les kills sans XP codmatchmaking (couteau) recoivent l'XP de kill reduite. */
+    @SubscribeEvent
+    public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || PENDING_XP.isEmpty()) {
+            return;
+        }
+        Map<UUID, Integer> left = new HashMap<>(PENDING_XP);
+        PENDING_XP.clear();
+        for (Map.Entry<UUID, Integer> en : left.entrySet()) {
+            ServerPlayer p = online(en.getKey());
+            if (p == null) {
+                continue;
+            }
+            for (int i = 0; i < en.getValue(); i++) {
+                PENDING_XP.put(p.getUUID(), 1);
+                try {
+                    com.codmatchmaking.progression.ProgressionManager.getInstance().awardKillXp(p, false);
+                } catch (Throwable t) {
+                    FallenLegion.LOGGER.warn("[FallenLegion] Survie : XP de kill : {}", String.valueOf(t));
+                }
+                PENDING_XP.remove(p.getUUID());
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ evenements
 
     private static Match matchOf(ServerPlayer p) {
@@ -675,6 +731,9 @@ public final class CoopManager {
         }
         acc(s).frontline$getPlayerKills().merge(killer.getUUID(), 1, Integer::sum);
         acc(s).frontline$syncScoreboardToAll();
+        // XP de kill reduite : consommee par codmatchmaking (kill a l'arme TaCZ, juste apres dans le meme tick)
+        // ou donnee en fin de tick (kill au couteau, que codmatchmaking ne traite plus pour ces monstres).
+        PENDING_XP.merge(killer.getUUID(), 1, Integer::sum);
         Quests.event(killer, Quests.Trigger.COOP_KILLS, 1);
     }
 
