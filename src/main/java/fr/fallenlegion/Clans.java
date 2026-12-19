@@ -44,6 +44,11 @@ public final class Clans {
         public int wins;
         public int kills;
         public long created;
+        /** Objectifs de la semaine (voir ClanWeekly) : semaine en cours, progression, contribution, objectifs atteints. */
+        public String week = "";
+        public Map<String, Integer> weekly = new HashMap<>();
+        public Map<String, Integer> contrib = new HashMap<>();
+        public List<String> done = new ArrayList<>();
     }
 
     public static class Data {
@@ -51,6 +56,8 @@ public final class Clans {
         public Map<String, Clan> clans = new LinkedHashMap<>();
         /** uuid -> nom connu (pour les membres hors ligne). */
         public Map<String, String> names = new HashMap<>();
+        /** uuid -> recompenses d'objectifs de clan pas encore remises (joueur hors ligne). */
+        public Map<String, List<String>> owed = new HashMap<>();
     }
 
     private static Data data;
@@ -58,7 +65,7 @@ public final class Clans {
     /** invite (uuid) -> invitations en attente (plusieurs clans possibles). */
     private static final Map<UUID, List<Invite>> INVITES = new HashMap<>();
 
-    private static synchronized Data data() {
+    static synchronized Data data() {
         if (data == null) {
             data = Json.load("clans-data.json", Data.class, Data::new);
             if (data.clans == null) {
@@ -67,8 +74,15 @@ public final class Clans {
             if (data.names == null) {
                 data.names = new HashMap<>();
             }
+            if (data.owed == null) {
+                data.owed = new HashMap<>();
+            }
         }
         return data;
+    }
+
+    static synchronized void markDirty() {
+        dirty = true;
     }
 
     public static synchronized Clan of(UUID id) {
@@ -91,6 +105,7 @@ public final class Clans {
 
     /** Appele par Challenges.progress. */
     public static void onProgress(ServerPlayer p, Challenges.Type type, int amount) {
+        ClanWeekly.onProgress(p, type, amount);
         if (type != Challenges.Type.WINS && type != Challenges.Type.KILLS) {
             return;
         }
@@ -206,10 +221,12 @@ public final class Clans {
                 s.rank = rk.indexOf(c) + 1;
                 s.wins = c.wins;
                 s.kills = c.kills;
+                ClanWeekly.ensureWeek(c);
                 for (String m : c.members) {
                     boolean online = server != null && server.getPlayerList().getPlayer(UUID.fromString(m)) != null;
-                    s.members.add(new S2CClan.Member(name(m), online, m.equals(c.leader)));
+                    s.members.add(new S2CClan.Member(name(m), online, m.equals(c.leader), c.contrib.getOrDefault(m, 0)));
                 }
+                ClanWeekly.fill(s, c);
             } else {
                 List<Invite> l = INVITES.get(p.getUUID());
                 if (l != null) {
@@ -504,6 +521,9 @@ public final class Clans {
                 data().names.put(k, e.getEntity().getGameProfile().getName());
                 dirty = true;
             }
+        }
+        if (e.getEntity() instanceof ServerPlayer sp) {
+            ClanWeekly.payOwed(sp);
         }
     }
 

@@ -180,7 +180,7 @@ public final class Challenges {
         return "D" + today();
     }
 
-    private static String weekKey() {
+    static String weekKey() {
         LocalDate d = today();
         return "W" + d.get(IsoFields.WEEK_BASED_YEAR) + "-" + d.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
     }
