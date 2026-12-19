@@ -83,6 +83,8 @@ public final class CoopManager {
         net.minecraft.world.phys.Vec3 zone;
         int zoneTicks;
         int livesLost;
+        /** Joueurs qui ont accepte le contrat propose. */
+        final Set<UUID> contractAccepted = new HashSet<>();
         int wave;
         int toSpawn;
         /** Ravageurs restant a faire apparaitre (vagues boss). */
@@ -291,6 +293,9 @@ public final class CoopManager {
         CoopContracts.tick(s, m, level, players);
         if (m.toSpawn <= 0 && m.mobs.isEmpty()) {
             CoopContracts.onWaveCleared(s, m, players);
+            if (m.over) {
+                return;
+            }
             waveCleared(s, m, players);
         }
     }
@@ -318,6 +323,19 @@ public final class CoopManager {
         CoopContracts.onWaveStart(s, m, players);
     }
 
+    /** Contrat rate : une vie d'equipe en moins, fin de partie a zero. */
+    static void contractPenalty(GameSession s, Match m) {
+        if (m.over) {
+            return;
+        }
+        m.lives = Math.max(0, m.lives - 1);
+        if (m.lives <= 0) {
+            say(s, Component.literal("Contrat raté : plus aucune vie !").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            m.over = true;
+            acc(s).frontline$endMatch();
+        }
+    }
+
     private static void waveCleared(GameSession s, Match m, List<ServerPlayer> players) {
         int xp = (int) Math.round((40 + m.wave * 15) * m.diff.reward);
         int coins = (int) Math.round((5 + 2 * m.wave) * m.diff.reward);
@@ -339,6 +357,7 @@ public final class CoopManager {
             m.breakTicks = CoopBonuses.CHOICE_TICKS;
             CoopBonuses.offer(s, m.bonuses, players);
         }
+        CoopContracts.offer(s, m, players);
     }
 
     private static void spawnBatch(GameSession s, Match m, ServerLevel playerLevel, List<ServerPlayer> players) {
@@ -546,7 +565,12 @@ public final class CoopManager {
 
     private static void loseLife(GameSession s, Match m, ServerPlayer victim) {
         m.lives--;
-        CoopContracts.onLifeLost(s, m);
+        if (m.lives > 0) {
+            CoopContracts.onLifeLost(s, m);
+        }
+        if (m.over) {
+            return;
+        }
         if (m.lives <= 0) {
             say(s, Component.literal(victim.getName().getString() + " est tombe. Plus aucune vie !")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));

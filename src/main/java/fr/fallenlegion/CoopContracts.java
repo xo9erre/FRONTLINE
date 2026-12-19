@@ -1,8 +1,16 @@
 package fr.fallenlegion;
 
+import com.codmatchmaking.game.GameManager;
 import com.codmatchmaking.game.GameSession;
 import com.codmatchmaking.map.SpawnPoint;
+import com.mojang.brigadier.CommandDispatcher;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
@@ -21,7 +29,10 @@ import org.joml.Vector3f;
  *  - ELITE : un monstre renforce, visible a travers les murs, a tuer dans les 60 s ;
  *  - ZONE : tenir une zone (au moins un joueur dedans) 30 s au total pendant la vague ;
  *  - INTACT : finir la vague sans que l'equipe perde de vie.
- * Prime : argent Survie et XP pour chaque joueur, multipliees par la difficulte.
+ * Le contrat est propose pendant la pause qui precede la vague : chaque joueur l'accepte pour lui
+ * (/contrat accepter, jusqu'a 10 s apres le debut de la vague). Seuls ceux qui ont accepte touchent
+ * la prime (argent Survie et XP, multipliees par la difficulte) ; un contrat rate coute une vie
+ * d'equipe. Personne n'accepte : pas de contrat.
  */
 final class CoopContracts {
     private CoopContracts() {
@@ -47,15 +58,14 @@ final class CoopContracts {
     private static final double ZONE_RADIUS = 4.0;
     private static final int COINS = 25;
     private static final int XP = 150;
+    /** Fenetre d'acceptation apres le debut de la vague. */
+    private static final int LATE_TICKS = 20 * 10;
 
-    static void onWaveStart(GameSession s, CoopManager.Match m, List<ServerPlayer> players) {
-        m.contract = null;
-        m.contractState = 0;
-        m.elite = null;
-        m.livesLost = 0;
-        m.zoneTicks = 0;
-        m.zone = null;
-        if (m.wave < 2 || m.wave % EVERY != 0 || players.isEmpty()) {
+    /** Fin de vague : propose le contrat de la vague suivante si elle en porte un. */
+    static void offer(GameSession s, CoopManager.Match m, List<ServerPlayer> players) {
+        reset(m);
+        int next = m.wave + 1;
+        if (next < 2 || next % EVERY != 0 || players.isEmpty()) {
             return;
         }
         Type[] all = Type.values();
@@ -70,9 +80,80 @@ final class CoopContracts {
             }
         }
         m.contract = t;
-        CoopManager.say(s, Component.literal("CONTRAT : " + t.label).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)
-                .append(Component.literal(" · " + t.goal + ". Prime : " + coins(m) + " $ et " + xp(m) + " XP chacun.")
-                        .withStyle(ChatFormatting.GRAY)));
+        Component msg = Component.literal("CONTRAT (vague " + next + ") : " + t.label).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)
+                .append(Component.literal(" · " + t.goal + ". Prime : " + coins(m) + " $ et " + xp(m)
+                        + " XP pour ceux qui acceptent. Échec : -1 vie d'équipe. ").withStyle(ChatFormatting.GRAY))
+                .append(Component.literal("[ACCEPTER]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true)
+                        .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/contrat accepter"))
+                        .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Accepter le contrat")))));
+        for (ServerPlayer p : players) {
+            p.sendSystemMessage(msg);
+        }
+    }
+
+    private static void reset(CoopManager.Match m) {
+        m.contract = null;
+        m.contractState = 0;
+        m.contractAccepted.clear();
+        m.elite = null;
+        m.livesLost = 0;
+        m.zoneTicks = 0;
+        m.zone = null;
+    }
+
+    /** Debut de vague : le contrat propose demarre (les retardataires ont encore 10 s). */
+    static void onWaveStart(GameSession s, CoopManager.Match m, List<ServerPlayer> players) {
+        m.livesLost = 0;
+        m.zoneTicks = 0;
+        if (m.contract == null) {
+            return;
+        }
+        if (m.contractAccepted.isEmpty()) {
+            CoopManager.say(s, Component.literal("Contrat en attente : " + m.contract.label + ", encore 10 s pour accepter.")
+                    .withStyle(ChatFormatting.DARK_AQUA));
+        } else {
+            CoopManager.say(s, Component.literal("CONTRAT EN COURS : " + m.contract.label + " · " + names(m)).withStyle(ChatFormatting.AQUA));
+        }
+    }
+
+    private static boolean engaged(CoopManager.Match m) {
+        return m.contract != null && m.contractState == 0 && !m.contractAccepted.isEmpty();
+    }
+
+    private static String names(CoopManager.Match m) {
+        List<String> out = new ArrayList<>();
+        for (UUID id : m.contractAccepted) {
+            ServerPlayer p = CoopManager.onlinePlayer(id);
+            if (p != null) {
+                out.add(p.getName().getString());
+            }
+        }
+        return String.join(", ", out);
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("contrat").then(Commands.literal("accepter").executes(c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            GameSession s = GameManager.getInstance().getSessionForPlayer(p.getUUID());
+            CoopManager.Match m = CoopManager.match(s);
+            if (m == null || m.over || m.contract == null || m.contractState != 0) {
+                p.sendSystemMessage(Component.literal("Aucun contrat à accepter.").withStyle(ChatFormatting.RED));
+                return 0;
+            }
+            boolean running = m.toSpawn > 0 || !m.mobs.isEmpty() || m.waveTicks > 0;
+            boolean contractWave = m.wave % EVERY == 0 && running;
+            if (contractWave && m.waveTicks > LATE_TICKS) {
+                p.sendSystemMessage(Component.literal("Trop tard, la vague a commencé.").withStyle(ChatFormatting.RED));
+                return 0;
+            }
+            if (!m.contractAccepted.add(p.getUUID())) {
+                p.sendSystemMessage(Component.literal("Contrat déjà accepté.").withStyle(ChatFormatting.GRAY));
+                return 0;
+            }
+            CoopManager.say(s, Component.literal(p.getName().getString()).withStyle(ChatFormatting.AQUA)
+                    .append(Component.literal(" accepte le contrat " + m.contract.label + ".").withStyle(ChatFormatting.GRAY)));
+            return 1;
+        })));
     }
 
     private static int coins(CoopManager.Match m) {
@@ -85,7 +166,7 @@ final class CoopContracts {
 
     /** Premier monstre d'une vague a contrat ELITE : il devient l'elite. */
     static void onMobSpawned(CoopManager.Match m, Mob mob) {
-        if (m.contract != Type.ELITE || m.elite != null || m.contractState != 0
+        if (m.contract != Type.ELITE || m.elite != null || !engaged(m)
                 || mob.getType() == net.minecraft.world.entity.EntityType.RAVAGER) {
             return;
         }
@@ -106,14 +187,14 @@ final class CoopContracts {
     }
 
     static void onMobDeath(GameSession s, CoopManager.Match m, Mob mob, List<ServerPlayer> players) {
-        if (m.contract == Type.ELITE && m.contractState == 0 && mob.getUUID().equals(m.elite)) {
+        if (m.contract == Type.ELITE && engaged(m) && mob.getUUID().equals(m.elite)) {
             succeed(s, m, players);
         }
     }
 
     static void onLifeLost(GameSession s, CoopManager.Match m) {
         m.livesLost++;
-        if (m.contract == Type.INTACT && m.contractState == 0) {
+        if (m.contract == Type.INTACT && engaged(m)) {
             fail(s, m, "une vie perdue");
         }
     }
@@ -121,6 +202,13 @@ final class CoopContracts {
     /** Chaque tick de vague. */
     static void tick(GameSession s, CoopManager.Match m, ServerLevel level, List<ServerPlayer> players) {
         if (m.contract == null || m.contractState != 0) {
+            return;
+        }
+        if (m.contractAccepted.isEmpty()) {
+            if (m.waveTicks > LATE_TICKS) {
+                CoopManager.say(s, Component.literal("Personne n'a accepté le contrat, il est annulé.").withStyle(ChatFormatting.DARK_GRAY));
+                m.contract = null;
+            }
             return;
         }
         if (m.contract == Type.ELITE && m.elite != null && m.waveTicks > m.eliteDeadline) {
@@ -152,7 +240,7 @@ final class CoopContracts {
 
     /** Fin de vague : INTACT reussi s'il n'y a pas eu de mort, les autres contrats en cours echouent. */
     static void onWaveCleared(GameSession s, CoopManager.Match m, List<ServerPlayer> players) {
-        if (m.contract == null || m.contractState != 0) {
+        if (!engaged(m)) {
             return;
         }
         if (m.contract == Type.INTACT && m.livesLost == 0) {
@@ -166,6 +254,9 @@ final class CoopContracts {
     static String bar(CoopManager.Match m) {
         if (m.contract == null) {
             return "";
+        }
+        if (m.contractAccepted.isEmpty() && m.contractState == 0) {
+            return " · contrat à accepter";
         }
         if (m.contractState == 1) {
             return " · contrat réussi";
@@ -185,15 +276,18 @@ final class CoopContracts {
         int c = coins(m);
         int x = xp(m);
         for (ServerPlayer p : players) {
-            SurvieLobby.addCoins(p.getUUID(), c);
-            Grants.xp(p, x);
+            if (m.contractAccepted.contains(p.getUUID())) {
+                SurvieLobby.addCoins(p.getUUID(), c);
+                Grants.xp(p, x);
+            }
         }
-        CoopManager.say(s, Component.literal("CONTRAT RÉUSSI : " + m.contract.label + " · +" + c + " $, +" + x + " XP")
+        CoopManager.say(s, Component.literal("CONTRAT RÉUSSI : " + m.contract.label + " · +" + c + " $, +" + x + " XP pour " + names(m))
                 .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
     }
 
     private static void fail(GameSession s, CoopManager.Match m, String why) {
         m.contractState = 2;
-        CoopManager.say(s, Component.literal("Contrat raté : " + m.contract.label + " (" + why + ")").withStyle(ChatFormatting.RED));
+        CoopManager.say(s, Component.literal("Contrat raté : " + m.contract.label + " (" + why + ") · -1 vie d'équipe").withStyle(ChatFormatting.RED));
+        CoopManager.contractPenalty(s, m);
     }
 }
