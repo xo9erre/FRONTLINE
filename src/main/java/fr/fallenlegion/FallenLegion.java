@@ -19,6 +19,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(StatsEvents.class);
         MinecraftForge.EVENT_BUS.register(InfectedManager.class);
         MinecraftForge.EVENT_BUS.register(CoopManager.class);
+        MinecraftForge.EVENT_BUS.register(CoopBonuses.class);
         MinecraftForge.EVENT_BUS.register(TabRanks.class);
         MinecraftForge.EVENT_BUS.register(SeasonPass.class);
         MinecraftForge.EVENT_BUS.register(Clans.class);

@@ -84,6 +84,20 @@ public final class CoopManager {
         final List<Crate> crates = new ArrayList<>();
         /** Inventaire au moment de la mort : rendu a la reapparition. */
         final Map<UUID, List<ItemStack>> saved = new HashMap<>();
+        /** Bonus choisis toutes les 3 vagues. */
+        final CoopBonuses.State bonuses = new CoopBonuses.State();
+    }
+
+    static Match match(GameSession s) {
+        return s == null ? null : MATCHES.get(s);
+    }
+
+    static Match matchOfPlayer(ServerPlayer p) {
+        return matchOf(p);
+    }
+
+    static ServerPlayer onlinePlayer(UUID id) {
+        return online(id);
     }
 
     record Crate(ResourceKey<Level> dim, BlockPos pos) {
@@ -152,7 +166,7 @@ public final class CoopManager {
         return out;
     }
 
-    private static void say(GameSession s, Component c) {
+    static void say(GameSession s, Component c) {
         acc(s).frontline$broadcastMessage(c);
     }
 
@@ -195,6 +209,18 @@ public final class CoopManager {
         m.ticks++;
         if (m.ticks % 20 == 0) {
             keepClock(s);
+            CoopBonuses.tick(m, players(s));
+            // Joueur parti en cours de partie : il ne garde pas ses bonus au lobby.
+            for (UUID id : new ArrayList<>(m.bonuses.owned.keySet())) {
+                if (!s.getPlayerUUIDs().contains(id)) {
+                    m.bonuses.owned.remove(id);
+                    m.bonuses.offers.remove(id);
+                    ServerPlayer gone = online(id);
+                    if (gone != null) {
+                        CoopBonuses.clear(gone);
+                    }
+                }
+            }
         }
         if (m.ticks % 10 == 0) {
             crateParticles(m);
@@ -247,6 +273,7 @@ public final class CoopManager {
     }
 
     private static void startWave(GameSession s, Match m, List<ServerPlayer> players) {
+        CoopBonuses.autoPick(s, m);
         m.wave++;
         m.waveTicks = 0;
         m.toSpawn = 4 + m.wave * 2 + players.size() * 2;
@@ -269,6 +296,10 @@ public final class CoopManager {
                 .withStyle(ChatFormatting.GREEN));
         m.breakTicks = BREAK_TICKS;
         placeCrates(s, m);
+        if (m.wave % CoopBonuses.EVERY == 0) {
+            m.breakTicks = CoopBonuses.CHOICE_TICKS;
+            CoopBonuses.offer(s, m.bonuses, players);
+        }
     }
 
     private static void spawnBatch(GameSession s, Match m, ServerLevel playerLevel, List<ServerPlayer> players) {
@@ -480,6 +511,9 @@ public final class CoopManager {
         m.mobs.clear();
         removeCrates(m);
         m.saved.clear();
+        for (ServerPlayer p : players) {
+            CoopBonuses.clear(p);
+        }
     }
 
     // ------------------------------------------------------------------ equipement et caisses
@@ -507,6 +541,8 @@ public final class CoopManager {
         if (m == null || s.getState() != MatchState.PLAYING) {
             return;
         }
+        CoopBonuses.apply(m, p);
+        p.setHealth(p.getMaxHealth());
         List<ItemStack> items = m.saved.remove(p.getUUID());
         if (items == null) {
             kit(p);
@@ -542,16 +578,35 @@ public final class CoopManager {
                     continue;
                 }
             }
-            level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
-            if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container ct) {
-                BrChests.fillOne(ct, level.random);
-            }
-            m.crates.add(new Crate(level.dimension(), pos));
+            placeCrate(m, level, pos);
         }
         saveCrates();
         if (!m.crates.isEmpty()) {
             say(s, Component.literal(m.crates.size() + " caisse(s) de ravitaillement posee(s) sur la carte.").withStyle(ChatFormatting.YELLOW));
         }
+    }
+
+    private static void placeCrate(Match m, ServerLevel level, BlockPos pos) {
+        level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container ct) {
+            BrChests.fillOne(ct, level.random);
+        }
+        m.crates.add(new Crate(level.dimension(), pos));
+    }
+
+    /** Bonus Largage perso : une caisse sur une case libre a cote du joueur. */
+    static void personalCrate(GameSession s, Match m, ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        for (BlockPos pos : List.of(at.north(), at.south(), at.east(), at.west(), at.north().east(), at.south().west(), at)) {
+            if (level.getBlockState(pos).isAir() && !level.getBlockState(pos.below()).isAir()) {
+                placeCrate(m, level, pos);
+                saveCrates();
+                return;
+            }
+        }
+        Chat.send(p, Chat.Tag.SURVIE, "Pas de place pour la caisse ici : elle tombera à la prochaine vague.");
+        m.bonuses.owned.get(p.getUUID()).merge(CoopBonuses.Bonus.LARGAGE, -1, Integer::sum);
     }
 
     private static void removeCrates(Match m) {
@@ -735,6 +790,7 @@ public final class CoopManager {
         // ou donnee en fin de tick (kill au couteau, que codmatchmaking ne traite plus pour ces monstres).
         PENDING_XP.merge(killer.getUUID(), 1, Integer::sum);
         Quests.event(killer, Quests.Trigger.COOP_KILLS, 1);
+        CoopBonuses.onKill(m, killer);
     }
 
     @SubscribeEvent
