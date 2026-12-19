@@ -61,6 +61,8 @@ public class BrConfig {
     public double coopZombieSpeed = 1.3;
     /** Degats ajoutes a tous les monstres (le serveur est en facile), +0.5 par vague en plus. */
     public double coopDamageBonus = 2.0;
+    /** XP de kill codmatchmaking donnee pour un monstre, en % de l'XP d'un kill de joueur. */
+    public int coopKillXpPercent = 20;
 
     // ---------------------------------------------------------------- ranked
     public int rankedKillPoints = 10;

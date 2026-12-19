@@ -13,7 +13,8 @@
     "WeaponDefinitionMixin",
     "AttachmentDefinitionMixin",
     "MapInfoMixin",
-    "DroneCrashMixin"
+    "DroneCrashMixin",
+    "ProgressionManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
