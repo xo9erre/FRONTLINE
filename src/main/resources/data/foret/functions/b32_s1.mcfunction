@@ -1,0 +1,20 @@
+fill 6055 75 6050 6059 75 6050 minecraft:oak_log[axis=x]
+setblock 6059 76 6050 minecraft:moss_carpet
+setblock 6054 76 6072 minecraft:oak_leaves[persistent=true]
+setblock 6055 76 6072 minecraft:chest[facing=north]
+setblock 6056 76 6072 minecraft:oak_leaves[persistent=true]
+setblock 6055 76 6073 minecraft:oak_leaves[persistent=true]
+setblock 6075 77 6051 minecraft:oak_log[axis=z]
+setblock 6075 77 6052 minecraft:oak_log[axis=z]
+setblock 6075 77 6053 minecraft:oak_log[axis=z]
+setblock 6075 77 6054 minecraft:oak_log[axis=z]
+setblock 6075 77 6055 minecraft:oak_log[axis=z]
+setblock 6075 77 6056 minecraft:oak_log[axis=z]
+setblock 6075 77 6057 minecraft:oak_log[axis=z]
+setblock 6075 78 6052 minecraft:moss_carpet
+setblock 6075 78 6055 minecraft:moss_carpet
+setblock 6093 78 6089 minecraft:oak_log[axis=z]
+setblock 6093 78 6090 minecraft:oak_log[axis=z]
+setblock 6093 78 6091 minecraft:oak_log[axis=z]
+setblock 6093 78 6092 minecraft:oak_log[axis=z]
+setblock 6093 79 6090 minecraft:moss_carpet
