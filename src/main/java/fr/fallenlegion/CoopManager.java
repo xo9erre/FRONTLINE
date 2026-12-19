@@ -75,6 +75,8 @@ public final class CoopManager {
         final Set<UUID> mobs = new HashSet<>();
         int wave;
         int toSpawn;
+        /** Ravageurs restant a faire apparaitre (vagues boss). */
+        int bosses;
         int lives;
         int breakTicks = 20 * 5;
         int waveTicks;
@@ -277,8 +279,21 @@ public final class CoopManager {
         m.wave++;
         m.waveTicks = 0;
         m.toSpawn = 4 + m.wave * 2 + players.size() * 2;
-        String extra = m.wave == 3 ? " Les araignees arrivent." : m.wave == 5 ? " Attention : tireurs en approche." : "";
-        say(s, Component.literal("VAGUE " + m.wave + extra).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        m.bosses = bossCount(m.wave, players.size());
+        m.toSpawn += m.bosses;
+        say(s, Component.literal("VAGUE " + m.wave).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        List<String> fresh = new ArrayList<>();
+        for (Kind k : KINDS) {
+            if (k.from() == m.wave) {
+                fresh.add(k.label());
+            }
+        }
+        if (!fresh.isEmpty()) {
+            say(s, Component.literal("Nouveaux ennemis : " + String.join(", ", fresh)).withStyle(ChatFormatting.GOLD));
+        }
+        if (m.bosses > 0) {
+            say(s, Component.literal("BOSS : " + m.bosses + " ravageur(s) !").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+        }
     }
 
     private static void waveCleared(GameSession s, Match m, List<ServerPlayer> players) {
@@ -314,7 +329,11 @@ public final class CoopManager {
         for (int i = 0; i < n; i++) {
             SpawnPoint sp = farSpawn(spawns, players, playerLevel);
             ServerLevel level = levelOf(sp, playerLevel);
-            Mob mob = createMob(level, m.wave);
+            boolean boss = m.bosses > 0;
+            Mob mob = boss ? EntityType.RAVAGER.create(level) : createMob(level, m.wave);
+            if (boss) {
+                m.bosses--;
+            }
             if (mob == null) {
                 m.toSpawn--;
                 continue;
@@ -324,8 +343,16 @@ public final class CoopManager {
             mob.moveTo(sp.getX() + ox, sp.getY(), sp.getZ() + oz, level.random.nextFloat() * 360f, 0f);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(sp.getX(), sp.getY(), sp.getZ())),
                     MobSpawnType.EVENT, null, null);
+            // Pas de montures ni de cavaliers generes par finalizeSpawn (jockeys) : ils ne seraient pas suivis.
+            mob.getPassengers().forEach(Entity::discard);
+            if (mob.getVehicle() != null) {
+                mob.getVehicle().discard();
+            }
             equip(mob, m.wave);
             scale(mob, m.wave);
+            if (boss) {
+                mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 60 * 30, 0, false, false));
+            }
             mob.addTag(MOB_TAG);
             mob.setPersistenceRequired();
             MOBS.add(mob.getUUID());
@@ -366,38 +393,76 @@ public final class CoopManager {
         return best;
     }
 
-    private static Mob createMob(Level level, int wave) {
-        int r = level.random.nextInt(100);
-        EntityType<? extends Mob> type;
-        if (wave >= 5 && r < 30) {
-            type = r < 18 ? EntityType.SKELETON : EntityType.PILLAGER;
-        } else if (wave >= 3 && r < 50) {
-            type = EntityType.SPIDER;
-        } else {
-            type = level.random.nextInt(4) == 0 ? EntityType.HUSK : EntityType.ZOMBIE;
+    /** Type de monstre, vague d'apparition, poids, nom annonce. Le zombie (vague 1) a un poids degressif. */
+    private record Kind(EntityType<? extends Mob> type, int from, int weight, String label) {
+    }
+
+    private static final List<Kind> KINDS = List.of(
+            new Kind(EntityType.ZOMBIE, 1, 0, "Zombies"),
+            new Kind(EntityType.HUSK, 3, 14, "Zombies du desert"),
+            new Kind(EntityType.SPIDER, 4, 12, "Araignees"),
+            new Kind(EntityType.SKELETON, 5, 10, "Squelettes"),
+            new Kind(EntityType.ZOMBIE_VILLAGER, 6, 8, "Villageois zombies"),
+            new Kind(EntityType.CAVE_SPIDER, 6, 5, "Araignees venimeuses"),
+            new Kind(EntityType.PILLAGER, 7, 8, "Pillards"),
+            new Kind(EntityType.STRAY, 8, 8, "Vagabonds"),
+            new Kind(EntityType.VINDICATOR, 9, 7, "Vindicateurs"),
+            new Kind(EntityType.WITCH, 11, 4, "Sorcieres"),
+            new Kind(EntityType.PHANTOM, 12, 5, "Phantoms"),
+            new Kind(EntityType.VEX, 13, 4, "Vex"),
+            new Kind(EntityType.EVOKER, 15, 2, "Evocateurs"));
+
+    /** Ravageurs : vague 10 puis toutes les 5 vagues. */
+    private static int bossCount(int wave, int players) {
+        if (wave < 10 || wave % 5 != 0) {
+            return 0;
         }
-        return type.create(level);
+        return Math.max(1, players / 2) + (wave - 10) / 10;
+    }
+
+    private static Mob createMob(Level level, int wave) {
+        int total = 0;
+        int[] w = new int[KINDS.size()];
+        for (int i = 0; i < w.length; i++) {
+            Kind k = KINDS.get(i);
+            if (wave >= k.from()) {
+                w[i] = k.type() == EntityType.ZOMBIE ? Math.max(15, 60 - 3 * wave) : k.weight();
+                total += w[i];
+            }
+        }
+        int r = level.random.nextInt(total);
+        for (int i = 0; i < w.length; i++) {
+            r -= w[i];
+            if (r < 0) {
+                return KINDS.get(i).type().create(level);
+            }
+        }
+        return EntityType.ZOMBIE.create(level);
     }
 
     private static void equip(Mob mob, int wave) {
-        // Un casque empeche les morts-vivants de bruler au soleil.
-        ItemStack helmet = new ItemStack(wave >= 12 ? Items.IRON_HELMET : wave >= 6 ? Items.CHAINMAIL_HELMET : Items.LEATHER_HELMET);
-        mob.setItemSlot(EquipmentSlot.HEAD, helmet);
-        if (wave >= 8) {
-            mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(wave >= 14 ? Items.IRON_CHESTPLATE : Items.CHAINMAIL_CHESTPLATE));
+        // Armure pour les morts-vivants humanoides uniquement (les autres n'ont pas de modele d'armure).
+        boolean undead = mob instanceof net.minecraft.world.entity.monster.Zombie
+                || mob instanceof net.minecraft.world.entity.monster.AbstractSkeleton;
+        if (undead) {
+            ItemStack helmet = new ItemStack(wave >= 12 ? Items.IRON_HELMET : wave >= 6 ? Items.CHAINMAIL_HELMET : Items.LEATHER_HELMET);
+            mob.setItemSlot(EquipmentSlot.HEAD, helmet);
+            if (wave >= 8) {
+                mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(wave >= 14 ? Items.IRON_CHESTPLATE : Items.CHAINMAIL_CHESTPLATE));
+            }
+            mob.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+            mob.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
         }
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             mob.setDropChance(slot, 0f);
         }
-        if (mob.getType() == EntityType.ZOMBIE || mob.getType() == EntityType.HUSK) {
+        if (mob instanceof net.minecraft.world.entity.monster.Zombie) {
             // Pas de bebes zombies : trop durs a toucher avec les armes TaCZ.
             if (mob instanceof net.minecraft.world.entity.monster.Zombie z) {
                 z.setBaby(false);
             }
             mob.setItemSlot(EquipmentSlot.MAINHAND, wave >= 10 ? new ItemStack(Items.IRON_SWORD) : ItemStack.EMPTY);
         }
-        mob.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
-        mob.setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
         mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
     }
 
@@ -419,7 +484,7 @@ public final class CoopManager {
         }
         AttributeInstance speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) {
-            boolean zombie = mob.getType() == EntityType.ZOMBIE || mob.getType() == EntityType.HUSK;
+            boolean zombie = mob instanceof net.minecraft.world.entity.monster.Zombie;
             double k = zombie ? BrConfig.get().coopZombieSpeed + 0.02 * (wave - 1) : 1.0 + 0.01 * (wave - 1);
             speed.setBaseValue(speed.getBaseValue() * Math.min(zombie ? 1.8 : 1.3, k));
         }
@@ -747,6 +812,13 @@ public final class CoopManager {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttack(LivingAttackEvent event) {
+        // Monstres de la Survie insensibles au feu : les phantoms bruleraient au soleil.
+        if (event.getEntity().getTags().contains(MOB_TAG)
+                && event.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) {
+            event.getEntity().clearFire();
+            event.setCanceled(true);
+            return;
+        }
         if (!(event.getEntity() instanceof ServerPlayer victim) || !(event.getSource().getEntity() instanceof ServerPlayer attacker)
                 || attacker == victim) {
             return;
@@ -761,6 +833,9 @@ public final class CoopManager {
     public static void onDeath(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) {
             return;
+        }
+        if (event.getEntity() instanceof net.minecraft.world.entity.monster.Vex) {
+            MOBS.remove(event.getEntity().getUUID());
         }
         if (event.getEntity() instanceof ServerPlayer victim) {
             GameSession s = GameManager.getInstance().getSessionForPlayer(victim.getUUID());
@@ -816,7 +891,17 @@ public final class CoopManager {
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
         Entity e = event.getEntity();
-        if (!event.getLevel().isClientSide() && e.getTags().contains(MOB_TAG) && !MOBS.contains(e.getUUID())) {
+        if (event.getLevel().isClientSide()) {
+            return;
+        }
+        // Vex invoques par un evocateur de la Survie : suivis comme les autres (pas de butin ni d'XP), sans bloquer la vague.
+        if (e instanceof net.minecraft.world.entity.monster.Vex vex && vex.getOwner() != null
+                && vex.getOwner().getTags().contains(MOB_TAG) && !e.getTags().contains(MOB_TAG)) {
+            e.addTag(MOB_TAG);
+            MOBS.add(e.getUUID());
+            return;
+        }
+        if (e.getTags().contains(MOB_TAG) && !MOBS.contains(e.getUUID())) {
             event.setCanceled(true);
         }
     }
