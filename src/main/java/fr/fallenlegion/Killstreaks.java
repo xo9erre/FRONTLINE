@@ -453,6 +453,11 @@ public final class Killstreaks {
      * Drone kamikaze Superb Warfare : le drone apparait deja lie au joueur, le moniteur lie et la roquette
      * RPG (a accrocher au drone, clic droit dessus) arrivent juste apres, sans message par etape.
      */
+    /** Bonus Drone kamikaze de la Survie. */
+    public static void coopDrone(ServerPlayer p, GameSession s) {
+        drone(p, s);
+    }
+
     private static void drone(ServerPlayer p, GameSession s) {
         ServerLevel level = p.serverLevel();
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("superbwarfare", "drone"));
