@@ -1,0 +1,39 @@
+scoreboard players set #ok foret 1
+execute unless loaded 6016 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6016 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6016 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6016 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6016 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6016 64 6224 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6032 64 6224 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6048 64 6224 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6064 64 6224 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6080 64 6224 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6144 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6160 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6176 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6192 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6208 run scoreboard players set #ok foret 0
+execute unless loaded 6096 64 6224 run scoreboard players set #ok foret 0
+execute if score #ok foret matches 1 run function foret:b46_go
+execute if score #ok foret matches 0 run schedule function foret:b46_check 20t

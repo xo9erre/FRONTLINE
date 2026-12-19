@@ -1,0 +1,24 @@
+setblock 6167 78 6136 minecraft:stone
+setblock 6168 78 6136 minecraft:oak_leaves[persistent=true]
+setblock 6169 78 6136 minecraft:chest[facing=north]
+setblock 6170 78 6136 minecraft:oak_leaves[persistent=true]
+setblock 6166 78 6137 minecraft:mossy_cobblestone
+setblock 6167 78 6137 minecraft:stone
+setblock 6168 78 6137 minecraft:cobblestone
+setblock 6169 78 6137 minecraft:oak_leaves[persistent=true]
+setblock 6165 78 6138 minecraft:cobblestone
+setblock 6166 78 6138 minecraft:andesite
+setblock 6167 78 6138 minecraft:cobblestone
+setblock 6168 78 6138 minecraft:stone
+setblock 6169 78 6138 minecraft:cobblestone
+setblock 6166 78 6139 minecraft:cobblestone
+setblock 6167 78 6139 minecraft:andesite
+setblock 6168 78 6139 minecraft:stone
+setblock 6167 78 6140 minecraft:cobblestone
+setblock 6166 79 6137 minecraft:stone
+setblock 6167 79 6137 minecraft:mossy_cobblestone
+setblock 6168 79 6137 minecraft:andesite
+fill 6166 79 6138 6168 79 6138 minecraft:andesite
+setblock 6166 79 6139 minecraft:cobblestone
+setblock 6167 79 6139 minecraft:stone
+setblock 6168 79 6139 minecraft:andesite

@@ -1,0 +1,54 @@
+fill 6009 76 5911 6010 76 5911 minecraft:andesite
+setblock 6011 76 5911 minecraft:cobblestone
+setblock 6009 76 5912 minecraft:andesite
+setblock 6010 76 5912 minecraft:mossy_cobblestone
+setblock 6011 76 5912 minecraft:andesite
+setblock 6009 76 5913 minecraft:mossy_cobblestone
+setblock 6010 76 5913 minecraft:cobblestone
+setblock 6011 76 5913 minecraft:mossy_cobblestone
+setblock 5998 76 5925 minecraft:stone
+setblock 5999 76 5925 minecraft:andesite
+setblock 6000 76 5925 minecraft:stone
+setblock 5998 76 5926 minecraft:stone
+setblock 5999 76 5926 minecraft:andesite
+setblock 6000 76 5926 minecraft:mossy_cobblestone
+setblock 5998 76 5927 minecraft:mossy_cobblestone
+setblock 5999 76 5927 minecraft:stone
+setblock 6000 76 5927 minecraft:andesite
+setblock 6028 76 5964 minecraft:oak_log[axis=z]
+setblock 6028 76 5965 minecraft:oak_log[axis=z]
+setblock 6028 76 5966 minecraft:oak_log[axis=z]
+setblock 6028 76 5967 minecraft:oak_log[axis=z]
+setblock 6009 77 5911 minecraft:stone
+fill 6010 77 5911 6011 77 5911 minecraft:andesite
+setblock 6009 77 5912 minecraft:andesite
+setblock 6010 77 5912 minecraft:cobblestone
+setblock 6011 77 5912 minecraft:stone
+setblock 6009 77 5913 minecraft:stone
+fill 6010 77 5913 6011 77 5913 minecraft:mossy_cobblestone
+setblock 6002 77 5920 minecraft:oak_log[axis=z]
+setblock 6002 77 5921 minecraft:oak_log[axis=z]
+setblock 6002 77 5922 minecraft:oak_log[axis=z]
+setblock 6002 77 5923 minecraft:oak_log[axis=z]
+setblock 6002 77 5924 minecraft:oak_log[axis=z]
+setblock 5999 77 5925 minecraft:stone
+setblock 6002 77 5925 minecraft:oak_log[axis=z]
+setblock 5998 77 5926 minecraft:mossy_cobblestone
+fill 5999 77 5926 6000 77 5926 minecraft:andesite
+setblock 5999 77 5927 minecraft:cobblestone
+setblock 6028 77 5965 minecraft:moss_carpet
+setblock 5968 77 5966 minecraft:stone
+setblock 5968 77 5967 minecraft:mossy_cobblestone
+setblock 6028 77 5967 minecraft:moss_carpet
+setblock 6002 78 5924 minecraft:moss_carpet
+setblock 5968 78 5966 minecraft:andesite
+setblock 5968 78 5967 minecraft:cobblestone
+setblock 5994 79 5906 minecraft:birch_log[axis=z]
+setblock 5994 79 5907 minecraft:birch_log[axis=z]
+setblock 5994 79 5908 minecraft:birch_log[axis=z]
+setblock 5994 79 5909 minecraft:birch_log[axis=z]
+setblock 5994 79 5910 minecraft:birch_log[axis=z]
+setblock 5994 79 5911 minecraft:birch_log[axis=z]
+setblock 5994 80 5906 minecraft:moss_carpet
+setblock 5994 80 5909 minecraft:moss_carpet
+setblock 5994 80 5911 minecraft:moss_carpet

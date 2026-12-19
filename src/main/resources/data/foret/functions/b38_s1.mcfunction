@@ -1,0 +1,24 @@
+fill 5993 76 6096 5994 76 6096 minecraft:mossy_cobblestone
+setblock 5995 76 6096 minecraft:andesite
+setblock 5994 77 6096 minecraft:cobblestone
+setblock 5974 81 6112 minecraft:oak_leaves[persistent=true]
+setblock 5975 81 6112 minecraft:chest[facing=east]
+setblock 5976 81 6112 minecraft:oak_leaves[persistent=true]
+setblock 5975 81 6113 minecraft:oak_leaves[persistent=true]
+setblock 5968 87 6148 minecraft:spruce_slab[type=top]
+setblock 5968 87 6149 minecraft:spruce_slab[type=top]
+setblock 5968 87 6150 minecraft:spruce_slab[type=top]
+setblock 5968 87 6151 minecraft:spruce_slab[type=top]
+setblock 5968 87 6152 minecraft:spruce_slab[type=top]
+setblock 5968 88 6148 minecraft:spruce_fence
+setblock 5968 88 6149 minecraft:spruce_fence
+setblock 5968 88 6150 minecraft:spruce_fence
+setblock 5968 88 6151 minecraft:spruce_fence
+setblock 5968 88 6152 minecraft:spruce_fence
+setblock 5968 90 6147 minecraft:spruce_slab
+setblock 5968 90 6148 minecraft:spruce_slab
+setblock 5968 90 6149 minecraft:spruce_slab
+setblock 5968 90 6150 minecraft:spruce_slab
+setblock 5968 90 6151 minecraft:spruce_slab
+setblock 5968 90 6152 minecraft:spruce_slab
+setblock 5968 90 6153 minecraft:spruce_slab
