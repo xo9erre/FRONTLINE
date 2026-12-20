@@ -340,6 +340,8 @@ public final class CaseBridge {
 
             int end = now + DURATION_MS / 50 + 4;
             OPENING.put(player.getUUID(), end);
+            // Le menu CAISSES passe par ici et pas par CaseManager.open : la quete doit etre comptee ici aussi.
+            fr.fallenlegion.Quests.event(player, fr.fallenlegion.Quests.Trigger.CRATES, 1);
             Component line = Chat.of(Chat.Tag.CAISSE, Chat.text("Tu obtiens ")
                     .append(Component.literal(result).withStyle(s -> s.withColor(tierRgb).withBold(true)))
                     .append(Chat.muted(" · " + tierLabel)));
