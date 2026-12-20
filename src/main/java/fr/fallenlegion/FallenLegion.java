@@ -27,6 +27,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(SurvieLobby.class);
         MinecraftForge.EVENT_BUS.register(Parcours.class);
         MinecraftForge.EVENT_BUS.register(DeathRecap.class);
+        MinecraftForge.EVENT_BUS.register(Groups.class);
         Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
@@ -66,6 +67,7 @@ public class FallenLegion {
         Aliases.register(event.getDispatcher());
         Clans.register(event.getDispatcher());
         Bots.register(event.getDispatcher());
+        Groups.register(event.getDispatcher());
         Parcours.register(event.getDispatcher());
         CoopContracts.register(event.getDispatcher());
     }

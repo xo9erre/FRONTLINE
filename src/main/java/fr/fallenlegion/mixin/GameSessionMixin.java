@@ -40,6 +40,14 @@ public abstract class GameSessionMixin {
         return CoopManager.isActive(frontline$self()) ? -1 : limit;
     }
 
+    /** Membre de groupe qui suit son chef : meme equipe que lui (Groups.forcedTeam). */
+    @Inject(method = "getBalancedTeam", at = @At("HEAD"), cancellable = true)
+    private void frontline$groupTeam(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<com.codmatchmaking.game.Team> cir) {
+        if (fr.fallenlegion.Groups.forcedTeam != null) {
+            cir.setReturnValue(fr.fallenlegion.Groups.forcedTeam);
+        }
+    }
+
     @Inject(method = "startMatch", at = @At("HEAD"))
     private void frontline$startMatchHead(CallbackInfo ci) {
         BrManager.onStartMatchHead(frontline$self());
