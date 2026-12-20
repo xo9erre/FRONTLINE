@@ -17,6 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = ProgressionManager.class, remap = false)
 public abstract class ProgressionManagerMixin {
 
+    @Inject(method = "awardKillXp", at = @At("HEAD"), cancellable = true)
+    private void frontline$petHead(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
+        if (fr.fallenlegion.Killstreaks.consumeSkipKillXp(player)) {
+            cir.setReturnValue(null);
+        }
+    }
+
     @Inject(method = "awardKillXp", at = @At("HEAD"))
     private void frontline$coopHead(ServerPlayer player, boolean headshot, CallbackInfoReturnable<ProgressionManager.AwardResult> cir) {
         CoopManager.beginKillXp(player);

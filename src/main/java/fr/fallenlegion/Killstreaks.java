@@ -130,7 +130,7 @@ public final class Killstreaks {
         }
     }
 
-    private static final String DOG_TAG = "fl_ks_dog";
+    public static final String DOG_TAG = "fl_ks_dog";
     private static final String DRONE_TAG = "fl_ks_drone";
     /** Hauteur d'apparition du drone au-dessus des yeux du joueur (blocs, limitee par le plafond). */
     private static final double DRONE_SPAWN_HEIGHT = 3.0;
@@ -631,6 +631,23 @@ public final class Killstreaks {
                 w.setTarget(best);
             }
         }
+    }
+
+    /** Joueur dont le prochain awardKillXp est a ignorer (il vient de tuer un chien), et tick de l'enregistrement. */
+    private static UUID skipXpFor;
+    private static long skipXpAt;
+
+    public static void skipNextKillXp(ServerPlayer p) {
+        skipXpFor = p.getUUID();
+        skipXpAt = p.serverLevel().getGameTime();
+    }
+
+    public static boolean consumeSkipKillXp(ServerPlayer p) {
+        boolean skip = p.getUUID().equals(skipXpFor) && p.serverLevel().getGameTime() == skipXpAt;
+        if (skip) {
+            skipXpFor = null;
+        }
+        return skip;
     }
 
     /** Un chien tue ne lache pas d'orbes d'XP. */
