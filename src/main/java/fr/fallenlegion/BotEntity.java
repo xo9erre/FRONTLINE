@@ -1,7 +1,11 @@
 package fr.fallenlegion;
 
 import com.codmatchmaking.game.Team;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -32,8 +36,8 @@ public class BotEntity extends PathfinderMob {
     int thinkTicks;
     Vec3 goal;
     int drawRetry;
-    /** Fantome du parcours : traverse par les balles. */
-    boolean ghost;
+    /** Fantome du parcours : traverse par les balles et les joueurs (synchronise avec le client). */
+    private static final EntityDataAccessor<Boolean> GHOST = SynchedEntityData.defineId(BotEntity.class, EntityDataSerializers.BOOLEAN);
 
     public BotEntity(EntityType<? extends BotEntity> type, Level level) {
         super(type, level);
@@ -41,6 +45,42 @@ public class BotEntity extends PathfinderMob {
         if (getNavigation() instanceof GroundPathNavigation nav) {
             nav.setCanOpenDoors(true);
             nav.setCanPassDoors(true);
+        }
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(GHOST, false);
+    }
+
+    public boolean isGhost() {
+        return entityData.get(GHOST);
+    }
+
+    void setGhost(boolean g) {
+        entityData.set(GHOST, g);
+    }
+
+    /** Cibles et fantome ne poussent personne (la poussee du joueur local se calcule cote client). */
+    @Override
+    protected void pushEntities() {
+        if (!isGhost() && !isNoAi()) {
+            super.pushEntities();
+        }
+    }
+
+    @Override
+    protected void doPush(Entity other) {
+        if (!isGhost() && !isNoAi()) {
+            super.doPush(other);
+        }
+    }
+
+    @Override
+    public void push(Entity other) {
+        if (!isGhost() && !isNoAi()) {
+            super.push(other);
         }
     }
 
@@ -62,17 +102,17 @@ public class BotEntity extends PathfinderMob {
 
     @Override
     public boolean isPickable() {
-        return !ghost && super.isPickable();
+        return !isGhost() && super.isPickable();
     }
 
     @Override
     public boolean canBeCollidedWith() {
-        return !ghost && super.canBeCollidedWith();
+        return !isGhost() && super.canBeCollidedWith();
     }
 
     @Override
     public boolean isPushable() {
-        return !ghost && !isNoAi() && super.isPushable();
+        return !isGhost() && !isNoAi() && super.isPushable();
     }
 
     @Override
