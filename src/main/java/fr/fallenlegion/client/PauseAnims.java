@@ -445,84 +445,232 @@ public final class PauseAnims {
         end(g);
     }
 
+    // Braises : feu hors champ en bas de l'ecran. Rien de regulier : rafales de vent, gerbes d'etincelles
+    // quand une buche craque, etincelles etirees par leur vitesse qui s'eteignent au hasard, cendres
+    // irregulieres, fumee, lit de braises dont chaque point vit a son rythme.
+    // p : 0 x, 1 y, 2 vx, 3 vy, 4 age, 5 vie, 6 taille, 7 profondeur, 8 type (0 etincelle, 1 cendre, 2 flou,
+    //     3 fumee), 9 graine, 10 rotation, 11 vitesse de scintillement, 12 chaleur (0 froid .. 1 blanc)
+    private static float emberGust;
+    private static float emberNextPop;
+
+    /** Bruit doux 1D (valeur interpolee), entre 0 et 1. */
+    private static float n1(float x) {
+        int i = Mth.floor(x);
+        float f = x - i;
+        float u = f * f * (3 - 2 * f);
+        return Mth.lerp(u, hash(i), hash(i + 1));
+    }
+
+    private static float n2(float x, float y) {
+        int i = Mth.floor(x);
+        int j = Mth.floor(y);
+        float fx = x - i;
+        float fy = y - j;
+        float ux = fx * fx * (3 - 2 * fx);
+        float uy = fy * fy * (3 - 2 * fy);
+        float a = Mth.lerp(ux, hash(i * 7919 + j * 104729), hash((i + 1) * 7919 + j * 104729));
+        float b = Mth.lerp(ux, hash(i * 7919 + (j + 1) * 104729), hash((i + 1) * 7919 + (j + 1) * 104729));
+        return Mth.lerp(uy, a, b);
+    }
+
+    private static float hash(int n) {
+        n = (n << 13) ^ n;
+        n = n * (n * n * 15731 + 789221) + 1376312589;
+        return (n & 0x7fffffff) / (float) 0x7fffffff;
+    }
+
+    /** Couleur d'une braise selon sa chaleur : blanc jaune -> orange -> rouge sombre. */
+    private static int heat(float k) {
+        k = Mth.clamp(k, 0, 1);
+        int r;
+        int gg;
+        int b;
+        if (k > 0.7f) {
+            float u = (k - 0.7f) / 0.3f;
+            r = 255;
+            gg = (int) Mth.lerp(u, 170, 236);
+            b = (int) Mth.lerp(u, 60, 170);
+        } else if (k > 0.35f) {
+            float u = (k - 0.35f) / 0.35f;
+            r = 255;
+            gg = (int) Mth.lerp(u, 84, 170);
+            b = (int) Mth.lerp(u, 20, 60);
+        } else {
+            float u = k / 0.35f;
+            r = (int) Mth.lerp(u, 120, 255);
+            gg = (int) Mth.lerp(u, 18, 84);
+            b = (int) Mth.lerp(u, 8, 20);
+        }
+        return (r << 16) | (gg << 8) | b;
+    }
+
     private static void embers(GuiGraphics g, int w, int h, float t, float dt) {
         if (PARTS.isEmpty()) {
-            for (int i = 0; i < 90; i++) {
-                PARTS.add(ember(w, h, true));
+            for (int i = 0; i < 70; i++) {
+                PARTS.add(ember(w, h, true, RNG.nextFloat() * w));
             }
+            emberNextPop = t + 1;
         }
-        int target = 110;
-        while (PARTS.size() < target && RNG.nextFloat() < 0.5f) {
-            PARTS.add(ember(w, h, false));
+        // Debit irregulier : le feu respire, par a-coups.
+        float breath = n1(t * 0.35f) * 0.7f + n1(t * 1.7f + 11) * 0.3f;
+        float want = 55 + 70 * breath;
+        while (PARTS.size() < want && RNG.nextFloat() < 0.35f + breath * 0.4f) {
+            PARTS.add(ember(w, h, false, sourceX(w, t)));
         }
-        // Chaleur qui monte du bas, tres legere pulsation.
-        float pulse = 0.85f + 0.15f * Mth.sin(t * 1.7f);
-        g.fillGradient(0, h / 2, w, h, 0x00FF4A10, argb(0.28f * pulse, 0xFF4A10));
-        g.fillGradient(0, 0, w, h / 4, 0x50000000, 0x00000000);
+        // Une buche craque : gerbe d'etincelles rapides depuis un point.
+        if (t > emberNextPop) {
+            float x = sourceX(w, t);
+            int n = 12 + RNG.nextInt(28);
+            for (int i = 0; i < n; i++) {
+                float[] p = ember(w, h, false, x + (RNG.nextFloat() - 0.5f) * 30);
+                p[8] = 0;
+                p[3] *= 1.6f + RNG.nextFloat() * 1.4f;
+                p[2] = (RNG.nextFloat() - 0.5f) * 160;
+                p[5] = 0.6f + RNG.nextFloat() * RNG.nextFloat() * 4;
+                p[12] = 0.85f + RNG.nextFloat() * 0.15f;
+                PARTS.add(p);
+            }
+            emberNextPop = t + 0.8f + RNG.nextFloat() * RNG.nextFloat() * 7;
+        }
+        // Rafales : un vent lateral qui se leve et retombe sans rythme.
+        float gustTarget = (n1(t * 0.23f + 3) - 0.5f) * 140 + (n1(t * 0.9f) - 0.5f) * 40;
+        emberGust += (gustTarget - emberGust) * Math.min(1, dt * 1.5f);
 
+        // Lit de braises hors champ : des foyers qui palpitent chacun a leur rythme.
+        g.fillGradient(0, h / 2, w, h, 0x00FF4A10, argb(0.10f + 0.06f * breath, 0xFF4A10));
+        g.fillGradient(0, 0, w, h / 3, 0x60000000, 0x00000000);
         Matrix4f m = g.pose().last().pose();
         VertexConsumer vc = begin(g);
+        int beds = 9;
+        for (int i = 0; i < beds; i++) {
+            float bx = w * (i + 0.5f) / beds + (n1(i * 3.7f + t * 0.05f) - 0.5f) * w / beds;
+            float k = n1(i * 5.3f + t * (0.4f + i * 0.07f)) * 0.75f + n1(i * 9.1f + t * 2.3f) * 0.25f;
+            float r = h * (0.22f + 0.18f * n1(i * 1.9f + t * 0.11f));
+            glow(vc, m, bx, h + r * 0.35f, r, argb(0.10f + 0.22f * k * k, heat(0.3f + k * 0.4f)), argb(0, 0xFF3A08));
+        }
+
         Iterator<float[]> it = PARTS.iterator();
         while (it.hasNext()) {
             float[] p = it.next();
             p[4] += dt;
-            // Turbulence : derive laterale lente, plus forte pour les particules proches.
-            p[2] += Mth.sin(t * 0.9f + p[9]) * 18 * p[7] * dt;
-            p[2] *= 1 - 0.6f * dt;
+            float d = p[7];
+            // Champ de vent turbulent (bruit 2D qui derive) + rafale globale.
+            float field = (n2(p[0] * 0.006f, p[1] * 0.006f - t * 0.25f) - 0.5f) * 2;
+            float fieldFine = (n2(p[0] * 0.03f + 40, p[1] * 0.03f - t * 0.9f) - 0.5f) * 2;
+            int type = (int) p[8];
+            if (type == 0) {
+                p[2] += (field * 160 + fieldFine * 90 * d + emberGust * d) * dt;
+                p[3] += (-28 * (1 - p[4] / p[5]) + fieldFine * 30) * dt;
+                p[2] *= 1 - 1.4f * dt;
+                p[3] *= 1 - 0.5f * dt;
+                if (RNG.nextFloat() < dt * 0.9f) {
+                    p[2] += (RNG.nextFloat() - 0.5f) * 140;
+                }
+                p[12] -= dt * (0.12f + 0.25f * (1 - d)) * (0.6f + RNG.nextFloat() * 0.8f);
+            } else if (type == 1) {
+                p[2] += (field * 60 + emberGust * 0.6f * d) * dt;
+                p[2] *= 1 - 0.9f * dt;
+                p[3] += (fieldFine * 25) * dt;
+                p[3] = Mth.clamp(p[3], 4, 80);
+                p[10] += dt * (1.5f + fieldFine * 3) * (p[9] > 3 ? 1 : -1);
+            } else if (type == 3) {
+                p[2] += (field * 25 + emberGust * 0.25f) * dt;
+                p[2] *= 1 - 0.5f * dt;
+                p[6] += dt * 18;
+            } else {
+                p[2] += (field * 12) * dt;
+            }
             p[0] += p[2] * dt;
             p[1] += p[3] * dt;
-            p[10] += dt * (p[8] == 1 ? 1.2f : 0.3f) * (p[9] > 3 ? 1 : -1);
             float s = p[6];
-            if (p[4] > p[5] || p[1] < -s * 3 || p[1] > h + s * 3 || p[0] < -s * 3 || p[0] > w + s * 3) {
+            if (p[4] > p[5] || (type == 0 && p[12] <= 0.02f) || p[1] < -s * 4 || p[1] > h + s * 4 || p[0] < -s * 6
+                    || p[0] > w + s * 6) {
                 it.remove();
                 continue;
             }
             float life = p[4] / p[5];
-            float fade = Math.min(1, Math.min(p[4] * 1.5f, (1 - life) * 3));
-            float flick = 0.75f + 0.25f * Mth.sin(t * 9 + p[9] * 5);
-            switch ((int) p[8]) {
-                case 2 -> // grosse braise floue au premier plan (bokeh)
-                        glow(vc, m, p[0], p[1], s, argb(0.16f * fade * flick, 0xFF7A2A), argb(0, 0xFF5A10));
-                case 1 -> { // flocon de cendre qui tombe et tourne
-                    int col = p[9] > 4 ? 0x9A9590 : 0x5E5A57;
-                    float edge = 0.55f + 0.45f * Math.abs(Mth.sin(p[10]));
-                    rotRect(vc, m, p[0], p[1], s * edge, s * 0.6f, p[10], argb(0.75f * fade, col));
+            float fade = Math.min(1, Math.min(p[4] * 2.5f, (1 - life) * 4));
+            float flick = 0.35f + 0.65f * n1(p[9] * 13 + t * p[11]);
+            switch (type) {
+                case 2 -> glow(vc, m, p[0], p[1], s * (0.85f + 0.3f * n1(p[9] + t * 0.3f)),
+                        argb(0.13f * fade * (0.5f + 0.5f * flick), heat(p[12])), argb(0, 0xFF5A10));
+                case 3 -> glow(vc, m, p[0], p[1], s, argb(0.07f * fade, 0x18120F), argb(0, 0x18120F));
+                case 1 -> {
+                    // Cendre : deux lambeaux decales, certaines rougeoient encore au bord.
+                    int col = p[9] > 4.2f ? 0x8E8882 : p[9] > 2 ? 0x5C5853 : 0x3A3633;
+                    float edge = 0.35f + 0.65f * Math.abs(Mth.sin(p[10]));
+                    rotRect(vc, m, p[0], p[1], s * edge, s * 0.45f, p[10], argb(0.7f * fade, col));
+                    rotRect(vc, m, p[0] + s * 0.3f, p[1] - s * 0.2f, s * 0.5f * edge, s * 0.35f, p[10] * 1.3f + 0.7f,
+                            argb(0.55f * fade, col));
+                    if (p[12] > 0.5f) {
+                        glow(vc, m, p[0] - s * 0.4f * edge, p[1], s * 0.5f, argb(0.8f * fade * flick, heat(p[12] - 0.3f)),
+                                argb(0, 0xFF4A10));
+                    }
                 }
-                default -> { // braise qui monte : halo + coeur, refroidit en vieillissant
-                    int core = life < 0.4f ? 0xFFE08A : life < 0.75f ? 0xFFA040 : 0xD8481A;
-                    glow(vc, m, p[0], p[1], s * 3.2f, argb(0.30f * fade * flick, 0xFF6A20), argb(0, 0xFF4A10));
-                    glow(vc, m, p[0], p[1], s, argb(fade * flick, core), argb(0.5f * fade, 0xFF6A20));
+                default -> {
+                    // Etincelle etiree dans le sens du mouvement, plus longue quand elle file.
+                    float sp = Mth.sqrt(p[2] * p[2] + p[3] * p[3]);
+                    float ang = (float) Math.atan2(p[3], p[2]);
+                    float len = s * (1.2f + sp * 0.045f);
+                    int c = heat(p[12]);
+                    float a = Mth.clamp(fade * flick * (0.4f + p[12]), 0, 1);
+                    float cx = Mth.cos(ang);
+                    float sy = Mth.sin(ang);
+                    float tx = p[0] - cx * len;
+                    float ty = p[1] - sy * len;
+                    float wx = -sy * s * 0.5f;
+                    float wy = cx * s * 0.5f;
+                    tri(vc, m, p[0] + wx, p[1] + wy, argb(a, c), p[0] - wx, p[1] - wy, argb(a, c), tx, ty, argb(0, c));
+                    glow(vc, m, p[0], p[1], s * (2 + 2 * p[12]), argb(0.22f * a, c), argb(0, 0xFF4A10));
+                    glow(vc, m, p[0], p[1], s * 0.8f, argb(a, heat(Math.min(1, p[12] + 0.2f))), argb(0.3f * a, c));
                 }
             }
         }
         end(g);
     }
 
-    private static float[] ember(int w, int h, boolean anywhere) {
+    /** Point de depart au bas de l'ecran : plusieurs foyers qui se deplacent lentement. */
+    private static float sourceX(int w, float t) {
+        int k = RNG.nextInt(4);
+        float base = n1(k * 17.3f + t * 0.07f);
+        return base * w + (RNG.nextFloat() - 0.5f) * w * 0.25f;
+    }
+
+    private static float[] ember(int w, int h, boolean anywhere, float x) {
         float roll = RNG.nextFloat();
-        int type = roll < 0.55f ? 0 : roll < 0.9f ? 1 : 2;
-        // Profondeur : plus c'est proche, plus c'est gros et rapide (effet de zoom).
-        float d = 0.15f + RNG.nextFloat() * RNG.nextFloat() * 0.85f;
+        int type = roll < 0.6f ? 0 : roll < 0.86f ? 1 : roll < 0.93f ? 2 : 3;
+        // Profondeur tres inegale : beaucoup de petites lointaines, quelques grosses toutes proches.
+        float d = (float) Math.pow(RNG.nextFloat(), 2.2f) * 0.9f + 0.1f;
         float size;
         float vy;
         float y;
+        float life;
+        float heatK = 0.5f + RNG.nextFloat() * 0.5f;
         if (type == 0) {
-            size = 1.2f + d * d * 9f;
-            vy = -(14 + d * 70);
-            y = anywhere ? RNG.nextFloat() * h : h + size * 3;
+            size = 0.6f + d * d * 5.5f + RNG.nextFloat() * 0.6f;
+            vy = -(25 + d * 110) * (0.5f + RNG.nextFloat());
+            y = anywhere ? RNG.nextFloat() * h : h + 4 + RNG.nextFloat() * 20;
+            life = 1.2f + (float) -Math.log(1 - RNG.nextFloat() * 0.98f) * 3.5f;
         } else if (type == 1) {
-            size = 1.5f + d * d * 10f;
-            vy = 8 + d * 45;
+            size = 1.2f + d * d * 9f;
+            vy = 6 + d * 40;
             y = anywhere ? RNG.nextFloat() * h : -size * 3;
+            x = RNG.nextFloat() * w;
+            life = 10 + RNG.nextFloat() * 14;
+            heatK = RNG.nextFloat() < 0.18f ? 0.6f + RNG.nextFloat() * 0.4f : 0;
+        } else if (type == 2) {
+            size = 25 + d * 80;
+            vy = -(4 + RNG.nextFloat() * 14);
+            y = anywhere ? RNG.nextFloat() * h : h + size;
+            life = 9 + RNG.nextFloat() * 12;
         } else {
-            size = 30 + d * 90;
-            vy = (RNG.nextBoolean() ? -1 : 1) * (6 + d * 18);
-            y = anywhere ? RNG.nextFloat() * h : (vy < 0 ? h + size : -size);
+            size = 40 + RNG.nextFloat() * 60;
+            vy = -(8 + RNG.nextFloat() * 14);
+            y = anywhere ? RNG.nextFloat() * h : h + size * 0.5f;
+            life = 12 + RNG.nextFloat() * 10;
         }
-        float x = RNG.nextFloat() * w;
-        float lifeMax = type == 2 ? 14 + RNG.nextFloat() * 10 : 8 + RNG.nextFloat() * 10;
-        return new float[]{x, y, (RNG.nextFloat() - 0.5f) * 20, vy, 0, lifeMax, size, d, type, RNG.nextFloat() * 6.28f,
-                RNG.nextFloat() * 6.28f};
+        return new float[]{x, y, (RNG.nextFloat() - 0.5f) * 30, vy, 0, life, size, d, type, RNG.nextFloat() * 6.28f,
+                RNG.nextFloat() * 6.28f, 2 + RNG.nextFloat() * 10, heatK};
     }
 
     // ---------------------------------------------------------- ravitaillement (boites de munitions TaCZ, ralenti)

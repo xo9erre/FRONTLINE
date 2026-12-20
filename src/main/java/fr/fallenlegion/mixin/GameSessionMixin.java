@@ -57,6 +57,12 @@ public abstract class GameSessionMixin {
 
     @Inject(method = "recordKill", at = @At("HEAD"), cancellable = true)
     private void frontline$recordKill(ServerPlayer killer, LivingEntity victim, CallbackInfo ci) {
+        // Chien de la serie Chiens d'attaque tue a l'arme TaCZ : ni kill au tableau, ni XP de kill.
+        if (victim != null && victim.getTags().contains(fr.fallenlegion.Killstreaks.DOG_TAG)) {
+            fr.fallenlegion.Killstreaks.skipNextKillXp(killer);
+            ci.cancel();
+            return;
+        }
         // En BR les kills sont comptes par BrManager (mort du joueur) : on coupe la logique FFA
         // (fin de partie a la limite de kills, soin du tueur, series de kills).
         // Infecte : kills comptes par InfectedManager (pas de limite de kills FFA ni de soin).

@@ -317,7 +317,7 @@ public final class Parcours {
             if (gh != null) {
                 gh.moveTo(g.frames.get(0), g.frames.get(1), g.frames.get(2), g.frames.get(3), 0f);
                 gh.setNoAi(true);
-                gh.ghost = true;
+                gh.setGhost(true);
                 gh.setInvulnerable(true);
                 gh.noPhysics = true;
                 gh.setNoGravity(true);

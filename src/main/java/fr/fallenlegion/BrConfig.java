@@ -51,6 +51,10 @@ public class BrConfig {
     public int infectedSpeed = 1;
     /** XP codmatchmaking donnee a chaque survivant en fin de partie. */
     public int infectedSurviveXp = 200;
+    /** Duree d'une partie Infecte en minutes (remplace le chrono de la carte). */
+    public int infectedMinutes = 15;
+    /** Infecte avec bots : participants au total (joueurs + bots). */
+    public int infectedBotTotal = 8;
 
     // ---------------------------------------------------------------- survie
     /** Arme de depart en Survie : objet, ou id de couteau LR. */

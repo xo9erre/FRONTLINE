@@ -39,8 +39,13 @@ public final class ClientHooks {
         MinecraftForge.EVENT_BUS.register(FlPauseScreen.class);
         MinecraftForge.EVENT_BUS.register(NoticeHud.class);
         MinecraftForge.EVENT_BUS.register(CameraLock.class);
+        MinecraftForge.EVENT_BUS.register(InvisibleRender.class);
+        MinecraftForge.EVENT_BUS.register(PlayScreen.class);
+        MinecraftForge.EVENT_BUS.register(DeathRecapHud.class);
         MinecraftForge.EVENT_BUS.register(RadarFx.class);
         MinecraftForge.EVENT_BUS.register(EventHud.class);
+        MinecraftForge.EVENT_BUS.register(BotVoteHud.class);
+        net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus().addListener(BotVoteHud::onKeys);
     }
 
     /** {x, y, w, h} des boutons RANKED, STATS ARMES (a droite du menu) et CAISSES (a gauche). */

@@ -60,6 +60,29 @@ public final class InfectedManager {
         return s != null && MATCHES.containsKey(s);
     }
 
+    /** Camp d'une entite dans une partie Infecte : bot (son etat) ou joueur (liste des infectes). */
+    public static boolean isInfected(GameSession s, net.minecraft.world.entity.Entity e) {
+        if (e instanceof BotEntity b) {
+            return Bots.isInfected(b);
+        }
+        Match m = MATCHES.get(s);
+        return m != null && m.infected.contains(e.getUUID());
+    }
+
+    private static int survivorBots(GameSession s) {
+        int n = 0;
+        for (BotEntity b : Bots.botsOf(s)) {
+            if (!Bots.isInfected(b)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    private static int survivorsLeft(GameSession s, Match m) {
+        return m.survivors.size() + survivorBots(s);
+    }
+
     private static ServerPlayer online(UUID uuid) {
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         return server == null ? null : server.getPlayerList().getPlayer(uuid);
@@ -84,6 +107,9 @@ public final class InfectedManager {
             (i < count ? m.infected : m.survivors).add(players.get(i));
         }
         MATCHES.put(s, m);
+        // Chrono de l'Infecte : infectedMinutes, quel que soit celui de la carte.
+        int minutes = Math.max(1, BrConfig.get().infectedMinutes);
+        acc(s).frontline$setRemainingTicks(minutes * 60 * 20);
         for (UUID uuid : m.infected) {
             ServerPlayer p = online(uuid);
             if (p != null) {
@@ -94,7 +120,7 @@ public final class InfectedManager {
         for (UUID uuid : m.survivors) {
             ServerPlayer p = online(uuid);
             if (p != null) {
-                Chat.send(p, Chat.Tag.INFECTE, Chat.hl(Chat.Tag.INFECTE, "Survis").append(Chat.text(" jusqu'à la fin du chrono. Une mort et tu rejoins les infectés.")));
+                Chat.send(p, Chat.Tag.INFECTE, Chat.hl(Chat.Tag.INFECTE, "Survis").append(Chat.text(" " + Math.max(1, BrConfig.get().infectedMinutes) + " min. Une mort et tu rejoins les infectés.")));
             }
         }
         acc(s).frontline$broadcastMessage(Component.literal("INFECTE : " + m.infected.size() + " infecte(s), "
@@ -148,11 +174,33 @@ public final class InfectedManager {
                 m.infected.add(uuid);
             }
         }
-        if (m.survivors.isEmpty()) {
+        List<BotEntity> bots = Bots.botsOf(s);
+        int botSurvivors = 0;
+        int botInfected = 0;
+        for (BotEntity b : bots) {
+            if (Bots.isInfected(b)) {
+                botInfected++;
+            } else {
+                botSurvivors++;
+            }
+        }
+        if (m.survivors.isEmpty() && botSurvivors == 0) {
             acc(s).frontline$endMatch();
             return;
         }
-        if (m.infected.isEmpty() && m.survivors.size() >= 2) {
+        if (m.infected.isEmpty() && botInfected == 0 && botSurvivors > 0 && m.survivors.size() + botSurvivors >= 2) {
+            // Personne d'infecte (joueur seul avec des bots, ou infectes partis) : un bot est contamine.
+            List<BotEntity> list = new ArrayList<>();
+            for (BotEntity b : bots) {
+                if (!Bots.isInfected(b)) {
+                    list.add(b);
+                }
+            }
+            BotEntity pick = list.get(new java.util.Random().nextInt(list.size()));
+            Bots.equipInfected(pick);
+            acc(s).frontline$broadcastMessage(Component.literal(pick.getName().getString() + " est le premier infecte !")
+                    .withStyle(ChatFormatting.DARK_GREEN));
+        } else if (m.infected.isEmpty() && botInfected == 0 && m.survivors.size() >= 2) {
             // Les infectes sont tous partis : on en designe un nouveau.
             List<UUID> list = new ArrayList<>(m.survivors);
             UUID pick = list.get(new java.util.Random().nextInt(list.size()));
@@ -164,7 +212,7 @@ public final class InfectedManager {
             }
             acc(s).frontline$broadcastMessage(Component.literal(name(pick) + " est le nouvel infecte !").withStyle(ChatFormatting.DARK_GREEN));
         }
-        if (m.survivors.size() == 1) {
+        if (m.survivors.size() == 1 && botSurvivors == 0) {
             ServerPlayer last = online(m.survivors.iterator().next());
             if (last != null) {
                 last.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0, false, false, false));
@@ -184,7 +232,13 @@ public final class InfectedManager {
             return;
         }
         GameSessionAccessor a = acc(s);
-        if (m.survivors.isEmpty()) {
+        List<String> botNames = new ArrayList<>();
+        for (BotEntity b : Bots.botsOf(s)) {
+            if (!Bots.isInfected(b)) {
+                botNames.add(b.getName().getString());
+            }
+        }
+        if (m.survivors.isEmpty() && botNames.isEmpty()) {
             a.frontline$broadcastMessage(Component.literal("LES INFECTES GAGNENT : plus aucun survivant.")
                     .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.BOLD));
         } else {
@@ -192,6 +246,7 @@ public final class InfectedManager {
             for (UUID uuid : m.survivors) {
                 names.add(name(uuid));
             }
+            names.addAll(botNames);
             a.frontline$broadcastMessage(Component.literal("LES SURVIVANTS GAGNENT : " + String.join(", ", names))
                     .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
             for (UUID uuid : m.survivors) {
@@ -234,8 +289,34 @@ public final class InfectedManager {
         }
     }
 
+    /** Mort d'un bot en Infecte : kill pour le joueur, et un bot survivant tue rejoint les infectes (remplace par Bots). */
+    private static void onBotDeath(BotEntity bot, LivingDeathEvent event) {
+        GameSession s = Bots.sessionOf(bot);
+        Match m = s == null ? null : MATCHES.get(s);
+        if (m == null || s.getState() != MatchState.PLAYING) {
+            return;
+        }
+        if (event.getSource().getEntity() instanceof ServerPlayer k && s.getPlayerUUIDs().contains(k.getUUID())) {
+            acc(s).frontline$getPlayerKills().merge(k.getUUID(), 1, Integer::sum);
+            if (m.infected.contains(k.getUUID())) {
+                Challenges.progress(k, Challenges.Type.INFECTED_KILLS, 1);
+            }
+            acc(s).frontline$syncScoreboardToAll();
+        }
+        if (!Bots.isInfected(bot)) {
+            net.minecraft.world.entity.Entity src = event.getSource().getEntity();
+            String by = src != null && src != bot && isInfected(s, src) ? " a ete infecte par " + src.getName().getString() : " est tombe";
+            acc(s).frontline$broadcastMessage(Component.literal(bot.getName().getString()).withStyle(ChatFormatting.RED)
+                    .append(Component.literal(by + " - " + survivorsLeft(s, m) + " survivant(s)").withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof BotEntity bot) {
+            onBotDeath(bot, event);
+            return;
+        }
         if (!(event.getEntity() instanceof ServerPlayer victim)) {
             return;
         }
@@ -245,6 +326,7 @@ public final class InfectedManager {
             return;
         }
         ServerPlayer killer = event.getSource().getEntity() instanceof ServerPlayer k && k != victim ? k : null;
+        BotEntity botKiller = event.getSource().getEntity() instanceof BotEntity bk ? bk : null;
         GameSessionAccessor a = acc(s);
         if (killer != null && s.getPlayerUUIDs().contains(killer.getUUID())) {
             a.frontline$getPlayerKills().merge(killer.getUUID(), 1, Integer::sum);
@@ -256,9 +338,11 @@ public final class InfectedManager {
             m.infected.add(victim.getUUID());
             Component msg = Component.literal(victim.getName().getString()).withStyle(ChatFormatting.RED)
                     .append(Component.literal(killer != null && m.infected.contains(killer.getUUID())
-                            ? " a ete infecte par " + killer.getName().getString() : " est tombe et rejoint les infectes")
+                            ? " a ete infecte par " + killer.getName().getString()
+                            : botKiller != null && Bots.isInfected(botKiller) ? " a ete infecte par " + botKiller.getName().getString()
+                            : " est tombe et rejoint les infectes")
                             .withStyle(ChatFormatting.GRAY))
-                    .append(Component.literal(" - " + m.survivors.size() + " survivant(s)").withStyle(ChatFormatting.GRAY));
+                    .append(Component.literal(" - " + survivorsLeft(s, m) + " survivant(s)").withStyle(ChatFormatting.GRAY));
             a.frontline$broadcastMessage(msg);
         }
         a.frontline$syncScoreboardToAll();

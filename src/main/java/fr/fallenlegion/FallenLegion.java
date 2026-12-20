@@ -26,6 +26,7 @@ public class FallenLegion {
         MinecraftForge.EVENT_BUS.register(Bots.class);
         MinecraftForge.EVENT_BUS.register(SurvieLobby.class);
         MinecraftForge.EVENT_BUS.register(Parcours.class);
+        MinecraftForge.EVENT_BUS.register(DeathRecap.class);
         Killstreaks.init();
         fr.fallenlegion.core.Core.init();
         fr.fallenlegion.net.FlNetwork.register();
