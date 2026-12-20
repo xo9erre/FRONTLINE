@@ -420,7 +420,17 @@ public final class Killstreaks {
     private static final int DRONE_TICKS = 20 * 120;
     private static final int BOMBER_SHELLS = 10;
 
-    /** Un loup affaibli (10 PV, 3 degats) qui traque les ennemis 40 s ; ses kills reviennent au joueur. */
+    private static final float DOG_HP = 30f;
+    private static final double DOG_DAMAGE = 5;
+
+    private static void setAttr(net.minecraft.world.entity.LivingEntity e, net.minecraft.world.entity.ai.attributes.Attribute a, double v) {
+        var inst = e.getAttribute(a);
+        if (inst != null) {
+            inst.setBaseValue(v);
+        }
+    }
+
+    /** Chien d'attaque (30 PV, armure, 5 degats, rapide) qui traque les ennemis 40 s ; ses kills reviennent au joueur. */
     private static void spawnDog(ServerPlayer p, GameSession s, Vec3 at, int i) {
         ServerLevel level = p.serverLevel();
         net.minecraft.world.entity.animal.Wolf w = EntityType.WOLF.create(level);
@@ -433,15 +443,13 @@ public final class Killstreaks {
         w.addTag(DOG_TAG);
         w.setPersistenceRequired();
         w.setCustomName(Component.literal("Chien de " + p.getName().getString()));
-        var hp = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
-        if (hp != null) {
-            hp.setBaseValue(10);
-        }
-        w.setHealth(10);
-        var dmg = w.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        if (dmg != null) {
-            dmg.setBaseValue(3);
-        }
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, DOG_HP);
+        w.setHealth(DOG_HP);
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, DOG_DAMAGE);
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.42);
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 6);
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 0.6);
+        setAttr(w, net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE, 48);
         if (level.addFreshEntity(w)) {
             PETS.add(new Pet(w, p.getUUID(), s, DOG_TICKS));
             level.sendParticles(ParticleTypes.POOF, at.x, at.y + 0.5, at.z, 8, 0.3, 0.3, 0.3, 0.02);
@@ -622,6 +630,14 @@ public final class Killstreaks {
                 }
                 w.setTarget(best);
             }
+        }
+    }
+
+    /** Un chien tue ne lache pas d'orbes d'XP. */
+    @SubscribeEvent
+    public static void onPetXp(net.minecraftforge.event.entity.living.LivingExperienceDropEvent e) {
+        if (e.getEntity().getTags().contains(DOG_TAG)) {
+            e.setCanceled(true);
         }
     }
 

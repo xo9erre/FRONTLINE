@@ -49,7 +49,7 @@ public final class StreakDefs {
             new Def("adrenaline", "ADRÉNALINE", "Toi et tes alliés : Vitesse I et Résistance I 30 s.", true, 12, false, "minecraft:totem_of_undying", "Caisse Prototype"),
             new Def("invisible", "INVISIBILITÉ TACTIQUE", "Invisible 10 s ; s'arrête dès que tu tires ou frappes.", false, 5, false, "minecraft:splash_potion{Potion:\"minecraft:long_invisibility\"}", "Caisse série 7 jours"),
             new Def("drone", "DRONE KAMIKAZE", "Drone Superb Warfare lié + moniteur + roquette à accrocher, 2 min.", false, 6, false, "superbwarfare:drone", "Caisse série 7 jours"),
-            new Def("loups", "CHIENS D'ATTAQUE", "Chenil à poser : 3 chiens (faibles) en sortent et traquent les ennemis 40 s.", false, 9, false, "minecraft:bone", "Caisse série 30 jours"),
+            new Def("loups", "CHIENS D'ATTAQUE", "Chenil à poser : 3 chiens d'attaque en sortent et traquent les ennemis 40 s.", false, 9, false, "minecraft:bone", "Caisse série 30 jours"),
             new Def("bombardier", "BOMBARDIER", "Désignateur (30 s) : 10 explosions en ligne sur le point marqué.", false, 11, false, "minecraft:fire_charge", "Caisse Prototype"),
             new Def("fantome", "FANTÔME", "60 s invisible aux radars et à l'hélico ennemis.", true, 7, false, "minecraft:phantom_membrane", "Caisse série 30 jours"),
             new Def("balise", "BALISE DE RÉAPPARITION", "Balise lumineuse à poser (2 min) : tu réapparais dessus une fois. 3 coups ennemis la détruisent.",
