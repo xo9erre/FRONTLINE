@@ -44,7 +44,7 @@ public final class CoopBonuses {
         VITESSE("Jambes légères", "+15 % de vitesse de déplacement.", "minecraft:sugar", 2),
         BLINDAGE("Blindage", "-15 % de dégâts subis.", "minecraft:iron_chestplate", 3),
         REGEN("Régénération", "Hors combat (5 s sans être touché), tu récupères un demi-cœur toutes les 3 s.", "minecraft:ghast_tear", 1),
-        VAMPIRE("Vol de vie", "+1 cœur rendu à chaque monstre tué.", "minecraft:redstone", 2),
+        VAMPIRE("Vol de vie", "Un demi-cœur rendu par monstre tué (au plus une fois par seconde).", "minecraft:redstone", 1),
         RENFORT("Renfort", "+1 vie pour toute l'équipe.", "minecraft:totem_of_undying", 99),
         LARGAGE("Largage perso", "Une caisse de ravitaillement tombe à tes pieds.", "minecraft:chest", 99),
         PIEGE("Cadavres piégés", "25 % de chances qu'un monstre tué explose et blesse les monstres autour.", "minecraft:tnt", 2),
@@ -73,6 +73,8 @@ public final class CoopBonuses {
         final Map<UUID, Bonus> picked = new HashMap<>();
         /** Seconde chance deja utilisee pendant la vague en cours. */
         final java.util.Set<UUID> secondUsed = new java.util.HashSet<>();
+        /** Dernier soin du vol de vie (tick du joueur). */
+        final Map<UUID, Integer> lastLeech = new HashMap<>();
     }
 
     static int stacks(State st, UUID id, Bonus b) {
@@ -207,9 +209,12 @@ public final class CoopBonuses {
 
     /** Monstre tue : vol de vie, cadavre piege, adrenaline. */
     static void onKill(CoopManager.Match m, ServerPlayer killer, net.minecraft.world.entity.LivingEntity dead) {
-        int v = stacks(m.bonuses, killer.getUUID(), Bonus.VAMPIRE);
-        if (v > 0) {
-            killer.heal(2f * v);
+        if (stacks(m.bonuses, killer.getUUID(), Bonus.VAMPIRE) > 0) {
+            Integer last = m.bonuses.lastLeech.get(killer.getUUID());
+            if (last == null || killer.tickCount - last >= 20 || killer.tickCount < last) {
+                m.bonuses.lastLeech.put(killer.getUUID(), killer.tickCount);
+                killer.heal(1f);
+            }
         }
         if (stacks(m.bonuses, killer.getUUID(), Bonus.ADRENALINE) > 0) {
             killer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false, true));
