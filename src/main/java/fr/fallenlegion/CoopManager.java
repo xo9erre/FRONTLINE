@@ -525,7 +525,16 @@ public final class CoopManager {
             }
             mob.setItemSlot(EquipmentSlot.MAINHAND, wave >= 10 ? new ItemStack(Items.IRON_SWORD) : ItemStack.EMPTY);
         }
+        // Vex (epee en fer) et vindicateurs (hache en fer) : l'arme de finalizeSpawn s'ajoutait au bonus de vague.
+        if (mob instanceof net.minecraft.world.entity.monster.Vex || mob instanceof net.minecraft.world.entity.monster.Vindicator) {
+            mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        }
         mob.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+    }
+
+    /** Plafond des degats d'un coup de monstre sur un joueur (en points de vie, avant armure). */
+    static float damageCap(Match m) {
+        return (float) (Math.min(10.0, 5.0 + 0.15 * m.wave) * m.diff.dmg);
     }
 
     private static void scale(Mob mob, int wave, SurvieLobby.Diff diff) {
@@ -538,7 +547,11 @@ public final class CoopManager {
         AttributeInstance dmg = mob.getAttribute(Attributes.ATTACK_DAMAGE);
         if (dmg != null) {
             // Le serveur est en facile (degats des monstres reduits) : bonus fixe puis progression par vague.
-            dmg.setBaseValue((dmg.getBaseValue() + BrConfig.get().coopDamageBonus + 0.5 * (wave - 1)) * diff.dmg);
+            dmg.setBaseValue((dmg.getBaseValue() + BrConfig.get().coopDamageBonus + 0.3 * (wave - 1)) * diff.dmg);
+        }
+        AttributeInstance kb = mob.getAttribute(Attributes.ATTACK_KNOCKBACK);
+        if (kb != null) {
+            kb.setBaseValue(0);
         }
         AttributeInstance range = mob.getAttribute(Attributes.FOLLOW_RANGE);
         if (range != null) {
@@ -919,6 +932,26 @@ public final class CoopManager {
         }
     }
 
+    /** Coup de monstre sur un joueur en Survie : degats plafonnes selon la vague. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onPlayerHurt(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !(event.getSource().getEntity() instanceof Mob)) {
+            return;
+        }
+        Match m = matchOf(p);
+        if (m != null) {
+            event.setAmount(Math.min(event.getAmount(), damageCap(m)));
+        }
+    }
+
+    /** Recul des joueurs en Survie fortement reduit : plus de joueurs projetes par les vindicateurs ou ravageurs. */
+    @SubscribeEvent
+    public static void onKnockback(net.minecraftforge.event.entity.living.LivingKnockBackEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && matchOf(p) != null) {
+            event.setStrength(event.getStrength() * 0.35f);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDeath(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) {
@@ -993,6 +1026,8 @@ public final class CoopManager {
                 && vex.getOwner().getTags().contains(MOB_TAG) && !e.getTags().contains(MOB_TAG)) {
             e.addTag(MOB_TAG);
             MOBS.add(e.getUUID());
+            vex.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            vex.setDropChance(EquipmentSlot.MAINHAND, 0f);
             return;
         }
         if (e.getTags().contains(MOB_TAG) && !MOBS.contains(e.getUUID())) {
