@@ -83,6 +83,8 @@ public final class CoopManager {
         net.minecraft.world.phys.Vec3 zone;
         int zoneTicks;
         int livesLost;
+        /** Joueurs deja equipes dans cette partie (les autres arrivent en cours : kit et achats). */
+        final Set<UUID> joined = new HashSet<>();
         /** Joueurs qui ont accepte le contrat propose. */
         final Set<UUID> contractAccepted = new HashSet<>();
         int wave;
@@ -98,7 +100,7 @@ public final class CoopManager {
         final List<Crate> crates = new ArrayList<>();
         /** Inventaire au moment de la mort : rendu a la reapparition. */
         final Map<UUID, List<ItemStack>> saved = new HashMap<>();
-        /** Bonus choisis toutes les 3 vagues. */
+        /** Bonus choisis toutes les 2 vagues. */
         final CoopBonuses.State bonuses = new CoopBonuses.State();
     }
 
@@ -208,6 +210,7 @@ public final class CoopManager {
                     .withStyle(ChatFormatting.GOLD));
         }
         for (ServerPlayer p : players(s)) {
+            m.joined.add(p.getUUID());
             kit(p);
             m.lives += SurvieLobby.applyShop(s, m, p);
             Chat.send(p, Chat.Tag.SURVIE, Chat.hl(Chat.Tag.SURVIE, "Survie")
@@ -302,12 +305,14 @@ public final class CoopManager {
 
     private static void startWave(GameSession s, Match m, List<ServerPlayer> players) {
         CoopBonuses.autoPick(s, m);
+        CoopBonuses.onWaveStart(m);
         m.wave++;
         m.waveTicks = 0;
         m.toSpawn = (int) Math.round((4 + m.wave * 2 + players.size() * 2) * m.diff.count);
         m.bosses = bossCount(m.wave, players.size());
         m.toSpawn += m.bosses;
         say(s, Component.literal("VAGUE " + m.wave).withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        acc(s).frontline$syncStateToAll(); // score du HUD = vague
         List<String> fresh = new ArrayList<>();
         for (Kind k : KINDS) {
             if (k.from() == m.wave) {
@@ -345,7 +350,7 @@ public final class CoopManager {
         }
         for (ServerPlayer p : players) {
             Grants.xp(p, xp);
-            SurvieLobby.addCoins(p.getUUID(), coins);
+            SurvieLobby.addCoins(p.getUUID(), CoopBonuses.coins(m, p, coins));
             Challenges.progress(p, Challenges.Type.COOP_WAVES, 1);
             p.heal(p.getMaxHealth());
         }
@@ -364,7 +369,7 @@ public final class CoopManager {
         if (m.toSpawn <= 0 || m.mobs.size() >= MAX_ALIVE) {
             return;
         }
-        List<SpawnPoint> spawns = s.getMapDefinition().getSoloSpawns();
+        List<SpawnPoint> spawns = mobSpawns(s);
         if (spawns.isEmpty()) {
             return;
         }
@@ -407,6 +412,19 @@ public final class CoopManager {
             }
             m.toSpawn--;
         }
+    }
+
+    /** Spawns des monstres : ceux reserves a la Survie (/fl survie spawn), sinon les spawns solo de la carte. */
+    private static List<SpawnPoint> mobSpawns(GameSession s) {
+        BrMaps.MapData d = BrMaps.get(s.getMapDefinition().getName());
+        if (d != null && d.coopSpawns != null && !d.coopSpawns.isEmpty()) {
+            List<SpawnPoint> out = new ArrayList<>();
+            for (BrMaps.ChestPos cp : d.coopSpawns) {
+                out.add(new SpawnPoint(cp.x + 0.5, cp.y, cp.z + 0.5, 0f, 0f, cp.dim));
+            }
+            return out;
+        }
+        return s.getMapDefinition().getSoloSpawns();
     }
 
     private static ServerLevel levelOf(SpawnPoint sp, ServerLevel fallback) {
@@ -511,7 +529,7 @@ public final class CoopManager {
     }
 
     private static void scale(Mob mob, int wave, SurvieLobby.Diff diff) {
-        double hp = (1.0 + 0.12 * (wave - 1)) * diff.hp;
+        double hp = 0.75 * (1.0 + 0.10 * (wave - 1)) * diff.hp;
         AttributeInstance health = mob.getAttribute(Attributes.MAX_HEALTH);
         if (health != null) {
             health.setBaseValue(health.getBaseValue() * hp);
@@ -662,6 +680,12 @@ public final class CoopManager {
         List<ItemStack> items = m.saved.remove(p.getUUID());
         if (items == null) {
             kit(p);
+            if (m.joined.add(p.getUUID())) {
+                // Arrive en cours de partie : achats de la boutique et annonce.
+                m.lives = Math.min(LIFE_CAP, m.lives + SurvieLobby.applyShop(s, m, p));
+                say(s, Component.literal(p.getName().getString() + " rejoint la partie (vague " + m.wave + ").").withStyle(ChatFormatting.GREEN));
+                keepClock(s);
+            }
             return;
         }
         LoadoutManager.clearInventory(p);
@@ -706,6 +730,21 @@ public final class CoopManager {
         level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
         if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container ct) {
             BrChests.fillOne(ct, level.random);
+            // Accessoires TaCZ (viseurs, poignees, chargeurs...) : 60 % des caisses en ont un, 2 a partir de la vague 8.
+            int extra = level.random.nextFloat() < 0.6f ? (m.wave >= 8 ? 2 : 1) : 0;
+            for (int i = 0; i < extra; i++) {
+                ItemStack att = SurvieAttachments.random(i == 0 && level.random.nextBoolean() ? "SCOPE" : null, level.random);
+                if (att.isEmpty()) {
+                    break;
+                }
+                for (int slot = 0; slot < ct.getContainerSize(); slot++) {
+                    int at = (slot * 7 + level.random.nextInt(ct.getContainerSize())) % ct.getContainerSize();
+                    if (ct.getItem(at).isEmpty()) {
+                        ct.setItem(at, att);
+                        break;
+                    }
+                }
+            }
         }
         m.crates.add(new Crate(level.dimension(), pos));
     }
@@ -917,7 +956,7 @@ public final class CoopManager {
         PENDING_XP.merge(killer.getUUID(), 1, Integer::sum);
         SurvieLobby.addCoins(killer.getUUID(), Math.max(1, (int) Math.round(m.diff.reward)));
         Quests.event(killer, Quests.Trigger.COOP_KILLS, 1);
-        CoopBonuses.onKill(m, killer);
+        CoopBonuses.onKill(m, killer, event.getEntity());
         if (event.getEntity() instanceof Mob mob) {
             CoopContracts.onMobDeath(s, m, mob, players(s));
         }

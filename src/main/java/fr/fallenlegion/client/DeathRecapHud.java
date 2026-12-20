@@ -86,7 +86,17 @@ public final class DeathRecapHud {
         g.drawString(font, "TUÉ PAR", x + 6, y + 7, (a << 24) | 0xFF6A6A, false);
         Txt.draw(g, font, r.killer, x + 6 + font.width("TUÉ PAR "), y + 7, W - 70 - font.width("TUÉ PAR "), (a << 24) | 0xFFFFFF, false);
         Txt.right(g, font, r.distance + " m", x + W - 6, y + 7, 60, (a << 24) | 0xC8C8C8, false);
-        Txt.draw(g, font, r.weapon, x + 6, y + 19, W - 12, (a << 24) | 0xE8B04A, false);
+        net.minecraft.network.chat.Component weapon = null;
+        if (r.weapon.startsWith("@")) {
+            try {
+                weapon = net.minecraft.network.chat.Component.Serializer.fromJson(r.weapon.substring(1));
+            } catch (Exception ignored) {
+            }
+        }
+        if (weapon == null) {
+            weapon = net.minecraft.network.chat.Component.literal(r.weapon.startsWith("@") ? "?" : r.weapon);
+        }
+        Txt.draw(g, font, weapon, x + 6, y + 19, W - 12, (a << 24) | 0xE8B04A, false);
         float frac = r.maxHealth <= 0 ? 0 : Mth.clamp(r.health / r.maxHealth, 0, 1);
         int bx = x + 6;
         int by = y + 33;

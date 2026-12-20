@@ -123,7 +123,7 @@ public class SurvieScreen extends Screen {
             if (y > height - 60) {
                 break;
             }
-            if (g.joinable() && !g.mine()) {
+            if (g.open() && !g.mine()) {
                 addRenderableWidget(new FlPauseScreen.FlButton(x + w() - 80, y, 80, 18, "REJOINDRE", ACCENT, b -> send("join", g.map())));
             }
             y += ROW;
@@ -229,8 +229,8 @@ public class SurvieScreen extends Screen {
             int d = Math.max(0, Math.min(3, gm.diff()));
             Txt.draw(g, font, gm.map() + " · " + gm.host(), x + 4, y + 1, w() - 90, 0xFFFFFFFF, false);
             Txt.draw(g, font, DIFFS[d] + " · " + gm.players() + " joueur(s) · " + gm.state(), x + 4, y + 11, w() - 90, DIFF_COLORS[d], false);
-            if (!gm.joinable()) {
-                Txt.right(g, font, "en cours", x + w() - 4, y + 6, 80, 0xFF8A8A8A, false);
+            if (!gm.open()) {
+                Txt.right(g, font, "fermée", x + w() - 4, y + 6, 80, 0xFF8A8A8A, false);
             } else if (gm.mine()) {
                 Txt.right(g, font, "ta partie", x + w() - 4, y + 6, 80, ACCENT, false);
             }

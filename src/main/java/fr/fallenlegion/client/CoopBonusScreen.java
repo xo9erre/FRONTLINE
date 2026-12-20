@@ -14,7 +14,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Survie : choix d'un bonus parmi 3 cartes, toutes les 3 vagues. Clic sur une carte = choix.
+ * Survie : choix d'un bonus parmi 3 cartes, toutes les 2 vagues. Clic sur une carte = choix.
  * Echap ferme sans choisir : un des 3 sera pris au hasard au debut de la vague suivante.
  */
 @OnlyIn(Dist.CLIENT)

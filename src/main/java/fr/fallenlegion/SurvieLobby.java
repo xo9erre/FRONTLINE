@@ -72,6 +72,10 @@ public final class SurvieLobby {
         SMG("Mitraillette", "Une mitraillette en plus du couteau.", "minecraft:iron_ingot", 350, 1),
         FUSIL("Fusil d'assaut", "Un fusil d'assaut en plus du couteau.", "minecraft:crossbow", 700, 1),
         ARMURE("Armure de fer", "Casque et plastron en fer.", "minecraft:iron_chestplate", 250, 1),
+        A_VISEUR("Accessoire : viseur", "Un viseur ou une lunette au hasard, à monter sur ton arme.", "minecraft:spyglass", 150, 1),
+        A_POIGNEE("Accessoire : poignée", "Une poignée au hasard (moins de recul).", "minecraft:stick", 120, 1),
+        A_BOUCHE("Accessoire : bouche", "Silencieux, frein de bouche ou compensateur au hasard.", "minecraft:iron_bars", 120, 1),
+        A_CHARGEUR("Accessoire : chargeur", "Un chargeur grande capacité au hasard.", "minecraft:bundle", 180, 1),
         VIE("Vie d'équipe", "+1 vie pour l'équipe au départ.", "minecraft:totem_of_undying", 200, 2),
         B_VIE("Bonus : cœurs", "Carte « Cœurs en plus » dès la vague 1.", "minecraft:golden_apple", 300, 1),
         B_DEGATS("Bonus : dégâts", "Carte « Munitions perforantes » dès la vague 1.", "minecraft:spectral_arrow", 300, 1),
@@ -209,6 +213,13 @@ public final class SurvieLobby {
                     }
                     if (stack != null && !stack.isEmpty() && slot < 8) {
                         p.getInventory().setItem(slot++, stack);
+                    }
+                }
+                case A_VISEUR, A_POIGNEE, A_BOUCHE, A_CHARGEUR -> {
+                    String type = it == Item.A_VISEUR ? "SCOPE" : it == Item.A_POIGNEE ? "GRIP" : it == Item.A_BOUCHE ? "MUZZLE" : "EXTENDED_MAG";
+                    ItemStack att = SurvieAttachments.random(type, p.getRandom());
+                    if (!att.isEmpty() && !p.getInventory().add(att)) {
+                        p.drop(att, false);
                     }
                 }
                 case ARMURE -> {
@@ -377,8 +388,8 @@ public final class SurvieLobby {
         if (s == null || !GAMES.containsKey(MapModes.key(map))) {
             return "Cette partie n'existe plus.";
         }
-        if (s.getState() != MatchState.WAITING && s.getState() != MatchState.COUNTDOWN) {
-            return "Partie déjà lancée.";
+        if (s.getState() == MatchState.ENDED || s.getState() == MatchState.VOTING) {
+            return "La partie se termine.";
         }
         GameManager.JoinResult r = GameManager.getInstance().joinGame(p, map);
         return r == GameManager.JoinResult.SUCCESS ? null : "Impossible de rejoindre (" + r + ").";
@@ -418,7 +429,9 @@ public final class SurvieLobby {
                 String state = waiting ? "départ dans " + Math.max(0, e.getValue().startIn / 20) + " s"
                         : "vague " + CoopManager.wave(gs);
                 s.games.add(new S2CSurvie.Game(e.getKey(), host == null ? "?" : host.getGameProfile().getName(),
-                        e.getValue().diff.ordinal(), gs.getPlayerCount(), state, waiting, e.getValue().host.equals(p.getUUID())));
+                        e.getValue().diff.ordinal(), gs.getPlayerCount(), state, waiting, e.getValue().host.equals(p.getUUID()),
+                        gs.getState() != MatchState.ENDED && gs.getState() != MatchState.VOTING
+                                && gs.getPlayerCount() < gs.getMapDefinition().getMaxPlayers()));
             }
             for (Entry e : data().board) {
                 s.board.add(new S2CSurvie.Row(e.score, e.wave, Diff.parse(e.diff).ordinal(), String.join(", ", e.players), e.date));

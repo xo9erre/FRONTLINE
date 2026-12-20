@@ -13,7 +13,8 @@ public class S2CSurvie {
     public record Shop(String id, String label, String desc, String icon, int price, int owned, int max) {
     }
 
-    public record Game(String map, String host, int diff, int players, String state, boolean joinable, boolean mine) {
+    /** joinable : en attente (la difficulte se change encore) ; open : on peut encore y entrer (attente ou en cours). */
+    public record Game(String map, String host, int diff, int players, String state, boolean joinable, boolean mine, boolean open) {
     }
 
     public record Row(int score, int wave, int diff, String players, String date) {
@@ -48,6 +49,7 @@ public class S2CSurvie {
             b.writeUtf(g.state(), 64);
             b.writeBoolean(g.joinable());
             b.writeBoolean(g.mine());
+            b.writeBoolean(g.open());
         }
         b.writeVarInt(board.size());
         for (Row r : board) {
@@ -71,7 +73,7 @@ public class S2CSurvie {
         }
         n = Math.min(b.readVarInt(), 32);
         for (int i = 0; i < n; i++) {
-            s.games.add(new Game(b.readUtf(64), b.readUtf(32), b.readVarInt(), b.readVarInt(), b.readUtf(64), b.readBoolean(), b.readBoolean()));
+            s.games.add(new Game(b.readUtf(64), b.readUtf(32), b.readVarInt(), b.readVarInt(), b.readUtf(64), b.readBoolean(), b.readBoolean(), b.readBoolean()));
         }
         n = Math.min(b.readVarInt(), 32);
         for (int i = 0; i < n; i++) {

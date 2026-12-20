@@ -27,7 +27,7 @@ public class S2CDeathRecap {
 
     public void encode(FriendlyByteBuf b) {
         b.writeUtf(killer, 64);
-        b.writeUtf(weapon, 96);
+        b.writeUtf(weapon, 512);
         b.writeVarInt(distance);
         b.writeFloat(health);
         b.writeFloat(maxHealth);
@@ -35,7 +35,7 @@ public class S2CDeathRecap {
     }
 
     public static S2CDeathRecap decode(FriendlyByteBuf b) {
-        return new S2CDeathRecap(b.readUtf(64), b.readUtf(96), b.readVarInt(), b.readFloat(), b.readFloat(), b.readUtf(96));
+        return new S2CDeathRecap(b.readUtf(64), b.readUtf(512), b.readVarInt(), b.readFloat(), b.readFloat(), b.readUtf(96));
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

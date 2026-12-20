@@ -156,7 +156,7 @@ public final class Rewards {
         if (held.isEmpty()) {
             return null;
         }
-        String name = held.getHoverName().getString();
+        String name = WeaponNames.plain(held);
         CompoundTag tag = held.getTag();
         if (tag != null) {
             if (tag.contains("AttachmentId", Tag.TAG_STRING)) {

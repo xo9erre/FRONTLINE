@@ -101,8 +101,10 @@ public class S2CStats {
                     }
                 }
                 Component name;
+                // Arme TaCZ : nom du gun pack (les anciens noms enregistres sont souvent "Modern Kinetic Gun").
+                String tk = icon.isEmpty() ? null : fr.fallenlegion.WeaponNames.translationKey(icon);
                 try {
-                    name = w.name != null ? Component.Serializer.fromJson(w.name) : null;
+                    name = tk != null ? Component.translatable(tk) : w.name != null ? Component.Serializer.fromJson(w.name) : null;
                 } catch (Exception e) {
                     name = null;
                 }

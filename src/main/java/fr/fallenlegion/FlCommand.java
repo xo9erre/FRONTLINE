@@ -121,6 +121,11 @@ public final class FlCommand {
                     .executes(c -> modesToggle(c, true))))
                 .then(Commands.literal("set").then(Commands.argument("mode", StringArgumentType.word()).suggests(MODES)
                     .executes(FlCommand::modesSet)))))
+            .then(Commands.literal("survie").then(Commands.literal("spawn").then(Commands.argument("map", StringArgumentType.word()).suggests(MAPS)
+                .executes(c -> survieSpawn(c, "list"))
+                .then(Commands.literal("add").executes(c -> survieSpawn(c, "add")))
+                .then(Commands.literal("remove").executes(c -> survieSpawn(c, "remove")))
+                .then(Commands.literal("clear").executes(c -> survieSpawn(c, "clear"))))))
             .then(Commands.literal("ranked").then(Commands.literal("reset").executes(FlCommand::rankedReset)))
             .then(Commands.literal("pnj")
                 .then(Commands.literal("add").then(Commands.argument("role", StringArgumentType.string())
@@ -628,5 +633,70 @@ public final class FlCommand {
             }
         }
         return best;
+    }
+
+    /** /fl survie spawn <carte> [add|remove|clear] : points d'apparition des monstres reserves a la Survie. */
+    private static int survieSpawn(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String action) {
+        String map = StringArgumentType.getString(c, "map");
+        if (com.codmatchmaking.map.MapRegistry.getInstance().getMap(map) == null) {
+            c.getSource().sendFailure(Component.literal("Carte inconnue : " + map));
+            return 0;
+        }
+        BrMaps.MapData d = BrMaps.getOrCreate(map);
+        if (d.coopSpawns == null) {
+            d.coopSpawns = new java.util.ArrayList<>();
+        }
+        switch (action) {
+            case "add", "remove" -> {
+                net.minecraft.server.level.ServerPlayer p;
+                try {
+                    p = c.getSource().getPlayerOrException();
+                } catch (Exception e) {
+                    c.getSource().sendFailure(Component.literal("A faire en jeu, a l'endroit du spawn."));
+                    return 0;
+                }
+                net.minecraft.core.BlockPos b = p.blockPosition();
+                String dim = p.level().dimension().location().toString();
+                if (action.equals("add")) {
+                    d.coopSpawns.add(new BrMaps.ChestPos(dim, b.getX(), b.getY(), b.getZ()));
+                    BrMaps.save();
+                    int n = d.coopSpawns.size();
+                    c.getSource().sendSuccess(() -> Component.literal("Spawn de monstres Survie ajoute sur " + map + " (" + n + " au total)."), true);
+                } else {
+                    BrMaps.ChestPos best = null;
+                    double bd = 8 * 8;
+                    for (BrMaps.ChestPos cp : d.coopSpawns) {
+                        double dist = b.distSqr(new net.minecraft.core.BlockPos(cp.x, cp.y, cp.z));
+                        if (cp.dim.equals(dim) && dist <= bd) {
+                            bd = dist;
+                            best = cp;
+                        }
+                    }
+                    if (best == null) {
+                        c.getSource().sendFailure(Component.literal("Aucun spawn Survie a moins de 8 blocs."));
+                        return 0;
+                    }
+                    d.coopSpawns.remove(best);
+                    BrMaps.save();
+                    c.getSource().sendSuccess(() -> Component.literal("Spawn Survie retire (" + d.coopSpawns.size() + " restants)."), true);
+                }
+            }
+            case "clear" -> {
+                d.coopSpawns.clear();
+                BrMaps.save();
+                c.getSource().sendSuccess(() -> Component.literal("Spawns Survie de " + map + " effaces : les monstres reprennent les spawns de la carte."), true);
+            }
+            default -> {
+                StringBuilder sb = new StringBuilder(map + " : " + d.coopSpawns.size() + " spawn(s) de monstres Survie");
+                for (BrMaps.ChestPos cp : d.coopSpawns) {
+                    sb.append("\n  ").append(cp);
+                }
+                if (d.coopSpawns.isEmpty()) {
+                    sb.append(" (les monstres utilisent les spawns solo de la carte)");
+                }
+                c.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+            }
+        }
+        return 1;
     }
 }
