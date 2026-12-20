@@ -31,6 +31,7 @@ public final class Chat {
         PARRAINAGE("PARRAINAGE", 0x5FD6C4),
         NOEL("NOËL", 0xE5484D),
         QUETE("QUÊTE", 0xE8C15A),
+        GROUPE("GROUPE", 0x4FC3F7),
         ERREUR("✖", 0xE5484D);
 
         final String label;

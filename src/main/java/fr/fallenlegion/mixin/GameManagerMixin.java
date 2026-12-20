@@ -44,4 +44,12 @@ public abstract class GameManagerMixin {
             cir.setReturnValue(GameManager.JoinResult.MATCH_ENDING);
         }
     }
+
+    /** Partie rejointe : un chef de groupe emmene ses membres (Groups). */
+    @Inject(method = "joinGame", at = @At("RETURN"))
+    private void frontline$joinGameReturn(ServerPlayer player, String mapName, CallbackInfoReturnable<GameManager.JoinResult> cir) {
+        if (cir.getReturnValue() == GameManager.JoinResult.SUCCESS) {
+            fr.fallenlegion.Groups.onJoined(player, mapName);
+        }
+    }
 }
