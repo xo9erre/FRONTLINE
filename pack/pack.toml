@@ -1,11 +1,11 @@
 name = "FALLEN LEGION"
-version = "2026.12.20-1954"
+version = "2026.12.20-2236"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "c246b8b3b803e874c06f8126ecff163b50de1cca9f456147d0f224ff6c14834e"
+hash = "0af8dcaadc84e7a4278d6e138f367d7088f10f3020a11f8b341ff171fa8b5f91"
 
 [versions]
 forge = "47.4.28"
