@@ -44,12 +44,27 @@ public final class BotVoteHud {
     }
 
     public static void receive(S2CBotVote v) {
+        boolean fresh = state == null || state.result != 0;
         state = v;
         age = 0;
+        Minecraft mc = Minecraft.getInstance();
+        // Debut du vote, joueur en jeu : on ouvre le menu du vote pour lui rendre la souris.
+        // S'il est deja dans un menu (choix de classe), les cases se cliquent par-dessus.
+        if (fresh && v.result == 0 && v.mine < 0 && mc.screen == null) {
+            mc.setScreen(new BotVoteScreen());
+        }
     }
 
     private static boolean open() {
         return state != null && state.result == 0;
+    }
+
+    static boolean isOpen() {
+        return open();
+    }
+
+    static boolean voted() {
+        return state == null || state.mine >= 0 || state.result != 0;
     }
 
     @SubscribeEvent
