@@ -35,8 +35,8 @@ public class HudEditorScreen extends Screen {
         final String key;
         final String label;
         final String hint;
-        final int w;
-        final int h;
+        int w;
+        int h;
         final int color;
         int x;
         int y;
@@ -249,7 +249,9 @@ public class HudEditorScreen extends Screen {
         boxes.add(own("streaks", "SÉRIES", "", StreakHud.PREVIEW_W, 25 + StreakHud.TOP, 0xFFFF6A3D));
         boxes.add(own("event", "NOËL", "défis de Noël", EventHud.W, EventHud.height(2), 0xFFE23B3B));
 
-        Box kf = new Box("killfeed", "KILL FEED", "qui a tué qui", 150, 60, 0xFF1FE0B0);
+        double ks = kfScale();
+        Box kf = new Box("killfeed", "KILL FEED", "qui a tué qui", (int) Math.round(150 * ks / KF_BASE), (int) Math.round(60 * ks / KF_BASE),
+                0xFF1FE0B0);
         String a = String.valueOf(TomlEdit.get(KF, "layout", "anchor"));
         int ox = TomlEdit.getInt(KF, "layout", "offsetX", 0);
         int oy = TomlEdit.getInt(KF, "layout", "offsetY", 150);
@@ -277,6 +279,44 @@ public class HudEditorScreen extends Screen {
             map.y = mm[1];
             boxes.add(clampBox(map));
         }
+    }
+
+    /** Echelle de reference du kill feed (celle du pack) : le cadre 150x60 correspond a cette valeur. */
+    private static final double KF_BASE = 0.78;
+
+    private static double kfScale() {
+        try {
+            return Double.parseDouble(String.valueOf(TomlEdit.get(KF, "layout", "scale")).trim());
+        } catch (NumberFormatException e) {
+            return KF_BASE;
+        }
+    }
+
+    /** Molette sur un cadre : agrandit ou reduit le kill feed ou la minimap. */
+    private boolean resize(Box b, double delta) {
+        int dir = delta > 0 ? 1 : -1;
+        int cx = b.x + b.w / 2;
+        int cy = b.y + b.h / 2;
+        if (b.key.equals("killfeed")) {
+            double s = Math.max(0.4, Math.min(2.5, Math.round((kfScale() + dir * 0.05) * 100) / 100.0));
+            TomlEdit.apply(KF, "layout", "scale", s);
+            b.w = (int) Math.round(150 * s / KF_BASE);
+            b.h = (int) Math.round(60 * s / KF_BASE);
+        } else if (b.key.equals("minimap")) {
+            double k = XaeroBridge.resize(dir);
+            if (k <= 0) {
+                return false;
+            }
+            b.w = Math.max(16, (int) Math.round(b.w * k));
+            b.h = Math.max(16, (int) Math.round(b.h * k));
+        } else {
+            return false;
+        }
+        b.x = cx - b.w / 2;
+        b.y = cy - b.h / 2;
+        clampBox(b);
+        commit(b);
+        return true;
     }
 
     private Box clampBox(Box b) {
@@ -349,7 +389,7 @@ public class HudEditorScreen extends Screen {
             }
         }
         g.fill(0, 0, width, 28, 0xD007090B);
-        g.drawString(font, "Glisse un cadre à la souris : il se place tout de suite.", 8, height - 18, 0xFFCCCCCC, true);
+        g.drawString(font, "Glisse un cadre à la souris : il se place tout de suite. Molette sur le kill feed ou la minimap : taille.", 8, height - 18, 0xFFCCCCCC, true);
     }
 
     // ------------------------------------------------------------------ commun
@@ -414,6 +454,12 @@ public class HudEditorScreen extends Screen {
             int max = Math.max(0, content - (height - 28 - TOP));
             scroll = Math.max(0, Math.min(max, scroll - (int) (delta * 20)));
             return true;
+        }
+        for (int i = boxes.size() - 1; i >= 0; i--) {
+            Box b = boxes.get(i);
+            if (mx >= b.x && mx < b.x + b.w && my >= b.y && my < b.y + b.h) {
+                return resize(b, delta) || super.mouseScrolled(mx, my, delta);
+            }
         }
         return super.mouseScrolled(mx, my, delta);
     }

@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 /** Canal reseau du mod. Accepte les clients sans le mod (ils n'ont simplement pas le menu de stats). */
 public final class FlNetwork {
-    private static final String VERSION = "20";
+    private static final String VERSION = "21";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(FallenLegion.MOD_ID, "main"),
             () -> VERSION,
@@ -106,6 +106,15 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CParcours.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CParcours::encode).decoder(S2CParcours::decode)
                 .consumerMainThread(S2CParcours::handle).add();
+        CHANNEL.messageBuilder(C2SPlay.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(C2SPlay::encode).decoder(C2SPlay::decode)
+                .consumerMainThread(C2SPlay::handle).add();
+        CHANNEL.messageBuilder(S2CPlay.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CPlay::encode).decoder(S2CPlay::decode)
+                .consumerMainThread(S2CPlay::handle).add();
+        CHANNEL.messageBuilder(S2CDeathRecap.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CDeathRecap::encode).decoder(S2CDeathRecap::decode)
+                .consumerMainThread(S2CDeathRecap::handle).add();
         CHANNEL.messageBuilder(C2SSurvie.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(C2SSurvie::encode).decoder(C2SSurvie::decode)
                 .consumerMainThread(C2SSurvie::handle).add();

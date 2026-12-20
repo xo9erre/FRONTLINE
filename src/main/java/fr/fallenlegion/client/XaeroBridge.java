@@ -115,6 +115,38 @@ final class XaeroBridge {
         }
     }
 
+    /**
+     * Taille de la minimap d'un cran (dir = +1 / -1), bornee comme le curseur de Xaero (54 a 250).
+     * Renvoie le rapport nouvelle/ancienne taille, ou 0 si rien n'a change.
+     */
+    static double resize(int dir) {
+        try {
+            Class<?> hudMod = Class.forName("xaero.common.HudMod");
+            Object inst = hudMod.getField("INSTANCE").get(null);
+            Object settings = hudMod.getMethod("getSettings").invoke(inst);
+            int cur = (int) settings.getClass().getMethod("getMinimapSize").invoke(settings);
+            int min = 54;
+            int max = 250;
+            try {
+                Object opt = Class.forName("xaero.common.settings.ModOptions").getField("SIZE").get(null);
+                min = (int) (double) opt.getClass().getMethod("getValueMin").invoke(opt);
+                max = (int) (double) opt.getClass().getMethod("getValueMax").invoke(opt);
+            } catch (Throwable ignored) {
+            }
+            int next = Math.max(min, Math.min(max, cur + dir * 8));
+            if (next == cur || cur <= 0) {
+                return 0;
+            }
+            java.lang.reflect.Field f = settings.getClass().getDeclaredField("minimapSize");
+            f.setAccessible(true);
+            f.setInt(settings, next);
+            save();
+            return next / (double) cur;
+        } catch (Throwable e) {
+            return 0;
+        }
+    }
+
     private static void save() throws Exception {
         Class<?> hudMod = Class.forName("xaero.common.HudMod");
         Object inst = hudMod.getField("INSTANCE").get(null);

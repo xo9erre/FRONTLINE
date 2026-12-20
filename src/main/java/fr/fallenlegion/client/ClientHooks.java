@@ -40,6 +40,8 @@ public final class ClientHooks {
         MinecraftForge.EVENT_BUS.register(NoticeHud.class);
         MinecraftForge.EVENT_BUS.register(CameraLock.class);
         MinecraftForge.EVENT_BUS.register(InvisibleRender.class);
+        MinecraftForge.EVENT_BUS.register(PlayScreen.class);
+        MinecraftForge.EVENT_BUS.register(DeathRecapHud.class);
         MinecraftForge.EVENT_BUS.register(RadarFx.class);
         MinecraftForge.EVENT_BUS.register(EventHud.class);
     }
