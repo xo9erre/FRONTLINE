@@ -269,6 +269,14 @@ public class HudEditorScreen extends Screen {
             hp.y = ha.startsWith("BOTTOM") ? height - hp.h - hy : hy;
         }
         boxes.add(clampBox(hp));
+
+        int[] mm = XaeroBridge.rect(width, height);
+        if (mm != null) {
+            Box map = new Box("minimap", "MINIMAP", "", mm[2], mm[3], 0xFF4FA3FF);
+            map.x = mm[0];
+            map.y = mm[1];
+            boxes.add(clampBox(map));
+        }
     }
 
     private Box clampBox(Box b) {
@@ -294,6 +302,7 @@ public class HudEditorScreen extends Screen {
         TomlEdit.apply(MH, "position", "anchor", "BOTTOM_LEFT");
         TomlEdit.apply(MH, "position", "offsetX", 6);
         TomlEdit.apply(MH, "position", "offsetY", 70);
+        XaeroBridge.reset();
         init();
     }
 
@@ -307,6 +316,7 @@ public class HudEditorScreen extends Screen {
                 TomlEdit.apply(KF, "layout", "offsetX", left ? b.x : width - b.w - b.x);
                 TomlEdit.apply(KF, "layout", "offsetY", top ? b.y : height - b.h - b.y);
             }
+            case "minimap" -> XaeroBridge.place(b.x, b.y, b.w, b.h, width, height);
             case "health" -> {
                 TomlEdit.apply(MH, "position", "anchor", "CUSTOM");
                 TomlEdit.apply(MH, "position", "offsetX", b.x);
