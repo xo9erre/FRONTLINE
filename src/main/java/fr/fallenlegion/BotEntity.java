@@ -36,6 +36,8 @@ public class BotEntity extends PathfinderMob {
     int thinkTicks;
     Vec3 goal;
     int drawRetry;
+    /** Mode Infecte : bot du cote des infectes (epee, rapide) ; sinon survivant arme. */
+    boolean infected;
     /** Fantome du parcours : traverse par les balles et les joueurs (synchronise avec le client). */
     private static final EntityDataAccessor<Boolean> GHOST = SynchedEntityData.defineId(BotEntity.class, EntityDataSerializers.BOOLEAN);
 

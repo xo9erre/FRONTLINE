@@ -49,7 +49,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
 /**
- * Bots soldats pour les parties TDM / FFA. Au debut de la partie (joueurs deja sur la carte), vote
+ * Bots soldats pour les parties TDM / FFA / Infecte (survivants armes, infectes a l'epee). Au debut de la partie (joueurs deja sur la carte), vote
  * OUI / NON de quelques secondes (/bots oui|non, boutons dans le chat). Si oui, des bots completent
  * les equipes (TDM) ou la partie (FFA), reapparaissent apres leur mort et disparaissent en fin de partie.
  *
@@ -72,6 +72,8 @@ public final class Bots {
         final Set<UUID> bots = new HashSet<>();
         int ticks;
         int nameIdx;
+        /** Premiere vague posee : en Infecte, les bots suivants arrivent infectes. */
+        boolean initialDone;
     }
 
     private static final Map<GameSession, State> STATES = Collections.synchronizedMap(new WeakHashMap<>());
@@ -84,7 +86,7 @@ public final class Bots {
     // ------------------------------------------------------------------ eligibilite et vote
 
     private static boolean eligible(GameSession s) {
-        return BrConfig.get().botsEnabled && !BrManager.isBrSession(s) && !InfectedManager.isInfectedMap(s)
+        return BrConfig.get().botsEnabled && !BrManager.isBrSession(s)
                 && !CoopManager.isCoopMap(s) && !RankedManager.isRanked(s) && !s.isGunGame();
     }
 
@@ -246,8 +248,10 @@ public final class Bots {
         });
         BrConfig cfg = BrConfig.get();
         if (s.isFFA()) {
-            int want = Math.max(0, cfg.botFfaTotal - players.size());
+            int total = InfectedManager.isActive(s) ? cfg.infectedBotTotal : cfg.botFfaTotal;
+            int want = Math.max(0, total - players.size());
             adjust(s, st, level, null, all, want);
+            st.initialDone = true;
             return;
         }
         for (Team t : Team.values()) {
@@ -303,11 +307,15 @@ public final class Bots {
             return;
         }
         bot.team = team;
+        bot.infected = InfectedManager.isActive(s) && st.initialDone;
         bot.moveTo(sp.getX() + (level.random.nextDouble() - 0.5), sp.getY(), sp.getZ() + (level.random.nextDouble() - 0.5), sp.getYaw(), 0f);
         String name = NAMES[st.nameIdx++ % NAMES.length];
         ChatFormatting color = team == null ? ChatFormatting.YELLOW : team.getChatColor();
         bot.setCustomName(Component.literal("[BOT] " + name).withStyle(color));
         equip(bot, team, level, gunPool(s));
+        if (bot.infected) {
+            equipInfected(bot);
+        }
         bot.addTag(BotEntity.TAG);
         LIVE.add(bot.getUUID());
         if (level.addFreshEntity(bot)) {
@@ -366,6 +374,51 @@ public final class Bots {
         }
     }
 
+    /** Bot passe chez les infectes : epee, plastron vert, plus rapide et plus dangereux au corps a corps. */
+    static void equipInfected(BotEntity bot) {
+        bot.infected = true;
+        bot.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        ItemStack chest = new ItemStack(Items.LEATHER_CHESTPLATE);
+        chest.getOrCreateTagElement("display").putInt("color", 0x3B7A1E);
+        bot.setItemSlot(EquipmentSlot.CHEST, chest);
+        var speed = bot.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (speed != null) {
+            speed.setBaseValue(0.40);
+        }
+        var dmg = bot.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.setBaseValue(7);
+        }
+        if (bot.getCustomName() != null) {
+            bot.setCustomName(Component.literal(bot.getCustomName().getString()).withStyle(ChatFormatting.DARK_GREEN));
+        }
+        bot.target = null;
+        bot.reaction = 0;
+    }
+
+    /** Bots vivants d'une partie. */
+    public static List<BotEntity> botsOf(GameSession s) {
+        List<BotEntity> out = new ArrayList<>();
+        State st = STATES.get(s);
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (st == null || server == null) {
+            return out;
+        }
+        for (UUID id : st.bots) {
+            for (ServerLevel l : server.getAllLevels()) {
+                if (l.getEntity(id) instanceof BotEntity b && b.isAlive()) {
+                    out.add(b);
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    public static boolean isInfected(BotEntity b) {
+        return b.infected;
+    }
+
     private static SpawnPoint farthest(List<SpawnPoint> spawns, GameSession s, Team team, ServerLevel level) {
         List<LivingEntity> enemies = new ArrayList<>();
         for (ServerPlayer p : players(s)) {
@@ -411,7 +464,8 @@ public final class Bots {
         return out;
     }
 
-    private static GameSession sessionOf(BotEntity bot) {
+    /** Partie d'un bot (meme mort : il reste dans la liste jusqu'au prochain rebalance). */
+    static GameSession sessionOf(BotEntity bot) {
         synchronized (STATES) {
             for (Map.Entry<GameSession, State> e : STATES.entrySet()) {
                 if (e.getValue().bots.contains(bot.getUUID())) {
@@ -431,6 +485,9 @@ public final class Bots {
 
     /** Allies : meme equipe en TDM. En FFA personne n'est allie. */
     private static boolean allied(GameSession s, Entity a, Entity b) {
+        if (s != null && a != b && InfectedManager.isActive(s)) {
+            return InfectedManager.isInfected(s, a) == InfectedManager.isInfected(s, b);
+        }
         if (s == null || s.isFFA() || a == b) {
             return a == b;
         }
@@ -456,6 +513,18 @@ public final class Bots {
             return;
         }
         double dist = bot.distanceTo(t);
+        if (bot.infected) {
+            // Infecte : fonce sur sa cible et frappe au contact, sans temps de reaction.
+            bot.getLookControl().setLookAt(t, 60f, 60f);
+            if (bot.thinkTicks % 5 == 0) {
+                bot.getNavigation().moveTo(t, 1.25);
+            }
+            if (dist < 2.6 && bot.thinkTicks % 12 == 0) {
+                bot.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                bot.doHurtTarget(t);
+            }
+            return;
+        }
         if (bot.targetVisible) {
             bot.getLookControl().setLookAt(t, 60f, 60f);
             if (dist > 22) {
