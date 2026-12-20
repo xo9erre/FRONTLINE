@@ -2,8 +2,6 @@ package fr.fallenlegion;
 
 import com.codmatchmaking.game.GameManager;
 import com.codmatchmaking.game.GameSession;
-import fr.fallenlegion.net.FlNetwork;
-import fr.fallenlegion.net.S2CCoopBonus;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,8 +31,8 @@ public final class CoopBonuses {
     }
 
     public static final int EVERY = 2;
-    /** Pause entre les vagues quand un bonus est propose (le temps de lire les cartes). */
-    public static final int CHOICE_TICKS = 20 * 20;
+    /** Menu cartes + boutique entre les vagues : duree max (fini plus tot si tout le monde est pret). */
+    public static final int CHOICE_TICKS = 20 * 45;
 
     private static final UUID HEALTH_ID = UUID.fromString("6c1f6a52-3d1e-4c0b-9f0e-7b2f1a5c9d01");
     private static final UUID SPEED_ID = UUID.fromString("6c1f6a52-3d1e-4c0b-9f0e-7b2f1a5c9d02");
@@ -71,6 +69,8 @@ public final class CoopBonuses {
     static final class State {
         final Map<UUID, Map<Bonus, Integer>> owned = new HashMap<>();
         final Map<UUID, List<Bonus>> offers = new HashMap<>();
+        /** Carte prise a la derniere proposition (affichee dans le menu). */
+        final Map<UUID, Bonus> picked = new HashMap<>();
         /** Seconde chance deja utilisee pendant la vague en cours. */
         final java.util.Set<UUID> secondUsed = new java.util.HashSet<>();
     }
@@ -82,6 +82,7 @@ public final class CoopBonuses {
 
     /** Vague nettoyee multiple de 3 : 3 bonus tires pour chaque joueur. */
     static void offer(GameSession s, State st, List<ServerPlayer> players) {
+        st.picked.clear();
         for (ServerPlayer p : players) {
             List<Bonus> pool = new ArrayList<>();
             for (Bonus b : Bonus.values()) {
@@ -95,18 +96,7 @@ public final class CoopBonuses {
                 continue;
             }
             st.offers.put(p.getUUID(), three);
-            send(p, three, CHOICE_TICKS / 20);
-            Chat.send(p, Chat.Tag.SURVIE, "Choisis ton bonus (menu ouvert). Sans choix avant la vague, un des trois est pris au hasard.");
         }
-    }
-
-    private static void send(ServerPlayer p, List<Bonus> list, int seconds) {
-        S2CCoopBonus msg = new S2CCoopBonus();
-        msg.seconds = seconds;
-        for (Bonus b : list) {
-            msg.cards.add(new S2CCoopBonus.Card(b.name(), b.label, b.desc, b.icon));
-        }
-        FlNetwork.sendTo(p, msg);
     }
 
     /** Choix recu du menu. */
@@ -129,7 +119,9 @@ public final class CoopBonuses {
             return;
         }
         m.bonuses.offers.remove(p.getUUID());
+        m.bonuses.picked.put(p.getUUID(), pick);
         grant(s, m, p, pick);
+        SurvieShop.refresh(s, m);
     }
 
     /** Debut de vague : ceux qui n'ont pas choisi recoivent un des 3 au hasard. */
@@ -138,7 +130,7 @@ public final class CoopBonuses {
             ServerPlayer p = CoopManager.onlinePlayer(e.getKey());
             if (p != null && !e.getValue().isEmpty()) {
                 Bonus b = e.getValue().get(p.getRandom().nextInt(e.getValue().size()));
-                send(p, List.of(), 0);
+                m.bonuses.picked.put(p.getUUID(), b);
                 grant(s, m, p, b);
             }
         }
@@ -190,7 +182,7 @@ public final class CoopBonuses {
         if (p.getHealth() > p.getMaxHealth()) {
             p.setHealth(p.getMaxHealth());
         }
-        send(p, List.of(), 0);
+        SurvieShop.close(p);
     }
 
     /** Chaque seconde : regeneration hors combat (demi-coeur toutes les 3 s, 5 s apres le dernier coup recu). */

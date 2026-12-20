@@ -189,7 +189,6 @@ public final class SurvieLobby {
         }
         int lives = 0;
         List<String> used = new ArrayList<>();
-        int slot = 1;
         for (Map.Entry<String, Integer> e : mine.entrySet()) {
             Item it;
             try {
@@ -202,40 +201,82 @@ public final class SurvieLobby {
                 continue;
             }
             used.add(it.label + (n > 1 ? " x" + n : ""));
-            switch (it) {
-                case PISTOLET, SMG, FUSIL -> {
-                    String gun = it == Item.PISTOLET ? BrConfig.get().coopShopPistol : it == Item.SMG ? BrConfig.get().coopShopSmg : BrConfig.get().coopShopRifle;
-                    ItemStack stack;
-                    try {
-                        stack = com.codmatchmaking.loadout.TaczLoadoutBuilder.buildGunStack(gun, new HashMap<>());
-                    } catch (Throwable t) {
-                        stack = ItemStack.EMPTY;
-                    }
-                    if (stack != null && !stack.isEmpty() && slot < 8) {
-                        p.getInventory().setItem(slot++, stack);
-                    }
-                }
-                case A_VISEUR, A_POIGNEE, A_BOUCHE, A_CHARGEUR -> {
-                    String type = it == Item.A_VISEUR ? "SCOPE" : it == Item.A_POIGNEE ? "GRIP" : it == Item.A_BOUCHE ? "MUZZLE" : "EXTENDED_MAG";
-                    ItemStack att = SurvieAttachments.random(type, p.getRandom());
-                    if (!att.isEmpty() && !p.getInventory().add(att)) {
-                        p.drop(att, false);
-                    }
-                }
-                case ARMURE -> {
-                    p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-                    p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
-                }
-                case VIE -> lives += n;
-                default -> {
-                    CoopBonuses.Bonus b = CoopBonuses.Bonus.valueOf(it.name().substring(2));
-                    CoopBonuses.grant(s, m, p, b);
-                }
+            for (int k = 0; k < n; k++) {
+                lives += applyItem(s, m, p, it);
             }
         }
         p.inventoryMenu.broadcastChanges();
         Chat.send(p, Chat.Tag.SURVIE, Chat.text("Achats utilisés : " + String.join(", ", used)));
         return lives;
+    }
+
+    /** Donne un article de la boutique au joueur. Renvoie les vies d'equipe en plus (article VIE). */
+    static int applyItem(GameSession s, CoopManager.Match m, ServerPlayer p, Item it) {
+        switch (it) {
+            case PISTOLET, SMG, FUSIL -> {
+                String gun = it == Item.PISTOLET ? BrConfig.get().coopShopPistol : it == Item.SMG ? BrConfig.get().coopShopSmg : BrConfig.get().coopShopRifle;
+                ItemStack stack;
+                try {
+                    stack = com.codmatchmaking.loadout.TaczLoadoutBuilder.buildGunStack(gun, new HashMap<>());
+                } catch (Throwable t) {
+                    stack = ItemStack.EMPTY;
+                }
+                give(p, stack);
+            }
+            case A_VISEUR, A_POIGNEE, A_BOUCHE, A_CHARGEUR -> {
+                String type = it == Item.A_VISEUR ? "SCOPE" : it == Item.A_POIGNEE ? "GRIP" : it == Item.A_BOUCHE ? "MUZZLE" : "EXTENDED_MAG";
+                give(p, SurvieAttachments.random(type, p.getRandom()));
+            }
+            case ARMURE -> {
+                p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+                p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            }
+            case VIE -> {
+                return 1;
+            }
+            default -> CoopBonuses.grant(s, m, p, bonusOf(it));
+        }
+        p.inventoryMenu.broadcastChanges();
+        return 0;
+    }
+
+    /** Carte bonus d'un article B_* (null sinon). */
+    static CoopBonuses.Bonus bonusOf(Item it) {
+        return it.name().startsWith("B_") ? CoopBonuses.Bonus.valueOf(it.name().substring(2)) : null;
+    }
+
+    /** Arme ou accessoire : premier emplacement libre de la barre (hors couteau et munitions), sinon l'inventaire, sinon au sol. */
+    private static void give(ServerPlayer p, ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return;
+        }
+        net.minecraft.world.entity.player.Inventory inv = p.getInventory();
+        for (int i = 1; i < 8; i++) {
+            if (inv.getItem(i).isEmpty()) {
+                inv.setItem(i, stack);
+                return;
+            }
+        }
+        if (!inv.add(stack)) {
+            p.drop(stack, false);
+        }
+    }
+
+    /** Debit en partie : false si l'argent manque. */
+    static synchronized boolean spend(UUID id, int amount) {
+        int c = coins(id);
+        if (c < amount) {
+            return false;
+        }
+        data().coins.put(id.toString(), c - amount);
+        dirty = true;
+        return true;
+    }
+
+    /** Createur de la partie de Survie de cette session (null si inconnu). */
+    static synchronized UUID hostOf(GameSession s) {
+        Game g = s == null || s.getMapDefinition() == null ? null : GAMES.get(MapModes.key(s.getMapDefinition().getName()));
+        return g == null ? null : g.host;
     }
 
     // ------------------------------------------------------------------ classement
@@ -300,36 +341,14 @@ public final class SurvieLobby {
                 ok = "Difficulté : " + Diff.parse(a).label;
             }
             case "buy" -> {
-                err = buy(p, a);
-                ok = err == null ? "Acheté : " + Item.valueOf(a).label + " (utilisé à ta prochaine partie)." : "";
+                err = "La boutique est maintenant dans la partie : préparation avant la vague 1, puis toutes les "
+                        + CoopBonuses.EVERY + " vagues.";
             }
             default -> {
                 return;
             }
         }
         send(p, err != null ? err : ok, err == null, close);
-    }
-
-    private static String buy(ServerPlayer p, String id) {
-        Item it;
-        try {
-            it = Item.valueOf(id);
-        } catch (IllegalArgumentException e) {
-            return "Article inconnu.";
-        }
-        synchronized (SurvieLobby.class) {
-            if (owned(p.getUUID(), it) >= it.max) {
-                return "Tu as déjà le maximum de cet article pour ta prochaine partie.";
-            }
-            int c = coins(p.getUUID());
-            if (c < it.price) {
-                return "Pas assez d'argent (" + c + " / " + it.price + ").";
-            }
-            data().coins.put(p.getUUID().toString(), c - it.price);
-            data().stock.computeIfAbsent(p.getUUID().toString(), k -> new LinkedHashMap<>()).merge(it.name(), 1, Integer::sum);
-            dirty = true;
-        }
-        return null;
     }
 
     private static List<MapDefinition> coopMaps() {
