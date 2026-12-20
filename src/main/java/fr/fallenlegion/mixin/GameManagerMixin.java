@@ -36,7 +36,7 @@ public abstract class GameManagerMixin {
             cir.setReturnValue(GameManager.JoinResult.MATCH_ENDING);
             return;
         }
-        if (!BrMaps.isEnabled(mapName)) {
+        if (!BrMaps.isEnabled(mapName) || BrMaps.isCoop(mapName)) {
             return;
         }
         if (session != null && session.getState() == MatchState.PLAYING) {

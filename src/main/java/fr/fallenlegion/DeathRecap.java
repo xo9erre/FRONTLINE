@@ -3,6 +3,7 @@ package fr.fallenlegion;
 import com.codmatchmaking.game.GameManager;
 import fr.fallenlegion.net.FlNetwork;
 import fr.fallenlegion.net.S2CDeathRecap;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -38,7 +39,7 @@ public final class DeathRecap {
                 weapon = src.getDirectEntity().getName().getString();
             } else {
                 ItemStack hand = killer.getMainHandItem();
-                weapon = hand.isEmpty() ? "Mains nues" : hand.getHoverName().getString();
+                weapon = hand.isEmpty() ? "Mains nues" : "@" + Component.Serializer.toJson(WeaponNames.of(hand));
             }
             int dist = Math.round(victim.distanceTo(killer));
             FlNetwork.sendTo(victim, new S2CDeathRecap(name, weapon, dist, killer.getHealth() + killer.getAbsorptionAmount(),

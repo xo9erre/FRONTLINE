@@ -26,6 +26,20 @@ public abstract class GameSessionMixin {
         return (GameSession) (Object) this;
     }
 
+    /** Survie : le score du HUD (kills en FFA) devient la vague en cours. */
+    @org.spongepowered.asm.mixin.injection.ModifyArg(method = "syncStateToPlayer", at = @At(value = "INVOKE",
+            target = "Lcom/codmatchmaking/network/server/S2CGameStatePacket;<init>(IIIIIIIILjava/lang/String;)V"), index = 1)
+    private int frontline$survieScore(int score) {
+        return CoopManager.isActive(frontline$self()) ? CoopManager.wave(frontline$self()) : score;
+    }
+
+    /** Survie : limite -1 = repere pour le client (affiche "VAGUE n" au lieu des kills). */
+    @org.spongepowered.asm.mixin.injection.ModifyArg(method = "syncStateToPlayer", at = @At(value = "INVOKE",
+            target = "Lcom/codmatchmaking/network/server/S2CGameStatePacket;<init>(IIIIIIIILjava/lang/String;)V"), index = 3)
+    private int frontline$survieLimit(int limit) {
+        return CoopManager.isActive(frontline$self()) ? -1 : limit;
+    }
+
     @Inject(method = "startMatch", at = @At("HEAD"))
     private void frontline$startMatchHead(CallbackInfo ci) {
         BrManager.onStartMatchHead(frontline$self());

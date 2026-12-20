@@ -30,6 +30,8 @@ public final class BrMaps {
         public List<ChestPos> chests = new ArrayList<>();
         /** Modes interdits par l'admin sur cette carte (sinon detectes automatiquement). */
         public List<String> disabledModes = new ArrayList<>();
+        /** Points d'apparition des monstres, utilises seulement en Survie (sinon : spawns solo de la carte). */
+        public List<ChestPos> coopSpawns = new ArrayList<>();
     }
 
     public static class ChestPos {

@@ -91,7 +91,7 @@ public final class StatsEvents {
             ItemStack icon = held.copy();
             icon.setCount(1);
             w.icon = icon.save(new CompoundTag()).toString();
-            w.name = Component.Serializer.toJson(held.getHoverName());
+            w.name = Component.Serializer.toJson(WeaponNames.of(held));
         }
         return key;
     }

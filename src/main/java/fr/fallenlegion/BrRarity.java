@@ -62,7 +62,7 @@ public enum BrRarity {
         if (this == COMMUN) {
             return;
         }
-        stack.setHoverName(stack.getHoverName().copy().withStyle(s -> s.withColor(color).withItalic(false)));
+        stack.setHoverName(fr.fallenlegion.WeaponNames.of(stack).copy().withStyle(s -> s.withColor(color).withItalic(false)));
         CompoundTag display = stack.getOrCreateTagElement("display");
         ListTag lore = display.contains("Lore", 9) ? display.getList("Lore", 8) : new ListTag();
         lore.add(0, StringTag.valueOf(Component.Serializer.toJson(

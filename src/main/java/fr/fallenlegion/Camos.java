@@ -199,7 +199,7 @@ public final class Camos {
             Tier t = w == null ? null : tierFor(w.kills);
             if (t != null) {
                 // Copie du composant (souvent une cle de traduction du gun pack, traduite cote client).
-                stack.setHoverName(stack.getHoverName().copy().withStyle(s -> s.withColor(color(t)).withItalic(false)));
+                stack.setHoverName(WeaponNames.of(stack).copy().withStyle(s -> s.withColor(color(t)).withItalic(false)));
             }
         }
     }

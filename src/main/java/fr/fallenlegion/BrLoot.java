@@ -190,7 +190,7 @@ public final class BrLoot {
         e.type = "stack";
         e.weight = Math.max(1, weight);
         e.stack = held.save(new CompoundTag()).toString();
-        e.note = held.getHoverName().getString() + (held.getCount() > 1 ? " x" + held.getCount() : "");
+        e.note = WeaponNames.plain(held) + (held.getCount() > 1 ? " x" + held.getCount() : "");
         table.entries.add(e);
         save();
         return e;
