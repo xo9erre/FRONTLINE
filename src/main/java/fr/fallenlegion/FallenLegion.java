@@ -68,6 +68,7 @@ public class FallenLegion {
         Clans.register(event.getDispatcher());
         Bots.register(event.getDispatcher());
         Groups.register(event.getDispatcher());
+        SurvieShop.register(event.getDispatcher());
         Parcours.register(event.getDispatcher());
         CoopContracts.register(event.getDispatcher());
     }

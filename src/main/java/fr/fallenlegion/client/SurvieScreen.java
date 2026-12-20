@@ -7,13 +7,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
- * Onglet SURVIE des stats : JOUER (difficulte, creer une partie, parties a rejoindre), BOUTIQUE (achats de
- * depart payes avec l'argent de la Survie) et CLASSEMENT (score = vagues x multiplicateur de difficulte).
+ * Onglet SURVIE des stats : JOUER (difficulte, creer une partie, parties a rejoindre) et CLASSEMENT
+ * (score = vagues x multiplicateur de difficulte). La boutique est dans la partie (SurvieShop).
  */
 @OnlyIn(Dist.CLIENT)
 public class SurvieScreen extends Screen {
@@ -32,7 +31,6 @@ public class SurvieScreen extends Screen {
     private static S2CSurvie state;
     private static int diff = 1;
     private int sub;
-    private int scroll;
 
     public SurvieScreen() {
         super(Component.literal("Survie"));
@@ -70,13 +68,12 @@ public class SurvieScreen extends Screen {
     @Override
     protected void init() {
         int x = left();
-        int sw = (w() - 8) / 3;
-        String[] subs = {"JOUER", "BOUTIQUE", "CLASSEMENT"};
-        for (int i = 0; i < 3; i++) {
+        int sw = (w() - 4) / 2;
+        String[] subs = {"JOUER", "CLASSEMENT"};
+        for (int i = 0; i < 2; i++) {
             int idx = i;
             addRenderableWidget(new FlPauseScreen.FlButton(x + i * (sw + 4), 30, sw, 18, subs[i], i == sub ? ACCENT : 0xFF8A8A8A, b -> {
                 sub = idx;
-                scroll = 0;
                 rebuildWidgets();
             }));
         }
@@ -85,8 +82,6 @@ public class SurvieScreen extends Screen {
         }
         if (sub == 0) {
             initPlay(x);
-        } else if (sub == 1) {
-            initShop(x);
         }
     }
 
@@ -130,42 +125,6 @@ public class SurvieScreen extends Screen {
         }
     }
 
-    private int shopTop() {
-        return top() + 14;
-    }
-
-    private int shopRows() {
-        return Math.max(1, (height - 50 - shopTop()) / ROW);
-    }
-
-    private void initShop(int x) {
-        int y = shopTop();
-        int rows = shopRows();
-        scroll = Math.max(0, Math.min(scroll, state.shop.size() - rows));
-        for (int i = scroll; i < state.shop.size() && i < scroll + rows; i++) {
-            S2CSurvie.Shop it = state.shop.get(i);
-            boolean can = state.coins >= it.price() && it.owned() < it.max();
-            FlPauseScreen.FlButton b = new FlPauseScreen.FlButton(x + w() - 70, y + 2, 70, 18, it.owned() >= it.max() ? "PRIS" : "ACHETER",
-                    can ? ACCENT : 0xFF6A6A6A, btn -> send("buy", it.id()));
-            b.active = can;
-            addRenderableWidget(b);
-            y += ROW;
-        }
-    }
-
-    @Override
-    public boolean mouseScrolled(double mx, double my, double delta) {
-        if (sub == 1 && state != null) {
-            int before = scroll;
-            scroll = Math.max(0, Math.min(scroll - (int) Math.signum(delta), state.shop.size() - shopRows()));
-            if (scroll != before) {
-                rebuildWidgets();
-            }
-            return true;
-        }
-        return super.mouseScrolled(mx, my, delta);
-    }
-
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         int t = button == 0 ? StatsScreen.tabAt(width, mx, my) : -1;
@@ -193,8 +152,6 @@ public class SurvieScreen extends Screen {
         int x = left();
         if (sub == 0) {
             renderPlay(g, x);
-        } else if (sub == 1) {
-            renderShop(g, x);
         } else {
             renderBoard(g, x);
         }
@@ -236,33 +193,6 @@ public class SurvieScreen extends Screen {
             }
             y += ROW;
         }
-    }
-
-    private void renderShop(GuiGraphics g, int x) {
-        section(g, "BOUTIQUE · utilisé à ta prochaine partie", top());
-        Txt.right(g, font, state.coins + " $", x + w(), top(), 120, GOLD, false);
-        int y = shopTop();
-        int rows = shopRows();
-        for (int i = scroll; i < state.shop.size() && i < scroll + rows; i++) {
-            S2CSurvie.Shop it = state.shop.get(i);
-            g.fill(x, y, x + w(), y + ROW - 2, 0x60101010);
-            ItemStack icon = ClientCrates.parse(it.icon());
-            if (icon != null && !icon.isEmpty()) {
-                g.renderItem(icon, x + 3, y + 3);
-            }
-            int tw = w() - 24 - 150;
-            Txt.draw(g, font, it.label() + (it.owned() > 0 ? "  (" + it.owned() + "/" + it.max() + ")" : ""), x + 24, y + 2, tw,
-                    it.owned() > 0 ? ACCENT : 0xFFFFFFFF, false);
-            Txt.draw(g, font, it.desc(), x + 24, y + 12, tw, 0xFF8A8A8A, false);
-            Txt.right(g, font, it.price() + " $", x + w() - 76, y + 7, 70, state.coins >= it.price() ? GOLD : 0xFF995555, false);
-            y += ROW;
-        }
-        if (state.shop.size() > rows) {
-            Txt.center(g, font, "molette : " + (scroll + 1) + "-" + Math.min(state.shop.size(), scroll + rows) + " / " + state.shop.size(),
-                    width / 2, y + 2, w(), 0xFF666666);
-        }
-        Txt.draw(g, font, "Argent gagné en Survie : par kill et par vague nettoyée, multiplié par la difficulté.",
-                x, height - 40, w(), 0xFF777777, false);
     }
 
     private void renderBoard(GuiGraphics g, int x) {

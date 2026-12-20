@@ -90,6 +90,11 @@ public final class Groups {
         return g == null ? List.of() : new ArrayList<>(g.members);
     }
 
+    public static boolean isLeader(UUID id) {
+        Group g = BY_PLAYER.get(id);
+        return g != null && id.equals(g.leader);
+    }
+
     public static boolean sameGroup(UUID a, UUID b) {
         Group g = BY_PLAYER.get(a);
         return g != null && g.members.contains(b);

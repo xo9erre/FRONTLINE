@@ -66,7 +66,7 @@ public final class CoopManager {
 
     private static final int MAX_ALIVE = 24;
     private static final int BREAK_TICKS = 20 * 8;
-    private static final int LIFE_CAP = 10;
+    static final int LIFE_CAP = 10;
 
     private CoopManager() {
     }
@@ -102,6 +102,8 @@ public final class CoopManager {
         final Map<UUID, List<ItemStack>> saved = new HashMap<>();
         /** Bonus choisis toutes les 2 vagues. */
         final CoopBonuses.State bonuses = new CoopBonuses.State();
+        /** Boutique : preparation avant la vague 1, puis toutes les 2 vagues avec les cartes. */
+        final SurvieShop.State shop = new SurvieShop.State();
     }
 
     static Match match(GameSession s) {
@@ -110,6 +112,10 @@ public final class CoopManager {
 
     static Match matchOfPlayer(ServerPlayer p) {
         return matchOf(p);
+    }
+
+    static List<ServerPlayer> playersOf(GameSession s) {
+        return players(s);
     }
 
     static ServerPlayer onlinePlayer(UUID id) {
@@ -219,6 +225,7 @@ public final class CoopManager {
         }
         placeCrates(s, m);
         say(s, Component.literal(m.lives + " vies pour l'equipe.").withStyle(ChatFormatting.GREEN));
+        SurvieShop.openPrep(s, m, players(s));
     }
 
     /** Vague en cours (menu SURVIE). */
@@ -259,6 +266,13 @@ public final class CoopManager {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             if (m.ticks % 200 == 1) {
                 say(s, Component.literal("Survie impossible : le serveur est en difficulte paisible.").withStyle(ChatFormatting.RED));
+            }
+            return;
+        }
+
+        if (SurvieShop.isOpen(m)) {
+            if (SurvieShop.tick(s, m, players)) {
+                m.breakTicks = 20 * 5;
             }
             return;
         }
@@ -359,8 +373,8 @@ public final class CoopManager {
         m.breakTicks = BREAK_TICKS;
         placeCrates(s, m);
         if (m.wave % CoopBonuses.EVERY == 0) {
-            m.breakTicks = CoopBonuses.CHOICE_TICKS;
             CoopBonuses.offer(s, m.bonuses, players);
+            SurvieShop.openWave(s, m, players);
         }
         CoopContracts.offer(s, m, players);
     }
@@ -698,6 +712,7 @@ public final class CoopManager {
                 m.lives = Math.min(LIFE_CAP, m.lives + SurvieLobby.applyShop(s, m, p));
                 say(s, Component.literal(p.getName().getString() + " rejoint la partie (vague " + m.wave + ").").withStyle(ChatFormatting.GREEN));
                 keepClock(s);
+                SurvieShop.onLateJoin(s, m, p);
             }
             return;
         }
