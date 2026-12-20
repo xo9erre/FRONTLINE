@@ -30,6 +30,7 @@ public final class PlayMenu {
         switch (action) {
             case "open" -> send(p, "", false);
             case "join" -> join(p, map, FlMode.parse(mode));
+            case "quick" -> quick(p, FlMode.parse(mode));
             default -> {
             }
         }
@@ -86,6 +87,33 @@ public final class PlayMenu {
         msg.message = message;
         msg.close = close;
         FlNetwork.sendTo(p, msg);
+    }
+
+    /**
+     * Partie rapide : entre dans un match deja lance. Priorite aux matchs en cours, puis au mode choisi en haut,
+     * puis au plus de joueurs.
+     */
+    private static void quick(ServerPlayer p, FlMode prefer) {
+        GameManager gm = GameManager.getInstance();
+        MapDefinition best = null;
+        int bestScore = Integer.MIN_VALUE;
+        for (MapDefinition def : MapRegistry.getInstance().getAllMaps()) {
+            GameSession s = gm.getSession(def.getName());
+            if (s == null || s.getPlayerCount() == 0 || !def.hasValidSpawns() || !joinable(s, def)) {
+                continue;
+            }
+            int score = (s.getState() == MatchState.PLAYING ? 1000 : s.getState() == MatchState.COUNTDOWN ? 500 : 0)
+                    + (prefer != null && MapModes.current(def) == prefer ? 200 : 0) + s.getPlayerCount();
+            if (score > bestScore) {
+                bestScore = score;
+                best = def;
+            }
+        }
+        if (best == null) {
+            send(p, "Aucune partie en cours à rejoindre : choisis un mode et une carte.", false);
+            return;
+        }
+        join(p, best.getName(), MapModes.current(best));
     }
 
     private static void join(ServerPlayer p, String map, FlMode mode) {

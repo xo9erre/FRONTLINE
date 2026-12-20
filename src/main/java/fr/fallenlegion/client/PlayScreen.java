@@ -165,6 +165,14 @@ public class PlayScreen extends Screen {
             y += ROW;
         }
         List<S2CPlay.MapRow> live = live();
+        boolean any = live.stream().anyMatch(S2CPlay.MapRow::joinable);
+        FlPauseScreen.FlButton quick = new FlPauseScreen.FlButton(x + w() - 170, liveTop() - 20, 170, 15, "REJOINDRE UN MATCH EN COURS",
+                any ? GREEN : GREY, btn -> {
+                    ticks = 0;
+                    FlNetwork.sendToServer(new C2SPlay("quick", "", mode));
+                });
+        quick.active = any;
+        addRenderableWidget(quick);
         y = liveTop();
         for (int i = 0; i < liveCount(); i++) {
             S2CPlay.MapRow r = live.get(i);
