@@ -237,6 +237,32 @@ public final class CoopBonuses {
         }
     }
 
+    /**
+     * Seconde chance : sur la mort elle-meme (apres armure, absorption et tout le reste), comme un totem.
+     * Avant codmatchmaking et la Survie (vie d'equipe perdue, inventaire sauve) : la mort est annulee.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer victim)) {
+            return;
+        }
+        CoopManager.Match m = CoopManager.matchOfPlayer(victim);
+        if (m == null || stacks(m.bonuses, victim.getUUID(), Bonus.SECONDE) <= 0 || !m.bonuses.secondUsed.add(victim.getUUID())) {
+            return;
+        }
+        e.setCanceled(true);
+        victim.setHealth(Math.min(6f, victim.getMaxHealth()));
+        victim.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4, false, false, true));
+        victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, false, false, true));
+        if (victim.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING, victim.getX(), victim.getY() + 1, victim.getZ(),
+                    30, 0.4, 0.6, 0.4, 0.3);
+            level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), net.minecraft.sounds.SoundEvents.TOTEM_USE,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.2f);
+        }
+        Chat.bar(victim, Chat.Tag.SURVIE, Chat.text("Seconde chance utilisée : rechargée à la prochaine vague"));
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent e) {
         if (e.getEntity() instanceof ServerPlayer victim) {
@@ -244,17 +270,6 @@ public final class CoopBonuses {
             int b = m == null ? 0 : stacks(m.bonuses, victim.getUUID(), Bonus.BLINDAGE);
             if (b > 0) {
                 e.setAmount(e.getAmount() * (float) Math.max(0.3, 1 - 0.15 * b));
-            }
-            // Seconde chance : un coup mortel par vague laisse le joueur a 3 coeurs.
-            if (m != null && e.getAmount() >= victim.getHealth() && stacks(m.bonuses, victim.getUUID(), Bonus.SECONDE) > 0
-                    && m.bonuses.secondUsed.add(victim.getUUID())) {
-                e.setAmount(Math.max(0f, victim.getHealth() - 6f));
-                if (victim.getHealth() < 6f) {
-                    e.setAmount(0f);
-                    victim.setHealth(6f);
-                }
-                victim.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 4, false, false, true));
-                Chat.bar(victim, Chat.Tag.SURVIE, Chat.text("Seconde chance utilisée"));
             }
             return;
         }
