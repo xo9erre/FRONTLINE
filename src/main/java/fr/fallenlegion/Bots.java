@@ -22,10 +22,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -102,21 +99,18 @@ public final class Bots {
         State st = new State();
         st.voteTicks = Math.max(3, BrConfig.get().botVoteSeconds) * 20;
         STATES.put(s, st);
-        MutableComponent msg = Component.literal("[BOTS] ").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)
-                .append(Component.literal("Activer les bots pour cette partie ? ").withStyle(ChatFormatting.WHITE))
-                .append(button("[OUI]", "/bots oui", ChatFormatting.GREEN))
-                .append(Component.literal(" "))
-                .append(button("[NON]", "/bots non", ChatFormatting.RED))
-                .append(Component.literal("  " + BrConfig.get().botVoteSeconds + " s").withStyle(ChatFormatting.GRAY));
-        for (ServerPlayer p : players(s)) {
-            p.sendSystemMessage(msg);
-        }
+        sendVote(s, st, 0);
     }
 
-    private static Component button(String label, String cmd, ChatFormatting color) {
-        return Component.literal(label).withStyle(st -> st.withColor(color).withBold(true)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Voter " + label))));
+    /** Etat du vote vers le HUD de chaque joueur (plus rien dans le chat). result : 0 en cours, 1 oui, 2 non. */
+    private static void sendVote(GameSession s, State st, int result) {
+        int yes = (int) st.votes.values().stream().filter(v -> v).count();
+        int no = st.votes.size() - yes;
+        int secs = Math.max(0, (st.voteTicks + 19) / 20);
+        for (ServerPlayer p : players(s)) {
+            Boolean mine = st.votes.get(p.getUUID());
+            fr.fallenlegion.net.FlNetwork.sendTo(p, new fr.fallenlegion.net.S2CBotVote(secs, yes, no, mine == null ? -1 : mine ? 1 : 0, result));
+        }
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
@@ -129,11 +123,11 @@ public final class Bots {
         GameSession s = GameManager.getInstance().getSessionForPlayer(p.getUUID());
         State st = s == null ? null : STATES.get(s);
         if (st == null || st.decided) {
-            p.sendSystemMessage(Component.literal("Aucun vote des bots en cours.").withStyle(ChatFormatting.GRAY));
+            p.displayClientMessage(Component.literal("Aucun vote des bots en cours.").withStyle(ChatFormatting.GRAY), true);
             return 0;
         }
         st.votes.put(p.getUUID(), yes);
-        p.sendSystemMessage(Component.literal("[BOTS] Vote enregistré : " + (yes ? "oui" : "non")).withStyle(ChatFormatting.AQUA));
+        sendVote(s, st, 0);
         // Tout le monde a vote : pas besoin d'attendre la fin du compte a rebours.
         if (st.votes.size() >= players(s).size()) {
             st.voteTicks = 1;
@@ -147,12 +141,7 @@ public final class Bots {
         long no = st.votes.size() - yes;
         boolean on = st.votes.isEmpty() ? lacksOpponents(s) : yes >= no;
         st.active = on;
-        Component msg = Component.literal("[BOTS] ").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)
-                .append(Component.literal(on ? "Bots activés" : "Pas de bots").withStyle(on ? ChatFormatting.GREEN : ChatFormatting.GRAY))
-                .append(Component.literal(st.votes.isEmpty() ? " (pas de vote)" : " (" + yes + " oui, " + no + " non)").withStyle(ChatFormatting.GRAY));
-        for (ServerPlayer p : players(s)) {
-            p.sendSystemMessage(msg);
-        }
+        sendVote(s, st, on ? 1 : 2);
         if (on) {
             rebalance(s, st);
         }
@@ -186,12 +175,7 @@ public final class Bots {
         if (!st.decided) {
             st.voteTicks--;
             if (st.voteTicks % 20 == 0 && st.voteTicks > 0) {
-                long yes = st.votes.values().stream().filter(v -> v).count();
-                Component bar = Component.literal("Vote des bots : " + (st.voteTicks / 20) + " s · oui " + yes
-                        + " · non " + (st.votes.size() - yes) + "  (/bots oui | non)").withStyle(ChatFormatting.AQUA);
-                for (ServerPlayer p : players(s)) {
-                    p.displayClientMessage(bar, true);
-                }
+                sendVote(s, st, 0);
             }
             if (st.voteTicks <= 0) {
                 decide(s, st);

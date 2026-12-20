@@ -112,6 +112,9 @@ public final class FlNetwork {
         CHANNEL.messageBuilder(S2CPlay.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CPlay::encode).decoder(S2CPlay::decode)
                 .consumerMainThread(S2CPlay::handle).add();
+        CHANNEL.messageBuilder(S2CBotVote.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(S2CBotVote::encode).decoder(S2CBotVote::decode)
+                .consumerMainThread(S2CBotVote::handle).add();
         CHANNEL.messageBuilder(S2CDeathRecap.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(S2CDeathRecap::encode).decoder(S2CDeathRecap::decode)
                 .consumerMainThread(S2CDeathRecap::handle).add();
